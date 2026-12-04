@@ -1,2 +1,3 @@
 # Asset manifest
 In production: illustrated background plates, reference-based transparent actor poses, original music and sound, licensed local fonts. Final paths, generation techniques, licensing and inspection notes will be recorded as each set lands.
+Original project-generated landscape plates in dist/assets/backgrounds/. Title and night frame the pair and village at sunset and moonrise, meadow hosts three continuous trail locations. Bedroom, village, tree, healer and shop are individual Teluknaga compositions. Exterior, sequence, light, passage and arena depict distinct sanctuary rooms. Generated specifically for this game, then cropped and resampled to pixel plates. Location filenames match the corresponding art keys in dist/story.js.

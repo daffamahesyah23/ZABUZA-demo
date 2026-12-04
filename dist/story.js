@@ -1,0 +1,78 @@
+// All coordinates are world pixels measured from the left edge of a location.
+const N='Najwa', D='Daffa', H='Healer', E='Edrin', G='Suri'
+const o=(id,x,label,extra={})=>({id,x,label,...extra})
+export const scripts={
+ wake:[[N,"Already morning? The birds have been up for hours."]],
+ letter:[[D,"Meet me near the old tree.\n\nDon't take forever this time.\n\n— Daffa"],[N,"He'll say I'm late even if I run."]],
+ books:[[N,"Mother pressed a fern between these pages. The green has gone, but every vein is still there."]],
+ memento:[[N,"Two heights cut into the doorpost. He stood on his toes for that last one."]],
+ market:[['Mina',"Take a river plum. You can pay me when the bridge stops creaking."],[N,"That's very generous of the bridge."],['Mina',"Mind the little ones by the water. They've been collecting blue shells for Suri."]],
+ washer:[['Rani',"I'm leaving the small blue shirt on the line. Suri likes watching it from the window."],[N,"I'll tell her you said hello."]],
+ bridge:[[N,"Under the bridge a blue shell catches the light. There's still a little river sand inside."]],
+ tree:[[D,"You're late."],[N,"By five minutes."],[D,"Five very lonely minutes."],[N,"Dramatic."],[D,"You like it."],[D,"Edrin found something near the ruins. He covered it with his best tablecloth, so it's either ancient or lunch."],[N,"Then we'd better go before he eats it."]],
+ carving:[[N,"We carved a boat here the summer the pond dried up."],[D,"You carved a boat. I carved something we agreed to call a boat."]],
+ sick:[[H,"I've tried everything. Nothing seems to stop it."],[N,"Will she be alright?"],[H,"I wish I could tell you that."],[D,"Has the kingdom sent anyone?"],[H,"They stopped answering our letters."],[G,"I can hear you, you know."],[N,"What would help, just now?"],[H,"Silverleaf. The cool stems ease the burning. There's a patch beyond the washing stones."]],
+ herb:[[N,"Silver on the underside. This is the one."]],
+ give:[[H,"Hold the leaf by its stem, Suri. Like the handle of a little parasol."],[G,"It's cold."],[H,"It buys her a little comfort. I wish it bought us time."],[N,"Then we'll look for something that does."]],
+ shellgift:[[N,"Listen to this. The river sent you a message."],[G,"That's just my ear."],[D,"Then your ear knows what the river sounds like."],[G,"Can I keep it?"]],
+ dried:[['Healer',"We used to send the same letter twice. One by road, one by boat. I kept the receipts."]],
+ shop:[[E,"Have you ever heard the name Zabuza?"],[N,"Zabuza?"],[E,"A blade that could cut what no blade should touch."],[N,"Even a curse?"],[E,"If the legends are true, even death itself."],[E,"See the line below the hilt? It breaks at the edge. Another piece lies in the old sanctuary."],[N,"If there's a thread tying this sickness to Teluknaga… maybe a blade like that could cut it."],[D,"Well, what are we waiting for?"],[N,"You make it sound easy."],[D,"Everything's easier when there's two of us."]],
+ ledger:[[E,"An old customs ledger. Twenty carts of grain to the capital. On the return page: twenty empty spaces."],[N,"Empty carts?"],[E,"Empty spaces. A ledger is very particular about the difference."]],
+ bell:[[D,"A bell with no clapper."],[E,"The clapper is in the drawer. I sell antiques. I also value quiet."]],
+ hill:[[D,"There's the roof of your house. Look between the two palms."],[N,"From here I can cover the whole village with my thumb."],[D,"Keep it there a minute. Let the village get a little shade."]],
+ banter:[[D,"Not bad."],[N,"I know."],[D,"I was going to say impressive, actually."],[N,"Too late."]],
+ stone:[[N,"A milestone. Someone scratched out the distance to the capital and carved the distance home."]],
+ flowers:[[D,"Edrin once paid me to collect these. Turned out he just wanted me out of the shop for an afternoon."],[N,"Did he pay well?"],[D,"I brought him an enormous bunch."]],
+ shelter:[[N,"Old drovers tied their ponies here. There's still room under the stone to rest."],[D,"And an excellent view for anyone supervising the resting."]],
+ exterior:[[N,"The road goes right through the roots."],[D,"Looks like the trees found this place long before Edrin did."]],
+ inscription:[['Inscription',"What is given to one must be taken from another."],[N,"There's no name beneath it."],[D,"Maybe they expected everyone to know who wrote it."]],
+ seedclue:[[N,"A frieze runs beneath the stone. First a seed in dry earth, then rain on its shell, then a flower turned to the sun."],[D,"Start at the beginning of the story. The stones may remember the rest."]],
+ lucky:[[D,"Try the notch beneath the rim. There."],[N,"How did you know that?"],[D,"Lucky guess."]],
+ lightclue:[[D,"See the copper in the floor? The light used to travel along it."],[N,"The first mirror should send it upward. The high one can turn it back down, toward the door."]],
+ muralclue:[[N,"The first carving gives a leaf. The second gives water. But the empty hand is the only one that can receive."],[D,"Look where its shadow falls. There's a seam in the wall."]],
+ tabletclue:[[N,"The stone is worn smooth where people once laid their hands. Nothing grows in the outline of the palm."]],
+ gate:[[D,"Whatever is behind that door, we go in together."]],
+ guardian:[['The Hollow Guardian',"Keeper of the Forgotten Sanctuary"],[D,"Stay clear of the sword. Watch its shoulders."]],
+ block:[[D,"Najwa! Now!"]],
+ rewards:[[N,"The cracks in its breastplate… there's another piece of the tablet inside."],[D,"And a map. Look at this mark. The first seal."],[N,"Tonight we rest. Tomorrow we follow it."]],
+ night:[[N,"What if we actually find it?"],[D,"The sword?"],[N,"We could save everyone."],[D,"Maybe we could change everything."],[N,"Promise we'll come back together?"],[D,"I promise."]],
+ well:[['Toma',"Years ago the well rope was twice this long. Water must be coming closer to the surface."],[N,"Or the bottom is coming up to meet us."],['Toma',"That's a thought I'd rather not take to bed."]],
+ offering:[[N,"A little bowl of rice. Fresh enough that the birds haven't found it yet."],[D,"I like that someone still walks all the way out here."]],
+ loom:[['Rani',"One thread through, one thread back. My mother said every piece of cloth has two journeys inside it."]],
+ arch:[[D,"The arch has no keystone."],[N,"Then what's keeping it up?"],[D,"Let's finish looking from the other side."]],
+ oldmap:[[N,"Under Edrin's newer ink, an earlier map shows a road running straight through the reservoir."],[E,"My grandfather walked it as a boy. The water is younger than it looks."]],
+}
+export const scenes={
+ bedroom:{n:'I',name:"Najwa's Room",place:'Teluknaga',art:'bedroom',width:640,ground:309,start:122,things:[o('books',67,'Inspect the bookshelf'),o('letter',306,"Read Daffa’s letter",{prop:'letter'}),o('memento',486,'Look at the doorpost'),o('exit',581,'Step outside')]},
+ village:{n:'II',name:'Teluknaga',place:'The riverside',art:'village',width:1480,ground:305,things:[o('market',206,'Talk to Mina',{actor:'villager'}),o('well',420,'Talk to Toma',{actor:'edrin'}),o('loom',636,'Watch the handloom',{actor:'healer'}),o('washer',835,'Talk to Rani',{actor:'villager'}),o('bridge',1115,'Pick up the river shell',{prop:'shell',once:true}),o('exit',1410,'Follow the pond path')]},
+ tree:{n:'II',name:'The Old Tree',place:'Teluknaga',art:'tree',width:700,ground:305,things:[o('tree',466,'Talk to Daffa',{actor:'daffa'}),o('carving',534,'Inspect the old carving'),o('exit',654,'Walk to the upper village')]},
+ healer:{n:'III',name:"The Healer’s Garden",place:'Teluknaga',art:'healer',width:990,ground:302,things:[o('sick',242,'Speak to the healer',{actor:'healer'}),o('shellgift',290,'Visit Suri',{actor:'girl'}),o('dried',460,'Read the unanswered letters'),o('herb',778,'Gather silverleaf',{prop:'herb',once:true}),o('exit',938,'Visit the antique shop')]},
+ shop:{n:'IV',name:"Edrin’s Antiques",place:'Teluknaga',art:'shop',width:640,ground:306,things:[o('bell',85,'Ring the small bell'),o('ledger',193,'Inspect the ledger'),o('oldmap',280,'Examine the old road map'),o('shop',445,'Ask Edrin about the tablet',{actor:'edrin'}),o('exit',594,'Set out for the meadow')]},
+ meadow:{n:'V',name:'Beyond the Village',place:'Sunward meadow',art:'meadow',width:1450,ground:279,combat:true,things:[o('stone',196,'Read the milestone'),o('hill',430,'Look back at Teluknaga'),o('chest1',1075,'Open the drover’s chest',{prop:'chest'}),o('exit',1380,'Cross the old aqueduct')],enemies:[['slime',590],['slime',790],['wolf',980]]},
+ ridge:{n:'V',name:'The Fallen Aqueduct',place:'Sunward meadow',art:'meadow',width:1570,ground:279,combat:true,things:[o('flowers',170,'Gather meadow flowers',{prop:'flower'}),o('arch',565,'Study the broken arch'),o('cache',934,'Search the hidden satchel',{prop:'satchel',dy:-46}),o('exit',1495,'Follow the river trail')],platforms:[[840,-22],[932,-46],[1020,-22]],enemies:[['wolf',426],['wisp',720],['slime',1120],['wolf',1270]]},
+ trail:{n:'V',name:'Waterfall Trail',place:'Sunward meadow',art:'meadow',width:1380,ground:279,combat:true,things:[o('shelter',180,'Rest in the drover’s shelter'),o('offering',960,'Look at the offering',{prop:'basket'}),o('exit',1300,'Approach the sanctuary')],enemies:[['wolf',526],['wisp',647],['wolf',932],['wisp',1130]]},
+ exterior:{n:'VI',name:'The Forgotten Sanctuary',place:'The eastern threshold',art:'exterior',width:850,ground:293,things:[o('inscription',445,'Read the inscription',{prop:'pedestal'}),o('exit',785,'Enter the sanctuary')]},
+ sequence:{n:'VI',name:'The Seed Gallery',place:'Forgotten Sanctuary',art:'sequence',width:920,ground:291,things:[o('seedclue',155,'Study the planting frieze'),o('sun',320,'Press the sun stone',{prop:'mechanism',variant:2}),o('seed',483,'Press the seed stone',{prop:'mechanism',variant:0}),o('rain',665,'Press the rain stone',{prop:'mechanism',variant:1}),o('exit',860,'Pass the stone gate')]},
+ light:{n:'VI',name:'The Chamber of Light',place:'Forgotten Sanctuary',art:'light',width:735,ground:293,things:[o('lightclue',133,'Trace the copper inlay'),o('mirror0',310,'Rotate the lower mirror',{prop:'mirror'}),o('mirror1',478,'Rotate the high mirror',{prop:'mirror',dy:-28}),o('exit',674,'Open the sun door')],platforms:[[478,-28]]},
+ passage:{n:'VI',name:'Hall of the Givers',place:'Forgotten Sanctuary',art:'passage',width:940,ground:292,things:[o('muralclue',135,'Read the three offerings'),o('tabletclue',277,'Examine the worn stone'),o('leaf',438,'Touch the leaf carving',{prop:'mural',variant:0}),o('river',581,'Touch the river carving',{prop:'mural',variant:1}),o('hand',712,'Touch the open hand',{prop:'mural',variant:2}),o('exit',872,'Enter the hidden passage')]},
+ arena:{n:'VI',name:'The Hollow Throne',place:'Forgotten Sanctuary',art:'arena',width:800,ground:300,combat:true,things:[o('reward',521,'Claim the sanctuary relics',{prop:'fragment'}),o('exit',738,'Return to the hill')]},
+ night:{n:'VII',name:'A Promise Beneath the Stars',place:'Teluknaga overlook',art:'night',width:640,ground:290,things:[]}
+}
+export const route=Object.keys(scenes)
+export const chapters=['A Morning in Teluknaga','The Boy Beneath the Tree','Something Is Wrong',"The Merchant’s Tale",'Beyond the Village','The Forgotten Sanctuary','A Promise Beneath the Stars']
+export function objective(s){
+ const f=s.flags
+ switch(s.scene){
+ case 'bedroom':return f.letter?'Meet Daffa near the old tree':'Read the letter by the window'
+ case 'village':return 'Follow the river to the old tree'
+ case 'tree':return f.tree?'Walk with Daffa to the upper village':'Find Daffa beneath the old tree'
+ case 'healer':return !f.sick?'Speak with the village healer':!f.herb?'Gather silverleaf in the garden':!f.give?'Bring the silverleaf to the healer':'Visit Edrin’s antique shop'
+ case 'shop':return f.shop?'Set out for the sanctuary':'Ask Edrin about his discovery'
+ case 'meadow':case 'ridge':case 'trail':return 'Follow the eastern trail to the sanctuary'
+ case 'exterior':return f.inscription?'Enter the ancient gallery':'Read the threshold inscription'
+ case 'sequence':return f.sequence?'Pass through the stone gate':'Wake the stones in the order of the frieze'
+ case 'light':return f.light?'Enter the Hall of the Givers':'Guide the light into the sun door'
+ case 'passage':return f.passage?'Enter the hidden passage':'Find the carving that receives a gift'
+ case 'arena':return !f.guardian?'Defeat the Hollow Guardian':!f.reward?'Claim the sanctuary relics':'Return to the hill with Daffa'
+ default:return 'Sit beside the fire'
+ }}
