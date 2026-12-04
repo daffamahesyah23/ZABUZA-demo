@@ -1,0 +1,31 @@
+import {drawPortrait} from './actors.js'
+const portraitKind={Najwa:'najwa',Daffa:'daffa',Healer:'healer',Edrin:'edrin',Suri:'girl',Mina:'villager',Rani:'villager',Toma:'edrin'}
+const $=id=>document.getElementById(id)
+export class Cinema{
+ constructor(game){this.g=game;this.lines=[];this.running=false;this.wait=0;this.mode='';this.focus=null}
+ begin(lines,done,options={}){
+  this.lines=lines||[];this.index=0;this.done=done;this.running=true;this.mode=options.mode||'dialogue';this.focus=options.focus??null
+  this.wait=options.lead||0;this.tail=options.tail||0;this.finishWait=false;this.elapsed=0;this.g.keys.clear();this.g.p.vx=0;this.g.p.state='idle'
+  $('game').classList.add('cine');$('caption').hidden=true;$('prompt').hidden=true
+  if(!this.wait)this.show()
+ }
+ show(){
+  if(this.index>=this.lines.length){if(this.tail){this.wait=this.tail;this.finishWait=true;$('caption').hidden=true;return}this.end();return}
+  const [name,line]=this.lines[this.index];this.who=name;this.text=line;this.length=this.g.config.instant?line.length:0;this.clock=0
+  $('caption').hidden=false;$('speaker').textContent=name;$('line').textContent=line.slice(0,this.length);$('advance').textContent=this.length===line.length?'◆':'···'
+  $('portrait').hidden=!portraitKind[name];this.portrait()
+ }
+ portrait(){if(!portraitKind[this.who])return;const c=$('portrait').getContext('2d');c.clearRect(0,0,50,50);drawPortrait(c,portraitKind[this.who],0,0,50,this.g.time)}
+ tick(dt){if(!this.running)return;this.elapsed+=dt
+  if(this.wait>0){this.wait-=dt;if(this.wait<=0){this.wait=0;if(this.finishWait)this.end();else this.show()}return}
+  if(this.length<this.text.length){
+   this.clock-=dt
+   while(this.clock<=0&&this.length<this.text.length){const char=this.text[this.length++];this.clock+=/[.!?]/.test(char)?.13:char===','?.07:.021;if(this.length%4===0&&char.trim())this.g.fx('talk-'+this.who)}
+   $('line').textContent=this.text.slice(0,this.length);if(this.length>=this.text.length)$('advance').textContent='◆'
+  }
+  this.portrait()
+ }
+ advance(){if(!this.running||this.wait>0)return;if(this.length<this.text.length){this.length=this.text.length;$('line').textContent=this.text;$('advance').textContent='◆'}else{this.index++;this.show()}}
+ end(){this.running=false;this.focus=null;$('caption').hidden=true;$('game').classList.remove('cine');const cb=this.done;this.done=null;cb?.()}
+ cancel(){this.running=false;this.focus=null;this.done=null;$('caption').hidden=true;$('game').classList.remove('cine')}
+}

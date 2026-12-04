@@ -1,0 +1,259 @@
+// All positions are authored against the 640 × 360 virtual stage.
+const W = 640, H = 360;
+const scenes = {
+  title:    { floor: 282, pan: 0, air: 'sunset' },
+  bedroom:  { floor: 302, pan: 30, air: 'room' },
+  village:  { floor: 289, pan: 86, air: 'village' },
+  tree:     { floor: 307, pan: 44, air: 'pond' },
+  healer:   { floor: 286, pan: 48, air: 'garden' },
+  shop:     { floor: 302, pan: 32, air: 'shop' },
+  meadow:   { floor: 277, pan: 95, air: 'field' },
+  exterior: { floor: 282, pan: 55, air: 'ruin' },
+  sequence: { floor: 288, pan: 43, air: 'stone' },
+  light:    { floor: 280, pan: 43, air: 'beam' },
+  passage:  { floor: 290, pan: 44, air: 'mural' },
+  arena:    { floor: 289, pan: 34, air: 'arena' },
+  night:    { floor: 300, pan: 36, air: 'night' }
+};
+
+const plates = new Map();
+const loading = new Map();
+const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+const wrap = (n, period) => (n % period + period) % period;
+
+function loadPlate(key) {
+  if (loading.has(key)) return loading.get(key);
+  if (!scenes[key]) return Promise.resolve(false);
+  const promise = new Promise(resolve => {
+    const image = new Image();
+    image.onload = () => {
+      plates.set(key, image);
+      resolve(true);
+    };
+    image.onerror = () => resolve(false);
+    image.src = new URL('./assets/backgrounds/' + key + '.webp', import.meta.url);
+  });
+  loading.set(key, promise);
+  return promise;
+}
+
+export function preloadScenery(keys = Object.keys(scenes)) {
+  return Promise.all((typeof keys === 'string' ? [keys] : keys).map(loadPlate));
+}
+
+// The pixel arrangements are fixed. Wind, wingbeats and gusts vary over time.
+const blades = [
+  [8,351,10], [23,357,6], [45,346,7], [58,351,5], [104,355,12],
+  [140,350,5], [174,360,8], [278,358,6], [323,358,5], [411,352,7],
+  [492,359,10], [540,351,6], [581,353,9], [602,345,5], [632,352,10]
+];
+const stars = [[72,35],[119,62],[191,13],[256,91],[290,51],[335,37],[385,48],[444,16],[497,46]];
+const motes = Array.from({ length:17 }, (_,i) => ({
+  x: wrap(71 + i * 113, W), y:wrap(35 + i * 59, 275),
+  pace: 1.1 + (i % 4) * .53, phase:i * 1.761
+}));
+
+function pixel(c,x,y,width=1,height=1) {
+  c.fillRect(Math.round(x), Math.round(y), width, height);
+}
+
+function drawGrass(c,t,cam,theme) {
+  c.fillStyle = theme === 'night' ? '#173344' : theme === 'sunset' ? '#b27e35' : '#65773d';
+  c.globalAlpha = theme === 'field' ? .86 : .58;
+  for (const [origin,y,h] of blades) {
+    const x = wrap(origin - cam * .28 + 12, 668) - 14;
+    const wind = Math.sin(t * .92 - origin * .022) + Math.sin(t * .4 + origin);
+    const lean = Math.round(wind * 1.1);
+    for (let j=0;j<4;j++) {
+      const yy=y-h*j/4;
+      pixel(c, x+j+lean*j/3, yy, 1, Math.ceil(h/4));
+    }
+    pixel(c, x+3+lean, y-h, 2, 2);
+    pixel(c, x-2, y-3, 1, 4);
+    pixel(c, x-3, y-5, 1, 2);
+  }
+  c.globalAlpha = 1;
+}
+
+function flight(c,t,shift,sunset=false) {
+  const start = wrap(t * 7.5 - shift * .045 + 260, 915) - 75;
+  c.fillStyle = sunset ? '#4c3d39' : '#344744';
+  c.globalAlpha = .8;
+  for (let i=0;i<4;i++) {
+    const x = start - i*8;
+    const y = 68 + i*2 + Math.sin(t*.42+i)*2;
+    const flap = Math.sin(t*5+i*.84)>0 ? -1 : 1;
+    pixel(c,x,y,2); pixel(c,x-2,y+flap,2); pixel(c,x+2,y+flap,2);
+  }
+  c.globalAlpha=1;
+}
+
+function cloudWisps(c,t,cam) {
+  c.fillStyle='#fff0d1';
+  c.globalAlpha=.24;
+  for(let i=0;i<3;i++){
+    const x=wrap(72+i*201+t*(.72+i*.13)-cam*.035,700)-25;
+    const y=17+i*12;
+    pixel(c,x,y,13,1); pixel(c,x+5,y-1,12,1); pixel(c,x+12,y+1,16,1);
+  }
+  c.globalAlpha=1;
+}
+
+function leaves(c,t,cam,theme) {
+  const sunset=theme==='sunset';
+  const colors=sunset ? ['#a7612d','#d3974d','#bd7438'] : ['#9a944f','#bdab59','#7f8b46'];
+  for (let i=0;i<(sunset?7:4);i++) {
+    const cycle=wrap(t*(.043+i*.0021)+i*.193,1);
+    const x=wrap(620-i*71-cycle*114+Math.sin(cycle*16+i)*13-cam*.095,692)-16;
+    const y=-23+cycle*(sunset?357:292);
+    const facing=Math.sin(t*1.5+i) > 0 ? 1 : -1;
+    c.globalAlpha=Math.min(1,cycle*12,(1-cycle)*9)*.88;
+    c.fillStyle=colors[i%3];
+    pixel(c,x,y,2,1); pixel(c,x+facing,y-1,2,1);
+    if(i%3===0)pixel(c,x+2*facing,y-2);
+  }
+  c.globalAlpha=1;
+}
+
+function dust(c,t,cam,theme) {
+  const dim = ['stone','mural','arena'].includes(theme);
+  c.fillStyle=dim?'#cad1ad':'#ffe9b0';
+  for (const m of motes) {
+    const x=wrap(m.x + t*m.pace - cam*.067, W+8)-4;
+    const y=wrap(m.y + Math.sin(t*.28+m.phase)*6 + t*m.pace*.23, 305);
+    const band = theme === 'room' ? Math.abs(x-(340-y*.4))<102 :
+      theme === 'beam' ? Math.abs(x-(120+y*.62))<94 : true;
+    if(!band)continue;
+    c.globalAlpha=(dim?.18:.4)*Math.max(0,Math.sin(t*.7+m.phase));
+    pixel(c,x,y);
+  }
+  c.globalAlpha=1;
+}
+
+function water(c,t,x,y,w,color) {
+  c.fillStyle=color;
+  for(let i=0;i<10;i++){
+    const phase=t*1.25+i*2.31;
+    c.globalAlpha=Math.max(0,Math.sin(phase))*.55;
+    pixel(c,x + wrap(i*43+Math.sin(phase*.4)*3,w),y+(i*7)%13,2+i%4);
+  }
+  c.globalAlpha=1;
+}
+
+function chimney(c,t) {
+  c.fillStyle='#d4c6a6';
+  for(let i=0;i<5;i++){
+    const age=wrap(t*.16+i*.2,1);
+    c.globalAlpha=.2*(1-age);
+    const x=60 + age*12 + Math.sin(age*6)*3, y=86-age*32;
+    pixel(c,x,y,2+Math.floor(age*6),2);pixel(c,x+2,y-1,2+Math.floor(age*3),2);
+  }
+  c.globalAlpha=1;
+}
+
+function butterfly(c,t,x,y) {
+  const xx=x+Math.cos(t*.65)*9, yy=y+Math.sin(t*.86)*5;
+  c.fillStyle='#d8b660'; pixel(c,xx,yy);
+  c.fillStyle='#e6cc85'; pixel(c,xx+1,yy+(Math.sin(t*9)>0?-2:0),2,2);
+}
+
+function lamp(c,t,x,y) {
+  c.fillStyle='#ffd08c'; c.globalAlpha=.18+.15*Math.sin(t*5.2+Math.sin(t*7.3));
+  pixel(c,x-2,y,4,2);pixel(c,x-1,y-2,2,5);c.globalAlpha=1;
+}
+
+function nightLights(c,t,cam) {
+  c.fillStyle='#cce6eb';
+  for(const [x,y] of stars){
+    c.globalAlpha=Math.max(0,Math.sin(t*.55+x))*.65;pixel(c,x,y);
+  }
+  for (let i=0;i<8;i++) {
+    const x=wrap(i*89+32+Math.sin(t*.5+i)*8-cam*.12,650)-5;
+    const y=269+i%4*10+Math.sin(t*.74+i*.7)*5;
+    const glow=Math.max(0,Math.sin(t*.8+i*1.55));
+    c.fillStyle='#b7bb6f';c.globalAlpha=glow*.17; pixel(c,x-1,y-1,3,3);
+    c.fillStyle='#e6d88e';c.globalAlpha=glow*.8; pixel(c,x,y);
+  }
+  c.globalAlpha=1;
+}
+
+function atmosphericLayers(c,theme,t,cam) {
+  switch (theme) {
+    case 'village':
+      chimney(c,t);water(c,t,470,306,124,'#f6e2a0');
+      cloudWisps(c,t,cam);flight(c,t,cam);drawGrass(c,t,cam,theme);break;
+    case 'pond':
+      water(c,t,70,241,215,'#f3e9aa');butterfly(c,t,83,274);
+      leaves(c,t,cam,theme);drawGrass(c,t,cam,theme);break;
+    case 'garden':
+      leaves(c,t,cam,theme);butterfly(c,t,550,252);drawGrass(c,t,cam,theme);break;
+    case 'field':
+      cloudWisps(c,t,cam);flight(c,t,cam);butterfly(c,t,136,253);
+      drawGrass(c,t,cam,theme);break;
+    case 'ruin':
+      leaves(c,t,cam,theme);dust(c,t,cam,theme);drawGrass(c,t,cam,theme);break;
+    case 'night':
+      nightLights(c,t,cam);drawGrass(c,t,cam,theme);break;
+    case 'shop':
+      lamp(c,t,181,78);lamp(c,t,494,109);dust(c,t,cam,theme);break;
+    case 'sunset':
+      flight(c,t,cam,true);leaves(c,t,cam,theme);drawGrass(c,t,cam,theme);break;
+    default:
+      dust(c,t,cam,theme);
+  }
+}
+
+// Camera movement reveals reserved scenery at either side of the authored frame.
+// The near grasses, middle foliage, far clouds and birds travel at different rates.
+export function drawScenery(c,key,options={}) {
+  const { time=0, camera=0, width=W, ground=294, zoom=1, reducedMotion=false } = options;
+  const scene=scenes[key] || scenes.bedroom;
+  const image=plates.get(key);
+  if (!image) {
+    if (scenes[key]) loadPlate(key);
+    c.fillStyle='#171f20';c.fillRect(0,0,W,H);
+    return;
+  }
+  const travel=Math.max(0,width-W);
+  const progress=travel ? clamp(camera/travel,0,1) : clamp(options.progress ?? .5,0,1);
+  const reserve=travel ? Math.min(scene.pan,travel*.45) : 0;
+  const neededHeight = Math.max(ground/scene.floor,(H-ground)/(H-scene.floor));
+  const scale=Math.max(1+reserve/W,neededHeight,1)*Math.max(1,zoom);
+  const left=Math.round(-(W*scale-W)*(.5+(progress-.5)*.88));
+  const top=Math.round(ground-scene.floor*scale);
+  c.save();
+  c.imageSmoothingEnabled=false;
+  c.translate(left,top);
+  c.scale(scale,scale);
+  c.drawImage(image,0,0,W,H);
+  if(!reducedMotion) atmosphericLayers(c,scene.air,time,camera);
+  c.restore();
+}
+
+function movingCloth(c,img,t) {
+  if(!img)return;
+  const sx=img.naturalWidth/W,sy=img.naturalHeight/H;
+  // Oscillation stays inside the silhouette, so the baked pose never leaves a ghost edge.
+  function patch(x,y,w,h,dx,dy){
+    c.drawImage(img,x*sx,y*sy,w*sx,h*sy,x+dx,y+dy,w,h);
+  }
+  if(Math.sin(t*1.16+.25)>.28)patch(463,242,11,9,-.65,.25);
+  if(Math.sin(t*1.23)>.45)patch(488,248,8,8,0,-.6);
+  if(Math.sin(t*1.04)>.26)patch(505,242,16,10,0,-.55);
+}
+
+export function drawTitleAir(c,time=0,reducedMotion=false) {
+  c.clearRect(0,0,c.canvas.width,c.canvas.height);
+  if(reducedMotion)return;
+  if(!loading.has('title'))loadPlate('title');
+  const cw=c.canvas.clientWidth || W,ch=c.canvas.clientHeight || H;
+  const factor=Math.max(cw/W,ch/H);
+  const anchor=(cw<=660 && ch>cw) ? .65 : .5;
+  c.save();c.imageSmoothingEnabled=false;
+  c.scale(c.canvas.width/cw,c.canvas.height/ch);
+  c.translate((cw-W*factor)*anchor,(ch-H*factor)*.5);
+  c.scale(factor,factor);
+  movingCloth(c,plates.get('title'),time);
+  atmosphericLayers(c,'sunset',time,0);
+  c.restore();
+}
