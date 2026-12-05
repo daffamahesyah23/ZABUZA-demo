@@ -8,6 +8,8 @@ const scenes = {
   healer:   { floor: 286, pan: 48, air: 'garden' },
   shop:     { floor: 302, pan: 32, air: 'shop' },
   meadow:   { floor: 277, pan: 95, air: 'field' },
+  ridge:    { floor: 277, pan: 92, air: 'field' },
+  trail:    { floor: 278, pan: 86, air: 'field' },
   exterior: { floor: 282, pan: 55, air: 'ruin' },
   sequence: { floor: 288, pan: 43, air: 'stone' },
   light:    { floor: 280, pan: 43, air: 'beam' },

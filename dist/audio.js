@@ -2,7 +2,7 @@
 // are synthesized here so dialogue, weather, footsteps, and music can mix separately.
 const cues = {
   menu: 'promise', title: 'promise', bedroom: 'morning', village: 'morning',
-  tree: 'lonely-minutes', healer: 'ash', shop: 'legend', meadow: 'meadow',
+  tree: 'lonely-minutes', healer: 'ash', shop: 'legend', meadow: 'meadow', ridge: 'meadow', trail: 'meadow',
   exterior: 'sanctuary', sequence: 'sanctuary', light: 'sanctuary', passage: 'sanctuary',
   arena: 'guardian', boss: 'guardian', night: 'promise', ending: 'promise', complete: 'promise'
 };
@@ -121,7 +121,7 @@ async function playCurrentCue() {
 }
 
 function ambienceKind() {
-  if (['bedroom','village','tree','meadow','healer','exterior','menu','title'].includes(location)) return 'outdoor';
+  if (['bedroom','village','tree','meadow','ridge','trail','healer','exterior','menu','title'].includes(location)) return 'outdoor';
   if (['night','ending','complete'].includes(location)) return 'night';
   if (location === 'shop') return 'shop';
   return 'cavern';

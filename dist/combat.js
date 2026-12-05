@@ -17,8 +17,8 @@ export function updateEnemies(dt,g){
    if(d>26){e.x+=e.face*speed*dt;e.state='run'}else{e.state='windup';e.timer=wind}
   }else e.state='idle'
   e.y=level.ground+(e.kind==='wisp'?-10+Math.sin(g.time*2+e.home)*4:0)
-  if(p.striking&&!p.hit.has(e.id)&&Math.abs(p.y-e.y)<52&&delta*p.face>=-11&&d<(p.action==='heavy'?55:45)){
-   p.hit.add(e.id);e.hp-=p.action==='heavy'?30:16;e.x=clamp(e.x+p.face*13,16,level.width-16);e.flash=.15;e.state='recover';e.timer=.35;g.impact(e.x,e.y-18)
+  if(p.striking&&!p.hit.has(e.id)&&Math.abs(p.y-e.y)<52&&delta*p.face<=11&&d<(p.action==='heavy'?55:45)){
+   p.hit.add(e.id);e.hp-=(p.action==='heavy'?30:16)*(s.equipped==='Ancient Iron Sword'?1.25:1);e.x=clamp(e.x+p.face*13,16,level.width-16);e.flash=.15;e.state='recover';e.timer=.35;g.impact(e.x,e.y-18)
    if(e.hp<=0){s.kills.push(e.id);s.exp+=8;if(s.kills.length%3===0){s.potions++;g.notify('Field tonic found  ·  +1 potion')}g.persist()}
   }
  }

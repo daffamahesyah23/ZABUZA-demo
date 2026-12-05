@@ -12,3 +12,12 @@
 @media(max-height:550px) and (orientation:landscape){#titleMenu{top:47%}h1{font-size:min(7vw,16vh)}#titleActions{margin-top:2.8vh;gap:0}#titleActions button{font-size:clamp(14px,3.5vh,20px);padding-block:3px}.ornament{margin:8px 0}.tagline{font-size:14px}#caption{min-height:72px;padding:9px 14px}#portrait{width:46px;height:46px}.panel{padding:16px 25px}.panel button{font-size:16px;padding:5px 0}}
 @media(max-width:660px) and (orientation:portrait){#menuBackdrop{background-position:65% center}#shade{background:linear-gradient(90deg,#111911ba,transparent),linear-gradient(0deg,#101610bb,transparent 80%)}#titleMenu{left:9%;top:47%}.subtitle{font-size:19px}.chapter{font-size:12px}#titleActions button{font-size:22px;padding-block:8px}#menuFooter{left:8%;right:8%}.keys{gap:10px}.utilities{gap:6px}.location{top:18%}.objective{top:25%;left:4%;right:4%;max-width:90%;text-align:left}.play #prompt{bottom:23%;max-width:92%;white-space:normal}.play #caption{width:93%;bottom:12%;gap:10px;padding:12px}.play #portrait{width:45px;height:45px}#vitals{bottom:18%}#bossHud{bottom:16%;left:45%;width:49%}#touch{bottom:2%;gap:4px}#touch button{font-size:12px;padding:9px 6px}}
 @media(prefers-reduced-motion:reduce){*,*:before{scroll-behavior:auto!important;animation:none!important;transition-duration:.01s!important}}
+
+/* Leave the actors and their hands visible above the lower dialogue band. */
+.play #world{transition:transform .6s ease}
+.play.cine #world{transform:translateY(-6%)}
+#caption{bottom:2.8%;min-height:94px}
+.location,.objective{background:linear-gradient(90deg,#162019a6,#16201942);padding:5px 10px}
+.location{border-left:1px solid #bda775}
+@media(max-height:550px) and (orientation:landscape){#caption{min-height:60px;bottom:2%;padding-block:6px}.play.cine #world{transform:translateY(-9%)}}
+@media(max-width:660px) and (orientation:portrait){.play.cine #world{transform:none}#caption{bottom:12%}}

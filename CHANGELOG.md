@@ -5,3 +5,4 @@
 - Connected movement, companion following and combat, objectives, optional interactions, herb delivery and the tablet cinematic.
 - Added light and heavy attacks, stamina, dodge invulnerability, accessible telegraphs, three sanctuary puzzles, the three-phase Guardian and Daffa's rescue beat.
 - Added checkpoint saves, inventory and equipment, quest journal, audiovisual settings, menu flow, campfire conversation and saved completion.
+- The first continuous playtest reached the meadow and exposed a reversed directional hit check. Corrected the facing test and applied the equipped sword damage modifier.

@@ -43,7 +43,7 @@ class Game{
  }
  afterEnter(restore){
   const s=this.s
-  if(s.scene==='bedroom'&&!s.flags.wake)this.say('wake',()=>this.flag('wake'),{lead:1.6,mode:'opening',focus:180})
+  if(s.scene==='bedroom'&&!s.flags.wake)this.say('wake',()=>{this.flag('wake');this.notify('A / D or ← / →  Move   ·   E  Interact   ·   Esc  Pause')},{lead:1.6,mode:'opening',focus:180})
   if(s.scene==='exterior'&&!s.flags.exterior)this.say('exterior',()=>this.flag('exterior'),{focus:450,lead:.65})
   if(s.scene==='meadow'&&!restore)this.notify('J  Light attack   ·   K  Heavy attack   ·   Shift  Dodge   ·   Q  Potion')
   if(s.scene==='arena'&&!s.flags.guardian){this.say('guardian',()=>{this.boss.state='approach';this.boss.timer=.8},{mode:'guardian',focus:500,lead:2.2})}
