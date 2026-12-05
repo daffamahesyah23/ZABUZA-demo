@@ -1,4 +1,5 @@
 export const clamp=(value,min,max)=>Math.max(min,Math.min(max,value))
+export const basicAttackCooldown=.25
 const approach=(value,target,speed)=>value+Math.sign(target-value)*Math.min(Math.abs(target-value),speed)
 export function terrain(level,x){return level.ground}
 export class Player{
@@ -8,11 +9,11 @@ export class Player{
   if(code==='Space'){this.buffer=.14;return}
   if(this.action)return
   if(code==='ShiftLeft'&&this.onGround&&this.dashCooldown<=0&&s.stamina>=18){this.dashCooldown=2;this.start('dodge',.32);s.stamina-=18;this.invincible=.34;fx('dodge')}
-  if(combat&&code==='KeyJ'&&this.attackCooldown<=0&&s.stamina>=10){this.attackCooldown=.75;this.start('light',.32);s.stamina-=10;fx('light')}
+  if(combat&&code==='KeyJ'&&this.attackCooldown<=0&&s.stamina>=10){this.attackCooldown=basicAttackCooldown;this.start('light',basicAttackCooldown);s.stamina-=10;fx('light')}
  }
  update(dt,keys,s,level,fx){
-  this.attackCooldown=Math.max(0,this.attackCooldown-dt);this.dashCooldown=Math.max(0,this.dashCooldown-dt);this.actionTime+=dt;this.invincible=Math.max(0,this.invincible-dt);this.land-=dt
-  if(this.actionTime>=this.duration)this.action=''
+  this.attackCooldown=this.attackCooldown<=dt+1e-9?0:this.attackCooldown-dt;this.dashCooldown=Math.max(0,this.dashCooldown-dt);this.actionTime+=dt;this.invincible=Math.max(0,this.invincible-dt);this.land-=dt
+  if(this.actionTime+1e-9>=this.duration)this.action=''
   const axis=+(keys.has('KeyD')||keys.has('ArrowRight'))-+(keys.has('KeyA')||keys.has('ArrowLeft'))
   if(axis&&!this.action)this.face=axis
   const target=this.action==='dodge'?this.face*240:axis*(this.action?25:84)
@@ -30,7 +31,7 @@ export class Player{
   if(this.onGround&&this.step>32){this.step=0;fx(level.art==='bedroom'||level.art==='shop'?'step-wood':level.n==='VI'?'step-stone':'step-grass')}
   s.stamina=Math.min(100,s.stamina+dt*(this.action?5:22));s.x=Math.round(this.x)
  }
- get striking(){return this.action==='light'?this.actionTime>=.08&&this.actionTime<=.23:this.action==='heavy'&&this.actionTime>=.19&&this.actionTime<=.43}
+ get striking(){return this.action==='light'?this.actionTime>=.06&&this.actionTime<=.17:this.action==='heavy'&&this.actionTime>=.19&&this.actionTime<=.43}
 }
 export class Companion{
  constructor(x,y){this.x=x;this.y=y;this.state='idle';this.face=1;this.cool=0;this.timer=0;this.action='';this.mode='waiting'}

@@ -1,8 +1,8 @@
 import {scenes,scripts,route,objective} from './story.js'
 import {sound} from './audio.js'
-import {Player,Companion,clamp} from './movement.js'
+import {Player,Companion,clamp,basicAttackCooldown} from './movement.js'
 import {spawnEnemies,updateEnemies,spawnBoss,updateBoss} from './combat.js'
-import {settings,load,fresh,save,item,consume,count,tonic} from './progression.js'
+import {settings,load,fresh,save,item,consume,count,tonic,receiveGuardianTonics,guardianRetryState} from './progression.js'
 import {GuardianSequence} from './encounter.js'
 import {Sanctuary} from './sanctuary.js'
 import {Cinema} from './cinema.js'
@@ -40,6 +40,7 @@ class Game{
  enter(key,restore=false,fromRight=false){
   const s=this.s,oldX=s.x;this.level=scenes[key];s.scene=key;s.checkpoint=key;const x=restore?oldX:fromRight?this.level.width-90:this.level.start||43
   this.p=new Player(clamp(x,18,this.level.width-17),this.level.ground);s.x=this.p.x;this.d=new Companion(Math.max(16,this.p.x-36),this.p.y);this.enemies=spawnEnemies(this.level,s);this.boss=key==='arena'?spawnBoss():null
+  if(this.boss&&!s.flags.guardian)receiveGuardianTonics(s)
   if(this.boss&&s.flags.guardian){this.boss.hp=0;this.boss.state='dead'}
   this.sanctuary=new Sanctuary(this);this.encounter=new GuardianSequence(this);$('qte').hidden=true;this.near=null;this.freeze=0;this.shake=0;this.doorTime=0;this.render.cam=clamp(this.p.x-320,0,this.level.width-640);this.render.zoom=1;this.render.parts=[];this.stepSave=0
   this.backtrack=route.indexOf(key)>0&&!['arena','night'].includes(key)?{id:'back',x:15,label:'Return to '+scenes[route[route.indexOf(key)-1]].name}:null
@@ -51,8 +52,14 @@ class Game{
   const s=this.s
   if(s.scene==='bedroom'&&!s.flags.wake)this.say('wake',()=>{this.flag('wake');this.notify('A / D or ← / →  Move   ·   E  Interact   ·   Esc  Pause')},{lead:1.6,mode:'opening',focus:180})
   if(s.scene==='exterior'&&!s.flags.exterior)this.say('exterior',()=>this.flag('exterior'),{focus:450,lead:.65})
-  if(s.scene==='meadow'&&!restore)this.notify('J  Attack  (0.75s)   ·   Shift  Dodge   ·   Q  Potion')
-  if(s.scene==='arena'&&!s.flags.guardian){this.say('guardian',()=>{this.boss.state='approach';this.boss.timer=.8},{mode:'guardian',focus:500,lead:2.2})}
+  if(s.scene==='meadow'&&!restore)this.notify('J  Attack  ('+basicAttackCooldown+'s)   ·   Shift  Dodge   ·   Q  Potion')
+  if(s.scene==='arena'&&!s.flags.guardian){
+   const guide=()=>this.say('guardian',()=>{this.boss.state='approach';this.boss.timer=.8},{mode:'guardian',focus:500,lead:2.2})
+   if(!s.flags.guardianGiftSeen)this.say('guardianGift',()=>{
+    this.flag('guardianGiftSeen');this.fx('pickup');guide()
+   },{focus:this.d.x})
+   else guide()
+  }
   if(s.scene==='night')this.say('night',()=>this.finish(),{mode:'ending',lead:2.5,tail:4.5,focus:282})
  }
  flag(id){this.s.flags[id]=true;this.sync();this.persist()}
@@ -120,7 +127,7 @@ class Game{
  }
  damage(amount,dir){const p=this.p;if(p.invincible>0||this.s.hp<=0)return
   this.s.hp=Math.max(0,this.s.hp-amount);this.fx('hurt');this.shake=.12;p.invincible=.82;p.start('hurt',.23);p.x=clamp(p.x+dir*8,18,this.level.width-16);this.render.burst(p.x,p.y-21,'#c78670',5)
-  if(!this.s.hp){p.start('defeat',1);p.state='defeat';p.actionTime=.9;this.keys.clear();this.fx('defeat');this.ui.open('defeat')}this.sync()
+  if(!this.s.hp){if(this.s.scene==='arena'&&this.s.guardianTonicStock!=null)save(guardianRetryState(this.s));p.start('defeat',1);p.state='defeat';p.actionTime=.9;this.keys.clear();this.fx('defeat');this.ui.open('defeat')}this.sync()
  }
  impact(x,y){this.freeze=.045;this.shake=.09;this.fx('hit');this.render.burst(x,y)}
  respond(code){if(!this.ui.screen&&!this.busy)return this.encounter?.respond(code)}
@@ -129,7 +136,7 @@ class Game{
  rewardCollected(){if(!this.s.flags.reward){this.s.exp+=250;for(const i of ['Ancient Iron Sword','Ancient Map','Three-Seal Inscription'])item(this.s,i);this.flag('reward')}this.notify('Relics added to your inventory.')}
  potion(){const s=this.s;if(s.hp>=100){this.notify('Health is full.');return}if(!consume(s,tonic)){this.notify('Your tonic pouch is empty.');return}s.hp=Math.min(100,s.hp+35);this.fx('potion');this.render.burst(this.p.x,this.p.y-18,'#a3bb88');this.sync();this.persist()}
  async finish(){this.busy=true;$('curtain').style.opacity=1;await timed(850);this.s.complete=true;this.flag('night');this.ui.open('ending');$('curtain').style.opacity=0;this.busy=false}
- retry(){this.ui.close();this.s.hp=100;this.s.stamina=100;this.travel(this.s.checkpoint)}
+ retry(){this.ui.close();if(this.s.scene==='arena'&&this.s.guardianTonicStock!=null)this.s=guardianRetryState(this.s);this.s.hp=100;this.s.stamina=100;this.travel(this.s.checkpoint)}
  toMenu(persist=true){if(persist)this.persist();this.cine.cancel();this.keys.clear();this.encounter?.finish();this.mode='menu';this.ui.menu();sound.scene('menu')}
  input(){
   const press=(code,repeat=false)=>{
@@ -162,7 +169,7 @@ class Game{
   }
   const combat=this.mode==='play'&&this.level?.combat&&!this.cine.running&&!this.encounter?.stage&&!this.ui.screen&&!this.busy
   $('abilities').hidden=!combat
-  if(combat){const buttons=$('abilities').children;buttons[0].style.setProperty('--cool',Math.max(0,this.p.attackCooldown/.75));buttons[1].style.setProperty('--cool',Math.max(0,this.p.dashCooldown/2));buttons[0].disabled=this.p.attackCooldown>0;buttons[1].disabled=this.p.dashCooldown>0||!this.p.onGround;buttons[2].disabled=!count(this.s,tonic);buttons[2].querySelector('small').textContent='Tonic × '+count(this.s,tonic)}
+  if(combat){const buttons=$('abilities').children;buttons[0].style.setProperty('--cool',Math.max(0,this.p.attackCooldown/basicAttackCooldown));buttons[1].style.setProperty('--cool',Math.max(0,this.p.dashCooldown/2));buttons[0].disabled=this.p.attackCooldown>0;buttons[1].disabled=this.p.dashCooldown>0||!this.p.onGround;buttons[2].disabled=!count(this.s,tonic);buttons[2].querySelector('small').textContent='Tonic × '+count(this.s,tonic)}
 
   if(this.noticeTime>0){this.noticeTime-=dt;if(this.noticeTime<=0)$('notice').classList.remove('show')}
   if(this.mode!=='play'||this.busy||this.ui.screen||!this.p)return

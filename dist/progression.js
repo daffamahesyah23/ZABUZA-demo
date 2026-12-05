@@ -35,4 +35,13 @@ export function item(s,name,amount=1){if(name!==tonic){s.inventory[name]=1;retur
  const grant=Math.max(0,Math.min(amount,5-s.tonicsFound))
  if(grant){s.inventory[name]=count(s,name)+grant;s.tonicsFound+=grant}
  return grant}
+// Daffa's reserve is separate from the five tonics found along the road.
+export function receiveGuardianTonics(s){
+ if(s.guardianTonicStock!=null)return
+ s.guardianTonicStock=count(s,tonic)+5
+ s.inventory[tonic]=s.guardianTonicStock
+}
+export function guardianRetryState(s){
+ return {...s,hp:100,stamina:100,x:scenes.arena.start||43,inventory:{...s.inventory,[tonic]:s.guardianTonicStock}}
+}
 export function consume(s,name,amount=1){const qty=count(s,name);if(qty<amount)return false;if(qty===amount)delete s.inventory[name];else s.inventory[name]=qty-amount;return true}

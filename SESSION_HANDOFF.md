@@ -45,3 +45,5 @@ Run tests/mechanics.mjs, tests/chapter.py, tests/scenery_registration.py and the
 
 ## Latest checkpoint — original menu and Guardian revision
 Keep the creator's two original PNGs in dist/assets/title. Save schema 3 records the lifetime tonic count and three mirror positions; the localStorage key stays compatible. GuardianSequence owns the ten-point finisher, Renderer projects the active target with the same camera as the boss, and combat.js owns the retreat/stomp/rain sequence. For release validation, run the mechanics, chapter, feedback and scenery-registration suites, then regenerate the offline ZIP and exercise tests/display.py on the resulting single HTML file. The chapter test drives the boss with keyboard inputs from tests/guardian-controls.js.
+
+The latest combat tuning uses basicAttackCooldown in movement.js. Guardian supplies are initialized on arena entry. guardianTonicStock stores the exact retry stock, and guardianGiftSeen tracks the conversation independently. The remaining inventory persists across ordinary Continue. Raihan's item anchors and the planting-frieze marker are defined in story.js.

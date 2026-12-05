@@ -23,3 +23,5 @@
 - Completed New Journey through the heavier Guardian fight, sequential body targets and persisted ending. Validated the new cooldown and bridge rules and regenerated the self-contained release.
 - Installed both supplied main-menu PNGs without converting or redrawing them. Changed the composition, directional light and game typography. Registered two flat bridge surfaces and revised five sanctuary plates.
 - Moved ordinary enemies directly into forward lunges, limited the chapter to five earned tonics, coupled three mirrors and locked solved offering carvings. Improved the Guardian walk, anonymous controls guide, five-second rockfall, close-up sword sounds and ten-point core finisher.
+- Anchored Raihan's bell, ledger and road map prompts to their physical objects, added a Seed Gallery clue marker and shortened the basic attack cooldown to 0.25 seconds.
+- Added Daffa's pre-boss tonic gift, a separate anonymous controls guide and an arena-specific supply checkpoint that restores the original starting stock after defeat.

@@ -16,7 +16,7 @@ To run the editable game, open a terminal in this directory and run `python -m h
 | A/D or left/right arrows | Walk or run |
 | Space | Jump |
 | Shift | Grounded dash with a 2-second cooldown |
-| J | Attack with a 0.75-second cooldown |
+| J | Attack with a 0.25-second cooldown |
 | E | Inspect, talk, advance text |
 | Q | Drink a field tonic |
 | I / R | Inventory / journal |

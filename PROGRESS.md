@@ -39,3 +39,7 @@ Run a timed, unassisted first playthrough and record scene-by-scene pacing, deat
 - [x] Byte-verified both supplied menu images against the ZIP. Viewed the real menu, Teluknaga bridge and Waterfall Trail bridge in Chromium.
 - [x] Verified zero initial tonics, a five-tonic lifetime cap across consumption and saves, all three linked mirrors, offering input lock, stronger Guardian phases, right-edge stomp and five-second rockfall.
 - [x] Finished a fresh journey using keyboard and pointer controls, including defeat/retry, ten separate aimed core strikes, the throne, campfire and continued completed save.
+
+## Shop targets and arena supplies
+- Verified each shop prompt against its object's screen coordinates and activated the ledger, road map and bell. Inspected the amber exclamation mark in the Seed Gallery.
+- Verified two successive basic attacks at 0.25 seconds. Confirmed that 3 carried tonics become 8 on entering the Guardian scene, 7 remain after one drink and Continue, and the death checkpoint and Retry both restore 8.

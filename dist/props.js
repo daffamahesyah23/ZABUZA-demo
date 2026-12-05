@@ -489,7 +489,26 @@ function slidingStone(ctx,p,open){
   box('#806e4e',-20,-9,6,2);box('#9b8661',7,-9,6,2)
   ctx.restore()
 }
-const drawings={milestone,binoculars,offeringSign,unknownSword,tablet,herb,chest,mechanism,mirror,mural,pedestal,lantern,fragment,map:mapArt,campfire,platform,sword,letter,letters,shell,basket,satchel,flower}
+function shopBell({box,line,poly}){
+ const brass='#caa158',shadow='#55412b'
+ box(shadow,-2,-18,4,6);box('#e6ce88',-1,-18,2,5)
+ poly(shadow,[[-9,-2],[-7,-5],[-5,-12],[-2,-14],[3,-14],[6,-11],[7,-5],[9,-2],[9,0],[-9,0]])
+ poly(brass,[[-7,-3],[-5,-6],[-4,-10],[-1,-12],[2,-12],[4,-9],[6,-4],[7,-3]])
+ line('#f7dfa1',-4,-6,-2,-11);box('#9b743e',-8,-3,16,2);box('#efce82',-8,-2,16,1)
+}
+function roadMap({box,line,poly}){
+ poly('#73533b',[[-18,0],[-15,-12],[13,-12],[18,0]])
+ poly('#e1c38b',[[-16,-1],[-14,-11],[12,-11],[16,-1]])
+ line('#7d9698',-11,-10,-3,-7);line('#7d9698',-3,-7,1,-3);line('#7d9698',1,-3,8,-2)
+ line('#955642',-12,-4,-5,-5);line('#955642',-5,-5,1,-8);line('#955642',1,-8,9,-7)
+ box('#694733',8,-9,2,3);box('#694733',7,-8,4,1)
+}
+function friezeMark({box,poly}){
+ poly('#3e3429',[[-5,-16],[4,-16],[5,-14],[4,-6],[2,-4],[-3,-4],[-5,-6]])
+ box('#e9bd68',-2,-14,4,8);box('#fff0b8',-2,-14,1,6)
+ box('#3e3429',-3,-3,6,5);box('#ffe19b',-2,-2,4,3)
+}
+const drawings={shopBell,roadMap,friezeMark,milestone,binoculars,offeringSign,unknownSword,tablet,herb,chest,mechanism,mirror,mural,pedestal,lantern,fragment,map:mapArt,campfire,platform,sword,letter,letters,shell,basket,satchel,flower}
 const animated = new Set(['binoculars','unknownSword','herb','mechanism','lantern','fragment','campfire','flower'])
 
 export function drawProp(ctx,kind,x,y,{time=0,active=false,variant=0,open=active?1:0,failure=0}={}){

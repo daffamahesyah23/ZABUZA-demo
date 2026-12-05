@@ -1,3 +1,4 @@
+import {basicAttackCooldown} from './movement.js'
 import {scenes,route,chapters,objective} from './story.js'
 import {load,setSettings,count,tonic} from './progression.js'
 export const $=id=>document.getElementById(id)
@@ -69,7 +70,7 @@ export class UI{
   if(screen==='credits'&&!globalThis.zabuzaAsset)body+='<p><a class="download" href="downloads/ZABUZA-Chapter-I.zip" download>Download game &amp; project files</a></p>'
   if(screen==='replace'){title='Begin again?';body='<p>A new journey will replace the saved checkpoint on this browser.</p>'+btn('begin','Start New Journey');}
   if(screen==='pause'){title='Journey Paused';eyebrow=scenes[s.scene].name;body=[['resume','Resume Journey'],['inventory','Inventory & Equipment'],['journal','Quest Journal'],['controls','Controls'],['settings','Settings'],['menu','Save & Return to Menu']].map(([a,b])=>btn(a,b)).join('');back=false}
-  if(screen==='controls'){title='Controls';body='<p>A / D or ← / → &nbsp; Move</p><p>Space &nbsp; Jump　 Shift &nbsp; Dodge</p><p>J &nbsp; Attack (0.75 s)　 Shift &nbsp; Dash (2 s)</p><p>E &nbsp; Interact / advance dialogue</p><p>Q &nbsp; Drink potion　 I &nbsp; Inventory</p><p>Esc &nbsp; Pause　 R &nbsp; Quest journal</p>'}
+  if(screen==='controls'){title='Controls';body='<p>A / D or ← / → &nbsp; Move</p><p>Space &nbsp; Jump　 Shift &nbsp; Dodge</p><p>J &nbsp; Attack ('+basicAttackCooldown+' s)　 Shift &nbsp; Dash (2 s)</p><p>E &nbsp; Interact / advance dialogue</p><p>Q &nbsp; Drink potion　 I &nbsp; Inventory</p><p>Esc &nbsp; Pause　 R &nbsp; Quest journal</p>'}
   if(screen==='inventory'){
    title='Inventory';eyebrow='Najwa’s satchel · '+s.exp+' EXP'
    body='<div class="bagList">'+Object.entries(s.inventory).map(([name,qty])=>{

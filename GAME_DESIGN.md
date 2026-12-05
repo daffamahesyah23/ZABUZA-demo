@@ -1149,3 +1149,6 @@ Fresh journeys carry zero tonics. Five may be obtained over the whole chapter. T
 Ordinary enemies lunge immediately on entering range. Guardian warnings remain visible. It has 1,460 HP, stronger attacks and a distance-driven two-leg gait. Before the rockfall it runs to the eastern edge, plants its foot and shakes the arena. Marked stones fall in staggered groups over five seconds. The finale brings the sword clash and fracture into close-up, then follows ten individual blinking points across the stone armor. The final point sits on the glowing core.
 
 The Chamber of Light uses three coupled mirrors. Each spindle turns itself and its neighbor to the east. The beam reflects from each face in real time. The hand, leaf and river carvings cease accepting input when the hidden passage opens.
+
+### Shop interactions and the Guardian supply checkpoint
+The brass handbell and unfolded road map sit on Raihan's counters beside the open ledger. Each prompt points above its object. An amber exclamation mark identifies the planting frieze in the Seed Gallery. Najwa's basic attack can start every 0.25 seconds while she has stamina. At the entrance to the Hollow Throne, Daffa gives Najwa five extra field tonics. The game saves the sum of these tonics and her carried supply for each retry of this encounter. Continuing a live attempt keeps its remaining supply.
