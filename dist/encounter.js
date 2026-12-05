@@ -6,7 +6,7 @@ const el=()=>document.getElementById('qte')
 // The action prompts own the same world actors and camera as ordinary combat.
 export class GuardianSequence{
  constructor(g){this.g=g;this.stage='';this.age=0;this.hits=0;this.pulse=0}
- set(stage){this.stage=stage;this.age=0;this.pulse=0;el().hidden=true;this.g.keys.clear()}
+ set(stage){this.stage=stage;this.age=0;this.pulse=0;this.g.mix();el().hidden=true;this.g.keys.clear()}
  prompt(code,label,ratio){
   const b=el();b.hidden=false;b.querySelector('strong').textContent=code
   b.querySelector('span').textContent=label;b.querySelector('i').style.transform='scaleX('+clamp(ratio,0,1)+')'
@@ -31,7 +31,7 @@ export class GuardianSequence{
   if(this.hits===5){this.set('fracture');b.hp=0;b.state='collapsing';g.fx('boss-dissolve');g.shake=.42;g.render.burst(b.x,b.y-53,'#e3c58d',26)}
   return true
  }
- finish(){this.set('');this.g.p.state='idle';this.g.d.state='idle';document.getElementById('game').classList.remove('cine','encounter')}
+ finish(){this.set('');this.g.p.state=this.g.s.hp?'idle':'defeat';this.g.d.state='idle';document.getElementById('game').classList.remove('cine','encounter')}
  tick(dt){
   const g=this.g,b=g.boss,p=g.p,d=g.d,side=this.side
   this.age+=dt;this.pulse=Math.max(0,this.pulse-dt)

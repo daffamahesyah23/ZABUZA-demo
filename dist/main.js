@@ -20,7 +20,11 @@ class Game{
   this.mix();sound.scene('menu');this.input();this.last=performance.now();requestAnimationFrame(t=>this.frame(t))
  }
  unlock(){sound.unlock();this.mix()}
- mix(){const c=this.config;sound.volumes(c.mute?{music:0,sfx:0,ambience:0,dialogue:0}:c)}
+ mix(){
+  const c=this.config,stage=this.encounter?.stage
+  const musicLevel=stage==='fatal'?.58:['line','advance','core'].includes(stage)?.35:stage==='fracture'?.22:1
+  sound.volumes(c.mute?{music:0,sfx:0,ambience:0,dialogue:0}:{...c,music:c.music*musicLevel})
+ }
  notify(message){$('notice').textContent=message;$('notice').classList.add('show');this.noticeTime=3.2}
  persist(){if(this.s&&this.s.hp>0&&!save(this.s))this.notify('Browser storage is unavailable. Keep this tab open.')}
  async start(cont){
@@ -29,7 +33,7 @@ class Game{
   await this.travel(this.s.scene,cont)
  }
  async travel(key,restore=false,fromRight=false){
-  if(this.busy)return;this.busy=true;this.keys.clear();this.cine.cancel();this.doorTime=.8;$('prompt').hidden=true;$('curtain').style.opacity=1
+  if(this.busy)return;this.busy=true;this.keys.clear();this.cine.cancel();this.doorTime=.8;$('prompt').hidden=true;$('curtain').style.transitionDuration=this.config.reduced?'.08s':'.42s';$('curtain').style.opacity=1
   try{const [plates]=await Promise.all([preloadScenery([scenes[key].art]),actorsReady,timed(this.config.reduced?160:590)]);if(!plates.every(Boolean))throw new Error('Location art could not load');this.enter(key,restore,fromRight);await timed(this.config.reduced?60:180)}
   catch(err){console.error(err);this.busy=false;this.toMenu(false);this.notify('A game asset could not load. Reopen the journey to retry.');return}
   $('curtain').style.opacity=0;this.busy=false;this.afterEnter(restore)
@@ -41,7 +45,7 @@ class Game{
   this.sanctuary=new Sanctuary(this);this.encounter=new GuardianSequence(this);$('qte').hidden=true;this.near=null;this.freeze=0;this.shake=0;this.doorTime=0;this.render.cam=clamp(this.p.x-320,0,this.level.width-640);this.render.zoom=1;this.render.parts=[];this.stepSave=0
   this.backtrack=route.indexOf(key)>0&&!['arena','night'].includes(key)?{id:'back',x:15,label:'Return to '+scenes[route[route.indexOf(key)-1]].name}:null
   if(key==='night'){this.p.x=273;this.d.x=292;this.p.face=1;this.d.face=-1;this.p.state='sit';this.d.state='sit'}
-  sound.scene(this.level.art);$('hud').hidden=false;$('touch').hidden=!matchMedia('(pointer:coarse)').matches
+  sound.scene(key==='arena'&&s.flags.guardian?'passage':this.level.art);$('hud').hidden=false;$('touch').hidden=!matchMedia('(pointer:coarse)').matches
   $('sceneNum').textContent='Scene '+this.level.n+'  ·  '+this.level.place;$('location').textContent=this.level.name;this.sync();this.persist()
  }
  afterEnter(restore){
@@ -120,7 +124,7 @@ class Game{
  }
  impact(x,y){this.freeze=.045;this.shake=.09;this.fx('hit');this.render.burst(x,y)}
  respond(code){if(!this.ui.screen&&!this.busy)return this.encounter?.respond(code)}
- bossWon(){this.s.flags.guardian=true;this.s.flags.brokenSword=true;this.boss.state='gone';this.boss.waves=[];this.boss.splinters=[];this.fx('victory');this.persist();this.sync();const throne=this.level.things.find(o=>o.id==='reward');this.cine.begin([],()=>{},{mode:'throneReveal',focus:throne.x,lead:1.6})}
+ bossWon(){this.s.flags.guardian=true;this.s.flags.brokenSword=true;this.boss.state='gone';this.boss.waves=[];this.boss.splinters=[];this.fx('victory');sound.scene('passage');this.persist();this.sync();const throne=this.level.things.find(o=>o.id==='reward');this.cine.begin([],()=>{},{mode:'throneReveal',focus:throne.x,lead:1.6})}
  collectReward(){this.say('rewards',()=>{this.ui.open('reward');this.fx('pickup')},{focus:this.near.x,mode:'throne',lead:.65})}
  rewardCollected(){if(!this.s.flags.reward){this.s.exp+=250;for(const i of ['Ancient Iron Sword','Sanctuary Fragment','Ancient Map','Three-Seal Inscription'])item(this.s,i);this.flag('reward')}this.notify('Relics added to your inventory.')}
  potion(){const s=this.s;if(s.hp>=100){this.notify('Health is full.');return}if(!consume(s,tonic)){this.notify('Your tonic pouch is empty.');return}s.hp=Math.min(100,s.hp+55);this.fx('potion');this.render.burst(this.p.x,this.p.y-18,'#a3bb88');this.sync();this.persist()}
