@@ -37,3 +37,8 @@ The release checks additionally include:
     python tests/feedback.py
 
 Use the same private Site identity in .openai/hosting.json. The source ZIP and self-contained HTML are regenerated after the docs and screenshots are updated.
+
+## Latest second-revision state
+Menu, bedroom and shop illustrations were replaced with newly generated adaptations of the user's composition. Tsuraya/Raihan names are active. The optional keepsake studies have no game entry points. Movement uses terrain(level,x) for the Teluknaga bridge. Ability controls are at bottom right, backed by the same keyboard action path. Loading is drawn during Game.travel with a running Najwa sprite and progress bar. GuardianSequence now accepts clicks only on the current blinking body target. The fifth successful target starts the collapse. Scene story and all physical prop positions are in story.js. Tests/chapter.py reflects the removed studies and clickable finish.
+
+Run tests/mechanics.mjs, tests/chapter.py, tests/scenery_registration.py and the generated standalone display test before a future release. The current balance is 72/112/80 health for slime/wolf/wisp, 1100 Guardian health, 35 health per tonic, 0.75 seconds between light attacks and 2 seconds between grounded dashes.

@@ -28,9 +28,9 @@ Run a timed, unassisted first playthrough and record scene-by-scene pacing, deat
 - [x] Ten chapter screenshots plus five revision captures. Standalone build and regression runs verified. Physical device playtests and human pacing validation remain open as above.
 
 ## Second player revision
-- [>] Replace title/room/shop artwork and validate visual scale.
+- [x] Replaced title, room and shop with original adaptations and visually inspected their compositions.
 - [x] Rename Tsuraya and Raihan, extend the morning conversation, remove optional studies and keepsake rewards.
 - [x] Grounded-only dash, 0.75-second light attack, 2-second dash cooldown, 35-health tonic, slower movement, bridge slope.
-- [~] Expanded creature encounters, 1100-health Guardian, red attack telegraphs, falling-debris warnings and five sequential clickable weak points.
-- [~] Physical roadside and sanctuary props, ground-level sliding relic cover, full black loading screen and running sprite.
-- Next action is final screenshot and full progression verification after the new art is installed.
+- [x] Expanded creature encounters, 1100-health Guardian, red attack telegraphs, falling-debris warnings and five sequential clickable weak points.
+- [x] Physical roadside and sanctuary props, ground-level sliding relic cover, full black loading screen and running sprite.
+- Final progression and standalone verification are recorded in work/final3.log and work/final3-display.log. Human difficulty and play-duration calibration remains open.

@@ -19,3 +19,5 @@
 - Verified old saves through the normal Continue menu, thumbnail captures of the revised seal and sun door, no tonic row after the last drink, full black scene swaps, and the revised collapse followed by the throne reveal. The score ducks during Daffa’s interception and the core strikes, then returns to the sanctuary theme.
 - Implemented the second feedback pass with grounded dash and combat cooldowns, quantity-aware 35-health potions, bridge terrain, Tsuraya/Raihan dialogue, removed optional studies, loading presentation, physical clues and stronger enemies.
 - Replaced the five generic final clicks with sequential body targets, added a deliberate charging attack and red terrain warnings, and moved the relic compartment to ground level.
+- Installed and inspected the new black portrait menu and character-scale room/shop artwork. Updated object positions to match the furniture, and added original pixel icons for attack, dash and tonic.
+- Completed New Journey through the heavier Guardian fight, sequential body targets and persisted ending. Validated the new cooldown and bridge rules and regenerated the self-contained release.

@@ -161,7 +161,7 @@ class Game{
   }
   const combat=this.mode==='play'&&this.level?.combat&&!this.cine.running&&!this.encounter?.stage&&!this.ui.screen&&!this.busy
   $('abilities').hidden=!combat
-  if(combat){const buttons=$('abilities').children;buttons[0].style.setProperty('--cool',Math.max(0,this.p.attackCooldown/.75));buttons[1].style.setProperty('--cool',Math.max(0,this.p.dashCooldown/2));buttons[2].querySelector('small').textContent='Tonic × '+count(this.s,tonic)}
+  if(combat){const buttons=$('abilities').children;buttons[0].style.setProperty('--cool',Math.max(0,this.p.attackCooldown/.75));buttons[1].style.setProperty('--cool',Math.max(0,this.p.dashCooldown/2));buttons[0].disabled=this.p.attackCooldown>0;buttons[1].disabled=this.p.dashCooldown>0||!this.p.onGround;buttons[2].disabled=!count(this.s,tonic);buttons[2].querySelector('small').textContent='Tonic × '+count(this.s,tonic)}
 
   if(this.noticeTime>0){this.noticeTime-=dt;if(this.noticeTime<=0)$('notice').classList.remove('show')}
   if(this.mode!=='play'||this.busy||this.ui.screen||!this.p)return

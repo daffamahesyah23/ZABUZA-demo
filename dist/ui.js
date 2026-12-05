@@ -8,6 +8,12 @@ const btn=(act,label,more='')=>'<button data-act="'+act+'" '+more+'>'+label+'</b
 const descriptions={'Three-Seal Inscription':'A copy of the throne inscription. Three seals in Elaris conceal Zabuza. The first lies in an ancient forest.','Daffa’s Letter':'A folded note inviting Najwa to the old tree.','Field tonic':'Restores up to 35 health.','Rivercloth Ribbon':'A reed flower in gold thread, woven at Rani’s loom.','Cartographer’s Rubbing':'An inked impression of the old coast.','Pilgrim’s Bead':'A small stone worn smooth by pilgrims’ hands.','Village Blade':'A short blade carried east from Teluknaga.','Ancient Iron Sword':'Forged before the sanctuary fell silent. Raises sword damage.','Sanctuary Fragment':'The broken tablet shows the hilt of Zabuza.','Ancient Map':'A faded trail leads toward the first seal.','River Shell':'A blue shell from the bridge. Suri might like it.','Silverleaf':'Cool leaves that soothe the Ashening.','Pressed Wildflower':'A golden flower from the aqueduct trail.','Woven Bookmark':'A keepsake, folded from river grass.'}
 export class UI{
  constructor(g){this.g=g;this.screen='';this.origin='';this.selected=0
+  for(const canvas of document.querySelectorAll('#abilities canvas')){
+   const c=canvas.getContext('2d');c.fillStyle='#e9d6a4'
+   if(canvas.dataset.icon==='blade'){c.save();c.translate(14,14);c.rotate(.65);c.fillRect(-2,-12,4,17);c.fillStyle='#b49a60';c.fillRect(-7,4,14,3);c.fillRect(-2,7,4,5);c.restore()}
+   else if(canvas.dataset.icon==='tonic'){c.fillStyle='#977955';c.fillRect(10,2,8,4);c.fillStyle='#d5dfc2';c.fillRect(10,6,8,4);c.fillRect(6,10,16,14);c.fillStyle='#995953';c.fillRect(8,15,12,7);c.fillStyle='#f5e6c1';c.fillRect(8,11,2,6)}
+   else{for(let j=0;j<3;j++){c.fillRect(2,7+j*6,10-j*2,2)}c.beginPath();c.moveTo(13,3);c.lineTo(25,14);c.lineTo(13,25);c.lineTo(18,14);c.closePath();c.fill()}
+  }
   $('pouch').onclick=()=>this.open('inventory');$('qte').onclick=()=>{g.unlock();g.respond('tap')}
   $('fullscreen').innerHTML=fullIcon;this.audioIcon()
   $('mute').onclick=()=>{g.unlock();g.config.mute=!g.config.mute;this.applied()}
