@@ -3,7 +3,8 @@ The fixture serves the exact static release in memory and exposes a read-only-by
 observer of the Game instance. Simulation runs through the normal RAF event loop.
 """
 from pathlib import Path
-import json, mimetypes, os, re, sys, time
+import json, mimetypes, os
+from collections import deque
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'qa'
@@ -61,6 +62,29 @@ def run(browser):
         press('e')
         if shotname:tick(40);shot(shotname)
         chat()
+    def study(id):
+        interact('study_'+id)
+        assert see('g.ui.screen')=='study'
+        def choose(i):page.locator('[data-act="study-'+str(i)+'"]').click()
+        if id=='loom':
+            for n in [1,3,5,6,7,8,9,11,12,13,17,21,22,23]:choose(n)
+        elif id=='tablet':
+            start=tuple(see('g.s.studies.tablet.cells'));last=(1,2,3,4,5,6,7,8,0)
+            q=deque([start]);path={start:[]}
+            while q:
+                a=q.popleft()
+                if a==last:break
+                h=a.index(0)
+                for i in range(9):
+                    if abs(i%3-h%3)+abs(i//3-h//3)!=1:continue
+                    b=list(a);b[i],b[h]=b[h],b[i];b=tuple(b)
+                    if b not in path:path[b]=path[a]+[i];q.append(b)
+            assert last in path,'seal must be solvable'
+            for i in path[last]:choose(i)
+        else:
+            for i,j in [(0,1),(1,2),(2,0),(1,2),(0,1),(1,2),(2,0)]:choose(i);choose(j)
+        assert see('!!g.s.flags.study_'+id)
+        choose('leave')
     def exit_to(scene):
         interact('exit')
         page.wait_for_function('(k)=>observer.s.scene===k&&!observer.busy',arg=scene)
@@ -89,19 +113,20 @@ def run(browser):
     page.locator('[data-act=new]').click();page.wait_for_function('observer.p&&!observer.busy')
     chat();shot('02-bedroom')
     interact('books');interact('letter');exit_to('village');at(630);shot('03-village')
-    interact('bridge');exit_to('tree');interact('tree','04-old-tree');exit_to('healer')
+    study('loom');interact('bridge');exit_to('tree');interact('tree','04-old-tree');exit_to('healer')
     interact('sick');interact('shellgift');interact('herb');interact('sick')
     assert see('g.s.flags.give&&!g.s.inventory.includes("Silverleaf")')
+    press('r');assert page.get_by_text('Local keepsakes').is_visible();press('Escape');press('Escape')
     press('Escape');page.locator('[data-act=menu]').click();page.reload()
     page.locator('[data-act=continue]').click();page.wait_for_function('observer.p&&!observer.busy')
     assert see('g.s.scene==="healer"&&g.s.flags.give&&g.s.flags.shellgift')
-    exit_to('shop');interact('shop','05-merchant');exit_to('meadow')
+    exit_to('shop');study('tablet');interact('shop','05-merchant');exit_to('meadow')
     at(230);shot('06-meadow');interact('hill');fight();interact('chest1');exit_to('ridge')
     fight()
     # Jump to the optional elevated satchel via the first stepping stone.
     at(842);press('Space');tick(45);at(870);press('Space');page.keyboard.down('d');tick(34);page.keyboard.up('d');tick(20)
     interact('cache');exit_to('trail');fight();exit_to('exterior');chat();at(310);shot('07-sanctuary-entrance')
-    interact('inscription');exit_to('sequence');interact('seedclue');interact('rain');assert see('g.s.sequence===0')
+    interact('inscription');study('basin');exit_to('sequence');interact('seedclue');interact('rain');assert see('g.s.sequence===0')
     for id in ('seed','rain','sun'):interact(id)
     exit_to('light');interact('lightclue');interact('mirror0');interact('mirror1');interact('mirror1');assert see('g.s.flags.light')
     exit_to('passage');interact('muralclue');interact('leaf');assert not see('!!g.s.flags.passage')

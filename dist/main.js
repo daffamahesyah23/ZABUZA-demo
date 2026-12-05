@@ -3,6 +3,7 @@ import {sound} from './audio.js'
 import {Player,Companion,clamp} from './movement.js'
 import {spawnEnemies,updateEnemies,spawnBoss,updateBoss} from './combat.js'
 import {settings,load,fresh,save,item,consume} from './progression.js'
+import {openStudy} from './keepsakes.js'
 import {Cinema} from './cinema.js'
 import {UI,$} from './ui.js'
 import {Renderer} from './render.js'
@@ -27,7 +28,7 @@ class Game{
  }
  async travel(key,restore=false,fromRight=false){
   if(this.busy)return;this.busy=true;this.keys.clear();this.cine.cancel();this.doorTime=.8;$('prompt').hidden=true;$('curtain').style.opacity=1
-  try{await Promise.all([preloadScenery([scenes[key].art]),actorsReady,timed(this.config.reduced?90:520)]);this.enter(key,restore,fromRight)}
+  try{const [plates]=await Promise.all([preloadScenery([scenes[key].art]),actorsReady,timed(this.config.reduced?90:520)]);if(!plates.every(Boolean))throw new Error('Location art could not load');this.enter(key,restore,fromRight)}
   catch(err){console.error(err);this.busy=false;this.toMenu(false);this.notify('A game asset could not load. Reopen the journey to retry.');return}
   $('curtain').style.opacity=0;this.busy=false;this.afterEnter(restore)
  }
@@ -78,6 +79,7 @@ class Game{
   this.nearby();const o=this.near;if(!o)return
   const {s}=this,f=s.flags,id=o.id
   this.fx('interact')
+  if(id.startsWith('study_')){this.ui.source=null;this.ui.studyHint='';openStudy(this,id.slice(6));return}
   if(id==='back'){this.travel(route[route.indexOf(s.scene)-1],false,true);return}
   if(id==='exit'){
    if(gates[s.scene]&&!f[gates[s.scene]]){this.notify(objective(s));this.fx('locked');return}
@@ -118,8 +120,8 @@ class Game{
   if(!this.s.hp){p.start('defeat',1);p.state='defeat';p.actionTime=.9;this.keys.clear();this.fx('defeat');this.ui.open('defeat')}this.sync()
  }
  impact(x,y){this.freeze=.045;this.shake=.09;this.fx('hit');this.render.burst(x,y)}
- blockBeat(){const b=this.boss;this.d.x=(this.p.x+b.x)/2;this.d.y=this.level.ground;this.d.face=Math.sign(b.x-this.p.x);b.state='windup';b.move='slam';this.shake=.22;this.fx('block');this.render.burst(this.d.x,this.d.y-26,'#fff2be',14)
-  this.say('block',()=>{b.state='exposed';b.timer=3;this.notify('The broken breastplate is exposed!')},{mode:'block',focus:this.d.x,lead:.86})
+ blockBeat(){const b=this.boss;this.blockStart=this.d.x;this.blockTarget=(this.p.x+b.x)/2;this.blockImpact=false;this.d.y=this.level.ground;this.d.face=Math.sign(b.x-this.p.x);b.state='windup';b.move='slam'
+  this.say('block',()=>{b.state='exposed';b.timer=3;this.notify('The broken breastplate is exposed!')},{mode:'block',focus:this.blockTarget,lead:1.22})
  }
  bossWon(){this.s.flags.guardian=true;this.boss.state='dead';this.boss.waves=[];this.boss.splinters=[];this.shake=.35;this.render.burst(this.boss.x,this.boss.y-43,'#a9a393',60);this.fx('victory');this.notify('The Hollow Guardian has fallen.');this.persist();this.sync()}
  collectReward(){this.say('rewards',()=>{this.ui.open('reward');this.fx('pickup')},{focus:this.near.x})}
@@ -133,7 +135,7 @@ class Game{
    if(this.busy)return true
    if(!repeat&&this.ui.key(code))return true
    if(this.mode!=='play'||this.ui.screen)return false
-   if(this.cine.running){if(!repeat&&['Space','Enter','KeyE'].includes(code))this.cine.advance();return ['Space','Enter','KeyE','ArrowDown','ArrowUp'].includes(code)}
+   if(this.cine.running){if(code==='Escape'&&!repeat){this.ui.open('pause');return true}if(!repeat&&['Space','Enter','KeyE'].includes(code))this.cine.advance();return ['Space','Enter','KeyE','ArrowDown','ArrowUp'].includes(code)}
    if(repeat)return ['Space','ArrowLeft','ArrowRight'].includes(code)
    if(code==='Escape'){this.ui.open('pause');this.persist();return true}
    if(code==='KeyI'||code==='KeyR'){this.ui.open(code==='KeyI'?'inventory':'journal');return true}
@@ -150,7 +152,14 @@ class Game{
   if(this.noticeTime>0){this.noticeTime-=dt;if(this.noticeTime<=0)$('notice').classList.remove('show')}
   if(this.mode!=='play'||this.busy||this.ui.screen||!this.p)return
   this.shake=Math.max(0,this.shake-dt);if(this.freeze>0){this.freeze-=dt;return}
-  if(this.cine.running){if(this.cine.mode==='ending'&&this.cine.finishWait)this.p.x+=(this.d.x-12-this.p.x)*Math.min(1,dt*.9);this.cine.tick(dt);this.sync();return}
+  if(this.cine.running){
+   if(this.cine.mode==='block'){
+    const k=Math.min(1,this.cine.elapsed/.74);this.d.x=this.blockStart+(this.blockTarget-this.blockStart)*(1-(1-k)**2)
+    if(k>=1&&!this.blockImpact){this.blockImpact=true;this.boss.state='strike';this.shake=.24;this.fx('block');this.render.burst(this.d.x,this.d.y-26,'#fff2be',14)}
+   }
+   if(this.cine.mode==='opening'&&this.cine.elapsed<1.6){this.p.x=105+Math.max(0,this.cine.elapsed-.64)*17;this.p.y=this.level.ground-Math.max(0,1-this.cine.elapsed)*12}
+   if(this.cine.mode==='guardian'&&this.cine.elapsed<2&&this.time>(this.nextDust||0)){this.render.burst(this.boss.x+Math.sin(this.time*15)*19,this.boss.y-68,'#a8a18a',3);this.nextDust=this.time+.27}
+   if(this.cine.mode==='ending'&&this.cine.finishWait)this.p.x+=(this.d.x-12-this.p.x)*Math.min(1,dt*.9);this.cine.tick(dt);this.sync();return}
   this.p.update(dt,this.keys,this.s,this.level,this.fx);this.doorTime=Math.max(0,this.doorTime-dt)
   if(this.s.flags.tree)this.d.update(dt,this.p,this.level,this.enemies,this.fx)
   updateEnemies(dt,this);if(!this.ui.screen)updateBoss(dt,this)

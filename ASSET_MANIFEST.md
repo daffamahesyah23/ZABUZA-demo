@@ -1,3 +1,21 @@
-# Asset manifest
-In production: illustrated background plates, reference-based transparent actor poses, original music and sound, licensed local fonts. Final paths, generation techniques, licensing and inspection notes will be recorded as each set lands.
-Original project-generated landscape plates in dist/assets/backgrounds/. Title and night frame the pair and village at sunset and moonrise, meadow hosts three continuous trail locations. Bedroom, village, tree, healer and shop are individual Teluknaga compositions. Exterior, sequence, light, passage and arena depict distinct sanctuary rooms. Generated specifically for this game, then cropped and resampled to pixel plates. Location filenames match the corresponding art keys in dist/story.js.
+# Art and sound manifest
+The runtime resolves all game art, type and music locally. Generated landscape illustrations were art-directed for this project. Character sprites were hand-authored from the two canonical reference images supplied inline by the user. Their original binary uploads were unavailable in the workspace. Sprite masters and the generator are included.
+
+| Assets | Files in dist/ | Production and verification |
+| --- | --- | --- |
+| Title, meadow, aqueduct, waterfall trail, night hill | assets/backgrounds/title.webp, meadow.webp, ridge.webp, trail.webp, night.webp | Original purpose-generated wide illustrations. The title includes the seated pair, and the night scene places the runtime sprites and fire on a separate hill. Inspected plates and integrated captures. |
+| Teluknaga | assets/backgrounds/bedroom.webp, village.webp, tree.webp, healer.webp, shop.webp | Five original 960×540 plates. Runtime places actors, props, interaction targets, particles and foliage above each composition. |
+| Sanctuary | assets/backgrounds/exterior.webp, sequence.webp, light.webp, passage.webp, arena.webp | Five original 640×360 plates. Runtime adds the inscription, actionable stones, mirrors, beams, murals, boss and hazards. |
+| Najwa and Daffa | assets/characters/najwa.png, daffa.png | Transparent 80×56 cells with 96 frames per person. Idle and blink, walk, run, ascent, fall, landing, sitting, speaking, hurt, light, heavy, guard, dodge and defeat. Renderer and source at actors.js and tools/paint_actors.py. |
+| Inhabitants and portraits | assets/characters/healer.png, edrin.png, girl.png, villager.png, portraits.png | Matching original transparent atlases, six portrait identities with open and blink cells. Some background villagers share one atlas. |
+| Meadow creatures | assets/enemies/slime.png, wolf.png, wisp.png | Three transparent 36-frame sheets. Idle, locomotion, strike, hurt and defeat poses. |
+| Hollow Guardian | assets/bosses/guardian.png | Original 768×160 sheet with four left-facing 192×160 frames. Guard, raised sword, attack and fractured armor. Runtime mirrors orientation and adds dust, impact and light. |
+| Interactive objects | props.js | Hand-drawn indexed pixel illustrations for tablet, herb, chest, stones, mirror, mural, pedestal, lantern, fragment, map, fire, ledge, sword, letter, shell, basket, satchel and flower. |
+| Atmosphere and combat effects | scenery.js, render.js | Authored pixel overlays and animated clouds, birds, leaves, grass, water, butterflies, dust, stars, fireflies, embers, shadow, rubble and shockwaves. Environment plates contain baked distant and middle architecture. |
+| Menu, HUD and studies | index.html, style.css, favicon.svg, ui.js, keepsakes.js | Original title treatment, menus, ornamentation, indicators and interactive study boards. |
+| Typefaces | assets/fonts/pixel.ttf, display.ttf, symbols.woff2 | Locally hosted Pixelify Sans and Cinzel, SIL OFL. Original UI symbols CC0. Coverage and license documents in LICENSES.md. |
+| Original scores | assets/audio/morning.ogg, lonely-minutes.ogg, ash.ogg, legend.ogg, meadow.ogg, sanctuary.ogg, guardian.ogg, promise.ogg | Eight original stereo scores. Editable synthesis and notation in assets/audio/score.py. LICENSES.md lists duration, instrumentation and rights for each. |
+| Ambience, sound and dialogue | audio.js | Web Audio synthesis with separate music, ambience, effect and dialogue buses. No external sound downloads. |
+| QA captures | qa/01-main-menu.jpg through qa/10-completion.jpg | Captured from the integrated Chromium playthrough. Source for validating composition, light, sprite consistency, text and HUD placement. |
+
+Art except the licensed fonts and project-dedicated audio/symbols is original project work developed for ZABUZA. The user's original character references remain their source material. No commercial third-party game art or music was bundled.

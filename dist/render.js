@@ -73,16 +73,16 @@ export class Renderer{
   }
   if(g.boss)this.boss(g.boss)
   if(s.flags.tree||s.scene==='night'){
-   const companion=g.d;const state=cine.running?(cine.mode==='ending'?'sit':cine.mode==='block'?'guard':cine.who==='Daffa'?'talk':'idle'):companion.state
+   const companion=g.d;const state=cine.running?(cine.mode==='ending'?'sit':cine.mode==='block'?(cine.elapsed<.72?'run':'guard'):cine.who==='Daffa'?'talk':'idle'):companion.state
    this.actor('daffa',companion.x,companion.y,state,cine.running?direction(companion.x,p.x):companion.face)
   }
   let pose=p.state,face=p.face
-  if(cine.running){pose=cine.mode==='opening'&&cine.elapsed<1.1?'sit':cine.mode==='ending'?'sit':cine.mode==='block'?'guard':cine.who==='Najwa'?'talk':'idle';if(cine.mode==='ending')face=1;else if(cine.focus)face=direction(p.x,cine.focus)}
+  if(cine.running){pose=cine.mode==='opening'&&cine.elapsed<.8?'sit':cine.mode==='opening'&&cine.elapsed<1.6?'walk':cine.mode==='ending'?'sit':cine.mode==='block'?'guard':cine.who==='Najwa'?'talk':'idle';if(cine.mode==='ending')face=1;else if(cine.focus)face=direction(p.x,cine.focus)}
   if(p.invincible>.25&&p.action!=='dodge'&&!cine.running)c.globalAlpha=.72
   this.actor('najwa',p.x,p.y,pose,face,{progress:!cine.running&&p.action?Math.min(1,p.actionTime/p.duration):undefined});c.globalAlpha=1
-  if(cine.mode==='tablet'&&cine.running&&cine.index<6){c.save();c.translate(350,155);c.scale(2.4,2.4);drawProp(c,'tablet',0,0,{time:t,active:true});c.restore()}
-  if(cine.mode==='block'&&cine.running){const rad=Math.max(0,1-cine.elapsed)*21;c.fillStyle='#f5d489';c.fillRect(g.d.x+g.d.face*12,gy-31,rad,2)}
-  for(const part of this.parts){if(!g.ui.screen){part.life-=dt;part.x+=part.vx*dt;part.y+=part.vy*dt;part.vy+=120*dt}c.fillStyle=part.color;c.fillRect(Math.round(part.x),Math.round(part.y),2,2)}
+  if(cine.mode==='tablet'&&cine.running&&cine.index>=2&&cine.index<=5){c.save();c.translate(350,155);c.scale(2.4,2.4);drawProp(c,'tablet',0,0,{time:t,active:true});c.restore()}
+  if(cine.mode==='block'&&cine.running){const rad=cine.elapsed>.72?Math.max(0,1.55-cine.elapsed)*21:0;c.fillStyle='#f5d489';c.fillRect(g.d.x+g.d.face*12,gy-31,rad,2)}
+  for(const part of this.parts){if(!g.ui.screen){const step=cine.running&&cine.mode==='block'&&cine.elapsed<1.25?dt*.27:dt;part.life-=step;part.x+=part.vx*step;part.y+=part.vy*step;part.vy+=120*step}c.fillStyle=part.color;c.fillRect(Math.round(part.x),Math.round(part.y),2,2)}
   this.parts=this.parts.filter(a=>a.life>0);c.restore()
  }
 }

@@ -1,3 +1,29 @@
-# Session handoff
-The project started from an empty workspace. Read the two canonical documents, then check the development tracker and Git history. All served source and local runtime assets live in dist/. Launch with python -m http.server 3000 --directory dist in a normal checkout. No npm install is needed.
-Next steps: create the level and dialogue data, implement controls and draw the full chapter, then test progression and save continuity in Chromium.
+# Resume ZABUZA
+
+The implemented Chapter I is playable from the title through the final saved completion screen. The most recent feature pass added the three optional keepsakes, distinct aqueduct and waterfall art, scripted approach/block movement and improved dialogue staging. The development tracker records remaining validation. Git is initialized at the repository root. Preserve the existing work and inspect the current branch before changes.
+
+## Entry points
+- dist/main.js orchestrates input, travel, quest interactions, saves, retries and cinematics. Game.travel and Game.afterEnter own scene entry. Game.interact dispatches quest actions. Game.blockBeat and Game.bossWon own the Guardian story beats.
+- dist/story.js stores the ordered scene graph, English scripts, objects, positions and current objectives.
+- dist/movement.js owns Najwa's controller and Daffa's autonomous follow, catch-up, evade and assist states. dist/combat.js handles enemies and all Guardian attacks.
+- dist/cinema.js controls letterboxing, staged movement, reveal speed and dialogue timing. dist/render.js and dist/scenery.js render the world.
+- dist/ui.js, dist/keepsakes.js and dist/progression.js own menus, studies, inventory, journal and local saves. Only Najwa responds to player movement input.
+- tools/package_game.py produces the source ZIP and self-contained single-file game. Edit dist/ first, then regenerate.
+- tests/chapter.py, tests/mechanics.mjs and tests/display.py cover the integrated journey, action rules and standalone display respectively.
+
+## Run and verify
+From the repository root run the following commands. For browser tests install Python Playwright and a Chromium binary, then set CHROMIUM if it is not at /usr/bin/chromium.
+
+    python -m http.server 3000 --directory dist
+    node tests/mechanics.mjs
+    python tests/chapter.py
+    mkdir -p work
+    python tools/package_game.py --offline work/standalone.html
+    python tests/display.py work/standalone.html
+
+The browser tests use the actual build and ordinary keyboard/pointer controls. The chapter test advances fixed simulation frames for repeatability, exposes the game instance only inside its test response fixture and captures the ten JPEGs in qa/. Its save/reload, failure recovery and completion assertions passed. The timing is unsuitable as a play-length measurement. For the managed browser's file-URL restriction, the standalone display test serves the single exported HTML in memory and observes asset requests.
+
+## Next three actions
+1. Record a first-time player's timed path through each scene including time spent with the optional keepsake studies.
+2. Check touch interaction on a physical phone and review the audio balance with headphones and speakers.
+3. Tune only the issues those sessions identify, rerun the commands above and update the recovery files. Preserve the chapter ending and the reference-based protagonists.
