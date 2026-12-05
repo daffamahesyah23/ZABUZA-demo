@@ -48,7 +48,7 @@ assert.ok(migrated.inventory['Daffa’s Letter'])
 const {Sanctuary}=await import('../dist/sanctuary.js')
 const ss=fresh();ss.scene='sequence';const sounds=[],sg={s:ss,level:scenes.sequence,fx:k=>sounds.push(k),persist(){},flag(k){ss.flags[k]=true},cine:{begin(){}}}
 const stones=new Sanctuary(sg)
-stones.press('rain');stones.press('seed');assert.equal(stones.failure,0);assert.ok(!sounds.includes('seed-fail'))
+stones.press('rain');stones.press('rain');assert.deepEqual(ss.seedTrial,['rain']);stones.press('seed');assert.equal(stones.failure,0);assert.ok(!sounds.includes('seed-fail'))
 stones.press('sun');assert.ok(stones.failure>0);assert.ok(!ss.flags.sequence);stones.tick(1)
 for(const stone of ['seed','rain','sun'])stones.press(stone)
 assert.ok(ss.flags.sequence);stones.tick(.6);assert.ok(stones.gate>0&&stones.gate<1);stones.tick(1);assert.equal(stones.gate,1)

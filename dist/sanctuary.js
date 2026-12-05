@@ -9,7 +9,7 @@ export class Sanctuary{
  }
  press(id){
   const {s}=this.g
-  if(s.flags.sequence||this.failure>0)return
+  if(s.flags.sequence||this.failure>0||s.seedTrial.includes(id))return
   s.seedTrial.push(id);this.g.fx('puzzle')
   if(s.seedTrial.length===3){
    const correct=seedOrder.every((stone,i)=>stone===s.seedTrial[i])
