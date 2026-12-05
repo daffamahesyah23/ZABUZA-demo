@@ -1,9 +1,26 @@
 import {drawActor} from './actors.js'
 import {drawScenery,drawTitleAir} from './scenery.js'
 import {drawProp} from './props.js'
+import {corePoints} from './encounter.js'
+import {lightPath} from './sanctuary.js'
 import {attacks} from './combat.js'
 import {$} from './ui.js'
 const guardian=new Image();guardian.src='assets/bosses/guardian.png'
+// The planted sole and swinging boot move in opposition to the hips.
+function walkingGuardian(c,frame,distance){
+ const phase=distance*2*Math.PI/52,weight=Math.round(Math.abs(Math.cos(phase))*1.8)
+ const hip=131,sole=158
+ for(const [left,right,offset] of [[77,111,0],[111,148,Math.PI]]){
+  const beat=phase+offset,swing=Math.sin(beat),lift=Math.max(0,Math.cos(beat))*6
+  for(let y=hip;y<160;y++){
+   const t=Math.min(1,(y-hip)/(sole-hip)),knee=Math.sin(Math.PI*t)
+   const shift=Math.round(7*swing*t-2*knee*lift/6)
+   const yy=y-158+weight*(1-t)-lift*t
+   c.drawImage(guardian,frame*192+left,y,right-left,1,left-110+shift,Math.round(yy),right-left,2)
+  }
+ }
+ c.drawImage(guardian,frame*192,0,192,hip+1,-110,-158+weight,192,hip+1)
+}
 const direction=(a,b)=>Math.sign(b-a)||1
 export class Renderer{
  constructor(g){this.g=g;this.ctx=$('world').getContext('2d');this.air=$('air').getContext('2d');this.cam=0;this.zoom=1;this.parts=[];this.lastTitle=0}
@@ -16,7 +33,9 @@ export class Renderer{
  boss(b){const c=this.ctx,g=this.g,sleep=b.state==='sleep',dead=b.hp<=0
   if(dead&&b.state!=='collapsing')return
   const frame=dead||b.state==='exposed'?3:b.state==='windup'?1:b.state==='strike'?2:b.phase===3?3:0
-  c.save();c.translate(Math.round(b.x),Math.round(b.y+(b.state==='approach'?Math.sin(g.time*9)*2:0)));c.scale(b.face>0?-1:1,1)
+  c.save();c.translate(Math.round(b.x),Math.round(b.y+(b.state==='rain'&&b.timer>4.65?3:0)));c.scale(b.face>0?-1:1,1)
+  if(b.move==='debris'&&b.state==='windup')c.scale(1,1+.065*Math.sin(Math.PI*Math.min(1,Math.max(0,1-b.timer/.72))))
+  if(b.state==='rain'&&b.timer>4.65)c.scale(1.025,.96+.04*(5-b.timer)/.35)
   if(sleep){let amt=Math.min(1,Math.max(0,g.cine.elapsed/2));c.scale(1,.87+amt*.13)}
   if(b.flash>0)c.filter='brightness(1.8)'
   if(guardian.complete&&guardian.naturalWidth){
@@ -27,7 +46,7 @@ export class Renderer{
      const x=-110+Math.round(Math.sin(row*3.7)*fall*10),y=Math.min(-3,row-158+fall*fall*73)
      if(c.globalAlpha)c.drawImage(guardian,frame*192,row,192,8,x,y,192,8)
     }
-   }else c.drawImage(guardian,frame*192,0,192,160,-110,-158,192,160)
+   }else if(['approach','retreat'].includes(b.state))walkingGuardian(c,0,b.walkDistance);else c.drawImage(guardian,frame*192,0,192,160,-110,-158,192,160)
   }
   c.restore()
   if(b.state==='windup'&&!g.encounter.stage){
@@ -42,20 +61,16 @@ export class Renderer{
    c.save();c.translate(b.x,b.y-30);c.scale(b.face,1);c.strokeStyle='#fff0c4';c.lineWidth=4;c.beginPath();c.ellipse(5,0,66,25,0,-1.8,1.4);c.stroke();c.strokeStyle='#d99751';c.lineWidth=1;c.stroke();c.restore()
   }
 
-  for(const r of b.splinters){c.fillStyle='#ff435c88';c.fillRect(r.x-13,b.y-3,26,3);if(r.t<0){c.fillStyle='#a3a093';c.fillRect(r.x-4,r.y-6,8,11);c.fillStyle='#62685f';c.fillRect(r.x,r.y,5,5)}}
+  for(const r of b.splinters){c.fillStyle='#ff435c88';c.fillRect(r.x-13,b.y-3,26,3);if(r.t<0){c.fillStyle='#a3a093';c.beginPath();c.moveTo(r.x-7,r.y-4);c.lineTo(r.x-3,r.y-11);c.lineTo(r.x+5,r.y-8);c.lineTo(r.x+8,r.y+2);c.lineTo(r.x+1,r.y+8);c.lineTo(r.x-6,r.y+5);c.closePath();c.fill();c.fillStyle='#62685f';c.fillRect(r.x,r.y,5,5)}}
  }
  beam(){
-  const g=this.g,c=this.ctx,gy=g.level.ground,[lower,upper]=g.sanctuary.turns
-  const a=[310,gy-13],b=[478,gy-41],door=g.level.things.find(o=>o.prop==='sunDoor')
-  function tip(turn,points){
-   const t=turn.value%3,i=Math.floor(t),r=t-i
-   return points[i].map((v,k)=>v+(points[(i+1)%3][k]-v)*r)
+  const c=this.ctx,{ray}=this.light
+  c.save();c.lineJoin='round';c.lineCap='round';c.beginPath();c.moveTo(...ray[0])
+  for(const point of ray.slice(1))c.lineTo(...point)
+  for(const [width,color] of [[12,'#f5d67d17'],[6,'#ffe2a536'],[2,'#fff0bfdb']]){
+   c.lineWidth=width;c.strokeStyle=color;c.stroke()
   }
-  const end=tip(lower,[[244,166],b,[424,gy-1]])
-  c.save();c.strokeStyle='#f2dba0';c.lineWidth=2;c.globalAlpha=.86;c.beginPath()
-  c.moveTo(240,-180);c.lineTo(...a);c.lineTo(...end)
-  if(Math.hypot(end[0]-b[0],end[1]-b[1])<3)c.lineTo(...tip(upper,[[414,80],[574,140],[door.x,gy-80]]))
-  c.stroke();c.strokeStyle='#ffe7a53b';c.lineWidth=9;c.stroke();c.restore()
+  c.restore()
  }
  anchorPrompt(o,x,y){
   const button=$('prompt');if(button.hidden||!o)return
@@ -75,15 +90,20 @@ export class Renderer{
   if(!g.level)return
   const {p,s,level,cine}=g
   const focus=g.encounter.stage?g.encounter.focus:cine.running&&cine.focus!==null?cine.focus:p.x+p.face*31
-  const camTarget=Math.max(0,Math.min(level.width-640,focus-320))
-  this.cam+=(camTarget-this.cam)*Math.min(1,dt*4.5)
   const reveal=s.scene==='meadow'&&p.x<480?1+.07*Math.max(0,1-p.x/480):1
-  const desired=g.encounter.stage?(['core','advance','line','fatal','fracture'].includes(g.encounter.stage)?1.28:1.1):cine.running?(cine.mode==='ending'&&cine.finishWait?1:['throne','throneReveal'].includes(cine.mode)?1.21:cine.mode==='tablet'?1.15:1.055):reveal
-  this.zoom+=(desired-this.zoom)*Math.min(1,dt*1.5)
+  const closeup={fatal:2.2,line:1.76,advance:2.18,core:2.45,fracture:1.8}
+  const desired=g.encounter.stage?(closeup[g.encounter.stage]||1.1):cine.running?(cine.mode==='ending'&&cine.finishWait?1:['throne','throneReveal'].includes(cine.mode)?1.21:cine.mode==='tablet'?1.15:1.055):reveal
+  this.zoom+=(desired-this.zoom)*Math.min(1,dt*2.8)
+  const gy=level.ground,z=g.config.reduced?(g.encounter.stage==='core'?2:1):this.zoom
+  const tight=!!closeup[g.encounter.stage]&&z>1.03
+  const half=tight?320/z:320,camTarget=Math.max(half,Math.min(level.width-half,focus))-320
+  this.cam+=(camTarget-this.cam)*Math.min(1,dt*5)
+  const pivot=tight?320:Math.max(0,Math.min(640,focus-this.cam))
+  const lift=tight?Math.min(64,75*(z-1)):0
   c.save();c.imageSmoothingEnabled=false
-  const gy=level.ground,z=g.config.reduced?1:this.zoom,pivot=Math.max(0,Math.min(640,focus-this.cam)),py=cine.running&&['throne','throneReveal'].includes(cine.mode)?gy-40:gy-46
+  const py=cine.running&&['throne','throneReveal'].includes(cine.mode)?gy-40:gy-46
   const shakeX=g.shake>0&&!g.config.reduced?Math.round(Math.sin(t*79)*2):0
-  c.translate(shakeX,0);c.translate(pivot,py);c.scale(z,z);c.translate(-pivot,-py)
+  c.translate(shakeX,-lift);c.translate(pivot,py);c.scale(z,z);c.translate(-pivot,-py)
   drawScenery(c,level.art,{time:t,camera:this.cam,width:level.width,ground:gy,reducedMotion:g.config.reduced})
   c.translate(-Math.round(this.cam),0)
   if(g.near&&!cine.running&&!g.encounter.stage&&!g.ui.screen){
@@ -92,6 +112,7 @@ export class Renderer{
   }
 
   for(const [x,dy] of level.platforms||[])drawProp(c,'platform',x,gy+dy+10,{time:t})
+  this.light=s.scene==='light'?lightPath(level,g.sanctuary.turns):null
   for(const o of level.things){
    if(o.x<this.cam-90||o.x>this.cam+740||o.id==='tree'&&s.flags.tree||o.once&&s.flags[o.id]||o.id==='reward'&&(!s.flags.guardian||s.flags.reward))continue
    const y=gy+(o.artY??o.dy??0)
@@ -99,7 +120,7 @@ export class Renderer{
    if(o.prop){
     const effects=g.sanctuary,trial=effects.failure?effects.failedTrial:s.seedTrial
     let variant=o.variant||0,active=!!s.flags[o.id],failure=0
-    if(o.prop==='mirror'){variant=effects.turns[Number(o.id.slice(-1))].value%3;active=!!s.flags.light}
+    if(o.prop==='mirror'){variant=this.light.angles[Number(o.id.slice(-1))];active=!!s.flags.light}
     if(o.prop==='mechanism'){active=!!s.flags.sequence||trial.includes(o.id);failure=effects.failure/.88}
     if(o.prop==='sunDoor'||o.prop==='stoneGate')active=!!s.flags[s.scene]
     drawProp(c,o.prop,o.x,y,{time:t,active,variant,failure,open:o.prop==='slidingStone'?(g.relicOpen||0):effects.gate})
@@ -110,9 +131,8 @@ export class Renderer{
   }
   if(s.scene==='light')this.beam()
   if(s.scene==='night')drawProp(c,'campfire',335,gy+3,{time:t,active:true})
-  for(const e of g.enemies){if(e.hp<=0)continue;const state=e.flash>0?'hurt':e.state==='windup'?'idle':e.state==='strike'||e.state==='charge'?'attack':['run','backhop','glide'].includes(e.state)?'run':'idle';this.actor(e.kind,e.x,e.y,state,e.face)
+  for(const e of g.enemies){if(e.hp<=0)continue;const state=e.flash>0?'hurt':e.state==='strike'||e.state==='charge'?'attack':['run','backhop','glide'].includes(e.state)?'run':'idle';this.actor(e.kind,e.x,e.y,state,e.face,e.state==='strike'?{progress:1-Math.max(0,e.timer)/.19}:{})
    if(e.hp<e.max){c.fillStyle='#17201d';c.fillRect(e.x-11,e.y-35,22,3);c.fillStyle='#bd815c';c.fillRect(e.x-10,e.y-34,20*e.hp/e.max,1)}
-   if(e.state==='windup'){c.fillStyle='#f8c077';c.fillRect(e.x,e.y-42,2,5);c.fillRect(e.x,e.y-35,2,1)}
   }
   if(g.boss)this.boss(g.boss)
   if(s.flags.tree||s.scene==='night'){
@@ -130,10 +150,10 @@ export class Renderer{
   }
   if(g.encounter.stage)g.encounter.draw(c)
   if(g.encounter.stage==='core'){
-   const offsets=[[-17,-69],[16,-56],[-11,-39],[12,-75],[0,-53]],point=offsets[g.encounter.hits]
-   if(point){const tx=g.boss.x+point[0],ty=g.boss.y+point[1],w=$('game').clientWidth,h=$('game').clientHeight,scale=Math.min(w/640,h/360),button=$('coreTarget')
-    button.hidden=!!g.ui.screen;button.style.left=((w-640*scale)/2+(pivot+(tx-Math.round(this.cam)-pivot)*z)*scale)+'px'
-    button.style.top=((h-360*scale)/2+(py+(ty-py)*z)*scale-((w<=660&&h>w)?0:h*.06))+'px'
+   const point=corePoints[g.encounter.hits]
+   if(point){const tx=g.boss.x+point[0]*(g.boss.face>0?-1:1),ty=g.boss.y+point[1],w=$('game').clientWidth,h=$('game').clientHeight,scale=Math.min(w/640,h/360),button=$('coreTarget')
+    button.dataset.point=String(g.encounter.hits);button.hidden=!!g.ui.screen;button.style.left=((w-640*scale)/2+(pivot+(tx-Math.round(this.cam)-pivot)*z+shakeX)*scale)+'px'
+    button.style.top=((h-360*scale)/2+(py+(ty-py)*z-lift)*scale)+'px'
    }
   }
 

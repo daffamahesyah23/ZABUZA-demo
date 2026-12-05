@@ -31,4 +31,4 @@ Read AGENTS.md and SESSION_HANDOFF.md before continuing development. GAME_DESIGN
 
 Regenerate the downloadable archive with `python tools/package_game.py`. The HTML file in the release is a generated export. Edit the JavaScript, HTML and CSS inside dist/ and rebuild it to make changes.
 
-The upper-right objective tracks your next action. Click the bottom-center Inventory tab or press I to manage the satchel. Interaction prompts follow objects. In the Guardian encounter use Shift or tap the dodge cue to evade the sweep. When Daffa’s sword breaks, click or tap the five blinking body targets in order to break the exposed core. Click the completion title or press Enter to return to the menu.
+The upper-right objective tracks your next action. Click the bottom-center Inventory tab or press I to manage the satchel. Interaction prompts follow objects. In the Guardian encounter use Shift or tap the dodge cue to evade the sweep. When Daffa’s sword breaks, click or tap the ten blinking body targets in order to break the exposed core. Click the completion title or press Enter to return to the menu.

@@ -91,19 +91,27 @@ def run(browser):
         page.wait_for_function('(k)=>observer.s.scene===k&&!observer.busy',arg=scene)
         print('entered',scene,flush=True)
     def fight():
-        for i in range(1200):
-            if see('g.ui.screen')=='defeat':raise AssertionError(('combat defeat',state()))
+        retries=0
+        for i in range(2200):
+            if see('g.ui.screen')=='defeat':
+                retries+=1
+                assert retries<=3,('combat defeat',state())
+                previous=see('[g.s.tonicsFound,g.s.inventory["Field tonic"]||0]')
+                page.locator('[data-act=retry]').click();page.wait_for_function('!observer.busy')
+                assert previous==see('[g.s.tonicsFound,g.s.inventory["Field tonic"]||0]')
             if see('g.cine.running'):chat()
-            if see("g.s.hp<48&&g.s.inventory['Field tonic']>0"):press('q')
-            e=see('g.enemies.filter(e=>e.hp>0).sort((a,b)=>Math.abs(a.x-g.p.x)-Math.abs(b.x-g.p.x))[0]?.x')
-            if e is None:return
-            diff=e-see('g.p.x')
-            if abs(diff)>30:
-                key='d' if diff>0 else 'a';page.keyboard.down(key);tick(5);page.keyboard.up(key)
+            if see("g.s.hp<40&&g.s.inventory['Field tonic']>0"):press('q')
+            foe=see('g.enemies.filter(e=>e.hp>0).sort((a,b)=>Math.abs(a.x-g.p.x)-Math.abs(b.x-g.p.x))[0]?.x')
+            if foe is None:return
+            diff=foe-see('g.p.x');key='d' if diff>=0 else 'a'
+            page.keyboard.down(key)
+            if abs(diff)>49:tick(5)
             else:
-                key='d' if diff>=0 else 'a';page.keyboard.down(key);tick(1);page.keyboard.up(key)
-                press('j')
-                tick(10)
+                tick(1)
+                if see('g.p.onGround&&!g.p.action'):press('Space');tick(2)
+                if see('!g.p.action&&g.p.attackCooldown<=0'):press('j')
+                page.keyboard.up(key);tick(6)
+            page.keyboard.up(key)
         raise AssertionError('combat timeout')
     shot('01-main-menu')
     assert page.locator('[data-act=continue]').is_disabled()
@@ -125,18 +133,19 @@ def run(browser):
     fight()
     # Jump to the optional elevated satchel via the first stepping stone.
     at(842);press('Space');tick(45);at(870);press('Space');page.keyboard.down('d');tick(34);page.keyboard.up('d');tick(20)
-    interact('cache');exit_to('trail');fight();exit_to('exterior');chat();at(310);shot('07-sanctuary-entrance')
+    interact('cache');exit_to('trail');fight();interact('shelter');assert see('g.s.tonicsFound===5');exit_to('exterior');chat();at(310);shot('07-sanctuary-entrance')
     interact('inscription');exit_to('sequence');interact('seedclue');interact('rain');assert see('g.s.seedTrial.length===1&&!g.sanctuary.failure');interact('seed');assert see('g.s.seedTrial.length===2&&!g.sanctuary.failure');interact('sun');assert see('g.sanctuary.failure>0&&!g.s.flags.sequence');tick(58)
     for id in ('seed','rain','sun'):interact(id)
-    exit_to('light');interact('lightclue');interact('mirror0');interact('mirror1');interact('mirror1');tick(30);chat();assert see('g.s.flags.light&&g.sanctuary.gate===1')
+    exit_to('light');interact('lightclue');interact('mirror0');interact('mirror0');interact('mirror1');interact('mirror1');interact('mirror2');interact('mirror2');tick(30);chat();assert see('g.s.flags.light&&g.sanctuary.gate===1')
     exit_to('passage');interact('muralclue');interact('leaf');assert not see('!!g.s.flags.passage')
-    interact('hand');exit_to('arena');chat()
+    interact('hand');assert not see('g.eligible(g.level.things.find(o=>o.id==="hand"))');exit_to('arena');assert see('g.cine.lines.every(([speaker])=>speaker==="")');chat()
     for _ in range(200):
         if see('g.ui.screen==="defeat"'):break
         tick(60)
     assert see('g.ui.screen==="defeat"'),state()
     page.locator('[data-act=retry]').click();page.wait_for_function('!observer.busy');chat()
     # Advance on a visible target, using only direction, attack and potion inputs.
+    page.add_script_tag(content=(ROOT/"tests/guardian-controls.js").read_text())
     block_seen=False
     for i in range(8000):
         if see('g.s.flags.guardian'):break
@@ -150,20 +159,19 @@ def run(browser):
                 before=see('g.encounter.hits');press('e');assert see('g.encounter.hits')==before
                 shot('12-core-strike')
                 
-                for _ in range(5):page.locator('#coreTarget').click();tick(16)
+                positions=[]
+                for point in range(10):
+                    target=page.locator('#coreTarget');assert int(target.get_attribute('data-point'))==point
+                    box=target.bounding_box()
+                    assert 0<=box['x']<1280-box['width'] and 0<=box['y']<720-box['height']
+                    positions.append((round(box['x']),round(box['y'])))
+                    target.click();tick(16)
+                assert len(set(positions))==10
             else:tick(15)
             continue
-        if see("g.s.hp<57&&g.s.inventory['Field tonic']>0"):press('q')
-        assert see('g.ui.screen!=="defeat"'),('boss defeat',state())
-        if see('g.boss.state==="windup"&&g.boss.timer<.35&&g.p.onGround'):
-            press('Space')
-        diff=see('g.boss.x-g.p.x');key='d' if diff>=0 else 'a'
-        if abs(diff)>44:page.keyboard.down(key);tick(5);page.keyboard.up(key)
-        else:
-            page.keyboard.down(key);tick(1);page.keyboard.up(key)
-            if not see('g.p.action'):press('j')
-            if i%20==0 and not block_seen:shot('08-boss')
-            tick(10)
+        assert see('g.ui.screen!=="defeat"'),('boss defeat',state(),see('[g.boss.hp,g.boss.state,g.boss.move]'))
+        page.evaluate('driveGuardian(75)')
+        if i==4:shot('08-boss')
     assert see('g.s.flags.guardian') and block_seen
     interact('reward');page.locator('[data-act=camp]').click()
     press('i');page.locator('[data-act^=equip-]').click()

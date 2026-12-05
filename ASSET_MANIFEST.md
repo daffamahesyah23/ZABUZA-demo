@@ -29,3 +29,8 @@ Art except the licensed fonts and project-dedicated audio/symbols is original pr
 
 ## Second revision assets
 The title, bedroom and shop plates are new original adaptations of the supplied compositions. The title has empty right-side space for live menu text and ten slowly drifting dust motes. The bedroom and Raihan’s shop have clear floor paths and smaller furniture. props.js adds milestone, floating binoculars, offeringSign, unknownSword and slidingStone. The black unknown sword has a restrained back glow. All new props use world coordinates. The ability icons are drawn on local canvases in ui.js. The body target is a blinking button attached to a projected world position. Old optional study assets remain source material but have no gameplay interaction.
+
+### Original main menu and revised environments
+- dist/assets/title/logo.png and travelers.png are the unmodified RGBA PNGs supplied by the creator in assets_mainmenu.zip, respectively the white sword wordmark and the illustrated Najwa–Daffa pair. Their layout and animated lighting are rendered separately. They supersede the older title plate.
+- exterior.webp, sequence.webp, light.webp, passage.webp and arena.webp: revised sanctuary plates with clearer silhouettes and space for interactive mechanisms. The passage door is drawn once by the foreground gate renderer. The village near plane registers the deck center across the span; Waterfall Trail registers its deck at source row 269 on a 360-pixel stage.
+- dist/audio.js synthesizes blade-clash and blade-fracture at their respective animation cues. The Guardian walk articulates both legs from the existing guardian.png atlas as a function of distance traveled.

@@ -1,6 +1,6 @@
 export const clamp=(value,min,max)=>Math.max(min,Math.min(max,value))
 const approach=(value,target,speed)=>value+Math.sign(target-value)*Math.min(Math.abs(target-value),speed)
-export function terrain(level,x){if(level.art!=='village')return level.ground;const ramp=Math.max(0,Math.min(1,(x-1080)/80,(1385-x)/80));return level.ground-24*ramp}
+export function terrain(level,x){return level.ground}
 export class Player{
  constructor(x,y){Object.assign(this,{x,y,vx:0,vy:0,face:1,onGround:true,coyote:.09,buffer:0,invincible:0,action:'',actionTime:0,duration:0,hit:new Set(),state:'idle',step:0,land:0,attackCooldown:0,dashCooldown:0})}
  start(action,duration){this.action=action;this.actionTime=0;this.duration=duration;this.hit.clear()}
@@ -39,7 +39,7 @@ export class Companion{
   if(this.timer>0){this.state=this.action;return}
   const target=p.x-p.face*36,delta=target-this.x
   const foe=enemies.find(e=>e.hp>1&&Math.abs(e.x-this.x)<49)
-  const threat=enemies.find(e=>e.state==='windup'&&Math.abs(e.x-this.x)<45)
+  const threat=enemies.find(e=>e.state==='strike'&&Math.abs(e.x-this.x)<45)
   if(threat&&this.cool<.2){this.action='dodge';this.timer=.3;this.x=clamp(this.x-18*Math.sign(threat.x-this.x),12,level.width-15);this.mode='evading'}
   else if(foe&&this.cool<=0){this.action='light';this.face=Math.sign(foe.x-this.x)||1;this.timer=.35;this.cool=2.3;foe.hp=Math.max(1,foe.hp-6);this.mode='assisting';fx('light')}
   else{const speed=Math.abs(delta)>90?145:104,step=Math.abs(delta)>12?Math.sign(delta)*Math.min(Math.abs(delta)-9,speed*dt):0

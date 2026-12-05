@@ -27,7 +27,7 @@ with sync_playwright() as pw:
     p.keyboard.press('e');p.keyboard.press('e');p.keyboard.press('e')
     p.keyboard.press('Escape');p.locator('[data-act=menu]').click();p.reload();p.locator('[data-act=continue]').click()
     p.wait_for_selector('#location');assert 'Meet Daffa' in p.locator('#goal').inner_text()
-    assert p.evaluate("document.fonts.check('18px Pixel')&&document.fonts.check('28px Cinzel')")
+    assert p.evaluate("document.fonts.check('18px Pixel')&&getComputedStyle(document.getElementById('location')).fontFamily.includes('Pixel')")
     p.set_viewport_size({'width':390,'height':844});p.keyboard.press('Escape');p.locator('[data-act=menu]').click()
     for locator in ['#titleMenu','#menuFooter','[data-act=new]']:
         r=p.locator(locator).bounding_box();assert 0<=r['x'] and r['x']+r['width']<=391 and r['y']>=0 and r['y']+r['height']<=845,(locator,r)

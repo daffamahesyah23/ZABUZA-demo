@@ -30,7 +30,7 @@ for(const direction of [-1,1]){
 const companion=new Companion(100,279),foe={hp:3,x:120,state:'idle'}
 companion.update(step,new Player(140,279),scenes.meadow,[foe],fx);assert.equal(foe.hp,1)
 const types=new Set(),phases=new Set()
-for(const hp of [1000,600,250]){
+for(const hp of [1400,800,300]){
  const boss=spawnBoss();Object.assign(boss,{hp,state:'approach',blocked:true,x:210,timer:0})
  const npc=new Player(251,300)
  const g={boss,p:npc,level:scenes.arena,fx,damage:()=>{},impact:()=>{}}
@@ -40,25 +40,25 @@ assert.deepEqual([...phases],[1,2,3]);assert.deepEqual([...types].sort(),['charg
 console.log('PASS coyote time, jump buffer, stamina, invulnerability, sword timing and direction, companion victory limit, all Guardian phases and patterns')
 const {restore,count,item,consume,tonic}=await import('../dist/progression.js')
 const migrated=restore({version:1,scene:'sequence',inventory:['Village Blade','River Shell'],potions:2,flags:{letter:true},sequence:2})
-assert.equal(migrated.version,2);assert.deepEqual(migrated.seedTrial,['seed','rain'])
+assert.equal(migrated.version,3);assert.deepEqual(migrated.seedTrial,['seed','rain'])
 assert.equal(count(migrated,tonic),2);item(migrated,tonic,2);assert.equal(count(migrated,tonic),4)
 assert.equal(consume(migrated,tonic),true);assert.equal(count(migrated,tonic),3)
 assert.equal(consume(migrated,tonic,3),true);assert.ok(!(tonic in migrated.inventory));assert.equal(consume(migrated,tonic),false)
 assert.ok(!migrated.inventory['Daffa’s Letter'])
-const {Sanctuary}=await import('../dist/sanctuary.js')
+const {Sanctuary,lightPath}=await import('../dist/sanctuary.js')
 const ss=fresh();ss.scene='sequence';const sounds=[],sg={s:ss,level:scenes.sequence,fx:k=>sounds.push(k),persist(){},flag(k){ss.flags[k]=true},cine:{begin(){}}}
 const stones=new Sanctuary(sg)
 stones.press('rain');stones.press('rain');assert.deepEqual(ss.seedTrial,['rain']);stones.press('seed');assert.equal(stones.failure,0);assert.ok(!sounds.includes('seed-fail'))
 stones.press('sun');assert.ok(stones.failure>0);assert.ok(!ss.flags.sequence);stones.tick(1)
 for(const stone of ['seed','rain','sun'])stones.press(stone)
 assert.ok(ss.flags.sequence);stones.tick(.6);assert.ok(stones.gate>0&&stones.gate<1);stones.tick(1);assert.equal(stones.gate,1)
-ss.scene='light';sg.level=scenes.light;const mirrors=new Sanctuary(sg);mirrors.turn(0);mirrors.tick(.16);assert.ok(mirrors.turns[0].value>0&&mirrors.turns[0].value<1)
-mirrors.turn(1);mirrors.turn(1);mirrors.tick(.36);assert.ok(ss.flags.light)
+ss.scene='light';sg.level=scenes.light;const mirrors=new Sanctuary(sg);assert.equal(lightPath(sg.level,mirrors.turns).ray.length,3);mirrors.turn(0);mirrors.tick(.16);assert.ok(mirrors.turns[0].value>0&&mirrors.turns[0].value<1)
+mirrors.turn(1);mirrors.turn(1);mirrors.tick(.36);assert.ok(!ss.flags.light);mirrors.turn(0);mirrors.turn(2);mirrors.turn(2);mirrors.tick(.36);assert.ok(ss.flags.light);assert.deepEqual(lightPath(sg.level,mirrors.turns).ray.at(-1),[674,sg.level.ground-69])
 for(const kind of ['wolf','wisp']){
  const s=fresh(),level=scenes.trail,p=new Player(540,level.ground),e=spawnEnemies(level,{...s,scene:'trail'}).find(e=>e.kind===kind)
  e.x=550;e.timer=0;const states=new Set(),g={p,s,level,fx,time:0,enemies:[e],damage(){},impact(){},persist(){},notify(){}}
  for(let n=0;n<570;n++){g.time+=step;updateEnemies(step,g);states.add(e.state)}
- for(const expected of kind==='wolf'?['backhop','charge','strike']:['glide','hover','windup'])assert.ok(states.has(expected),kind+' '+expected)
+ for(const expected of kind==='wolf'?['backhop','charge','strike']:['glide','hover','strike'])assert.ok(states.has(expected),kind+' '+expected)
 }
 console.log('PASS legacy save migration, consumable stacks, deferred three-stone evaluation, animated mirrors and gates, wolf countercharges and butterfly hover windows')
 
@@ -66,5 +66,20 @@ const air=new Player(20,200),airSave=fresh();air.onGround=false;air.command('Shi
 air.onGround=true;air.command('ShiftLeft',airSave,fx,true);assert.equal(air.dashCooldown,2)
 air.action='';air.command('KeyK',airSave,fx,true);assert.equal(air.action,'')
 air.command('KeyJ',airSave,fx,true);assert.equal(air.attackCooldown,.75);air.action='';air.command('KeyJ',airSave,fx,true);assert.equal(air.action,'')
-const {terrain}=await import('../dist/movement.js');assert.ok(terrain(scenes.village,1200)<terrain(scenes.village,1000))
+const {terrain}=await import('../dist/movement.js');assert.ok(terrain(scenes.village,1200)===terrain(scenes.village,1000))
 console.log('PASS grounded dash, exact cooldown starts, removed heavy input, bridge terrain')
+
+const ration=fresh();assert.equal(count(ration,tonic),0)
+item(ration,tonic,2);consume(ration,tonic);item(ration,tonic,9);assert.equal(ration.tonicsFound,5)
+const continued=restore(JSON.parse(JSON.stringify(ration)));consume(continued,tonic,4);assert.equal(item(continued,tonic),0)
+const storm=spawnBoss(),runner=new Player(360,scenes.arena.ground)
+Object.assign(storm,{hp:730,state:'approach',timer:0,turn:3,x:400,blocked:true})
+const arenaGame={boss:storm,p:runner,level:scenes.arena,fx,damage(){},impact(){}}
+let rainFrames=0,retreat=false,stomped=false,maxRocks=0
+for(let i=0;i<650;i++){
+ updateBoss(step,arenaGame)
+ if(storm.state==='retreat')retreat=true
+ if(storm.state==='rain'){assert.equal(storm.x,scenes.arena.width-48);rainFrames++;maxRocks=Math.max(maxRocks,storm.splinters.length);stomped||=arenaGame.shake>=.6}
+}
+assert.ok(retreat&&stomped&&maxRocks>=6&&Math.abs(rainFrames-300)<3)
+console.log('PASS finite chapter supplies, save persistence, far-right stomp and five-second moving rockfall')

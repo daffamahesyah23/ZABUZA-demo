@@ -24,7 +24,7 @@ export class Cinema{
   if(this.wait>0){this.wait-=dt;if(this.wait<=0){this.wait=0;if(this.finishWait)this.end();else this.show()}return}
   if(this.length<this.text.length){
    this.clock-=dt
-   while(this.clock<=0&&this.length<this.text.length){const char=this.text[this.length++];this.clock+=/[.!?]/.test(char)?.13:char===','?.07:.021;if(this.length%4===0&&char.trim())this.g.fx('talk-'+this.who)}
+   while(this.clock<=0&&this.length<this.text.length){const char=this.text[this.length++];this.clock+=/[.!?]/.test(char)?.13:char===','?.07:.021;if(this.who&&this.length%4===0&&char.trim())this.g.fx('talk-'+this.who)}
    $('line').textContent=this.text.slice(0,this.length);if(this.length>=this.text.length)$('advance').textContent='◆'
   }
   this.portrait()

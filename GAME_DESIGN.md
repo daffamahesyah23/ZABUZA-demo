@@ -1140,3 +1140,12 @@ A compartment behind the throne holds a map and an inscription. Three seals acro
 
 ## Second approved player revision
 Use the user’s black portrait menu composition with restrained light/dust movement. The bedroom and Raihan's antique shop use furniture scaled to the characters, with clear floor paths. Tsuraya replaces Mina and Raihan replaces Edrin. Optional study puzzles are removed. Add a black loading screen with a progress bar and Najwa running above it. Bridge terrain slopes with the painted crossing. Light attacks have a 0.75-second cooldown, grounded dash a 2-second cooldown, and a tonic restores 35 health. Heavy attack is removed. Monsters have more health, more winged creatures appear and the shelter restores the party before the sanctuary. The boss has much more health and slightly lower damage, red warnings for strikes and hazards, and five sequential blinking body targets for the final interaction. Keep only actionable quest items, weapon equipment and consumables.
+
+## Main menu and encounter revision
+The creator-supplied transparent title wordmark sits above the left-hand menu. Najwa and Daffa occupy the right side in the original illustration. A slow amber light moves across the black background. All game text uses the local pixel typeface. Terrain and near-plane bridge art share a horizontal foot line in both Teluknaga and Waterfall Trail.
+
+Fresh journeys carry zero tonics. Five may be obtained over the whole chapter. The healer gives one after receiving silverleaf, the meadow chest holds two, the aqueduct satchel holds one and the shelter supplies one. Drinking heals up to 35 HP. Defeating ordinary monsters and retrying checkpoints cannot create additional rations.
+
+Ordinary enemies lunge immediately on entering range. Guardian warnings remain visible. It has 1,460 HP, stronger attacks and a distance-driven two-leg gait. Before the rockfall it runs to the eastern edge, plants its foot and shakes the arena. Marked stones fall in staggered groups over five seconds. The finale brings the sword clash and fracture into close-up, then follows ten individual blinking points across the stone armor. The final point sits on the glowing core.
+
+The Chamber of Light uses three coupled mirrors. Each spindle turns itself and its neighbor to the east. The beam reflects from each face in real time. The hand, leaf and river carvings cease accepting input when the hidden passage opens.

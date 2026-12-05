@@ -2,6 +2,28 @@ import {seedOrder} from './progression.js'
 const ease=t=>t*t*(3-2*t)
 const mix=(a,b,t)=>a+(b-a)*t
 const mirrorTime=.36
+export const lightStops=[2,1,1]
+export function lightPath(level,turns){
+ const mirrors=level.things.filter(o=>o.prop==='mirror').map(o=>[o.x,level.ground+(o.dy||0)-22])
+ const door=level.things.find(o=>o.prop==='sunDoor'),end=[door.x,level.ground-69]
+ const points=[[135,-390],...mirrors,end]
+ const angles=mirrors.map((m,i)=>{
+  const incoming=Math.atan2(m[1]-points[i][1],m[0]-points[i][0])
+  const outgoing=Math.atan2(points[i+2][1]-m[1],points[i+2][0]-m[0])
+  return (incoming+outgoing)/2+(turns[i].value-lightStops[i])*Math.PI/3
+ })
+ const ray=points.slice(0,2)
+ for(let i=0;i<mirrors.length;i++){
+  const [origin,m]=ray.slice(-2),next=points[i+2]
+  const angle=2*angles[i]-Math.atan2(m[1]-origin[1],m[0]-origin[0])
+  const dx=Math.cos(angle),dy=Math.sin(angle),tx=next[0]-m[0],ty=next[1]-m[1]
+  if(tx*dx+ty*dy>0&&Math.abs(tx*dy-ty*dx)<3){ray.push(next);continue}
+  let length=1000
+  if(dy>.001)length=Math.min(length,(level.ground-m[1])/dy)
+  ray.push([m[0]+length*dx,m[1]+length*dy]);break
+ }
+ return {ray,angles}
+}
 export class Sanctuary{
  constructor(g){
   this.g=g;this.failure=0;this.failedTrial=[];this.turns=g.s.mirrors.map(value=>({from:value,to:value,value,elapsed:mirrorTime}))
@@ -21,12 +43,14 @@ export class Sanctuary{
  }
  turn(index){
   const {s}=this.g;if(s.flags.light)return
-  const a=this.turns[index];a.from=a.value;a.to+=1;a.elapsed=0
-  s.mirrors[index]=(s.mirrors[index]+1)%3
+  for(const dial of [index,index+1]){
+   const a=this.turns[dial];if(!a)continue
+   a.from=a.value;a.to+=1;a.elapsed=0;s.mirrors[dial]=(s.mirrors[dial]+1)%3
+  }
   this.g.fx('mirror-turn');this.g.persist()
  }
  open(key){
-  const g=this.g;this.opening=true;this.gate=0;this.focus=g.level.things.find(o=>o.id==='exit').x
+  const g=this.g;if(g.s.flags[key]||this.opening)return;this.opening=true;this.gate=0;this.focus=g.level.things.find(o=>o.id==='exit').x
   g.fx(key==='light'?'sun-door':'stone-gate');g.flag(key)
   g.cine.begin(key==='sequence'?[['Najwa','How did you know that?'],['Daffa','Lucky guess.']]:[],()=>{this.focus=null},{mode:'gate',focus:this.focus,lead:1.8})
  }
@@ -34,7 +58,7 @@ export class Sanctuary{
   const g=this.g,s=g.s
   this.failure=Math.max(0,this.failure-dt)
   for(const a of this.turns){a.elapsed=Math.min(mirrorTime,a.elapsed+dt);a.value=mix(a.from,a.to,ease(a.elapsed/mirrorTime))}
-  if(s.scene==='light'&&!s.flags.light&&s.mirrors[0]===1&&s.mirrors[1]===2&&this.turns.every(a=>a.elapsed>=mirrorTime))this.open('light')
+  if(s.scene==='light'&&!s.flags.light&&s.mirrors.every((v,i)=>v===lightStops[i])&&this.turns.every(a=>a.elapsed>=mirrorTime))this.open('light')
   if(this.opening){this.gate=Math.min(1,this.gate+dt/1.5);if(this.gate===1)this.opening=false}
  }
 }

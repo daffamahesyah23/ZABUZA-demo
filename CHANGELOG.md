@@ -21,3 +21,5 @@
 - Replaced the five generic final clicks with sequential body targets, added a deliberate charging attack and red terrain warnings, and moved the relic compartment to ground level.
 - Installed and inspected the new black portrait menu and character-scale room/shop artwork. Updated object positions to match the furniture, and added original pixel icons for attack, dash and tonic.
 - Completed New Journey through the heavier Guardian fight, sequential body targets and persisted ending. Validated the new cooldown and bridge rules and regenerated the self-contained release.
+- Installed both supplied main-menu PNGs without converting or redrawing them. Changed the composition, directional light and game typography. Registered two flat bridge surfaces and revised five sanctuary plates.
+- Moved ordinary enemies directly into forward lunges, limited the chapter to five earned tonics, coupled three mirrors and locked solved offering carvings. Improved the Guardian walk, anonymous controls guide, five-second rockfall, close-up sword sounds and ten-point core finisher.

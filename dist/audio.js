@@ -119,6 +119,36 @@ function guardianDissolve() {
   }
 }
 
+function bladeClash(delay = 0) {
+  // A hard edge strike excites several inharmonic steel modes. The closest
+  // pair beats audibly as the initial high-frequency contact dies away.
+  noise(.048, .73, 5100, 1650, .78, 'sfx', delay);
+  tone(184, 83, .14, .23, 'triangle', 'sfx', delay);
+  for (const [hz, gain, decay] of [
+    [583, .20, .53], [936, .18, .48], [946, .078, .42],
+    [1628, .12, .37], [2492, .086, .26], [3981, .052, .16]
+  ]) {
+    tone(hz*1.012, hz, decay, gain, 'sine', 'sfx', delay, .002);
+  }
+  tone(955, 943, .31, .055, 'sine', 'sfx', delay+.073);
+}
+
+function bladeFracture(delay = 0) {
+  // A brittle two-stage snap leads into uneven slivers skittering on stone.
+  noise(.044, .79, 4290, 970, .70, 'sfx', delay);
+  tone(822, 317, .066, .25, 'triangle', 'sfx', delay, .002);
+  noise(.071, .54, 2680, 520, .88, 'sfx', delay+.043);
+  tone(235, 75, .14, .22, 'triangle', 'sfx', delay+.046);
+  for (const [offset, hz, gain] of [
+    [.114, 2420, .14], [.181, 1735, .12], [.288, 2675, .088],
+    [.414, 1338, .084], [.57, 1894, .062], [.765, 1162, .042]
+  ]) {
+    noise(.029, gain*1.6, hz*1.35, hz*.72, 1.2, 'sfx', delay+offset);
+    tone(hz*1.027, hz, .18, gain, 'sine', 'sfx', delay+offset, .002);
+    tone(hz*1.50, hz*1.47, .10, gain*.32, 'sine', 'sfx', delay+offset);
+  }
+}
+
 function volumeSettings(values = {}) {
   for (const bus of Object.keys(defaults)) {
     const value = values[bus];
@@ -296,6 +326,8 @@ function fx(key = '') {
     case 'dodge': noise(.22,.37,1650,440,.47); break;
     case 'hit': case 'hurt': case 'damage': noise(.14,.50,2200,170,.67); tone(141,49,.155,.30,'triangle'); break;
     case 'block': tone(285,122,.43,.22,'triangle'); tone(681,653,.42,.16); tone(1026,991,.22,.102); noise(.23,.48,2800,240,.6); break;
+    case 'blade-clash': bladeClash(); break;
+    case 'blade-fracture': bladeFracture(); break;
     case 'boss': case 'slam': case 'stomp': noise(.83,.97,790,42,.54); tone(102,32,.81,.55); break;
     case 'puzzle': case 'rune': chime([62,69,76], 'sfx', .16,.115); break;
     case 'wrong': case 'locked': tone(142,109,.23,.14,'triangle'); break;

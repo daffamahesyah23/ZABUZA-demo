@@ -34,3 +34,8 @@ Run a timed, unassisted first playthrough and record scene-by-scene pacing, deat
 - [x] Expanded creature encounters, 1100-health Guardian, red attack telegraphs, falling-debris warnings and five sequential clickable weak points.
 - [x] Physical roadside and sanctuary props, ground-level sliding relic cover, full black loading screen and running sprite.
 - Final progression and standalone verification are recorded in work/final3.log and work/final3-display.log. Human difficulty and play-duration calibration remains open.
+
+## Original menu and combat revision
+- [x] Byte-verified both supplied menu images against the ZIP. Viewed the real menu, Teluknaga bridge and Waterfall Trail bridge in Chromium.
+- [x] Verified zero initial tonics, a five-tonic lifetime cap across consumption and saves, all three linked mirrors, offering input lock, stronger Guardian phases, right-edge stomp and five-second rockfall.
+- [x] Finished a fresh journey using keyboard and pointer controls, including defeat/retry, ten separate aimed core strikes, the throne, campfire and continued completed save.

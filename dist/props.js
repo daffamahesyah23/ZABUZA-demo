@@ -124,9 +124,7 @@ function mirror({box,line,poly},v,active){
   box(copper,-2,-18,4,14);box(straw,-2,-15,1,9);box(bronze,-8,-3,16,2);box(gold,-6,-4,12)
   box(ink,-3,-23,6,9);box(bronze,-2,-23,4,8);box(straw,-2,-21,1,4)
   // Each detent sits on the same spindle. Rotate towards the next detent even across the final wrap.
-  const detents=[-42,-108,-142,-222]
-  const stop=Math.floor(v), portion=v-stop
-  const radians=(detents[stop]+(detents[stop+1]-detents[stop])*portion)*Math.PI/180
+  const radians=v
   const rx=Math.round(Math.cos(radians)*11), ry=Math.round(Math.sin(radians)*11)
   const x=-rx,y=-22-ry,ex=rx,ey=-22+ry
   for(let i=-2;i<=2;i++){line(ink,x+i,y,ex+i,ey);line(ink,x,y+i,ex,ey+i)}
@@ -500,7 +498,7 @@ export function drawProp(ctx,kind,x,y,{time=0,active=false,variant=0,open=active
   const draw=drawings[kind]
   if(!draw && !isGate && !isCover)return
   const wrapped=((Number(variant)||0)%3+3)%3
-  const v=kind==='mirror' ? Math.round(wrapped*32)%96/32 : Math.floor(wrapped)
+  const v=kind==='mirror' ? Math.round(((variant%(Math.PI*2)+Math.PI*2)%(Math.PI*2))*50)/50 : Math.floor(wrapped)
   const frame=animated.has(kind)?Math.floor(Math.max(0,time)*(kind==='campfire'?7:2.5))%4:0
   const travel=(isGate||isCover)?Math.round(Math.max(0,Math.min(1,open))*64):0
   const fault=kind==='mechanism'?Math.round(Math.max(0,Math.min(1,failure))*12):0

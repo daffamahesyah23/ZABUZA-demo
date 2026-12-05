@@ -63,6 +63,7 @@ class Game{
  }
  eligible(o){
   const s=this.s,f=s.flags
+  if(f.passage&&['hand','river','leaf'].includes(o.id)||f.light&&o.id.startsWith('mirror'))return false
   if(o.id==='tree'&&f.tree||o.id==='herb'&&!f.sick||o.once&&f[o.id])return false
   if(o.id==='reward'&&(!f.guardian||f.reward))return false
   if(o.id==='shellgift'&&(!f.sick||!count(s,'River Shell')))return false
@@ -76,7 +77,7 @@ class Game{
   }
   this.near=best
   if(best){let label=best.label
-   if(best.prop==='stoneGate'&&!this.s.flags.sequence)label='Inspect the sealed stone gate'
+   if(best.prop==='stoneGate'&&!this.s.flags[this.s.scene])label='Inspect the sealed stone gate'
    if(best.prop==='sunDoor'&&!this.s.flags.light)label='Inspect the sealed sun door'
    if(best.id==='sick'&&this.s.flags.herb&&!this.s.flags.give)label='Give the healer silverleaf'
    if($('prompt').dataset.label!==label){$('prompt').dataset.label=label;$('prompt').innerHTML='<b>E</b> '+label}$('prompt').hidden=false}else $('prompt').hidden=true
@@ -86,7 +87,7 @@ class Game{
   if(this.cine.running){this.cine.advance();return}
   this.nearby();const o=this.near;if(!o)return
   const {s}=this,f=s.flags,id=o.id
-  if(!['seed','rain','sun','mirror0','mirror1'].includes(id))this.fx('interact')
+  if(!['seed','rain','sun','mirror0','mirror1','mirror2'].includes(id))this.fx('interact')
   
   if(id==='back'){this.travel(route[route.indexOf(s.scene)-1],false,true);return}
   if(id==='exit'){
@@ -98,8 +99,8 @@ class Game{
   if(id.startsWith('mirror')){this.sanctuary.turn(Number(id.slice(-1)));return}
   if(['hand','river','leaf'].includes(id)){if(id==='hand'&&f.muralclue){this.sanctuary.open('passage')}else{this.notify(f.muralclue?'This figure gives. Look for the one that receives.':'Trace the story from the beginning of the hall.');this.fx('wrong')}return}
   if(id==='reward'){this.collectReward();return}
-  if(['chest1','cache','shelter'].includes(id)){if(id==='shelter'){s.hp=100;s.stamina=100;this.say('shelter',()=>{this.flag(id);this.notify('Rested  ·  Health and stamina restored')},{focus:o.x});return}
-   if(f[id]){this.notify('Already collected.');return}item(s,tonic,2);this.flag(id);this.fx('pickup');this.notify(id==='cache'?'Two field tonics':'Two field tonics acquired');return
+  if(['chest1','cache','shelter'].includes(id)){if(id==='shelter'){this.say('shelter',()=>{s.hp=100;s.stamina=100;const found=!f.shelter&&item(s,tonic);this.flag(id);this.notify('Rested  ·  Health and stamina restored'+(found?'  ·  +1 field tonic':''))},{focus:o.x});return}
+   if(f[id]){this.notify('Already collected.');return}const found=item(s,tonic,id==='cache'?1:2);this.flag(id);this.fx('pickup');this.notify(found?('Field tonic × '+found):'The pouch is empty.');return
   }
   let script=id
   if(id==='sick'&&f.herb&&!f.give)script='give'
@@ -110,7 +111,7 @@ class Game{
    if(script==='bridge')item(s,'River Shell')
    if(script==='shellgift')consume(s,'River Shell')
    if(script==='herb'){item(s,'Silverleaf');this.fx('pickup');this.notify('Silverleaf acquired')}
-   if(script==='give')consume(s,'Silverleaf')
+   if(script==='give'){consume(s,'Silverleaf');if(!f.give&&item(s,tonic))this.notify('The healer gave you a field tonic.')}
    
    if(script==='shop'){this.notify('Quest received  ·  The Legend of Zabuza');this.fx('puzzle')}
    if(script==='tree'){this.notify('Daffa joined the journey.');this.d.x=o.x}
@@ -128,7 +129,7 @@ class Game{
  rewardCollected(){if(!this.s.flags.reward){this.s.exp+=250;for(const i of ['Ancient Iron Sword','Ancient Map','Three-Seal Inscription'])item(this.s,i);this.flag('reward')}this.notify('Relics added to your inventory.')}
  potion(){const s=this.s;if(s.hp>=100){this.notify('Health is full.');return}if(!consume(s,tonic)){this.notify('Your tonic pouch is empty.');return}s.hp=Math.min(100,s.hp+35);this.fx('potion');this.render.burst(this.p.x,this.p.y-18,'#a3bb88');this.sync();this.persist()}
  async finish(){this.busy=true;$('curtain').style.opacity=1;await timed(850);this.s.complete=true;this.flag('night');this.ui.open('ending');$('curtain').style.opacity=0;this.busy=false}
- retry(){this.ui.close();this.s.hp=100;this.s.stamina=100;if(count(this.s,tonic)<3)item(this.s,tonic,3-count(this.s,tonic));this.travel(this.s.checkpoint)}
+ retry(){this.ui.close();this.s.hp=100;this.s.stamina=100;this.travel(this.s.checkpoint)}
  toMenu(persist=true){if(persist)this.persist();this.cine.cancel();this.keys.clear();this.encounter?.finish();this.mode='menu';this.ui.menu();sound.scene('menu')}
  input(){
   const press=(code,repeat=false)=>{

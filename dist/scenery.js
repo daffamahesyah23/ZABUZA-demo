@@ -9,7 +9,7 @@ const scenes = {
   shop:     { floor: 302, air: 'shop' },
   meadow:   { floor: 277, air: 'field' },
   ridge:    { floor: 277, air: 'field' },
-  trail:    { floor: 278, originalX: 375, air: 'field' },
+  trail:    { floor: 269, originalX: 375, air: 'field' },
   exterior: { floor: 282, air: 'ruin' },
   sequence: { floor: 288, air: 'stone' },
   light:    { floor: 280, air: 'beam' },
@@ -120,7 +120,7 @@ function leaves(c,t,cam,theme) {
 function dust(c,t,cam,theme) {
   const dim = ['stone','mural','arena'].includes(theme);
   c.fillStyle=dim?'#cad1ad':'#ffe9b0';
-  for (const m of motes) {
+  for (const m of motes.slice(0,7)) {
     const x=wrap(m.x + t*m.pace - cam*.067, W+8)-4;
     const y=wrap(m.y + Math.sin(t*.28+m.phase)*6 + t*m.pace*.23, 305);
     const band = theme === 'room' ? Math.abs(x-(340-y*.4))<102 :
@@ -191,7 +191,26 @@ function registeredGround(key,image,width,ground,floor) {
   layer.width=width; layer.height=H;
   const paint=layer.getContext('2d');
   paint.imageSmoothingEnabled=false;
-  paint.drawImage(image,left,top,sourceWidth*scale,H*scale);
+  // Sample large paintings on a common pixel grid. This quiets fine foliage
+  // while keeping the silhouettes of doors, landmarks and actors legible.
+  const plate=document.createElement('canvas'),ratio=.8;
+  plate.width=Math.round(sourceWidth*ratio);plate.height=Math.round(H*ratio);
+  const brush=plate.getContext('2d');brush.imageSmoothingQuality='high';
+  brush.drawImage(image,0,0,plate.width,plate.height);
+  if(key==='village'){
+    // Level the center of the original painted deck and both shore approaches.
+    const deck=[[0,289],[735,289],[760,289],[795,284],[838,279],[900,275],[960,274],[1015,277]];
+    let span=0;
+    for(let x=0;x<width;x++){
+      const u=Math.max(0,Math.min(sourceWidth-.001,(x-left)/scale));
+      while(span<deck.length-2&&u>deck[span+1][0])span++;
+      const [a,b]=deck.slice(span,span+2);
+      const row=a[1]+(b[1]-a[1])*(u-a[0])/(b[0]-a[0]);
+      const y=Math.round(ground-row*scale);
+      paint.drawImage(plate,Math.floor(u*plate.width/sourceWidth),0,1,plate.height,x,y,1,H*scale);
+      if(y>0)paint.drawImage(plate,Math.floor(u*plate.width/sourceWidth),0,1,1,x,0,1,y);
+    }
+  }else paint.drawImage(plate,left,top,sourceWidth*scale,H*scale);
   const result={layer,width,ground,scale,left,top};
   if(paintedGround.size>=3) paintedGround.delete(paintedGround.keys().next().value);
   paintedGround.set(key,result);
@@ -231,39 +250,27 @@ export function drawScenery(c,key,options={}) {
     if(scene.air==='pond') butterfly(c,time,83,274);
     if(scene.air==='field') butterfly(c,time,136,253);
     c.restore();
-    if(['village','field'].includes(scene.air)){cloudWisps(c,time,camera);flight(c,time,camera);}
+    if(scene.air==='field')flight(c,time,camera);
     if(['pond','garden','ruin'].includes(scene.air)) leaves(c,time,camera,scene.air);
     if(scene.air==='night')nightLights(c,time,camera);
-    if(['pond','garden','field','village','ruin','night'].includes(scene.air)) drawGrass(c,time,camera,scene.air);
+    if(scene.air==='field') drawGrass(c,time,camera,scene.air);
     else dust(c,time,camera,scene.air);
   }
   c.restore();
 }
 
-function movingCloth(c,img,t) {
-  if(!img)return;
-  const sx=img.naturalWidth/W,sy=img.naturalHeight/H;
-  // Oscillation stays inside the silhouette, so the baked pose never leaves a ghost edge.
-  function patch(x,y,w,h,dx,dy){
-    c.drawImage(img,x*sx,y*sy,w*sx,h*sy,x+dx,y+dy,w,h);
-  }
-  if(Math.sin(t*1.16+.25)>.28)patch(463,242,11,9,-.65,.25);
-  if(Math.sin(t*1.23)>.45)patch(488,248,8,8,0,-.6);
-  if(Math.sin(t*1.04)>.26)patch(505,242,16,10,0,-.55);
-}
-
 export function drawTitleAir(c,time=0,reducedMotion=false) {
-  c.clearRect(0,0,c.canvas.width,c.canvas.height);
-  if(reducedMotion)return;
-  if(!loading.has('title'))loadPlate('title');
-  const cw=c.canvas.clientWidth || W,ch=c.canvas.clientHeight || H;
-  const factor=Math.max(cw/W,ch/H);
-  const anchor=(cw<=660 && ch>cw) ? .65 : .5;
-  c.save();c.imageSmoothingEnabled=false;
-  c.scale(c.canvas.width/cw,c.canvas.height/ch);
-  c.translate((cw-W*factor)*anchor,(ch-H*factor)*.5);
-  c.scale(factor,factor);
-
-  for(let i=0;i<10;i++){const x=420+i*21+Math.sin(time*.18+i)*5,y=18+(i*29+time*2)%185;c.globalAlpha=.12+.12*Math.sin(time*.3+i);c.fillStyle='#e9d1a5';c.fillRect(x,y,1,1)}c.globalAlpha=1;
+  const {width:w,height:h}=c.canvas;
+  c.clearRect(0,0,w,h);
+  const t=reducedMotion?0:time;
+  c.save();
+  c.translate(w*(.05+.055*Math.sin(t*.16)),h*(-.16+.035*Math.cos(t*.12)));
+  c.rotate(-.32+.1*Math.sin(t*.12));
+  c.scale(w*.68,h*.99);
+  const light=c.createRadialGradient(0,0,0,0,0,1);
+  light.addColorStop(0,'rgba(236,196,146,.44)');
+  light.addColorStop(.48,'rgba(184,141,104,.16)');
+  light.addColorStop(1,'rgba(152,116,94,0)');
+  c.fillStyle=light;c.fillRect(-1,-1,2,2);
   c.restore();
 }
