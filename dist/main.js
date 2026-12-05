@@ -3,14 +3,13 @@ import {sound} from './audio.js'
 import {Player,Companion,clamp} from './movement.js'
 import {spawnEnemies,updateEnemies,spawnBoss,updateBoss} from './combat.js'
 import {settings,load,fresh,save,item,consume,count,tonic} from './progression.js'
-import {openStudy} from './keepsakes.js'
 import {GuardianSequence} from './encounter.js'
 import {Sanctuary} from './sanctuary.js'
 import {Cinema} from './cinema.js'
 import {UI,$} from './ui.js'
 import {Renderer} from './render.js'
 import {preloadScenery} from './scenery.js'
-import {actorsReady} from './actors.js'
+import {drawActor,actorsReady} from './actors.js'
 const gates={bedroom:'letter',tree:'tree',healer:'give',shop:'shop',exterior:'inscription',sequence:'sequence',light:'light',passage:'passage',arena:'reward'}
 const timed=ms=>new Promise(resolve=>setTimeout(resolve,ms))
 class Game{
@@ -33,10 +32,10 @@ class Game{
   await this.travel(this.s.scene,cont)
  }
  async travel(key,restore=false,fromRight=false){
-  if(this.busy)return;this.busy=true;this.keys.clear();this.cine.cancel();this.doorTime=.8;$('prompt').hidden=true;$('curtain').style.transitionDuration=this.config.reduced?'.08s':'.42s';$('curtain').style.opacity=1
-  try{const [plates]=await Promise.all([preloadScenery([scenes[key].art]),actorsReady,timed(this.config.reduced?160:590)]);if(!plates.every(Boolean))throw new Error('Location art could not load');this.enter(key,restore,fromRight);await timed(this.config.reduced?60:180)}
-  catch(err){console.error(err);this.busy=false;this.toMenu(false);this.notify('A game asset could not load. Reopen the journey to retry.');return}
-  $('curtain').style.opacity=0;this.busy=false;this.afterEnter(restore)
+  if(this.busy)return;this.busy=true;this.loadingProgress=0;$('loading').hidden=false;this.keys.clear();this.cine.cancel();this.doorTime=.8;$('prompt').hidden=true;$('curtain').style.transitionDuration=this.config.reduced?'.08s':'.42s';$('curtain').style.opacity=1
+  try{const [plates]=await Promise.all([preloadScenery([scenes[key].art]),actorsReady,timed(this.config.reduced?160:590)]);if(!plates.every(Boolean))throw new Error('Location art could not load');this.loadingProgress=1;await timed(260);this.enter(key,restore,fromRight);await timed(this.config.reduced?60:180)}
+  catch(err){console.error(err);$('loading').hidden=true;this.busy=false;this.toMenu(false);this.notify('A game asset could not load. Reopen the journey to retry.');return}
+  $('loading').hidden=true;$('curtain').style.opacity=0;this.busy=false;this.afterEnter(restore)
  }
  enter(key,restore=false,fromRight=false){
   const s=this.s,oldX=s.x;this.level=scenes[key];s.scene=key;s.checkpoint=key;const x=restore?oldX:fromRight?this.level.width-90:this.level.start||43
@@ -52,7 +51,7 @@ class Game{
   const s=this.s
   if(s.scene==='bedroom'&&!s.flags.wake)this.say('wake',()=>{this.flag('wake');this.notify('A / D or ← / →  Move   ·   E  Interact   ·   Esc  Pause')},{lead:1.6,mode:'opening',focus:180})
   if(s.scene==='exterior'&&!s.flags.exterior)this.say('exterior',()=>this.flag('exterior'),{focus:450,lead:.65})
-  if(s.scene==='meadow'&&!restore)this.notify('J  Light attack   ·   K  Heavy attack   ·   Shift  Dodge   ·   Q  Potion')
+  if(s.scene==='meadow'&&!restore)this.notify('J  Attack  (0.75s)   ·   Shift  Dodge   ·   Q  Potion')
   if(s.scene==='arena'&&!s.flags.guardian){this.say('guardian',()=>{this.boss.state='approach';this.boss.timer=.8},{mode:'guardian',focus:500,lead:2.2})}
   if(s.scene==='night')this.say('night',()=>this.finish(),{mode:'ending',lead:2.5,tail:4.5,focus:282})
  }
@@ -88,7 +87,7 @@ class Game{
   this.nearby();const o=this.near;if(!o)return
   const {s}=this,f=s.flags,id=o.id
   if(!['seed','rain','sun','mirror0','mirror1'].includes(id))this.fx('interact')
-  if(id.startsWith('study_')){this.ui.source=null;this.ui.studyHint='';openStudy(this,id.slice(6));return}
+  
   if(id==='back'){this.travel(route[route.indexOf(s.scene)-1],false,true);return}
   if(id==='exit'){
    if(gates[s.scene]&&!f[gates[s.scene]]){this.notify(objective(s));this.fx('locked');return}
@@ -97,22 +96,22 @@ class Game{
   }
   if(['seed','rain','sun'].includes(id)){this.sanctuary.press(id);return}
   if(id.startsWith('mirror')){this.sanctuary.turn(Number(id.slice(-1)));return}
-  if(['hand','river','leaf'].includes(id)){if(id==='hand'&&f.muralclue){this.flag('passage');this.fx('puzzle');this.notify('The wall opens behind the empty hand.')}else{this.notify(f.muralclue?'This figure gives. Look for the one that receives.':'Trace the story from the beginning of the hall.');this.fx('wrong')}return}
+  if(['hand','river','leaf'].includes(id)){if(id==='hand'&&f.muralclue){this.sanctuary.open('passage')}else{this.notify(f.muralclue?'This figure gives. Look for the one that receives.':'Trace the story from the beginning of the hall.');this.fx('wrong')}return}
   if(id==='reward'){this.collectReward();return}
   if(['chest1','cache','shelter'].includes(id)){if(id==='shelter'){s.hp=100;s.stamina=100;this.say('shelter',()=>{this.flag(id);this.notify('Rested  ·  Health and stamina restored')},{focus:o.x});return}
-   if(f[id]){this.notify('Already collected.');return}item(s,tonic,2);if(id==='cache')item(s,'Woven Bookmark');this.flag(id);this.fx('pickup');this.notify(id==='cache'?'Woven Bookmark  ·  Two field tonics':'Two field tonics acquired');return
+   if(f[id]){this.notify('Already collected.');return}item(s,tonic,2);this.flag(id);this.fx('pickup');this.notify(id==='cache'?'Two field tonics':'Two field tonics acquired');return
   }
   let script=id
   if(id==='sick'&&f.herb&&!f.give)script='give'
   if(id==='sick'&&f.give){this.notify('Suri rests in the shade, holding the silverleaf.');return}
   if(id==='tree'){this.d.x=o.x;this.d.face=-1}
   if(scripts[script])this.say(script,()=>{
-   if(script==='letter')item(s,'Daffa’s Letter')
+   
    if(script==='bridge')item(s,'River Shell')
    if(script==='shellgift')consume(s,'River Shell')
    if(script==='herb'){item(s,'Silverleaf');this.fx('pickup');this.notify('Silverleaf acquired')}
    if(script==='give')consume(s,'Silverleaf')
-   if(script==='flowers')item(s,'Pressed Wildflower')
+   
    if(script==='shop'){this.notify('Quest received  ·  The Legend of Zabuza');this.fx('puzzle')}
    if(script==='tree'){this.notify('Daffa joined the journey.');this.d.x=o.x}
    this.flag(script)
@@ -125,9 +124,9 @@ class Game{
  impact(x,y){this.freeze=.045;this.shake=.09;this.fx('hit');this.render.burst(x,y)}
  respond(code){if(!this.ui.screen&&!this.busy)return this.encounter?.respond(code)}
  bossWon(){this.s.flags.guardian=true;this.s.flags.brokenSword=true;this.boss.state='gone';this.boss.waves=[];this.boss.splinters=[];this.fx('victory');sound.scene('passage');this.persist();this.sync();const throne=this.level.things.find(o=>o.id==='reward');this.cine.begin([],()=>{},{mode:'throneReveal',focus:throne.x,lead:1.6})}
- collectReward(){this.say('rewards',()=>{this.ui.open('reward');this.fx('pickup')},{focus:this.near.x,mode:'throne',lead:.65})}
- rewardCollected(){if(!this.s.flags.reward){this.s.exp+=250;for(const i of ['Ancient Iron Sword','Sanctuary Fragment','Ancient Map','Three-Seal Inscription'])item(this.s,i);this.flag('reward')}this.notify('Relics added to your inventory.')}
- potion(){const s=this.s;if(s.hp>=100){this.notify('Health is full.');return}if(!consume(s,tonic)){this.notify('Your tonic pouch is empty.');return}s.hp=Math.min(100,s.hp+55);this.fx('potion');this.render.burst(this.p.x,this.p.y-18,'#a3bb88');this.sync();this.persist()}
+ collectReward(){this.relicOpen=0;this.cine.begin([],()=>this.say('rewards',()=>{this.ui.open('reward');this.fx('pickup')},{focus:403,mode:'throne',lead:.65}),{mode:'relic',focus:403,lead:1.3})}
+ rewardCollected(){if(!this.s.flags.reward){this.s.exp+=250;for(const i of ['Ancient Iron Sword','Ancient Map','Three-Seal Inscription'])item(this.s,i);this.flag('reward')}this.notify('Relics added to your inventory.')}
+ potion(){const s=this.s;if(s.hp>=100){this.notify('Health is full.');return}if(!consume(s,tonic)){this.notify('Your tonic pouch is empty.');return}s.hp=Math.min(100,s.hp+35);this.fx('potion');this.render.burst(this.p.x,this.p.y-18,'#a3bb88');this.sync();this.persist()}
  async finish(){this.busy=true;$('curtain').style.opacity=1;await timed(850);this.s.complete=true;this.flag('night');this.ui.open('ending');$('curtain').style.opacity=0;this.busy=false}
  retry(){this.ui.close();this.s.hp=100;this.s.stamina=100;if(count(this.s,tonic)<3)item(this.s,tonic,3-count(this.s,tonic));this.travel(this.s.checkpoint)}
  toMenu(persist=true){if(persist)this.persist();this.cine.cancel();this.keys.clear();this.encounter?.finish();this.mode='menu';this.ui.menu();sound.scene('menu')}
@@ -146,19 +145,27 @@ class Game{
    if(code==='KeyE'){this.interact();return true}if(code==='KeyQ'){this.potion();return true}
    this.keys.add(code);this.p.command(code==='ShiftRight'?'ShiftLeft':code,this.s,this.fx,this.level.combat);return ['Space','ArrowLeft','ArrowRight','ShiftLeft','KeyJ','KeyK'].includes(code)
   }
-  $('game').addEventListener('pointerdown',e=>{
-   if(this.encounter?.stage==='core'&&!this.ui.screen&&!e.target.closest('button')){this.unlock();this.respond('tap')}
-  })
+  $('coreTarget').onclick=()=>{this.unlock();this.respond('target')}
   window.addEventListener('keydown',e=>{if(!e.repeat)this.unlock();if(press(e.code,e.repeat))e.preventDefault()});window.addEventListener('keyup',e=>this.keys.delete(e.code))
-  for(const b of $('touch').querySelectorAll('button')){b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);this.unlock();press(b.dataset.key)};b.onpointerup=b.onpointercancel=()=>this.keys.delete(b.dataset.key)}
+  for(const b of document.querySelectorAll('#touch button,#abilities button')){b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);this.unlock();press(b.dataset.key)};b.onpointerup=b.onpointercancel=()=>this.keys.delete(b.dataset.key)}
   window.addEventListener('blur',()=>{this.keys.clear();if(this.mode==='play'&&!this.ui.screen&&!this.cine.running&&!this.busy){this.persist();this.ui.open('pause')}})
   document.addEventListener('visibilitychange',()=>{if(document.hidden){this.keys.clear();this.persist()}})
  }
  update(dt){
   this.time+=dt
+  if(!$('loading').hidden){
+   this.loadingProgress=Math.min(this.loadingProgress===1?1:.9,this.loadingProgress+dt*.5)
+   $('loading').querySelector('i').style.width=(this.loadingProgress*100)+'%'
+   const c=$('runner').getContext('2d');c.clearRect(0,0,120,60);drawActor(c,'najwa',60,56,{state:'run',time:this.time})
+   $('runner').style.left=(10+this.loadingProgress*80)+'%'
+  }
+  const combat=this.mode==='play'&&this.level?.combat&&!this.cine.running&&!this.encounter?.stage&&!this.ui.screen&&!this.busy
+  $('abilities').hidden=!combat
+  if(combat){const buttons=$('abilities').children;buttons[0].style.setProperty('--cool',Math.max(0,this.p.attackCooldown/.75));buttons[1].style.setProperty('--cool',Math.max(0,this.p.dashCooldown/2));buttons[2].querySelector('small').textContent='Tonic × '+count(this.s,tonic)}
+
   if(this.noticeTime>0){this.noticeTime-=dt;if(this.noticeTime<=0)$('notice').classList.remove('show')}
   if(this.mode!=='play'||this.busy||this.ui.screen||!this.p)return
-  this.sanctuary.tick(dt);this.shake=Math.max(0,this.shake-dt);if(this.freeze>0){this.freeze-=dt;return}
+  if(this.cine.mode==='relic'&&this.cine.running)this.relicOpen=Math.min(1,(this.relicOpen||0)+dt/.95);this.sanctuary.tick(dt);this.shake=Math.max(0,this.shake-dt);if(this.freeze>0){this.freeze-=dt;return}
   if(this.encounter.stage){this.encounter.tick(dt);this.sync();return}
   if(this.cine.running){
    if(this.cine.mode==='opening'&&this.cine.elapsed<1.6){this.p.x=105+Math.max(0,this.cine.elapsed-.64)*17;this.p.y=this.level.ground-Math.max(0,1-this.cine.elapsed)*12}

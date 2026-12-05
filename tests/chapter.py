@@ -102,8 +102,7 @@ def run(browser):
                 key='d' if diff>0 else 'a';page.keyboard.down(key);tick(5);page.keyboard.up(key)
             else:
                 key='d' if diff>=0 else 'a';page.keyboard.down(key);tick(1);page.keyboard.up(key)
-                if see('g.s.stamina>24'):press('k')
-                else:press('j')
+                press('j')
                 tick(10)
         raise AssertionError('combat timeout')
     shot('01-main-menu')
@@ -114,20 +113,20 @@ def run(browser):
     page.locator('[data-act=new]').click();page.wait_for_function('observer.p&&!observer.busy')
     chat();shot('02-bedroom')
     interact('books');interact('letter');exit_to('village');at(599);shot('03-village')
-    study('loom');interact('bridge');exit_to('tree');interact('tree','04-old-tree');exit_to('healer')
+    interact('bridge');exit_to('tree');interact('tree','04-old-tree');exit_to('healer')
     interact('sick');interact('shellgift');interact('herb');interact('sick')
     assert see('g.s.flags.give&&!g.s.inventory.Silverleaf&&!g.s.inventory["River Shell"]')
-    press('r');assert page.get_by_text('Local keepsakes').is_visible();press('Escape');press('Escape')
+    press('r');assert page.get_by_text('Quest Journal',exact=True).is_visible();press('Escape');press('Escape')
     press('Escape');page.locator('[data-act=menu]').click();page.reload()
     page.locator('[data-act=continue]').click();page.wait_for_function('observer.p&&!observer.busy')
     assert see('g.s.scene==="healer"&&g.s.flags.give&&g.s.flags.shellgift')
-    exit_to('shop');study('tablet');interact('shop','05-merchant');exit_to('meadow')
+    exit_to('shop');interact('shop','05-merchant');exit_to('meadow')
     at(230);shot('06-meadow');interact('hill');fight();interact('chest1');exit_to('ridge')
     fight()
     # Jump to the optional elevated satchel via the first stepping stone.
     at(842);press('Space');tick(45);at(870);press('Space');page.keyboard.down('d');tick(34);page.keyboard.up('d');tick(20)
     interact('cache');exit_to('trail');fight();exit_to('exterior');chat();at(310);shot('07-sanctuary-entrance')
-    interact('inscription');study('basin');exit_to('sequence');interact('seedclue');interact('rain');assert see('g.s.seedTrial.length===1&&!g.sanctuary.failure');interact('seed');assert see('g.s.seedTrial.length===2&&!g.sanctuary.failure');interact('sun');assert see('g.sanctuary.failure>0&&!g.s.flags.sequence');tick(58)
+    interact('inscription');exit_to('sequence');interact('seedclue');interact('rain');assert see('g.s.seedTrial.length===1&&!g.sanctuary.failure');interact('seed');assert see('g.s.seedTrial.length===2&&!g.sanctuary.failure');interact('sun');assert see('g.sanctuary.failure>0&&!g.s.flags.sequence');tick(58)
     for id in ('seed','rain','sun'):interact(id)
     exit_to('light');interact('lightclue');interact('mirror0');interact('mirror1');interact('mirror1');tick(30);chat();assert see('g.s.flags.light&&g.sanctuary.gate===1')
     exit_to('passage');interact('muralclue');interact('leaf');assert not see('!!g.s.flags.passage')
@@ -139,7 +138,7 @@ def run(browser):
     page.locator('[data-act=retry]').click();page.wait_for_function('!observer.busy');chat()
     # Advance on a visible target, using only direction, attack and potion inputs.
     block_seen=False
-    for i in range(1400):
+    for i in range(8000):
         if see('g.s.flags.guardian'):break
         stage=see('g.encounter.stage')
         if stage:
@@ -150,16 +149,19 @@ def run(browser):
             elif stage=='core':
                 before=see('g.encounter.hits');press('e');assert see('g.encounter.hits')==before
                 shot('12-core-strike')
-                page.locator('#qte').click();press('j');press('j');page.locator('#qte').click();press('j')
+                
+                for _ in range(5):page.locator('#coreTarget').click();tick(16)
             else:tick(15)
             continue
         if see("g.s.hp<57&&g.s.inventory['Field tonic']>0"):press('q')
         assert see('g.ui.screen!=="defeat"'),('boss defeat',state())
+        if see('g.boss.state==="windup"&&g.boss.timer<.35&&g.p.onGround'):
+            press('Space')
         diff=see('g.boss.x-g.p.x');key='d' if diff>=0 else 'a'
         if abs(diff)>44:page.keyboard.down(key);tick(5);page.keyboard.up(key)
         else:
             page.keyboard.down(key);tick(1);page.keyboard.up(key)
-            if not see('g.p.action'):press('k' if see('g.s.stamina>=24') else 'j')
+            if not see('g.p.action'):press('j')
             if i%20==0 and not block_seen:shot('08-boss')
             tick(10)
     assert see('g.s.flags.guardian') and block_seen

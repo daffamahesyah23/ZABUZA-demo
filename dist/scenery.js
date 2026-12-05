@@ -263,7 +263,7 @@ export function drawTitleAir(c,time=0,reducedMotion=false) {
   c.scale(c.canvas.width/cw,c.canvas.height/ch);
   c.translate((cw-W*factor)*anchor,(ch-H*factor)*.5);
   c.scale(factor,factor);
-  movingCloth(c,plates.get('title'),time);
-  flight(c,time,0,true);leaves(c,time,0,'sunset');drawGrass(c,time,0,'sunset');
+
+  for(let i=0;i<10;i++){const x=420+i*21+Math.sin(time*.18+i)*5,y=18+(i*29+time*2)%185;c.globalAlpha=.12+.12*Math.sin(time*.3+i);c.fillStyle='#e9d1a5';c.fillRect(x,y,1,1)}c.globalAlpha=1;
   c.restore();
 }

@@ -22,7 +22,7 @@ with sync_playwright() as pw:
     p.locator('#mute').click();assert p.locator('#mute').get_attribute('aria-label')=='Unmute audio'
     p.locator('[data-act=settings]').click();p.locator('[data-setting=instant]').check();p.locator('[data-setting=reduced]').check();p.locator('[data-act=back]').click()
     p.locator('[data-act=new]').focus();p.keyboard.press('Enter');p.wait_for_selector('#caption');p.keyboard.press('e');p.wait_for_selector('#caption',state='hidden')
-    p.keyboard.down('d');p.wait_for_timeout(1850);p.keyboard.up('d')
+    p.keyboard.down('d');p.wait_for_timeout(2200);p.keyboard.up('d')
     p.wait_for_selector('#prompt');assert 'letter' in p.locator('#prompt').inner_text().lower()
     p.keyboard.press('e');p.keyboard.press('e');p.keyboard.press('e')
     p.keyboard.press('Escape');p.locator('[data-act=menu]').click();p.reload();p.locator('[data-act=continue]').click()

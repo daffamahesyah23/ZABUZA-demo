@@ -6,7 +6,7 @@ const el=()=>document.getElementById('qte')
 // The action prompts own the same world actors and camera as ordinary combat.
 export class GuardianSequence{
  constructor(g){this.g=g;this.stage='';this.age=0;this.hits=0;this.pulse=0}
- set(stage){this.stage=stage;this.age=0;this.pulse=0;this.g.mix();el().hidden=true;this.g.keys.clear()}
+ set(stage){this.stage=stage;this.age=0;this.pulse=0;this.g.mix();el().hidden=true;document.getElementById('coreTarget').hidden=true;this.g.keys.clear()}
  prompt(code,label,ratio){
   const b=el();b.hidden=false;b.querySelector('strong').textContent=code
   b.querySelector('span').textContent=label;b.querySelector('i').style.transform='scaleX('+clamp(ratio,0,1)+')'
@@ -24,17 +24,17 @@ export class GuardianSequence{
   if(this.stage==='evade'&&['ShiftLeft','ShiftRight','tap'].includes(code)){
    this.heroStart=g.p.x;this.set('escaped');g.fx('dodge');return true
   }
-  if(this.stage!=='core'||!['KeyJ','tap'].includes(code))return false
+  if(this.stage!=='core'||code!=='target')return false
   this.hits++;this.pulse=.27;g.shake=.12;g.fx(this.hits===5?'qte-success':'hit')
   const b=g.boss;g.render.burst(b.x+this.side*7,b.y-53,'#eedba3',5+this.hits)
-  this.prompt('Tap / J','Strike the core  ·  '+this.hits+' / 5',this.hits/5)
-  if(this.hits===5){this.set('fracture');b.hp=0;b.state='collapsing';g.fx('boss-dissolve');g.shake=.42;g.render.burst(b.x,b.y-53,'#e3c58d',26)}
+  this.prompt('Tap','Strike the glowing point  ·  '+this.hits+' / 5',this.hits/5)
+  if(this.hits===5){document.getElementById('coreTarget').hidden=true;this.set('fracture');b.hp=0;b.state='collapsing';g.fx('boss-dissolve');g.shake=.42;g.render.burst(b.x,b.y-53,'#e3c58d',26)}
   return true
  }
  finish(){this.set('');this.g.p.state=this.g.s.hp?'idle':'defeat';this.g.d.state='idle';document.getElementById('game').classList.remove('cine','encounter')}
  tick(dt){
   const g=this.g,b=g.boss,p=g.p,d=g.d,side=this.side
-  this.age+=dt;this.pulse=Math.max(0,this.pulse-dt)
+  this.age+=this.stage==='fatal'&&this.age>1.05&&this.age<1.85?dt*.35:dt;this.pulse=Math.max(0,this.pulse-dt)
   if(this.stage==='sweep'){
    p.state='guard';if(this.age>.65){this.set('evade');g.fx('qte-cue')}
   }else if(this.stage==='evade'){
@@ -55,7 +55,7 @@ export class GuardianSequence{
   }else if(this.stage==='line'){g.cine.tick(dt)}
   else if(this.stage==='advance'){
    p.state='run';p.x=blend(this.heroStart,b.x+side*23,smooth(this.age/.57))
-   if(this.age>.6){this.set('core');this.prompt('Tap / J','Strike the core  ·  0 / 5',0)}
+   if(this.age>.6){this.set('core');this.prompt('Tap','Strike the glowing point  ·  0 / 5',0)}
   }else if(this.stage==='core'){
    const strike=this.pulse>0?Math.sin(Math.PI*(1-this.pulse/.27)):0
    p.state=this.pulse>0?'heavy':'guard';p.y=b.y-17*strike;p.x=b.x+side*(23-8*strike)

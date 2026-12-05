@@ -16,7 +16,7 @@ export class Renderer{
  boss(b){const c=this.ctx,g=this.g,sleep=b.state==='sleep',dead=b.hp<=0
   if(dead&&b.state!=='collapsing')return
   const frame=dead||b.state==='exposed'?3:b.state==='windup'?1:b.state==='strike'?2:b.phase===3?3:0
-  c.save();c.translate(Math.round(b.x),Math.round(b.y));c.scale(b.face>0?-1:1,1)
+  c.save();c.translate(Math.round(b.x),Math.round(b.y+(b.state==='approach'?Math.sin(g.time*9)*2:0)));c.scale(b.face>0?-1:1,1)
   if(sleep){let amt=Math.min(1,Math.max(0,g.cine.elapsed/2));c.scale(1,.87+amt*.13)}
   if(b.flash>0)c.filter='brightness(1.8)'
   if(guardian.complete&&guardian.naturalWidth){
@@ -31,12 +31,18 @@ export class Renderer{
   }
   c.restore()
   if(b.state==='windup'&&!g.encounter.stage){
-   const reach=b.move==='slash'?87:55,cx=b.face<0?b.x-reach:b.x
-   c.fillStyle='#d9955c66';c.fillRect(cx,b.y-2,reach,2)
+   const reach=b.move==='charge'?130:b.move==='slash'?87:55,cx=b.face<0?b.x-reach:b.x
+   c.fillStyle='#d6384266';c.fillRect(cx,b.y-4,reach,4);c.fillStyle='#ff6976';c.fillRect(cx,b.y-1,reach,1)
    c.font='10px Pixel';c.textAlign='center';c.fillStyle='#191e22e8';const t=attacks[b.move],w=c.measureText(t).width;c.fillRect(b.x-w/2-4,b.y-131,w+8,14);c.fillStyle='#f7c481';c.fillText(t,b.x,b.y-121)
   }
-  for(const w of b.waves){c.fillStyle='#dba260';for(let i=0;i<4;i++){const h=4+i*3;c.fillRect(Math.round(w.x-i*3*Math.sign(w.v)),b.y-h,2,h)}}
-  for(const r of b.splinters){c.fillStyle='#ecbb6966';c.fillRect(r.x-6,b.y-2,12,2);if(r.t<0){c.fillStyle='#a3a093';c.fillRect(r.x-4,r.y-6,8,11);c.fillStyle='#62685f';c.fillRect(r.x,r.y,5,5)}}
+  for(const w of b.waves){
+   c.save();c.translate(Math.round(w.x),b.y);c.fillStyle='#f6d192';c.beginPath();c.moveTo(-12,0);c.quadraticCurveTo(-8,-20,6,-27);c.quadraticCurveTo(-3,-12,12,0);c.fill();c.fillStyle='#fff2d6';c.fillRect(-3,-15,3,15);c.restore()
+  }
+  if(b.state==='strike'&&b.move==='slash'){
+   c.save();c.translate(b.x,b.y-30);c.scale(b.face,1);c.strokeStyle='#fff0c4';c.lineWidth=4;c.beginPath();c.ellipse(5,0,66,25,0,-1.8,1.4);c.stroke();c.strokeStyle='#d99751';c.lineWidth=1;c.stroke();c.restore()
+  }
+
+  for(const r of b.splinters){c.fillStyle='#ff435c88';c.fillRect(r.x-13,b.y-3,26,3);if(r.t<0){c.fillStyle='#a3a093';c.fillRect(r.x-4,r.y-6,8,11);c.fillStyle='#62685f';c.fillRect(r.x,r.y,5,5)}}
  }
  beam(){
   const g=this.g,c=this.ctx,gy=g.level.ground,[lower,upper]=g.sanctuary.turns
@@ -47,9 +53,9 @@ export class Renderer{
   }
   const end=tip(lower,[[244,166],b,[424,gy-1]])
   c.save();c.strokeStyle='#f2dba0';c.lineWidth=2;c.globalAlpha=.86;c.beginPath()
-  c.moveTo(240,42);c.lineTo(...a);c.lineTo(...end)
+  c.moveTo(240,-180);c.lineTo(...a);c.lineTo(...end)
   if(Math.hypot(end[0]-b[0],end[1]-b[1])<3)c.lineTo(...tip(upper,[[414,80],[574,140],[door.x,gy-80]]))
-  c.stroke();c.restore()
+  c.stroke();c.strokeStyle='#ffe7a53b';c.lineWidth=9;c.stroke();c.restore()
  }
  anchorPrompt(o,x,y){
   const button=$('prompt');if(button.hidden||!o)return
@@ -75,7 +81,7 @@ export class Renderer{
   const desired=g.encounter.stage?(['core','advance','line','fatal','fracture'].includes(g.encounter.stage)?1.28:1.1):cine.running?(cine.mode==='ending'&&cine.finishWait?1:['throne','throneReveal'].includes(cine.mode)?1.21:cine.mode==='tablet'?1.15:1.055):reveal
   this.zoom+=(desired-this.zoom)*Math.min(1,dt*1.5)
   c.save();c.imageSmoothingEnabled=false
-  const gy=level.ground,z=g.config.reduced?1:this.zoom,pivot=Math.max(0,Math.min(640,focus-this.cam)),py=cine.running&&['throne','throneReveal'].includes(cine.mode)?gy-100:gy-46
+  const gy=level.ground,z=g.config.reduced?1:this.zoom,pivot=Math.max(0,Math.min(640,focus-this.cam)),py=cine.running&&['throne','throneReveal'].includes(cine.mode)?gy-40:gy-46
   const shakeX=g.shake>0&&!g.config.reduced?Math.round(Math.sin(t*79)*2):0
   c.translate(shakeX,0);c.translate(pivot,py);c.scale(z,z);c.translate(-pivot,-py)
   drawScenery(c,level.art,{time:t,camera:this.cam,width:level.width,ground:gy,reducedMotion:g.config.reduced})
@@ -84,24 +90,25 @@ export class Renderer{
    const o=g.near,height=o.actor?52:o.prop==='stoneGate'?87:o.prop==='sunDoor'?101:o.prop==='mechanism'||o.prop==='mirror'?49:33
    this.anchorPrompt(o,pivot+(o.x-Math.round(this.cam)-pivot)*z+shakeX,py+(gy+(o.artY??o.dy??0)-height-py)*z)
   }
-  if(s.scene==='light')this.beam()
+
   for(const [x,dy] of level.platforms||[])drawProp(c,'platform',x,gy+dy+10,{time:t})
   for(const o of level.things){
    if(o.x<this.cam-90||o.x>this.cam+740||o.id==='tree'&&s.flags.tree||o.once&&s.flags[o.id]||o.id==='reward'&&(!s.flags.guardian||s.flags.reward))continue
    const y=gy+(o.artY??o.dy??0)
-   if(o.actor)this.actor(o.actor,o.x,y,cine.running&&cine.who===({edrin:'Edrin',healer:'Healer',daffa:'Daffa',suri:'Suri',mina:'Mina',rani:'Rani'}[o.actor])?'talk':o.actor==='suri'?'sit':'idle',direction(o.x,p.x))
+   if(o.actor)this.actor(o.actor,o.x,y,cine.running&&cine.who===({edrin:'Raihan',healer:'Healer',daffa:'Daffa',suri:'Suri',mina:'Tsuraya',rani:'Rani'}[o.actor])?'talk':o.actor==='suri'?'sit':'idle',direction(o.x,p.x))
    if(o.prop){
     const effects=g.sanctuary,trial=effects.failure?effects.failedTrial:s.seedTrial
     let variant=o.variant||0,active=!!s.flags[o.id],failure=0
     if(o.prop==='mirror'){variant=effects.turns[Number(o.id.slice(-1))].value%3;active=!!s.flags.light}
     if(o.prop==='mechanism'){active=!!s.flags.sequence||trial.includes(o.id);failure=effects.failure/.88}
     if(o.prop==='sunDoor'||o.prop==='stoneGate')active=!!s.flags[s.scene]
-    drawProp(c,o.prop,o.x,y,{time:t,active,variant,failure,open:effects.gate})
+    drawProp(c,o.prop,o.x,y,{time:t,active,variant,failure,open:o.prop==='slidingStone'?(g.relicOpen||0):effects.gate})
     if(o.id==='reward')drawProp(c,'tablet',o.x+19,y,{time:t})
    }
    if(o.id==='exit'&&g.doorTime>0){c.fillStyle='rgba(19,24,22,'+(.3*g.doorTime)+')';c.fillRect(o.x-13,gy-58,26,58)}
    if(g.near===o&&!cine.running&&!g.ui.screen){let by=y-(o.actor?52:35)+Math.sin(t*3)*2;c.fillStyle='#2a3023';c.fillRect(o.x-2,by-2,5,5);c.fillStyle='#e2bf77';c.fillRect(o.x,by-2,1,5);c.fillRect(o.x-2,by,5,1)}
   }
+  if(s.scene==='light')this.beam()
   if(s.scene==='night')drawProp(c,'campfire',335,gy+3,{time:t,active:true})
   for(const e of g.enemies){if(e.hp<=0)continue;const state=e.flash>0?'hurt':e.state==='windup'?'idle':e.state==='strike'||e.state==='charge'?'attack':['run','backhop','glide'].includes(e.state)?'run':'idle';this.actor(e.kind,e.x,e.y,state,e.face)
    if(e.hp<e.max){c.fillStyle='#17201d';c.fillRect(e.x-11,e.y-35,22,3);c.fillStyle='#bd815c';c.fillRect(e.x-10,e.y-34,20*e.hp/e.max,1)}
@@ -116,12 +123,20 @@ export class Renderer{
   if(cine.running&&!g.encounter.stage){pose=cine.mode==='opening'&&cine.elapsed<.8?'sit':cine.mode==='opening'&&cine.elapsed<1.6?'walk':cine.mode==='ending'?'sit':cine.mode==='block'?'guard':cine.who==='Najwa'?'talk':'idle';if(cine.mode==='ending')face=1;else if(cine.focus)face=direction(p.x,cine.focus)}
   if(p.invincible>.25&&p.action!=='dodge'&&!cine.running)c.globalAlpha=.72
   this.actor('najwa',p.x,p.y,pose,face,{progress:g.encounter.stage==='core'&&g.encounter.pulse>0?1-g.encounter.pulse/.27:!g.encounter.stage&&!cine.running&&p.action?Math.min(1,p.actionTime/p.duration):undefined});c.globalAlpha=1
-  if(cine.mode==='tablet'&&cine.running&&cine.index>=2&&cine.index<=5){c.save();c.translate(350,155);c.scale(2.4,2.4);drawProp(c,'tablet',0,0,{time:t,active:true});c.restore()}
+  if(cine.mode==='tablet'&&cine.running&&cine.index>=2&&cine.index<=5){c.save();c.translate(350,204);c.scale(1.8,1.8);drawProp(c,'unknownSword',0,0,{time:t,active:true});c.restore()}
   if(cine.running&&cine.mode==='throne'&&cine.index>=2&&cine.index<=5){
-   c.save();c.translate(400,205);c.scale(1.85,1.85)
+   c.save();c.translate(403,gy-26);c.scale(1.85,1.85)
    drawProp(c,'map',-12,0,{time:t});drawProp(c,'tablet',13,-2,{time:t,active:true});c.restore()
   }
   if(g.encounter.stage)g.encounter.draw(c)
+  if(g.encounter.stage==='core'){
+   const offsets=[[-17,-69],[16,-56],[-11,-39],[12,-75],[0,-53]],point=offsets[g.encounter.hits]
+   if(point){const tx=g.boss.x+point[0],ty=g.boss.y+point[1],w=$('game').clientWidth,h=$('game').clientHeight,scale=Math.min(w/640,h/360),button=$('coreTarget')
+    button.hidden=!!g.ui.screen;button.style.left=((w-640*scale)/2+(pivot+(tx-Math.round(this.cam)-pivot)*z)*scale)+'px'
+    button.style.top=((h-360*scale)/2+(py+(ty-py)*z)*scale-((w<=660&&h>w)?0:h*.06))+'px'
+   }
+  }
+
   for(const part of this.parts){if(!g.ui.screen){const step=cine.running&&cine.mode==='block'&&cine.elapsed<1.25?dt*.27:dt;part.life-=step;part.x+=part.vx*step;part.y+=part.vy*step;part.vy+=120*step}c.fillStyle=part.color;c.fillRect(Math.round(part.x),Math.round(part.y),2,2)}
   this.parts=this.parts.filter(a=>a.life>0);c.restore()
  }

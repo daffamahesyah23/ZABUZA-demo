@@ -1,4 +1,3 @@
-import {studyMove,studyTitles} from './keepsakes.js'
 import {scenes,route,chapters,objective} from './story.js'
 import {load,setSettings,count,tonic} from './progression.js'
 export const $=id=>document.getElementById(id)
@@ -6,7 +5,7 @@ const audioIcon='<svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path
 const muteIcon='<svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l5 6m0-6-5 6"/></svg>'
 const fullIcon='<svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>'
 const btn=(act,label,more='')=>'<button data-act="'+act+'" '+more+'>'+label+'</button>'
-const descriptions={'Three-Seal Inscription':'A copy of the throne inscription. Three seals in Elaris conceal Zabuza. The first lies in an ancient forest.','Daffa’s Letter':'A folded note inviting Najwa to the old tree.','Field tonic':'Restores up to 55 health.','Rivercloth Ribbon':'A reed flower in gold thread, woven at Rani’s loom.','Cartographer’s Rubbing':'An inked impression of the old coast.','Pilgrim’s Bead':'A small stone worn smooth by pilgrims’ hands.','Village Blade':'A short blade carried east from Teluknaga.','Ancient Iron Sword':'Forged before the sanctuary fell silent. Raises sword damage.','Sanctuary Fragment':'The broken tablet shows the hilt of Zabuza.','Ancient Map':'A faded trail leads toward the first seal.','River Shell':'A blue shell from the bridge. Suri might like it.','Silverleaf':'Cool leaves that soothe the Ashening.','Pressed Wildflower':'A golden flower from the aqueduct trail.','Woven Bookmark':'A keepsake, folded from river grass.'}
+const descriptions={'Three-Seal Inscription':'A copy of the throne inscription. Three seals in Elaris conceal Zabuza. The first lies in an ancient forest.','Daffa’s Letter':'A folded note inviting Najwa to the old tree.','Field tonic':'Restores up to 35 health.','Rivercloth Ribbon':'A reed flower in gold thread, woven at Rani’s loom.','Cartographer’s Rubbing':'An inked impression of the old coast.','Pilgrim’s Bead':'A small stone worn smooth by pilgrims’ hands.','Village Blade':'A short blade carried east from Teluknaga.','Ancient Iron Sword':'Forged before the sanctuary fell silent. Raises sword damage.','Sanctuary Fragment':'The broken tablet shows the hilt of Zabuza.','Ancient Map':'A faded trail leads toward the first seal.','River Shell':'A blue shell from the bridge. Suri might like it.','Silverleaf':'Cool leaves that soothe the Ashening.','Pressed Wildflower':'A golden flower from the aqueduct trail.','Woven Bookmark':'A keepsake, folded from river grass.'}
 export class UI{
  constructor(g){this.g=g;this.screen='';this.origin='';this.selected=0
   $('pouch').onclick=()=>this.open('inventory');$('qte').onclick=()=>{g.unlock();g.respond('tap')}
@@ -27,7 +26,6 @@ export class UI{
  menu(){this.close();$('qte').hidden=true;$('pouch').hidden=true;$('game').classList.remove('play','cine');$('hud').hidden=true;$('touch').hidden=true;$('bossHud').hidden=true;$('prompt').hidden=true;$('caption').hidden=true;$('notice').classList.remove('show');$('curtain').style.opacity=0;$('titleActions').querySelector('[data-act=continue]').disabled=!load();this.select(0)}
  close(){this.screen='';$('center').className='';$('center').hidden=true;$('center').innerHTML='';this.g.keys.clear()}
  act(key){const g=this.g;g.unlock();if(!key.startsWith('study-'))g.fx('confirm')
-  if(key.startsWith('study-')){studyMove(g,key.slice(6));return}
   if(key==='new'){if(load())this.open('replace');else g.start(false)}
   else if(key==='begin')g.start(false)
   else if(key==='continue')g.start(true)
@@ -43,7 +41,6 @@ export class UI{
  }
  key(code){const g=this.g
   if(this.screen){
-   if(this.screen==='study'&&code==='Escape'){studyMove(g,'leave');return true}
    if(['Escape','KeyI'].includes(code)&&!['ending','defeat','reward'].includes(this.screen)){this.act('back');return true}
    const buttons=[...$('center').querySelectorAll('button:not(:disabled),input')],idx=buttons.indexOf(document.activeElement)
    if(code==='ArrowDown'||code==='ArrowUp'){const k=code==='ArrowDown'?1:-1;buttons[(Math.max(-1,idx)+k+buttons.length)%buttons.length]?.focus();return true}
@@ -66,7 +63,7 @@ export class UI{
   if(screen==='credits'&&!globalThis.zabuzaAsset)body+='<p><a class="download" href="downloads/ZABUZA-Chapter-I.zip" download>Download game &amp; project files</a></p>'
   if(screen==='replace'){title='Begin again?';body='<p>A new journey will replace the saved checkpoint on this browser.</p>'+btn('begin','Start New Journey');}
   if(screen==='pause'){title='Journey Paused';eyebrow=scenes[s.scene].name;body=[['resume','Resume Journey'],['inventory','Inventory & Equipment'],['journal','Quest Journal'],['controls','Controls'],['settings','Settings'],['menu','Save & Return to Menu']].map(([a,b])=>btn(a,b)).join('');back=false}
-  if(screen==='controls'){title='Controls';body='<p>A / D or ← / → &nbsp; Move</p><p>Space &nbsp; Jump　 Shift &nbsp; Dodge</p><p>J &nbsp; Light attack　 K &nbsp; Heavy attack</p><p>E &nbsp; Interact / advance dialogue</p><p>Q &nbsp; Drink potion　 I &nbsp; Inventory</p><p>Esc &nbsp; Pause　 R &nbsp; Quest journal</p>'}
+  if(screen==='controls'){title='Controls';body='<p>A / D or ← / → &nbsp; Move</p><p>Space &nbsp; Jump　 Shift &nbsp; Dodge</p><p>J &nbsp; Attack (0.75 s)　 Shift &nbsp; Dash (2 s)</p><p>E &nbsp; Interact / advance dialogue</p><p>Q &nbsp; Drink potion　 I &nbsp; Inventory</p><p>Esc &nbsp; Pause　 R &nbsp; Quest journal</p>'}
   if(screen==='inventory'){
    title='Inventory';eyebrow='Najwa’s satchel · '+s.exp+' EXP'
    body='<div class="bagList">'+Object.entries(s.inventory).map(([name,qty])=>{
@@ -78,9 +75,9 @@ export class UI{
    }).join('')+'</div>'
   }
   if(screen==='journal'){title='Quest Journal';eyebrow='The legend of Zabuza';const idx=['I','II','III','IV','V','VI','VII'].indexOf(scenes[s.scene].n);body='<h3>'+chapters[idx]+'</h3><p>◆ '+objective(s)+'</p><h3>Journey so far</h3><p>'+chapters.slice(0,idx+1).join(' · ')+'</p><h3>Field notes</h3><p>'+Object.keys(s.flags).filter(k=>['books','bridge','dried','ledger','stone','flowers','shellgift','inscription','muralclue','cache','oldmap','carving'].includes(k)).map(k=>({books:'Mother’s pressed fern',bridge:'A blue river shell',dried:'Unanswered letters',ledger:'An empty ledger',stone:'The road home',flowers:'A pressed wildflower',shellgift:'A gift for Suri',inscription:'The law of giving',muralclue:'The empty hand',cache:'The old satchel',oldmap:'The drowned road',carving:'A boat in the bark'}[k])).join(' · ').replace(/^$/,'Examine objects along the road to collect memories.')+'</p>'}
-  if(screen==='journal'){const owned=Object.values(studyTitles).filter(i=>count(s,i));body+='<h3>Local keepsakes</h3><p>'+owned.length+' / 3  ·  '+(owned.join(' · ')||'Explore the river loom, the antique shop and the pilgrims’ offering.')+'</p>'}
+
   if(screen==='defeat'){title='The Light Fades';eyebrow='Najwa has fallen';body='<p>Your journey resumes at the last checkpoint.</p>'+btn('retry','Retry Checkpoint')+btn('menu','Main Menu');back=false}
-  if(screen==='reward'){title='Sanctuary Relics';eyebrow='The Hollow Guardian · Defeated';body='<p class="tiny">250 EXP gained</p><h3>Ancient Iron Sword</h3><p>An iron edge, still bright beneath centuries of dust.</p><h3>Sanctuary Fragment</h3><p>The missing half of Edrin’s tablet. Its inscription names three seals.</p><h3>Ancient Map</h3><p>A path into the ancient forest, where the first of three seals waits.</p>'+btn('camp','Stow the relics');back=false}
+  if(screen==='reward'){title='Sanctuary Relics';eyebrow='The Hollow Guardian · Defeated';body='<p class="tiny">250 EXP gained</p><h3>Ancient Iron Sword</h3><p>An iron edge, still bright beneath centuries of dust.</p><h3>Ancient Map</h3><p>A path into the ancient forest, where the first of three seals waits.</p>'+btn('camp','Stow the relics');back=false}
   $('center').innerHTML='<div class="panel '+(screen==='inventory'?'wide':'')+'" role="dialog" aria-label="'+title+'"><p class="eyebrow">'+eyebrow+'</p><h2>'+title+'</h2>'+body+(back?btn('back','Back','class="back"'):'')+'</div>'
   if(document.activeElement instanceof HTMLElement)document.activeElement.blur()
  }

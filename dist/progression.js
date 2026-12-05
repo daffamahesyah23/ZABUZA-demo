@@ -19,6 +19,7 @@ export function restore(data){
   s.seedTrial=s.flags.sequence?[]:seedOrder.slice(0,Math.min(2,data.sequence||0))
   delete s.potions;delete s.sequence
  }
+ for(const name of ['Daffa’s Letter','Woven Bookmark','Pressed Wildflower','Rivercloth Ribbon','Cartographer’s Rubbing','Pilgrim’s Bead','Sanctuary Fragment'])delete s.inventory[name]
  return s
 }
 export function load(){return restore(read(slot))}

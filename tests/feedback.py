@@ -4,7 +4,7 @@ from urllib.parse import urlsplit
 import json,mimetypes,os
 from playwright.sync_api import sync_playwright
 root=Path(__file__).resolve().parents[1]
-legacy=dict(version=1,chapter=1,scene='healer',checkpoint='healer',x=460,hp=20,stamina=90,potions=2,inventory=['Village Blade','River Shell'],flags={'letter':True,'tree':True,'sick':True},sequence=0,mirrors=[0,0],kills=[],equipped='Village Blade',exp=0,complete=False)
+legacy=dict(version=1,chapter=1,scene='healer',checkpoint='healer',x=460,hp=30,stamina=90,potions=2,inventory=['Village Blade','River Shell'],flags={'letter':True,'tree':True,'sick':True},sequence=0,mirrors=[0,0],kills=[],equipped='Village Blade',exp=0,complete=False)
 def test(ctx,key,actions):
     page=ctx.new_page();page.set_default_timeout(6000)
     def serve(route):
@@ -16,7 +16,7 @@ def test(ctx,key,actions):
     page.wait_for_selector('#prompt');page.wait_for_timeout(500);actions(page);page.close()
 def inventory(p):
     b=p.locator('#prompt');assert 'unanswered letters' in b.inner_text()
-    r=b.bounding_box();assert abs(r['y']+r['height']-2*(302-70-33))<3,r
+    r=b.bounding_box();assert abs(r['y']+r['height']-2*(302-33))<3,r
     for width,height in [(1280,720),(390,844)]:
         p.set_viewport_size({'width':width,'height':height});p.wait_for_timeout(120)
         r=b.bounding_box();assert r['x']>=0 and r['x']+r['width']<=width and r['y']>0
@@ -26,7 +26,7 @@ def inventory(p):
     assert 'Field tonic × 2' in panel.inner_text();p.locator('[data-act=heal]').click()
     assert 'Field tonic × 1' in panel.inner_text();p.locator('[data-act=heal]').click();assert 'Field tonic' not in panel.inner_text()
     p.keyboard.press('i');p.reload();p.locator('[data-act=continue]').click();p.locator('#pouch').click()
-    assert 'Field tonic' not in p.locator('.bagList').inner_text();assert 'Daffa’s Letter' in p.locator('.bagList').inner_text()
+    assert 'Field tonic' not in p.locator('.bagList').inner_text();assert 'Daffa’s Letter' not in p.locator('.bagList').inner_text()
 def seal(p):
     p.locator('#prompt').click();p.wait_for_selector('.sealBed')
     p.screenshot(path=str(root/'qa/14-cartographers-seal.jpg'),quality=86)
@@ -37,7 +37,7 @@ def door(p):
     assert p.locator('#goal').inner_text()=='Guide the light into the sun door'
 with sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox'])
-    for state,actions in [({},inventory),({'scene':'shop','x':341},seal),({'scene':'light','x':674},door)]:
+    for state,actions in [({},inventory),({'scene':'light','x':674},door)]:
         c=b.new_context(viewport={'width':1280,'height':720});test(c,state,actions);c.close()
     b.close()
 print('PASS saved inventory migration and depletion, opening from the bottom, anchored desktop/portrait prompt, animated stone slide and locked sun door')

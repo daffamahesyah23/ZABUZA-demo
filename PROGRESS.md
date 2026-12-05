@@ -26,3 +26,11 @@ Run a timed, unassisted first playthrough and record scene-by-scene pacing, deat
 - [x] Stone seal slides, delayed three-stone evaluation, visible animated stone gate, rotating mirrors and beams and opening sun door. Original synthesis and interactive states are integrated.
 - [x] Wolf charge and backhop, butterfly glide and hover, three Guardian phases and a timed dodge. Tested the fatal interception, exact dialogue, interactive core break, vanishing Guardian, behind-throne map and inscription, extended campfire and single-line ending.
 - [x] Ten chapter screenshots plus five revision captures. Standalone build and regression runs verified. Physical device playtests and human pacing validation remain open as above.
+
+## Second player revision
+- [>] Replace title/room/shop artwork and validate visual scale.
+- [x] Rename Tsuraya and Raihan, extend the morning conversation, remove optional studies and keepsake rewards.
+- [x] Grounded-only dash, 0.75-second light attack, 2-second dash cooldown, 35-health tonic, slower movement, bridge slope.
+- [~] Expanded creature encounters, 1100-health Guardian, red attack telegraphs, falling-debris warnings and five sequential clickable weak points.
+- [~] Physical roadside and sanctuary props, ground-level sliding relic cover, full black loading screen and running sprite.
+- Next action is final screenshot and full progression verification after the new art is installed.
