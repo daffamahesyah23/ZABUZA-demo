@@ -19,3 +19,10 @@ The runtime resolves all game art, type and music locally. Generated landscape i
 | QA captures | qa/01-main-menu.jpg through qa/10-completion.jpg | Captured from the integrated Chromium playthrough. Source for validating composition, light, sprite consistency, text and HUD placement. |
 
 Art except the licensed fonts and project-dedicated audio/symbols is original project work developed for ZABUZA. The user's original character references remain their source material. No commercial third-party game art or music was bundled.
+
+## Player-feedback revisions
+- dist/assets/characters/mina.png, rani.png and suri.png add distinct original people and portrait columns. Updated the original actor generator in tools/paint_actors.py. Najwa and Daffa were preserved. The revised wisp sheet has a recognizable winged butterfly silhouette.
+- dist/assets/backgrounds/village.webp, meadow.webp, ridge.webp and trail.webp are extended original panoramas. The revised light.webp contains a cleared architectural bay. Scenery and interactive objects share a camera transform. tests/scenery_registration.py checks overlapping rendered pixels at multiple world coordinates.
+- dist/assets/props/cartographers-seal.webp is an original square relief map, divided into movable tiles using CSS. dist/props.js draws the letter stack, counterweighted stone gate, sun door, rotating mirror and failing stones.
+- dist/encounter.js draws the exposed core, sword tip and broken hilt. dist/render.js animates the collapse by separating and dissolving strips of the Guardian’s fractured armor sheet. dist/audio.js synthesizes stone slides, failure pulses, mirror clicks, both doors, a sword break, action cues and the final dissolution.
+- qa/11-broken-sword.jpg and qa/12-core-strike.jpg capture the interactive finale. Additional captures cover the unanswered letters, seal study and sun door.

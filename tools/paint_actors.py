@@ -21,7 +21,17 @@ HEALER=NAJWA|dict(dark='#4d4642',hair='#7a7161',mid='#988e76',light='#b5a98d',gl
 EDRIN=DAFFA|dict(dark='#493d38',hair='#827966',mid='#a59a84',light='#c6b799',glint='#d7c6a5',coat='#76745c',coatDark='#4e5248',trim='#b7a076',lower='#534c46')
 GIRL=NAJWA|dict(coat='#c39c89',coatDark='#996f65',ivory='#d8ba9b',ivoryMid='#bb9680',lower='#846d66',lowDark='#5c4d4e',lowLight='#a18477')
 VILLAGER=DAFFA|dict(coat='#8b7660',coatDark='#625347',trim='#b9a585',lower='#586356',lowDark='#39483f')
-PALETTES=dict(najwa=NAJWA,daffa=DAFFA,healer=HEALER,edrin=EDRIN,girl=GIRL,villager=VILLAGER)
+MINA=NAJWA|dict(ink='#3b302c', dark='#46332f', hair='#513930', mid='#705646', light='#92745a', glint='#aa8666',
+ skinDark='#a66d52',skin='#cc946c',skinLight='#e8b387', coat='#b96743',coatDark='#854733',
+ ivory='#e4cb98',ivoryMid='#cda77b',ivoryDark='#aa835e',lower='#76513e',lowDark='#493731',lowLight='#956d4c')
+RANI=NAJWA|dict(ink='#2a303a', dark='#283038', hair='#403c3c', mid='#575150', light='#6b625b', glint='#8f8071',
+ skinDark='#a36b50',skin='#c8916c',skinLight='#e2ad82',coat='#ab9879',coatDark='#796e62',
+ ivory='#d7c9a5',ivoryMid='#ada48c',ivoryDark='#8b8274',lower='#407a76',lowDark='#354f55',lowLight='#63948a')
+SURI=NAJWA|dict(ink='#302d31',dark='#25272c',hair='#333239',mid='#474349',light='#60585b',glint='#716668',
+ skinDark='#b78467',skin='#dca584',skinLight='#efbd97',coat='#9aa5ac',coatDark='#656e81',
+ ivory='#d1caba',ivoryMid='#b29e8e',ivoryDark='#c3a39b',lower='#97695f',lowDark='#6d5052',lowLight='#bd8b75')
+PALETTES=dict(najwa=NAJWA,daffa=DAFFA,healer=HEALER,edrin=EDRIN,girl=GIRL,villager=VILLAGER,
+              mina=MINA,rani=RANI,suri=SURI)
 
 class Painter:
     def __init__(self,size=(CW,CH),anchor=(AX,AY)):
@@ -32,6 +42,43 @@ class Painter:
     def pixel(self,c,x,y): self.d.point(self.xy([(x,y)])[0],fill=c)
     def ellipse(self,c,x1,y1,x2,y2): self.d.ellipse(self.xy([(x1,y1),(x2,y2)]),fill=c)
     def rect(self,c,x1,y1,x2,y2): self.d.rectangle(self.xy([(x1,y1),(x2,y2)]),fill=c)
+
+def market_headwrap(p, c):
+    # Crossed muslin folds wind round a high knot. Two escaped curls touch the cheek.
+    p.poly(c['dark'],(-10,-35),(-6,-38),(4,-37),(8,-34),(9,-31),(6,-29),(4,-31),(1,-31),(-1,-29),(-4,-29),(-5,-25),(-7,-24),(-9,-27))
+    p.poly('#766656',(-12,-33),(-13,-37),(-10,-40),(-6,-40),(-5,-43),(-2,-45),(2,-44),(3,-42),(6,-42),(9,-39),(10,-36),(9,-33),(6,-32),(-1,-32),(-7,-30),(-10,-30))
+    p.poly('#c0aa89',(-11,-33),(-12,-36),(-10,-39),(-5,-39),(-4,-42),(-2,-44),(1,-43),(3,-41),(6,-41),(8,-39),(9,-35),(7,-33),(1,-33),(-6,-31),(-9,-31))
+    p.poly('#efe1ba',(-11,-36),(-9,-38),(-4,-38),(-8,-35),(-10,-34))
+    p.poly('#d9c6a2',(-5,-40),(-3,-43),(-1,-43),(2,-41),(4,-40),(2,-39),(-1,-39),(-4,-37),(-7,-35))
+    p.poly('#f3e5c1',(-9,-32),(-7,-35),(-2,-38),(2,-40),(6,-40),(7,-39),(4,-39),(0,-37),(-6,-33))
+    p.poly('#e6d3ad',(-4,-33),(0,-36),(4,-38),(7,-38),(8,-36),(8,-35),(3,-36),(0,-34))
+    p.line('#faf0cc',(-2,-42),(0,-42),(1,-41))
+    p.line(c['hair'],(-7,-29),(-7,-26),(-5,-25))
+
+def river_headcloth(p, c):
+    # Folded indigo kerchief, knot behind the ear and a long, narrow woven tail.
+    p.poly(c['dark'],(-8,-35),(-3,-38),(5,-37),(8,-34),(8,-31),(6,-31),(4,-32),(2,-31),(-1,-31),(-3,-29),(-4,-27),(-6,-27),(-7,-23),(-9,-24),(-10,-29))
+    p.poly('#373949',(-9,-32),(-10,-35),(-7,-39),(-4,-41),(2,-42),(7,-40),(8,-37),(9,-35),(8,-33),(4,-34),(1,-33),(-5,-30),(-9,-28),(-10,-29))
+    p.poly('#59617d',(-9,-35),(-6,-38),(-3,-40),(2,-41),(5,-40),(7,-37),(7,-35),(3,-36),(-1,-35),(-5,-32),(-8,-31))
+    p.poly('#75809b',(-7,-37),(-4,-39),(0,-40),(4,-39),(5,-38),(1,-39),(-3,-38),(-6,-35))
+    p.line('#b5ae97',(-8,-31),(-5,-32),(-2,-34),(1,-35),(5,-35),(8,-34))
+    p.poly('#303547',(-9,-30),(-11,-31),(-13,-30),(-13,-27),(-11,-26),(-12,-23),(-13,-20),(-12,-15),(-10,-13),(-9,-17),(-9,-22),(-7,-26),(-7,-28))
+    p.poly('#56627b',(-11,-30),(-12,-29),(-11,-28),(-9,-28),(-9,-29))
+    p.poly('#545e79',(-10,-26),(-10,-23),(-12,-20),(-11,-16),(-10,-17),(-10,-20),(-8,-24),(-8,-26))
+    p.pixel('#bdb08e',-10,-28)
+    p.line('#76809b',(-11,-19),(-11,-17))
+
+def suri_hair(p,c):
+    # A straight black bob, blunt bangs, two tiny knotted bunches with coral thread.
+    p.poly(c['dark'],(-10,-35),(-8,-38),(-4,-40),(2,-40),(6,-38),(8,-35),(9,-32),(8,-30),(7,-29),(6,-30),(6,-31),(3,-30),(3,-31),(0,-31),(0,-30),(-3,-30),(-4,-28),(-4,-23),(-6,-22),(-10,-23),(-10,-28))
+    p.poly(c['hair'],(-9,-36),(-6,-38),(-2,-39),(2,-39),(6,-37),(8,-33),(7,-31),(5,-32),(3,-31),(2,-32),(-2,-32),(-5,-29),(-6,-24),(-9,-24),(-9,-30))
+    p.poly(c['mid'],(-7,-36),(-4,-38),(0,-38),(2,-37),(5,-37),(6,-35),(3,-36),(0,-36),(-3,-35),(-6,-33))
+    p.line(c['light'],(-6,-36),(-3,-37),(-1,-37))
+    p.poly(c['dark'],(-8,-36),(-11,-37),(-14,-35),(-15,-32),(-13,-33),(-12,-31),(-10,-32),(-9,-34))
+    p.poly(c['hair'],(-10,-36),(-12,-35),(-13,-33),(-11,-33))
+    p.line('#bb7a67',(-9,-36),(-8,-35))
+    p.poly(c['dark'],(6,-36),(8,-37),(11,-36),(13,-33),(11,-34),(11,-32),(8,-33),(7,-35))
+    p.pixel('#ce947f',8,-36)
 
 def head(p, c, female, frame, blink, speak, longhair, sway=0, adult=''):
     P,L,E,R,D=p.poly,p.line,p.ellipse,p.rect,p.pixel
@@ -47,7 +94,13 @@ def head(p, c, female, frame, blink, speak, longhair, sway=0, adult=''):
     D(c['skinLight'],7,-25)
     E(c['skin'],-7,-28,-4,-25)
     D(c['skinDark'],-5,-26)
-    if female:
+    if adult=='mina':
+        market_headwrap(p,c)
+    elif adult=='rani':
+        river_headcloth(p,c)
+    elif adult=='suri':
+        suri_hair(p,c)
+    elif female:
         # Crown, angled heavy fringe and side locks frame her face.
         P(dark,(-9,-32),(-8,-36),(-6,-38),(-3,-39),(-1,-40),(4,-40),(6,-39),(7,-38),(8,-36),(9,-34),(9,-31),(8,-30),(9,-28),(8,-25),(8,-22),(6,-21),(6,-24),(6,-28),(4,-31),(2,-28),(0,-27),(-2,-26),(-3,-28),(-5,-26),(-6,-24),(-8,-26))
         P(mid,(-9,-32),(-7,-36),(-5,-37),(-3,-39),(2,-39),(3,-38),(5,-38),(7,-36),(8,-33),(6,-32),(5,-34),(4,-32),(2,-30),(0,-30),(-2,-28),(-3,-30),(-6,-27),(-8,-29))
@@ -83,6 +136,15 @@ def head(p, c, female, frame, blink, speak, longhair, sway=0, adult=''):
         R(ink,eyeX,-28,eyeX+1,-26);D(c['hair'],eyeX+1,-26);D('#f7dbb0',eyeX,-28)
         L(ink,(6,-28),(6,-27))
     D(c['skinDark'],4,-23)
+    if adult=='mina':
+        L('#806048',(0,-29),(2,-29))
+        D('#d2a256',-5,-24)
+        D('#ebc78a',-5,-25)
+    elif adult=='rani':
+        L('#76513f',(1,-30),(3,-30))
+        L('#d2ad65',(-6,-25),(-6,-23))
+    elif adult=='suri':
+        L('#d39880',(-1,-25),(0,-25))
     if speak:R('#965c4b',3,-23,4,-22)
     if adult=='edrin':
         P(c['mid'],(-2,-24),(1,-23),(3,-24),(6,-24),(6,-22),(4,-20),(1,-19),(-1,-21))
@@ -131,8 +193,8 @@ def blade(p,c,hx,hy,theta,length,daffa):
     if daffa: p.line('#bda67b',pt(2,3),pt(-2,2),pt(-2))
     p.pixel('#d3b880',*pt(-3))
 
-def human(kind,state,f,n):
-    p=Painter(); c=PALETTES[kind];female=kind in ['najwa','healer','girl'];skirts=female
+def human(kind,state,f,n,portrait_scale=False):
+    p=Painter(); c=PALETTES[kind];female=kind in ['najwa','healer','girl','mina','rani','suri'];skirts=female
     phase=2*pi*f/n; walk=state in ['walk','run'];run=state=='run';sit=state=='sit';attack=state in ['light','heavy']
     phaseSin=sin(phase); breath=1 if f in [4,5,6] and state in ['idle','talk','guard','sit'] else 0
     bob=breath if not walk else int(abs(phaseSin)>.57)*(-1 if run else 1)
@@ -191,8 +253,37 @@ def human(kind,state,f,n):
         p.poly('#637766',(-4,-12),(4,-12),(5,-6),(4,-3),(-6,-3),(-6,-5))
         p.poly('#b3ad8d',(-2,-12),(2,-12),(3,-5),(-3,-5))
         p.line('#dad0ac',(-3,-6),(2,-6))
+    if kind=='mina':
+        # Apron waist ties, flared hem, small pocket and a soft turmeric-coloured bib.
+        p.poly('#684837',(-5,-13),(5,-13),(7,-6),(7,-3),(-7,-3),(-8,-5))
+        p.poly('#af7a3c',(-4,-13),(4,-13),(6,-8),(6,-4),(-6,-4),(-6,-7))
+        p.poly('#c39247',(-2,-19),(3,-19),(4,-15),(4,-12),(6,-5),(-2,-5),(-2,-11),(-3,-15))
+        p.line('#e0b766',(-2,-19),(2,-19))
+        p.line('#8b5d34',(-6,-12),(-2,-13),(4,-13),(6,-12))
+        p.line('#e0b766',(0,-10),(3,-10),(3,-9))
+        p.line('#cc9c51',(-4,-7),(-4,-5))
+    elif kind=='rani':
+        # Long asymmetrical sarong, diagonal overlap and two dyed selvedge stripes.
+        p.poly('#374e54',(-4,-13),(5,-13),(6,-7),(6,-3),(4,-1),(-6,-2),(-6,-7))
+        p.poly('#487e78',(-3,-12),(4,-12),(5,-8),(5,-3),(2,-2),(-5,-3),(-5,-7))
+        p.poly('#60908a',(-4,-12),(2,-12),(4,-11),(1,-8),(-3,-5),(-4,-3))
+        p.line('#374f5a',(-4,-3),(0,-7),(4,-11))
+        p.line('#b88c61',(-5,-5),(-3,-5))
+        p.line('#b5a77e',(1,-4),(5,-5))
+        p.line('#4e5468',(-4,-13),(4,-14),(5,-13),w=2)
+        p.line('#b6a98b',(-1,-15),(3,-18),(4,-20))
+    elif kind=='suri':
+        # Boxy blue smock with a small reddish hem; the shoulders have no travelling strap.
+        p.poly('#626e80',(-5,-21),(3,-21),(5,-18),(4,-13),(6,-9),(5,-7),(-5,-7),(-6,-9),(-4,-14))
+        p.poly('#a4b1b2',(-3,-20),(2,-20),(4,-18),(3,-14),(4,-9),(-3,-9),(-3,-13))
+        p.poly('#c8c4ac',(-3,-20),(3,-20),(1,-18),(-1,-18))
+        p.line('#c39079',(-4,-8),(4,-8))
     # A sword has timed wind-up, impact and recovery silhouettes, distinct between characters.
     hx,hy=-3-opp,-12;ex,ey=-5-opp*.65,-16
+    if state in ['idle','talk']:
+        if kind=='mina': hx,hy=1,-13;ex,ey=-7,-15
+        if kind=='rani': hx,hy=2,-15;ex,ey=-5,-14
+        if kind=='suri': hx,hy=-1,-13;ex,ey=-5,-15
     if sit:hx,hy=3,-10;ex,ey=-4,-12
     if state=='guard':hx,hy=4,-14;ex,ey=-1,-13
     if state in ['jump','fall','dodge']: hx,hy=(-4,-15) if state!='fall' else (-7,-16);ex,ey=-6,-18
@@ -211,7 +302,23 @@ def human(kind,state,f,n):
     head(p,c,female,f,state in ['idle','talk','sit','guard'] and f==7,state=='talk' and f%4 in (1,2),
          kind in ['najwa','girl'],round(opp*.4),kind)
     arm(p,c,(-4,-20),(ex,ey),(hx,hy),False,female)
-    if kind=='girl':
+    if kind=='mina':
+        # Full rust-red work sleeve, gathered by a pale cuff above the wrist.
+        p.poly('#814d39',(-5,-21),(-7,-20),(ex-3,ey-1),(ex-3,ey+1),(ex,ey+3),(hx-1,hy+1),(hx+1,hy-2),(ex,ey-1),(-3,-20))
+        p.poly('#ba7050',(-5,-20),(-6,-19),(ex-2,ey-1),(ex-2,ey+1),(ex,ey+2),(hx-1,hy),(ex+1,ey-1))
+        p.line('#e4cba2',(hx-2,hy),(hx,hy-2),w=2)
+        if state in ['idle','talk']:
+            # One plum held above the folded hand.
+            p.ellipse('#71454a',2,-16,6,-12)
+            p.ellipse('#986579',3,-16,5,-14)
+            p.pixel('#aec591',5,-17)
+    elif kind=='rani' and state in ['idle','talk']:
+        # Boat-shaped wooden shuttle with a visible hank of coral thread.
+        p.poly('#74503a',(-1,-15),(3,-16),(8,-15),(5,-13),(1,-13))
+        p.line('#c19a67',(0,-15),(5,-15))
+        p.line('#b97766',(3,-16),(3,-14))
+        p.pixel('#ebbd8e',3,-15)
+    if kind in ['girl','suri']:
         p.pixel('#b5b4a7',hx+1,hy+1)
         p.pixel('#8e928c',hx,hy+1)
     if state=='dodge' and 1<=f<=6:
@@ -224,7 +331,7 @@ def human(kind,state,f,n):
         im=p.im.rotate(angle,resample=Image.Resampling.NEAREST,center=(AX,AY-8),expand=False)
         bb=im.getbbox()
         out=Image.new('RGBA',im.size);out.alpha_composite(im,(0,AY-bb[3]+1));p.im=out
-    if kind=='girl':
+    if kind in ['girl','suri'] and not portrait_scale:
         bb=p.im.getbbox(); part=p.im.crop(bb)
         part=part.resize((round(part.width*.78),round(part.height*.78)),Image.Resampling.NEAREST)
         out=Image.new('RGBA',p.im.size);out.alpha_composite(part,(AX-part.width//2,AY-part.height+1));p.im=out
@@ -264,18 +371,32 @@ def beast(kind,state,f,n):
         L(cream,(-9,-15),(-5,-15),(-3,-14));L(warm,(-10,-13),(-7,-13));D(glint,14,-17);D(ink,15,-16)
         P(ink,(21,-15),(23,-14),(22,-13),(20,-13));D(glint,19,-11)
     else:
-        # A rune-moth, its carved seedpod and luminous antennae interrupt the silhouette.
-        hover=round(sin(a)*2); fl=abs(cos(a));p.shift=(0,-10+hover)
-        ink='#3e4b49';leaf='#607967';light='#8eaa84';tip='#bbbd8d';gold='#d7b879'
-        for side in [-1,1]:
-            span=side*(7+fl*5); top=-6-fl*4
-            P(ink,(0,-5),(span*.5,top),(span,top-2),(span+side,top),(span*.86,-4),(span*.48,-1),(span*.88,0),(span*.6,3),(span*.2,2),(0,0))
-            P(leaf,(side,-4),(span*.5,top+1),(span,top),(span*.80,-5),(span*.42,-2))
-            L(light,(side,-3),(span*.5,-6),(span*.7,top+1));D(tip,span*.85,top)
-            P(leaf,(side,-1),(span*.6,0),(span*.5,1),(span*.2,1))
-        P(ink,(-3,-5),(-1,-7),(2,-6),(3,-3),(2,0),(1,3),(-1,5),(-3,2),(-2,-1),(-4,-3))
-        P('#997b52',(-2,-4),(0,-6),(2,-4),(1,-1),(0,3),(-1,1));L(gold,(0,-5),(1,-4),(0,-1));D('#e5d7a1',0,-4)
-        L('#9e966f',(-2,-5),(-4,-8),(-4,-10));L('#a7a581',(1,-6),(3,-9),(5,-10));D(tip,5,-10)
+        # Four separate scalloped wings surround a narrow amber abdomen.
+        # The upper wings rise as the lower wings fold in, preserving the butterfly shape.
+        spread=(cos(a)+1)*.5
+        lift=round(sin(a)*2)
+        lunge=[0,-1,-2,0,3,5,3,1][f] if state=='attack' else 0
+        p.shift=(lunge,-13+lift)
+        rim='#3a4142'; outer='#456064'; turquoise='#68a59b'; mint='#a7c7a2'
+        for side in (-1,1):
+            width=7+5*spread
+            def wing(x,y):return (side*x*width/12,y)
+            P(rim,wing(0,-2),wing(2,-7),wing(6,-11),wing(10,-12),wing(12,-11),wing(13,-9),wing(12,-5),wing(10,-3),wing(6,-1),wing(2,0))
+            P(turquoise,wing(1,-3),wing(3,-7),wing(7,-10),wing(10,-11),wing(11,-9),wing(10,-6),wing(7,-4),wing(3,-2))
+            P(outer,wing(11,-10),wing(12,-9),wing(11,-5),wing(8,-3),wing(5,-2),wing(7,-5))
+            L(mint,wing(2,-4),wing(5,-7),wing(8,-9))
+            D('#d6d9af',*wing(11,-8))
+            D('#dbc993',*wing(9,-5))
+            P(rim,wing(1,0),wing(5,-2),wing(9,-2),wing(11,0),wing(10,3),wing(8,5),wing(6,5),wing(4,7),wing(4,4),wing(2,3))
+            P('#8e885e',wing(2,0),wing(5,-1),wing(8,-1),wing(9,0),wing(8,3),wing(5,4),wing(4,3))
+            P('#d4ad67',wing(3,0),wing(6,-1),wing(8,0),wing(7,2),wing(5,3))
+            D('#f1d491',*wing(7,0))
+        L(rim,(0,-5),(0,3),(1,5),w=2)
+        L('#c5aa71',(0,-3),(0,2))
+        E('#493b34',-1,-6,1,-4)
+        D('#c5a676',0,-5)
+        L(rim,(-1,-5),(-3,-8),(-4,-8))
+        L(rim,(1,-5),(3,-8),(4,-8))
     im=p.im
     if state=='hurt' and f in (0,1):
         # Warm highlight retaining silhouette and values.
@@ -289,14 +410,16 @@ def beast(kind,state,f,n):
 
 def portrait(kind,blinking=False):
     # A dedicated icon of the head and shoulders uses the same patches and palette as the world actor.
-    sprite=human(kind,'talk',7 if blinking else 0,8)
-    box=(AX-13,AY-42,AX+12,AY-17)
+    sprite=human(kind,'talk',7 if blinking else 0,8,portrait_scale=kind=='suri')
+    top={'mina':-45,'rani':-43}.get(kind,-42)
+    left=-14 if kind in ['mina','rani','suri'] else -13
+    box=(AX+left,AY+top,AX+left+25,AY+top+25)
     return sprite.crop(box)
 
 def build():
     human_states=list(STATES.items());mob_states=list(CREATURE_STATES.items())
     portrait_atlas=Image.new('RGBA',(len(PALETTES)*25,50))
-    contact=Image.new('RGB',(10*80,9*56),'#a2a396')
+    contact=Image.new('RGB',(10*CW,(len(PALETTES)+3)*CH),'#a2a396')
     for idx,kind in enumerate([*PALETTES,'slime','wolf','wisp']):
         people=kind in PALETTES
         group=DEST/('characters' if people else 'enemies');group.mkdir(parents=True,exist_ok=True)
@@ -316,6 +439,6 @@ def build():
     portrait_atlas.save(DEST/'characters'/'portraits.png',optimize=True)
     if WORK:
         WORK.mkdir(parents=True,exist_ok=True)
-        contact.resize((1600,1008),Image.Resampling.NEAREST).save(WORK/'cast.png')
+        contact.resize((2*contact.width,2*contact.height),Image.Resampling.NEAREST).save(WORK/'cast.png')
 
 if __name__=='__main__':build()

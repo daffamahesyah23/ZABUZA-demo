@@ -18,3 +18,11 @@
 ## Next action
 Run a timed, unassisted first playthrough and record scene-by-scene pacing, deaths, missed interactions and optional study participation before tuning the chapter duration.
 - [x] Single-document release test. Loaded the embedded game with zero external asset requests, exercised keyboard navigation and save/Continue, checked portrait bounds, and entered/exited fullscreen in Chromium.
+
+## Player feedback revision
+- [x] New Mina, Rani and Suri sprites and portraits, winged wisp, visible unanswered letters and objective UI.
+- [x] World-registered scrolling and object-attached prompts. Chromium verified the registered overlap at three camera positions for each gameplay location. The prompt remains attached on portrait and desktop viewports.
+- [x] Bottom satchel, old-save migration, persistent item pickup, removal on giving, counted tonics and equipment. Browser checks exercised use to depletion and reload.
+- [x] Stone seal slides, delayed three-stone evaluation, visible animated stone gate, rotating mirrors and beams and opening sun door. Original synthesis and interactive states are integrated.
+- [x] Wolf charge and backhop, butterfly glide and hover, three Guardian phases and a timed dodge. Tested the fatal interception, exact dialogue, interactive core break, vanishing Guardian, behind-throne map and inscription, extended campfire and single-line ending.
+- [x] Ten chapter screenshots plus five revision captures. Standalone build and regression runs verified. Physical device playtests and human pacing validation remain open as above.

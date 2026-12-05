@@ -25,3 +25,31 @@
 .studyPanel{width:min(590px,96%)}.studyPanel h2{font-size:clamp(24px,3vw,37px)}.weave,.tiles,.vessels{margin:16px auto}.weave{display:grid;grid-template-columns:34px repeat(5,34px);grid-template-rows:repeat(6,31px);width:max-content;background:#292b20;padding:7px;border:1px solid #a28a61}.weave>span{color:#e7d7ad;text-align:center;align-content:center;font:15px/1 Pixel}.weave button,.tiles button,.vessels button{font-family:Pixel;text-align:center;padding:0}.weave button{border:1px solid #7d735b77;background:repeating-linear-gradient(0deg,#403e31,#403e31 2px,#55513b 3px);color:#a99f7a}.weave .woven{background:#a48a4e;color:#efe3b2}.tiles{display:grid;grid-template-columns:repeat(3,54px);width:max-content;background:#191e1b;gap:3px;padding:5px;border:1px solid #897953}.tiles .tile{height:46px;background:linear-gradient(135deg,#78806b,#394337);border:1px solid #a6a17d;font:19px Cinzel}.tiles .tile:disabled{background:transparent;border-color:transparent}.vessels{display:flex;justify-content:center;align-items:end;gap:22px}.vessels button{display:grid;justify-items:center;gap:4px;font-size:15px}.water{position:relative;display:block;width:50px;height:70px;border:2px solid #af9a70;border-top:0;overflow:hidden}.vessels button:nth-child(2) .water{height:54px}.vessels button:nth-child(3) .water{height:39px}.water i{position:absolute;inset:auto 0 0;background:linear-gradient(#99bfad,#4c7975);border-top:2px solid #d2e2ca}.vessels button[aria-pressed=true]{color:#ffe1a1}.vessels button[aria-pressed=true] .water{outline:2px solid #d2ae73;outline-offset:3px}.studyHint,.studyReward{color:var(--pale)}.studyHint:empty{display:none}
 
 .download{color:var(--pale);text-underline-offset:3px;font-size:16px}
+#pouch{position:absolute;z-index:3;bottom:max(2%,9px);left:50%;transform:translateX(-50%);border:1px solid #ae986784;background:#171e1bee;color:#e1ce9e;padding:5px 12px;font-size:15px}
+#pouch b,#prompt b{display:inline-block;font:600 .86em Pixel;border:1px solid #c8b47e90;padding:1px 4px;margin-right:5px;color:#f6e0ad}
+.cine #pouch,#game:has(#center:not([hidden])) #pouch{display:none}
+#center.inventory{justify-content:flex-end;padding-bottom:max(3vh,12px);background:linear-gradient(0deg,#101714bf,transparent 90%)}
+.inventory .panel{width:min(740px,94vw);padding:17px 22px;max-height:60vh}
+.inventory h2{font-size:24px;margin:0 0 8px}.inventory .eyebrow{font-size:12px}
+.bagList{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 19px}.inventory .invRow p{font-size:14px;line-height:1.2;margin:3px 0}.inventory .back{margin-top:8px;padding-top:6px}
+.play #prompt{bottom:auto;left:0;top:0;transform:translate(-50%,-100%);padding:5px 9px;max-width:min(90%,340px);text-align:center;white-space:normal;line-height:1.12;font-size:clamp(13px,1.25vw,17px)}
+#prompt:after{content:'';position:absolute;left:var(--tip,50%);top:100%;width:6px;height:6px;background:#1c231e;border-bottom:1px solid #b79b62;border-right:1px solid #b79b62;transform:translate(-50%,-3px) rotate(45deg)}
+#center.ending{background:#090d0d;cursor:pointer}
+.completionTitle{font:500 clamp(20px,4vw,64px) Cinzel;letter-spacing:.14em;color:var(--ivory);text-align:center;animation:chapterReveal 2s ease-out both}
+@keyframes chapterReveal{from{opacity:0;letter-spacing:.3em;filter:blur(3px)}to{opacity:1;letter-spacing:.14em;filter:blur(0)}}
+.sealBed{margin:12px auto;width:min(260px,48vh,70vw);padding:7px;background:#494b40;border:2px ridge #a99a75;box-shadow:inset 0 0 0 2px #1b231f,1px 3px 8px #09110f}
+.tiles{position:relative;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:2px;width:100%;aspect-ratio:1;margin:0;padding:0;border:0;background:#202a28;box-shadow:inset 0 2px 7px #0c120f}
+.tiles .tile{position:relative;height:auto;min-width:0;background-image:url(assets/props/cartographers-seal.webp);background-size:300% 300%;image-rendering:pixelated;box-shadow:inset 2px 2px 1px #c6b58e80,inset -3px -3px 1px #171d1bcc,1px 2px 2px #090e0c;border:0;will-change:transform}
+.tile span{position:absolute;left:4px;top:3px;color:#f2dfae;text-shadow:1px 1px 2px #0a100d;background:#27332ae8;border:1px solid #a19064;padding:1px 3px;font:600 clamp(11px,1.2vw,16px) Cinzel}
+.tile:hover{filter:brightness(1.15)}.sealVoid{background:repeating-linear-gradient(145deg,#29332f 0px,#29332f 4px,#26302b 7px);box-shadow:inset 0 3px 6px #111814}
+#qte{position:absolute;z-index:6;left:50%;top:66%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#171e1ff2;border:1px solid #d3ad72;padding:10px 18px 13px;color:#f3dfb1;font:18px Pixel;min-width:145px;justify-content:center}
+#qte strong{border:1px solid #cdb47c;font:inherit;padding:2px 5px}#qte i{position:absolute;bottom:0;left:0;height:3px;background:#e5bf80;width:100%;transform-origin:left}
+#curtain{background:#000;transition:opacity .42s ease-in-out}
+@media(pointer:coarse){#pouch{bottom:max(10%,50px)}}
+.objective{display:flex;flex-direction:column;align-items:flex-end;gap:2px;top:3.5%;right:7%;max-width:min(41%,420px);padding:5px 12px;text-align:right;border-right:2px solid #bfa66f;background:linear-gradient(90deg,#16201944,#131c18de)}
+.objectiveLabel{font:500 11px Cinzel;letter-spacing:.16em;text-transform:uppercase;color:#e4c791}
+@media(max-width:660px) and (orientation:portrait){.objective{top:3%;right:9%;left:auto;max-width:67%;text-align:right}}
+
+.play.encounter #hud{opacity:1}.encounter .location,.encounter #pauseBtn,.encounter #vitals,.encounter #touch,.cine #touch{display:none}.encounter .objective{top:7%;right:4%}.play #bossHud{bottom:10%}
+
+#qte{top:auto;bottom:5.5%;box-shadow:0 4px 14px #0e130e88}#qte strong{font-size:.9em}.encounter #bossHud{display:none}

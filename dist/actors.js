@@ -5,7 +5,7 @@ const HUMAN = {
   heavy: [10, 16], guard: [6, 2.3], dodge: [8, 23], defeat: [8, 9],
 };
 const CREATURE = { idle: [8, 4], walk: [8, 9], attack: [8, 12], hurt: [4, 15], defeat: [8, 9] };
-const PEOPLE = ['najwa', 'daffa', 'healer', 'edrin', 'girl', 'villager'];
+const PEOPLE = ['najwa', 'daffa', 'healer', 'edrin', 'girl', 'villager', 'mina', 'rani', 'suri'];
 const MOTION = {
   idle: 'idle', breath: 'idle', waiting: 'idle', sitting: 'sit', resting: 'sit',
   walking: 'walk', running: 'run', jumping: 'jump', falling: 'fall', landing: 'land',
@@ -14,7 +14,7 @@ const MOTION = {
   block: 'guard', blocking: 'guard', defensive: 'guard', dodging: 'dodge', roll: 'dodge',
   hit: 'hurt', damage: 'hurt', dead: 'defeat', death: 'defeat', defeated: 'defeat',
 };
-const NAMES = { merchant: 'edrin', child: 'girl', moth: 'wisp', creature: 'wisp' };
+const NAMES = { merchant: 'edrin', child: 'girl', moth: 'wisp', butterfly: 'wisp', creature: 'wisp' };
 const sheets = {};
 function load(path) {
   const image = new Image();

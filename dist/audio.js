@@ -66,6 +66,59 @@ function chime(notes, bus, amp, spacing = .082) {
   });
 }
 
+function stoneKnock(delay, strength = 1) {
+  noise(.069, .43*strength, 1280, 230, .69, 'sfx', delay);
+  tone(145, 67, .155, .22*strength, 'triangle', 'sfx', delay);
+}
+
+function sealSlide() {
+  // Grit catches twice in the slide, then the plinth settles into its socket.
+  noise(.31, .42, 1010, 420, .85);
+  noise(.28, .25, 1510, 570, 1.15, 'sfx', .11);
+  tone(93, 70, .38, .11, 'triangle');
+  stoneKnock(.34, .83);
+}
+
+function stoneGate() {
+  stoneKnock(0, .94);
+  tone(62, 38, 1.55, .36, 'sine', 'sfx', .07, .15);
+  for (const [delay, pitch] of [[.10, 305], [.37, 410], [.62, 326], [.95, 238]]) {
+    noise(.46, .39, pitch*2, pitch, .66, 'sfx', delay);
+  }
+  stoneKnock(1.38, 1.04);
+  stoneKnock(1.54, .42);
+}
+
+function mirrorTurn() {
+  noise(.17, .24, 2350, 1490, 2.8);
+  tone(780, 962, .17, .053, 'triangle', 'sfx', .014, .027);
+  noise(.036, .35, 3950, 1820, .91, 'sfx', .165);
+  tone(1355, 1310, .18, .105, 'sine', 'sfx', .17);
+  tone(3216, 3170, .093, .035, 'sine', 'sfx', .17);
+}
+
+function sunDoor() {
+  // A struck bronze disk blooms slowly into two sympathetic overtones.
+  noise(.054, .30, 2300, 710);
+  for (const [hz, amp, length, delay] of [
+    [294, .24, 2.40, 0], [608, .10, 1.75, 0], [832, .074, 1.26, 0],
+    [1174, .084, 1.62, .13], [1480, .051, 1.29, .26]
+  ]) {
+    tone(hz*1.006, hz, length, amp, 'sine', 'sfx', delay, .017);
+  }
+}
+
+function guardianDissolve() {
+  tone(112, 34, 1.49, .38, 'triangle', 'sfx', 0, .04);
+  noise(.75, .58, 920, 120, .53);
+  for (const [delay, strength] of [[.21, .83], [.39, .74], [.61, .55], [.94, .39], [1.35, .26]]) {
+    stoneKnock(delay, strength);
+  }
+  for (const [delay, hz] of [[.63, 523], [.88, 784], [1.16, 1047], [1.43, 1319]]) {
+    tone(hz*1.008, hz, .91, .071, 'sine', 'sfx', delay, .095);
+  }
+}
+
 function volumeSettings(values = {}) {
   for (const bus of Object.keys(defaults)) {
     const value = values[bus];
@@ -229,6 +282,10 @@ function fx(key = '') {
     return;
   }
   switch (k) {
+    case 'blade-break':
+      noise(.083,.57,4200,950,1.1);tone(2050,690,.16,.19,'triangle');
+      tone(1310,1230,.4,.105,'sine','sfx',.046);tone(954,774,.21,.09,'triangle','sfx',.14);
+      tone(1110,1070,.18,.07,'sine','sfx',.55);break;
     case 'menu': case 'move': case 'select': tone(540,700,.054,.086,'sine'); break;
     case 'confirm': case 'interact': chime([68,75], 'sfx', .092); break;
     case 'cancel': case 'back': tone(520,310,.12,.093); break;
@@ -242,6 +299,28 @@ function fx(key = '') {
     case 'boss': case 'slam': case 'stomp': noise(.83,.97,790,42,.54); tone(102,32,.81,.55); break;
     case 'puzzle': case 'rune': chime([62,69,76], 'sfx', .16,.115); break;
     case 'wrong': case 'locked': tone(142,109,.23,.14,'triangle'); break;
+    case 'seal-slide': sealSlide(); break;
+    case 'seed-complete': chime([62, 69, 74], 'sfx', .12, .116); break;
+    case 'seed-fail':
+      // The failed planting sequence drops back through three hollow sockets.
+      for (const [delay, hz] of [[0, 244], [.115, 185], [.25, 124]]) {
+        tone(hz, hz*.83, .21, .14, 'triangle', 'sfx', delay);
+        noise(.058, .18, 670, 260, .85, 'sfx', delay);
+      }
+      break;
+    case 'stone-gate': stoneGate(); break;
+    case 'mirror-turn': mirrorTurn(); break;
+    case 'sun-door': sunDoor(); break;
+    case 'qte-cue':
+      tone(392, 415, .15, .19, 'triangle');
+      tone(587, 622, .22, .22, 'triangle', 'sfx', .14);
+      break;
+    case 'qte-success':
+      noise(.20, .45, 920, 3800, .8);
+      chime([74, 81, 86], 'sfx', .18, .071);
+      tone(1760, 1752, .68, .076, 'sine', 'sfx', .14);
+      break;
+    case 'boss-dissolve': guardianDissolve(); break;
     case 'pickup': case 'item': case 'reward': chime([69,76,79,83], 'sfx', .145,.079); break;
     case 'potion': chime([64,67,74], 'sfx', .12,.057); noise(.21,.09,740,1430); break;
     case 'door': noise(.43,.25,450,160,2.1); tone(189,91,.25,.095,'triangle'); break;

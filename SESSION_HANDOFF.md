@@ -27,3 +27,13 @@ The browser tests use the actual build and ordinary keyboard/pointer controls. T
 1. Record a first-time player's timed path through each scene including time spent with the optional keepsake studies.
 2. Check touch interaction on a physical phone and review the audio balance with headphones and speakers.
 3. Tune only the issues those sessions identify, rerun the commands above and update the recovery files. Preserve the chapter ending and the reference-based protagonists.
+
+## Current release checkpoint
+The feedback revision supersedes the earlier puzzle and ending descriptions. dist/encounter.js runs the timed mid-fight dodge, Daffa’s broken-sword scene and the tap/J core finisher. dist/sanctuary.js owns the three-input trial, interpolated mirrors, failure pulse and gate reveal. dist/progression.js migrates v1 saves into a counted satchel. The main camera applies zoom to the illustrated world and dynamic actors together. Text and progression for the three seals, ancient forest and final conversation are in dist/story.js. The revised direction is recorded at the end of GAME_DESIGN.md.
+
+The release checks additionally include:
+
+    python tests/scenery_registration.py
+    python tests/feedback.py
+
+Use the same private Site identity in .openai/hosting.json. The source ZIP and self-contained HTML are regenerated after the docs and screenshots are updated.

@@ -1,11 +1,28 @@
 import {scenes} from './story.js'
 const slot='zabuza.chapter1.v1', prefs='zabuza.settings.v1'
+export const tonic='Field tonic'
+export const seedOrder=['seed','rain','sun']
 export const defaults={music:.55,ambience:.45,sfx:.65,dialogue:.36,instant:false,reduced:false,mute:false}
 function read(key){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
 export function settings(){return {...defaults,...read(prefs)}}
 export function setSettings(value){try{localStorage.setItem(prefs,JSON.stringify(value))}catch{}}
-export function fresh(){return {version:1,chapter:1,scene:'bedroom',checkpoint:'bedroom',x:122,hp:100,stamina:100,potions:3,exp:0,equipped:'Village Blade',inventory:['Village Blade'],flags:{},kills:[],sequence:0,mirrors:[0,0],complete:false}}
-export function load(){const data=read(slot);if(!data||data.version!==1||!scenes[data.scene])return null;return {...fresh(),...data}}
+export function fresh(){return {version:2,chapter:1,scene:'bedroom',checkpoint:'bedroom',x:122,hp:100,stamina:100,exp:0,equipped:'Village Blade',inventory:{'Village Blade':1,[tonic]:3},flags:{},kills:[],seedTrial:[],mirrors:[0,0],complete:false}}
+export function restore(data){
+ if(!data||![1,2].includes(data.version)||!scenes[data.scene])return null
+ const s={...fresh(),...data,version:2}
+ if(data.version===1){
+  s.inventory=Object.fromEntries((data.inventory||[]).map(name=>[name,1]))
+  if(data.potions>0)s.inventory[tonic]=data.potions
+  if(s.flags.reward)s.inventory['Three-Seal Inscription']=1
+  if(s.flags.guardian)s.flags.brokenSword=true
+  if(s.flags.letter)s.inventory["Daffa’s Letter"]=1
+  s.seedTrial=s.flags.sequence?[]:seedOrder.slice(0,Math.min(2,data.sequence||0))
+  delete s.potions;delete s.sequence
+ }
+ return s
+}
+export function load(){return restore(read(slot))}
 export function save(s){try{localStorage.setItem(slot,JSON.stringify({...s,settings:settings()}));return true}catch{return false}}
-export function item(s,name){if(!s.inventory.includes(name))s.inventory.push(name)}
-export function consume(s,name){s.inventory=s.inventory.filter(i=>i!==name)}
+export function count(s,name){return s.inventory[name]||0}
+export function item(s,name,amount=1){s.inventory[name]=name===tonic?count(s,name)+amount:1}
+export function consume(s,name,amount=1){const qty=count(s,name);if(qty<amount)return false;if(qty===amount)delete s.inventory[name];else s.inventory[name]=qty-amount;return true}

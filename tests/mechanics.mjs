@@ -38,3 +38,26 @@ for(const hp of [320,190,88]){
 }
 assert.deepEqual([...phases],[1,2,3]);assert.deepEqual([...types].sort(),['debris','slam','slash','stomp','wave'])
 console.log('PASS coyote time, jump buffer, stamina, invulnerability, sword timing and direction, companion victory limit, all Guardian phases and patterns')
+const {restore,count,item,consume,tonic}=await import('../dist/progression.js')
+const migrated=restore({version:1,scene:'sequence',inventory:['Village Blade','River Shell'],potions:2,flags:{letter:true},sequence:2})
+assert.equal(migrated.version,2);assert.deepEqual(migrated.seedTrial,['seed','rain'])
+assert.equal(count(migrated,tonic),2);item(migrated,tonic,2);assert.equal(count(migrated,tonic),4)
+assert.equal(consume(migrated,tonic),true);assert.equal(count(migrated,tonic),3)
+assert.equal(consume(migrated,tonic,3),true);assert.ok(!(tonic in migrated.inventory));assert.equal(consume(migrated,tonic),false)
+assert.ok(migrated.inventory['Daffa’s Letter'])
+const {Sanctuary}=await import('../dist/sanctuary.js')
+const ss=fresh();ss.scene='sequence';const sounds=[],sg={s:ss,level:scenes.sequence,fx:k=>sounds.push(k),persist(){},flag(k){ss.flags[k]=true},cine:{begin(){}}}
+const stones=new Sanctuary(sg)
+stones.press('rain');stones.press('seed');assert.equal(stones.failure,0);assert.ok(!sounds.includes('seed-fail'))
+stones.press('sun');assert.ok(stones.failure>0);assert.ok(!ss.flags.sequence);stones.tick(1)
+for(const stone of ['seed','rain','sun'])stones.press(stone)
+assert.ok(ss.flags.sequence);stones.tick(.6);assert.ok(stones.gate>0&&stones.gate<1);stones.tick(1);assert.equal(stones.gate,1)
+ss.scene='light';sg.level=scenes.light;const mirrors=new Sanctuary(sg);mirrors.turn(0);mirrors.tick(.16);assert.ok(mirrors.turns[0].value>0&&mirrors.turns[0].value<1)
+mirrors.turn(1);mirrors.turn(1);mirrors.tick(.36);assert.ok(ss.flags.light)
+for(const kind of ['wolf','wisp']){
+ const s=fresh(),level=scenes.trail,p=new Player(540,level.ground),e=spawnEnemies(level,{...s,scene:'trail'}).find(e=>e.kind===kind)
+ e.x=550;e.timer=0;const states=new Set(),g={p,s,level,fx,time:0,enemies:[e],damage(){},impact(){},persist(){},notify(){}}
+ for(let n=0;n<570;n++){g.time+=step;updateEnemies(step,g);states.add(e.state)}
+ for(const expected of kind==='wolf'?['backhop','charge','strike']:['glide','hover','windup'])assert.ok(states.has(expected),kind+' '+expected)
+}
+console.log('PASS legacy save migration, consumable stacks, deferred three-stone evaluation, animated mirrors and gates, wolf countercharges and butterfly hover windows')

@@ -100,13 +100,19 @@ function chest({box,line,poly},_,active){
   }
 }
 
-function mechanism(p,v,active,frame){
+function mechanism(p,v,active,frame,failure){
   const {box,line,poly}=p
   poly(ink,[[-12,0],[-12,-4],[-10,-6],[-9,-26],[-5,-31],[2,-33],[8,-28],[10,-23],[10,-6],[13,-4],[13,0]])
   poly(stone,[[-9,-5],[-8,-25],[-4,-30],[2,-31],[7,-27],[8,-23],[8,-5]])
   poly(grey,[[-8,-24],[-4,-29],[1,-30],[5,-27],[-5,-26],[-6,-7],[-8,-6]])
   box(shade,-6,-25,13,19);box('#6b7768',-5,-24,11,17)
-  rune(p,v,0,-17,active ? (frame===1?gleam:teal) : '#a59873','#46544c')
+  const flicker = Math.round(failure*12)%3
+  const faceColor = failure>0 ? (flicker===1?'#ffc28e':'#bc725d') : active ? (frame===1?gleam:teal) : '#a59873'
+  rune(p,v,failure>0.2 ? flicker-1 : 0,-17,faceColor,failure>0 ? '#574d42' : '#46544c')
+  if(failure>0){
+    line('#a76553',-8,-24+flicker,-6,-21+flicker)
+    box('#dd9672',6,-16-flicker,2)
+  }
   box(bronze,-5,-8,11);line('#a39672',-3,-7,4,-7)
   poly('#59675b',[[-9,-6],[8,-6],[11,-3],[11,-1],[-11,-1],[-11,-3]])
   box(grey,-9,-5,17);box(moss,-8,-3,3);box('#9eaa82',-8,-26,2)
@@ -116,13 +122,18 @@ function mechanism(p,v,active,frame){
 function mirror({box,line,poly},v,active){
   poly(ink,[[-10,0],[-9,-4],[-4,-5],[-3,-17],[-1,-20],[3,-18],[3,-5],[9,-3],[10,0]])
   box(copper,-2,-18,4,14);box(straw,-2,-15,1,9);box(bronze,-8,-3,16,2);box(gold,-6,-4,12)
-  const endpoints=[[-9,-15,7,-29],[-3,-31,3,-13],[-9,-29,8,-15]][v]
-  const [x,y,ex,ey]=endpoints
+  box(ink,-3,-23,6,9);box(bronze,-2,-23,4,8);box(straw,-2,-21,1,4)
+  // Each detent sits on the same spindle. Rotate towards the next detent even across the final wrap.
+  const detents=[-42,-108,-142,-222]
+  const stop=Math.floor(v), portion=v-stop
+  const radians=(detents[stop]+(detents[stop+1]-detents[stop])*portion)*Math.PI/180
+  const rx=Math.round(Math.cos(radians)*11), ry=Math.round(Math.sin(radians)*11)
+  const x=-rx,y=-22-ry,ex=rx,ey=-22+ry
   for(let i=-2;i<=2;i++){line(ink,x+i,y,ex+i,ey);line(ink,x,y+i,ex,ey+i)}
   line(copper,x-1,y-1,ex-1,ey-1);line(active?gleam:'#bdd2c3',x,y-1,ex,ey-1)
   line(active?teal:'#759592',x,y,ex,ey);line('#536f6a',x+1,y,ex+1,ey);line(gold,x+2,y,ex+2,ey)
   for(const [a,b] of [[x,y],[ex,ey]]){box(bronze,a-2,b-1,5,3);box(straw,a-2,b-2,4,2)}
-  box(gold,-2,-18,4,4);box(ink,-1,-17)
+  box(bronze,-2,-23,4,3);box(straw,-1,-23,2);box(gold,-2,-18,4,4);box(ink,-1,-17)
 }
 
 function mural({box,line,poly},v,active){
@@ -242,26 +253,179 @@ function flower({box,line},_,active,frame){
     box('#ce9471',x-1+w,y-2,3,4);box('#d4ad76',x+w,y);box('#849262',x-3,y+3,3)
   }
 }
-const drawings={tablet,herb,chest,mechanism,mirror,mural,pedestal,lantern,fragment,map:mapArt,campfire,platform,sword,letter,shell,basket,satchel,flower}
+// Unsent royal correspondence: folded packets tied with faded red cord, and a loose duplicate.
+function letters({box,line,poly}){
+  poly(umber,[[-17,-7],[-3,-12],[15,-9],[17,-3],[9,0],[-7,-1],[-17,-3]])
+  poly('#b59c78',[[-16,-7],[-4,-11],[14,-8],[15,-4],[8,-2],[-7,-3]])
+  line('#ecd2a5',-13,-6,-3,-9);line('#877960',-4,-4,11,-6)
+  for(let i=0;i<3;i++){
+    const x=[-2,1,-1][i], y=-5-i*3
+    poly('#685642',[[x-12,y-4],[x+7,y-7],[x+12,y-4],[x+11,y],[x-10,y+2]])
+    poly(i===2?'#ddc59a':'#bba37e',[[x-11,y-4],[x+7,y-6],[x+10,y-4],[x+10,y-1],[x-9,y+1]])
+    line('#e1cba3',x-10,y,x+7,y-3)
+  }
+  line('#9b7760',-10,-14,0,-12);line('#9b7760',0,-12,6,-16)
+  line('#955d50',-3,-16,0,-8);line('#b27561',-2,-17,1,-9);line('#754c40',1,-8,2,-5)
+  box('#905b4d',-2,-13,4,3);box('#e3bd92',-1,-13)
+  line('#857862',-6,-15,-4,-15);box('#81745d',4,-15,3)
+}
+
+// The gates are stored at integer-pixel poses. The shutter is drawn behind the fixed stone courses.
+const gateFrame = ['#293936','#4b5d51','#72816c','#94a18a']
+const sunFrame = ['#333c37','#5e6857','#849078','#a9ae91']
+function masonry(p,x,y,w,h,palette,chip=0){
+  const [shadow,base,face,highlight]=palette
+  p.box(shadow,x,y,w,h)
+  p.poly(base,[[x+1,y+1],[x+w-2,y+1],[x+w-1,y+3],[x+w-2,y+h-1],[x+2,y+h-1],[x+1,y+h-3]])
+  p.box(face,x+2,y+1,w-4,2);p.box(highlight,x+3,y+1,Math.max(2,Math.floor(w*.36)))
+  p.box(face,x+1,y+3,1,Math.max(1,h-6))
+  if(chip){p.line(shadow,x+w-4,y+1,x+w-6,y+3);p.box(face,x+3,y+h-3,2)}
+}
+function ring(p,cx,cy,r,outer,inner){
+  for(let y=-r;y<=r;y++){
+    const edge=Math.floor(Math.sqrt(r*r-y*y))
+    p.box(outer,cx-edge,cy+y,edge*2+1)
+  }
+  if(r>2){
+    for(let y=2-r;y<=r-2;y++){
+      const edge=Math.floor(Math.sqrt((r-2)*(r-2)-y*y))
+      p.box(inner,cx-edge,cy+y,edge*2+1)
+    }
+  }
+}
+function entryShadow(p,half,height){
+  const {box,line,poly}=p
+  box('#131f1f',-half,-height,half*2,height)
+  // Receding shoulders and worn steps remain visible when the slab has retracted.
+  poly('#253832',[[-half,-height],[-half+5,-height+4],[-half+5,-9],[-half,-3]])
+  poly('#293b34',[[half-5,-height+4],[half,-height],[half,-3],[half-5,-9]])
+  for(const [dx,y] of [[0,-4],[4,-7],[7,-10]]){
+    box('#35483e',-half+dx,y,(half-dx)*2);line('#4d5847',-half+dx,y,-half+dx+4,y)
+  }
+}
+// Draw directly into the clipped cavity, where the slab can travel behind the pilaster and lintel.
+function movingSlab(ctx,p,half,height,open,isSun){
+  const travel=Math.round(open*height)
+  ctx.save();ctx.beginPath();ctx.rect(-half,-height,half*2,height);ctx.clip();ctx.translate(0,-travel)
+  const {box,line,poly}=p, block=isSun?'#657262':'#526658',edge=isSun?'#93977a':'#819079'
+  box('#253830',-half,-height,half*2,height)
+  poly(block,[[-half+1,-height+2],[half-2,-height+2],[half-1,-3],[half-3,-1],[-half+3,-1],[-half+1,-4]])
+  box('#374c40',half-5,-height+2,3,height-5);box(edge,-half+2,-height+4,2,height-9)
+  // Nested inset surround and low stone lip give the shutter its own depth.
+  box('#364b3f',-half+6,-height+6,half*2-12,height-15)
+  box(isSun?'#59665a':'#506154',-half+7,-height+8,half*2-15,height-18)
+  box(edge,-half+6,-8,half*2-12);box('#293a31',-half+2,-3,half*2-4,2)
+  if(isSun){
+    const cy=-Math.floor(height*.60)
+    ring(p,0,cy,11,'#313e34','#929374');ring(p,0,cy,7,'#b9a275','#706e54')
+    for(const [dx,dy] of [[0,-15],[9,-10],[13,-3],[12,7],[6,13],[0,16],[-7,12],[-12,6],[-13,-3],[-8,-11]]){
+      line('#c1a67a',Math.round(dx*.8),cy+Math.round(dy*.8),dx,cy+dy)
+    }
+    box('#cbb585',-1,cy-3,3,6);box('#9daa87',-half+7,-12,4)
+  }else{
+    // A fractured seed surrounded by three engravings echoes the sequence pillars.
+    for(let i=0;i<3;i++)rune(p,i,(i-1)*10,-height+17,'#b8b28b','#47574b')
+    poly('#3c5044',[[-10,-28],[-6,-37],[0,-33],[7,-39],[11,-36],[8,-25],[1,-17],[-6,-20]])
+    line('#8f9c7e',-6,-34,0,-25);line('#a6ad88',0,-18,0,-25);line('#a6ad88',0,-25,8,-35)
+    line('#32493c',-half+6,-16,-half+10,-20);line('#7e8b73',-half+10,-20,-half+11,-21)
+  }
+  ctx.restore()
+}
+function stoneGate(ctx,p,open,active){
+  const {box,line,poly}=p, middle=20, height=58
+  entryShadow(p,middle,height);movingSlab(ctx,p,middle,height,open,false)
+  for(const side of [-1,1]){
+    const x=side<0?-34:20
+    for(let i=0;i<5;i++)masonry(p,x,-61+i*11,14,11,gateFrame,(i+(side+1)/2)%2)
+    masonry(p,x-2,-6,18,5,gateFrame)
+    const track=side*37, travel=Math.round(open*33), weightY=-56+travel
+    box('#283c34',track-2,-62,4,56);box('#655e49',track-1,-59,2,49)
+    for(let y=-58;y<weightY;y+=3)box('#b19b74',track-1,y,2,1)
+    poly('#293c32',[[track-4,weightY],[track-2,weightY-2],[track+2,weightY-2],[track+4,weightY],[track+3,weightY+9],[track-3,weightY+9]])
+    box('#7a8066',track-2,weightY,5,7);box('#a1a183',track-2,weightY,2)
+    ring(p,track,-60,4,'#354339','#8a8163');box('#b7a276',track-1,-61,2,2)
+  }
+  masonry(p,-38,-66,76,8,gateFrame,1)
+  masonry(p,-33,-73,66,8,gateFrame)
+  poly('#3d5145',[[-30,-73],[-24,-79],[-13,-79],[-10,-82],[9,-82],[12,-80],[24,-79],[30,-73]])
+  box('#8b987c',-23,-79,11);box('#a3aa88',-9,-82,15)
+  box('#344b3e',-28,-71,56,4)
+  for(let i=0;i<9;i++){
+    const x=-24+i*6;line('#73846a',x,-68,x+2,-70);line('#849071',x+2,-70,x+4,-68)
+  }
+  poly('#465b4b',[[-5,-80],[5,-80],[6,-74],[0,-70],[-6,-75]])
+  box(active?'#bad1a6':'#a1a780',-1,-78,3,4)
+  for(const [x,y,w] of [[-28,-76,6],[-20,-79,4],[-37,-65,9],[20,-72,6],[-31,-28,3]])box('#809065',x,y,w,2)
+  line('#627755',-32,-65,-34,-58);line('#8b966a',-34,-59,-32,-55)
+  box('#39493c',-40,-1,80);box('#89927b',-19,-1,37)
+}
+function sunDoor(ctx,p,open,active){
+  const {box,line,poly}=p, middle=22,height=66
+  entryShadow(p,middle,height);movingSlab(ctx,p,middle,height,open,true)
+  // Handcut voussoirs form an arch over the reveal, each with its own bevel.
+  for(let i=0;i<11;i++){
+    const a=-Math.PI+i*Math.PI/11,b=a+Math.PI/11
+    const chart=(angle,r)=>[Math.round(Math.cos(angle)*r),-62+Math.round(Math.sin(angle)*r)]
+    const radii=i===5?[36,21]:[33,22]
+    const q=[chart(a,radii[0]),chart(b,radii[0]),chart(b,radii[1]),chart(a,radii[1])]
+    poly(i===5?'#a39d7d':i%3===0?'#87937c':'#73816d',q)
+    line('#acaf91',...q[0],...q[1]);line('#34483f',...q[1],...q[2]);line('#435747',...q[2],...q[3])
+  }
+  // The arched tympanum supports the lintel and carries the channel into the sun disk.
+  for(let y=-84;y<-64;y++){
+    const span=Math.floor(Math.sqrt(Math.max(0,22*22-(y+62)*(y+62))))
+    box('#3e5145',-span,y,span*2+1)
+  }
+  ring(p,0,-73,8,'#9c8965','#5c6755');ring(p,0,-73,5,'#c5ac77',active?'#a7c3a0':'#8c8768')
+  box(active?'#e1d7a3':'#c1aa75',-1,-75,3,4)
+  for(const side of [-1,1]){
+    const x=side<0?-36:22
+    masonry(p,x-2,-65,18,7,sunFrame)
+    for(let i=0;i<4;i++)masonry(p,x,-58+i*13,14,13,sunFrame,i%2)
+    masonry(p,x-3,-7,20,6,sunFrame)
+    const axis=x+7
+    for(const y of [-49,-36,-23]){
+      line('#65765e',axis-4,y,axis,y-4);line('#a1a280',axis,y-4,axis+3,y-1);box('#b6a67d',axis-1,y-2,2)
+    }
+    // Exposed pins slide down the vertical channel as the bronze-faced seal rises.
+    const shaft=side*39+1,weightY=-52+Math.round(open*32)
+    box('#354137',shaft-1,-55,3,45)
+    box('#8d8060',shaft,-55,1,55+weightY);box('#c2a571',shaft-2,weightY,5,3)
+    box('#766f53',shaft-2,weightY+3,5,7);box('#a79a6f',shaft-2,weightY+3,1,6)
+  }
+  masonry(p,-23,-66,46,4,sunFrame);box('#c7ad77',-18,-64,34)
+  for(const [x,y,w] of [[-26,-84,5],[-29,-78,3],[29,-62,4],[-34,-19,3]])box('#899372',x,y,w)
+  box('#3c483c',-40,-1,81);box('#a3a48a',-20,-1,40)
+}
+const drawings={tablet,herb,chest,mechanism,mirror,mural,pedestal,lantern,fragment,map:mapArt,campfire,platform,sword,letter,letters,shell,basket,satchel,flower}
 const animated = new Set(['herb','mechanism','lantern','fragment','campfire','flower'])
 
-export function drawProp(ctx,kind,x,y,{time=0,active=false,variant=0}={}){
+export function drawProp(ctx,kind,x,y,{time=0,active=false,variant=0,open=active?1:0,failure=0}={}){
+  const isGate=kind==='stoneGate'||kind==='sunDoor'
   const draw=drawings[kind]
-  if(!draw)return
-  const v=(Math.trunc(variant)%3+3)%3
+  if(!draw && !isGate)return
+  const wrapped=((Number(variant)||0)%3+3)%3
+  const v=kind==='mirror' ? Math.round(wrapped*32)%96/32 : Math.floor(wrapped)
   const frame=animated.has(kind)?Math.floor(Math.max(0,time)*(kind==='campfire'?7:2.5))%4:0
-  const key=kind+'/'+v+'/'+Number(!!active)+'/'+frame
+  const travel=isGate?Math.round(Math.max(0,Math.min(1,open))*64):0
+  const fault=kind==='mechanism'?Math.round(Math.max(0,Math.min(1,failure))*12):0
+  const key=[kind,v,Number(!!active),frame,travel,fault].join('/')
+  const ox=isGate?43:35,oy=isGate?99:39
   let stamp=stamps.get(key)
   if(!stamp){
     stamp=document.createElement('canvas')
-    stamp.width=70;stamp.height=42
+    stamp.width=ox*2;stamp.height=oy+3
     const pixel=stamp.getContext('2d')
-    pixel.translate(35,39)
-    draw(brush(pixel),v,!!active,frame)
+    pixel.translate(ox,oy)
+    const p=brush(pixel)
+    if(isGate){
+      const gate=kind==='stoneGate'?stoneGate:sunDoor
+      gate(pixel,p,travel/64,!!active)
+    }else draw(p,v,!!active,frame,fault/12)
     stamps.set(key,stamp)
   }
   ctx.save()
   ctx.imageSmoothingEnabled=false
-  ctx.drawImage(stamp,Math.round(x)-35,Math.round(y)-39)
+  ctx.drawImage(stamp,Math.round(x)-ox,Math.round(y)-oy)
   ctx.restore()
 }

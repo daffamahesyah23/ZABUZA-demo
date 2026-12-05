@@ -30,3 +30,5 @@ Touch controls appear on coarse-pointer devices. The interaction prompt and dial
 Read AGENTS.md and SESSION_HANDOFF.md before continuing development. GAME_DESIGN.md preserves the full creative brief and includes spoilers. PROGRESS.md records verified milestones and pending checks. ASSET_MANIFEST.md and LICENSES.md document art, score and type. See tests/chapter.py for the uninterrupted browser playthrough and qa/ for the captured scenes.
 
 Regenerate the downloadable archive with `python tools/package_game.py`. The HTML file in the release is a generated export. Edit the JavaScript, HTML and CSS inside dist/ and rebuild it to make changes.
+
+The upper-right objective tracks your next action. Click the bottom-center Inventory tab or press I to manage the satchel. Interaction prompts follow objects. In the Guardian encounter use Shift or tap the dodge cue to evade the sweep. When Daffa’s sword breaks, tap the screen or press J five times to break the exposed core. Click the completion title or press Enter to return to the menu.

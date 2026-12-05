@@ -1126,3 +1126,14 @@ The eventual betrayal will only matter if the companionship feels real.
 Build something beautiful, cohesive, atmospheric, and playable.
 
 Begin implementation now using the attached character reference images.
+## Approved revisions from player feedback
+
+Mina, Rani and Suri each have individual movement and portrait sheets. Mina wears a cream market headwrap and turmeric apron. Rani is a weaver with an indigo headcloth and teal sarong. Suri wears her dark hair in a short bob with small tied tufts. Preserve the established designs of the two leads.
+
+Ground scenery, characters and interactive props share a pixel-registered camera. An interaction prompt follows its target and remains tappable. The top-right objective indicates the next action. The satchel opens at bottom center. Field tonics stack and deplete. Collecting, giving and consuming objects must update a single persistent inventory.
+
+The cartographer’s map is carved across eight sliding, audible stone tiles. In the seed gallery, record a full sequence of three inputs before communicating failure. Show the counterweighted gate unlocking on success. In the light chamber, rotate the mirrors and beams continuously. Reveal the actual opening in the sun door when both beams align.
+
+Wolves chase, recoil into a backward leap, and countercharge. Winged wisps shift laterally and pause within reach. The Guardian chains attacks and provides counterattack windows. The mid-fight sweep has a dodge prompt. Near defeat the Guardian raises its blade for a fatal blow. Daffa intercepts it, his sword snaps, and he says “Najwa! Finish it!” The player taps the screen or presses J five times to drive Najwa's attack into the exposed magic core. The shattered knight falls into fragments, then disappears.
+
+A compartment behind the throne holds a map and an inscription. Three seals across Elaris hide Zabuza's location. The ancient forest holds the first seal. Najwa and Daffa reflect on the day and share a longer, intimate fireside conversation. Fade fully to black between scenes. The ending displays only the animated text CHAPTER 1 COMPLETED. Clicking or activating the title returns to the menu.

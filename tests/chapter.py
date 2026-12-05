@@ -65,7 +65,8 @@ def run(browser):
     def study(id):
         interact('study_'+id)
         assert see('g.ui.screen')=='study'
-        def choose(i):page.locator('[data-act="study-'+str(i)+'"]').click()
+        def choose(i):
+            page.wait_for_function('!observer.ui.sliding');page.locator('[data-act="study-'+str(i)+'"]').click()
         if id=='loom':
             for n in [1,3,5,6,7,8,9,11,12,13,17,21,22,23]:choose(n)
         elif id=='tablet':
@@ -93,7 +94,7 @@ def run(browser):
         for i in range(1200):
             if see('g.ui.screen')=='defeat':raise AssertionError(('combat defeat',state()))
             if see('g.cine.running'):chat()
-            if see('g.s.hp<48&&g.s.potions>0'):press('q')
+            if see("g.s.hp<48&&g.s.inventory['Field tonic']>0"):press('q')
             e=see('g.enemies.filter(e=>e.hp>0).sort((a,b)=>Math.abs(a.x-g.p.x)-Math.abs(b.x-g.p.x))[0]?.x')
             if e is None:return
             diff=e-see('g.p.x')
@@ -112,10 +113,10 @@ def run(browser):
     page.locator('[data-act=credits]').click();page.get_by_role('button',name='Back',exact=True).click()
     page.locator('[data-act=new]').click();page.wait_for_function('observer.p&&!observer.busy')
     chat();shot('02-bedroom')
-    interact('books');interact('letter');exit_to('village');at(630);shot('03-village')
+    interact('books');interact('letter');exit_to('village');at(599);shot('03-village')
     study('loom');interact('bridge');exit_to('tree');interact('tree','04-old-tree');exit_to('healer')
     interact('sick');interact('shellgift');interact('herb');interact('sick')
-    assert see('g.s.flags.give&&!g.s.inventory.includes("Silverleaf")')
+    assert see('g.s.flags.give&&!g.s.inventory.Silverleaf&&!g.s.inventory["River Shell"]')
     press('r');assert page.get_by_text('Local keepsakes').is_visible();press('Escape');press('Escape')
     press('Escape');page.locator('[data-act=menu]').click();page.reload()
     page.locator('[data-act=continue]').click();page.wait_for_function('observer.p&&!observer.busy')
@@ -126,9 +127,9 @@ def run(browser):
     # Jump to the optional elevated satchel via the first stepping stone.
     at(842);press('Space');tick(45);at(870);press('Space');page.keyboard.down('d');tick(34);page.keyboard.up('d');tick(20)
     interact('cache');exit_to('trail');fight();exit_to('exterior');chat();at(310);shot('07-sanctuary-entrance')
-    interact('inscription');study('basin');exit_to('sequence');interact('seedclue');interact('rain');assert see('g.s.sequence===0')
+    interact('inscription');study('basin');exit_to('sequence');interact('seedclue');interact('rain');assert see('g.s.seedTrial.length===1&&!g.sanctuary.failure');interact('seed');assert see('g.s.seedTrial.length===2&&!g.sanctuary.failure');interact('sun');assert see('g.sanctuary.failure>0&&!g.s.flags.sequence');tick(58)
     for id in ('seed','rain','sun'):interact(id)
-    exit_to('light');interact('lightclue');interact('mirror0');interact('mirror1');interact('mirror1');assert see('g.s.flags.light')
+    exit_to('light');interact('lightclue');interact('mirror0');interact('mirror1');interact('mirror1');tick(30);chat();assert see('g.s.flags.light&&g.sanctuary.gate===1')
     exit_to('passage');interact('muralclue');interact('leaf');assert not see('!!g.s.flags.passage')
     interact('hand');exit_to('arena');chat()
     for _ in range(200):
@@ -140,8 +141,19 @@ def run(browser):
     block_seen=False
     for i in range(1400):
         if see('g.s.flags.guardian'):break
-        if see('g.cine.running'):block_seen=True;chat()
-        if see('g.s.hp<57&&g.s.potions>0'):press('q')
+        stage=see('g.encounter.stage')
+        if stage:
+            if stage=='line':
+                assert see('g.cine.who==="Daffa"&&g.cine.text==="Najwa! Finish it!"')
+                block_seen=True;shot('11-broken-sword');chat()
+            elif stage=='evade':press('Shift')
+            elif stage=='core':
+                before=see('g.encounter.hits');press('e');assert see('g.encounter.hits')==before
+                shot('12-core-strike')
+                page.locator('#qte').click();press('j');press('j');page.locator('#qte').click();press('j')
+            else:tick(15)
+            continue
+        if see("g.s.hp<57&&g.s.inventory['Field tonic']>0"):press('q')
         assert see('g.ui.screen!=="defeat"'),('boss defeat',state())
         diff=see('g.boss.x-g.p.x');key='d' if diff>=0 else 'a'
         if abs(diff)>44:page.keyboard.down(key);tick(5);page.keyboard.up(key)
@@ -152,13 +164,13 @@ def run(browser):
             tick(10)
     assert see('g.s.flags.guardian') and block_seen
     interact('reward');page.locator('[data-act=camp]').click()
-    press('i');page.locator('[data-act=equip]').click()
+    press('i');page.locator('[data-act^=equip-]').click()
     assert see('g.s.equipped==="Ancient Iron Sword"')
-    press('Escape');press('Escape');exit_to('night');tick(170);shot('09-campfire')
+    press('Escape');exit_to('night');tick(170);shot('09-campfire')
     chat();page.wait_for_function('observer.ui.screen==="ending"');shot('10-completion')
     page.locator('[data-act=menu]').click();page.reload();page.locator('[data-act=continue]').click()
     page.wait_for_function('observer.ui.screen==="ending"')
-    assert see('g.s.complete&&g.s.inventory.includes("Ancient Map")&&g.s.exp>=250')
+    assert see('g.s.complete&&g.s.inventory["Ancient Map"]&&g.s.inventory["Three-Seal Inscription"]&&g.s.exp>=250')
     assert not errors,errors
     print('PASS all scenes, puzzles, dialogue, combat, defeat, rewards, continued saves and ending',flush=True)
     page.close()

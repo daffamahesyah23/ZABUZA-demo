@@ -1,26 +1,26 @@
 // All positions are authored against the 640 × 360 virtual stage.
 const W = 640, H = 360;
 const scenes = {
-  title:    { floor: 282, pan: 0, air: 'sunset' },
-  bedroom:  { floor: 302, pan: 30, air: 'room' },
-  village:  { floor: 289, pan: 86, air: 'village' },
-  tree:     { floor: 307, pan: 44, air: 'pond' },
-  healer:   { floor: 286, pan: 48, air: 'garden' },
-  shop:     { floor: 302, pan: 32, air: 'shop' },
-  meadow:   { floor: 277, pan: 95, air: 'field' },
-  ridge:    { floor: 277, pan: 92, air: 'field' },
-  trail:    { floor: 278, pan: 86, air: 'field' },
-  exterior: { floor: 282, pan: 55, air: 'ruin' },
-  sequence: { floor: 288, pan: 43, air: 'stone' },
-  light:    { floor: 280, pan: 43, air: 'beam' },
-  passage:  { floor: 290, pan: 44, air: 'mural' },
-  arena:    { floor: 289, pan: 34, air: 'arena' },
-  night:    { floor: 300, pan: 36, air: 'night' }
+  title:    { floor: 282, air: 'sunset' },
+  bedroom:  { floor: 302, air: 'room' },
+  village:  { floor: 289, originalX: 375, air: 'village' },
+  tree:     { floor: 307, air: 'pond' },
+  healer:   { floor: 286, air: 'garden' },
+  shop:     { floor: 302, air: 'shop' },
+  meadow:   { floor: 277, air: 'field' },
+  ridge:    { floor: 277, air: 'field' },
+  trail:    { floor: 278, originalX: 375, air: 'field' },
+  exterior: { floor: 282, air: 'ruin' },
+  sequence: { floor: 288, air: 'stone' },
+  light:    { floor: 280, air: 'beam' },
+  passage:  { floor: 290, air: 'mural' },
+  arena:    { floor: 289, air: 'arena' },
+  night:    { floor: 300, air: 'night' }
 };
 
 const plates = new Map();
 const loading = new Map();
-const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+const paintedGround = new Map();
 const wrap = (n, period) => (n % period + period) % period;
 
 function loadPlate(key) {
@@ -63,7 +63,7 @@ function drawGrass(c,t,cam,theme) {
   c.fillStyle = theme === 'night' ? '#173344' : theme === 'sunset' ? '#b27e35' : '#65773d';
   c.globalAlpha = theme === 'field' ? .86 : .58;
   for (const [origin,y,h] of blades) {
-    const x = wrap(origin - cam * .28 + 12, 668) - 14;
+    const x = wrap(origin - cam + 12, 668) - 14;
     const wind = Math.sin(t * .92 - origin * .022) + Math.sin(t * .4 + origin);
     const lean = Math.round(wind * 1.1);
     for (let j=0;j<4;j++) {
@@ -179,36 +179,30 @@ function nightLights(c,t,cam) {
   c.globalAlpha=1;
 }
 
-function atmosphericLayers(c,theme,t,cam) {
-  switch (theme) {
-    case 'village':
-      chimney(c,t);water(c,t,470,306,124,'#f6e2a0');
-      cloudWisps(c,t,cam);flight(c,t,cam);drawGrass(c,t,cam,theme);break;
-    case 'pond':
-      water(c,t,70,241,215,'#f3e9aa');butterfly(c,t,83,274);
-      leaves(c,t,cam,theme);drawGrass(c,t,cam,theme);break;
-    case 'garden':
-      leaves(c,t,cam,theme);butterfly(c,t,550,252);drawGrass(c,t,cam,theme);break;
-    case 'field':
-      cloudWisps(c,t,cam);flight(c,t,cam);butterfly(c,t,136,253);
-      drawGrass(c,t,cam,theme);break;
-    case 'ruin':
-      leaves(c,t,cam,theme);dust(c,t,cam,theme);drawGrass(c,t,cam,theme);break;
-    case 'night':
-      nightLights(c,t,cam);drawGrass(c,t,cam,theme);break;
-    case 'shop':
-      lamp(c,t,181,78);lamp(c,t,494,109);dust(c,t,cam,theme);break;
-    case 'sunset':
-      flight(c,t,cam,true);leaves(c,t,cam,theme);drawGrass(c,t,cam,theme);break;
-    default:
-      dust(c,t,cam,theme);
-  }
+// Rasterize the entire registered near plane once. Each camera frame then copies
+// integer texels; GPU clipping cannot independently re-round two adjacent crops.
+function registeredGround(key,image,width,ground,floor) {
+  const prior=paintedGround.get(key);
+  if(prior && prior.width===width && prior.ground===ground) return prior;
+  const sourceWidth=H*image.naturalWidth/image.naturalHeight;
+  const scale=Math.max(width/sourceWidth,ground/floor,(H-ground)/(H-floor));
+  const left=Math.round((width-sourceWidth*scale)/2), top=Math.round(ground-floor*scale);
+  const layer=document.createElement('canvas');
+  layer.width=width; layer.height=H;
+  const paint=layer.getContext('2d');
+  paint.imageSmoothingEnabled=false;
+  paint.drawImage(image,left,top,sourceWidth*scale,H*scale);
+  const result={layer,width,ground,scale,left,top};
+  if(paintedGround.size>=3) paintedGround.delete(paintedGround.keys().next().value);
+  paintedGround.set(key,result);
+  return result;
 }
 
-// Camera movement reveals reserved scenery at either side of the authored frame.
-// The near grasses, middle foliage, far clouds and birds travel at different rates.
+// One world pixel of travel moves both landmarks and actors by one screen pixel.
+// Panoramas keep their aspect ratio. Their authored ground line meets the physics
+// floor throughout the scene. The renderer applies cinematic zoom to the whole stage.
 export function drawScenery(c,key,options={}) {
-  const { time=0, camera=0, width=W, ground=294, zoom=1, reducedMotion=false } = options;
+  const { time=0, camera=0, width=W, ground=294, reducedMotion=false } = options;
   const scene=scenes[key] || scenes.bedroom;
   const image=plates.get(key);
   if (!image) {
@@ -216,19 +210,33 @@ export function drawScenery(c,key,options={}) {
     c.fillStyle='#171f20';c.fillRect(0,0,W,H);
     return;
   }
-  const travel=Math.max(0,width-W);
-  const progress=travel ? clamp(camera/travel,0,1) : clamp(options.progress ?? .5,0,1);
-  const reserve=travel ? Math.min(scene.pan,travel*.45) : 0;
-  const neededHeight = Math.max(ground/scene.floor,(H-ground)/(H-scene.floor));
-  const scale=Math.max(1+reserve/W,neededHeight,1)*Math.max(1,zoom);
-  const left=Math.round(-(W*scale-W)*(.5+(progress-.5)*.88));
-  const top=Math.round(ground-scene.floor*scale);
+  const worldWidth=Math.max(W,width);
+  const plane=registeredGround(key,image,worldWidth,ground,scene.floor);
+  const offset=Math.round(camera), left=plane.left-offset;
+  const {top,scale}=plane;
   c.save();
   c.imageSmoothingEnabled=false;
-  c.translate(left,top);
-  c.scale(scale,scale);
-  c.drawImage(image,0,0,W,H);
-  if(!reducedMotion) atmosphericLayers(c,scene.air,time,camera);
+  c.drawImage(plane.layer,-offset,0);
+  if(!reducedMotion) {
+    // Screen-space wind, insects and distant birds have their own travel rates.
+    // Light on stationary fixtures is drawn in the registered art coordinates.
+    c.save();
+    c.translate(left,top);
+    c.scale(scale,scale);
+    c.translate(scene.originalX || 0,0);
+    if(scene.air==='village') {chimney(c,time);water(c,time,470,306,124,'#f6e2a0');}
+    if(scene.air==='pond') water(c,time,70,241,215,'#f3e9aa');
+    if(scene.air==='shop'){lamp(c,time,181,78);lamp(c,time,494,109);}
+    if(scene.air==='garden') butterfly(c,time,550,252);
+    if(scene.air==='pond') butterfly(c,time,83,274);
+    if(scene.air==='field') butterfly(c,time,136,253);
+    c.restore();
+    if(['village','field'].includes(scene.air)){cloudWisps(c,time,camera);flight(c,time,camera);}
+    if(['pond','garden','ruin'].includes(scene.air)) leaves(c,time,camera,scene.air);
+    if(scene.air==='night')nightLights(c,time,camera);
+    if(['pond','garden','field','village','ruin','night'].includes(scene.air)) drawGrass(c,time,camera,scene.air);
+    else dust(c,time,camera,scene.air);
+  }
   c.restore();
 }
 
@@ -256,6 +264,6 @@ export function drawTitleAir(c,time=0,reducedMotion=false) {
   c.translate((cw-W*factor)*anchor,(ch-H*factor)*.5);
   c.scale(factor,factor);
   movingCloth(c,plates.get('title'),time);
-  atmosphericLayers(c,'sunset',time,0);
+  flight(c,time,0,true);leaves(c,time,0,'sunset');drawGrass(c,time,0,'sunset');
   c.restore();
 }
