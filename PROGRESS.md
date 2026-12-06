@@ -54,3 +54,8 @@ Run a timed, unassisted first playthrough and record scene-by-scene pacing, deat
 - [x] Checked independent saves in three slots, migration of the original save into slot 1, Indonesian dialogue and the selected slot after reload.
 - [x] Checked 0.35-second attacks and Guardian retry supplies. A second reload after a retry preserves the granted count.
 - [x] Checked scrolling and ground registration in the simplified Riverside, Old Tree and campfire scenery. Edge travel markers use left and right arrows.
+
+## Sanctuary and post-chapter walking
+- [x] Verified the three-stone order still evaluates only after the full attempt.
+- [x] Solved 100 generated mirror layouts in the mechanics suite and completed the randomized chamber in Chromium.
+- [x] Completed the chapter, walked at the overlook without an objective, then reloaded and continued walking from the saved position.

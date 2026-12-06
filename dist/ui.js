@@ -81,7 +81,7 @@ export class UI{
  }
  open(screen){
   const g=this.g,s=g.s;if(screen==='inventory'&&this.screen!=='inventory')this.origin=this.screen;this.screen=screen;$('center').className=screen;g.keys.clear();$('center').hidden=false;$('prompt').hidden=true
-  if(screen==='ending'){$('center').innerHTML='<button class="completionTitle" data-act="menu" aria-label="Chapter 1 completed. Return to main menu">CHAPTER 1 COMPLETED</button>';return}
+  if(screen==='ending'){$('center').innerHTML='<div class="completionTitle" role="status">CHAPTER 1 COMPLETED</div>';return}
   let title='',eyebrow='Zabuza · Chapter I',body='',back=true
   if(screen==='slots'){title=g.config.language==='id'?'Pilih slot simpan':'Choose save slot';body=[1,2,3].map(n=>{const data=load(n),place=data?(g.config.language==='id'?g.language.text(scenes[data.scene].name):scenes[data.scene].name):(g.config.language==='id'?'Kosong':'Empty');return btn('slot-'+n,'Slot '+n+' · '+place+(n===activeSlot()?' ✓':''))}).join('')}
   if(screen==='settings'){title='Settings';body=['music','ambience','sfx','dialogue'].map((k,i)=>'<label>'+['Music','Ambience','Sound effects','Dialogue sounds'][i]+'<input aria-label="'+k+'" data-setting="'+k+'" type="range" min="0" max="100" value="'+Math.round(g.config[k]*100)+'"><output>'+Math.round(g.config[k]*100)+'%</output></label>').join('')+
@@ -89,7 +89,7 @@ export class UI{
   if(screen==='credits'){title='Credits';body='<p>An original journey through Elaris, created from the ZABUZA chapter brief and Najwa and Daffa’s character references.</p><h3>Art & music</h3><p>Title logo and Najwa–Daffa illustration supplied by the creator. Illustrated landscapes, animated pixel sprites and eight original scores. The closing piano theme is <i>A Promise Beneath the Stars</i>.</p><h3>Typography</h3><p>Pixelify Sans, used under the SIL Open Font License.</p>'}
   if(screen==='credits'&&!globalThis.zabuzaAsset)body+='<p><a class="download" href="downloads/ZABUZA-Chapter-I.zip" download>Download game &amp; project files</a></p>'
   if(screen==='replace'){title='Begin again?';body='<p>A new journey will replace the checkpoint in this slot.</p>'+btn('begin','Start New Journey');}
-  if(screen==='pause'){title='Journey Paused';eyebrow=scenes[s.scene].name;body=[['resume','Resume Journey'],['inventory','Inventory & Equipment'],['journal','Quest Journal'],['controls','Controls'],['settings','Settings'],['menu','Save & Return to Menu']].map(([a,b])=>btn(a,b)).join('');back=false}
+  if(screen==='pause'){title='Journey Paused';eyebrow=scenes[s.scene].name;body=[['resume','Resume Journey'],...(s.complete?[]:[['inventory','Inventory & Equipment'],['journal','Quest Journal'],['controls','Controls']]),['settings','Settings'],['menu','Save & Return to Menu']].map(([a,b])=>btn(a,b)).join('');back=false}
   if(screen==='controls'){title='Controls';body='<p>A / D or ← / → &nbsp; Move</p><p>Space &nbsp; Jump　 Shift &nbsp; Dodge</p><p>J &nbsp; Attack ('+basicAttackCooldown+' s)　 Shift &nbsp; Dash (2 s)</p><p>E &nbsp; Interact / advance dialogue</p><p>Q &nbsp; Drink potion　 I &nbsp; Inventory</p><p>Esc &nbsp; Pause　 R &nbsp; Quest journal</p>'}
   if(screen==='inventory'){
    title='Inventory';eyebrow='Najwa’s satchel · '+s.exp+' EXP'

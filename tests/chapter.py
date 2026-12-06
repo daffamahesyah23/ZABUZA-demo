@@ -147,7 +147,12 @@ def run(browser):
     interact('cache');exit_to('trail');fight();interact('shelter');page.wait_for_function('!observer.busy');assert see('g.s.tonicsFound===5');exit_to('exterior');chat();at(310);shot('07-sanctuary-entrance')
     interact('inscription');exit_to('sequence');interact('seedclue');interact('rain');assert see('g.s.seedTrial.length===1&&!g.sanctuary.failure');interact('seed');assert see('g.s.seedTrial.length===2&&!g.sanctuary.failure');interact('sun');assert see('g.sanctuary.failure>0&&!g.s.flags.sequence');tick(58)
     for id in ('seed','rain','sun'):interact(id)
-    exit_to('light');interact('lightclue');interact('mirror0');interact('mirror0');interact('mirror1');interact('mirror1');interact('mirror2');interact('mirror2');tick(30);chat();assert see('g.s.flags.light&&g.sanctuary.gate===1')
+    exit_to('light');interact('lightclue')
+    for i,stop in enumerate((2,1,1)):
+        for _ in range((stop-see(f'g.s.mirrors[{i}]'))%6):
+            interact(f'mirror{i}')
+        tick(30)
+    chat();assert see('g.s.flags.light&&g.sanctuary.gate===1')
     exit_to('passage');interact('muralclue');interact('leaf');assert not see('!!g.s.flags.passage')
     interact('hand');assert not see('g.eligible(g.level.things.find(o=>o.id==="hand"))');stock=see('(g.s.inventory["Field tonic"]||0)+3');exit_to('arena')
     assert see('g.cine.who==="Daffa"&&g.cine.text.includes("Three field tonics")');chat()
@@ -196,8 +201,13 @@ def run(browser):
     assert see('g.s.equipped==="Ancient Iron Sword"')
     press('Escape');exit_to('night');tick(170);shot('09-campfire')
     chat();page.wait_for_function('observer.ui.screen==="ending"');shot('10-completion')
-    page.locator('[data-act=menu]').click();page.reload();page.locator('[data-act=continue]').click()
-    page.wait_for_function('observer.ui.screen==="ending"')
+    page.wait_for_function('!observer.busy&&!observer.ui.screen')
+    assert not page.locator('.objective').is_visible()
+    at(420)
+    press('Escape');page.locator('[data-act=menu]').click();page.reload();page.locator('[data-act=continue]').click()
+    page.wait_for_function('observer.s?.scene==="night"&&!observer.busy&&!observer.ui.screen')
+    assert abs(see('g.p.x')-420)<5
+    at(370)
     assert see('g.s.complete&&g.s.inventory["Ancient Map"]&&g.s.inventory["Three-Seal Inscription"]&&g.s.exp>=250')
     assert not errors,errors
     print('PASS all scenes, puzzles, dialogue, combat, defeat, rewards, continued saves and ending',flush=True)

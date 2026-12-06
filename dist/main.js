@@ -29,8 +29,8 @@ class Game{
  persist(){if(this.mode==='play'&&this.s&&this.s.hp>0&&!save(this.s))this.notify('Browser storage is unavailable. Keep this tab open.')}
  async start(cont){
   if(this.busy)return;this.ui.close();this.s=cont?load():fresh();if(!this.s)this.s=fresh()
-  this.mode='play';$('game').classList.add('play');if(this.s.complete){this.enter('night',true);this.cine.cancel();this.ui.open('ending');return}
-  await this.travel(this.s.scene,cont)
+  this.mode='play';$('game').classList.add('play')
+  await this.travel(this.s.complete?'night':this.s.scene,cont)
  }
  async travel(key,restore=false,fromRight=false){
   if(this.busy)return;this.busy=true;this.loadingProgress=0;$('loading').hidden=false;this.keys.clear();this.cine.cancel();this.doorTime=.8;$('prompt').hidden=true;$('curtain').style.transitionDuration=this.config.reduced?'.08s':'.42s';$('curtain').style.opacity=1
@@ -45,7 +45,7 @@ class Game{
   if(this.boss&&s.flags.guardian){this.boss.hp=0;this.boss.state='dead'}
   this.sanctuary=new Sanctuary(this);this.encounter=new GuardianSequence(this);$('qte').hidden=true;this.near=null;this.freeze=0;this.shake=0;this.doorTime=0;this.render.cam=clamp(this.p.x-320,0,this.level.width-640);this.render.zoom=1;this.render.parts=[];this.stepSave=0
   this.backtrack=route.indexOf(key)>0&&!['arena','night'].includes(key)?{id:'back',x:15,label:'Return to '+scenes[route[route.indexOf(key)-1]].name}:null
-  if(key==='night'){this.p.x=273;this.d.x=292;this.p.face=1;this.d.face=-1;this.p.state='sit';this.d.state='sit'}
+  if(key==='night'){if(!s.complete)this.p.x=273;this.d.x=292;this.p.face=1;this.d.face=-1;this.p.state='sit';this.d.state='sit'}
   sound.scene(key==='arena'&&s.flags.guardian?'passage':this.level.art);$('hud').hidden=false;$('touch').hidden=!matchMedia('(pointer:coarse)').matches
   $('sceneNum').textContent='Scene '+this.level.n+'  ·  '+this.level.place;$('location').textContent=this.level.name;this.sync();this.persist()
  }
@@ -65,12 +65,13 @@ class Game{
     this.cine.begin([['Daffa',dialogue]],()=>{s.inventory[tonic]=count(s,tonic)+gift;s.respawnGift=0;this.fx('pickup');this.persist();guide()},{focus:this.d.x})
    }else guide()
   }
-  if(s.scene==='night')this.say('night',()=>this.finish(),{mode:'ending',lead:2.5,tail:4.5,focus:282})
+  if(s.scene==='night'&&!s.complete)this.say('night',()=>this.finish(),{mode:'ending',lead:2.5,tail:4.5,focus:282})
  }
  flag(id){this.s.flags[id]=true;this.sync();this.persist()}
  say(name,done,options={}){this.cine.begin(scripts[name],done,{...options,script:name})}
  sync(){if(!this.s||!this.level)return
   const s=this.s;const stage=this.encounter?.stage;const goal=this.language.text(['fatal','line','advance'].includes(stage)?'Reach the Guardian’s exposed core':stage==='evade'?'Dodge the Guardian’s sweep':stage==='core'?'Shatter the Guardian’s magic core':objective(s));if($('goal').textContent!==goal)$('goal').textContent=goal;$('pouch').hidden=this.mode!=='play'||!!stage||this.cine.running||this.busy;$('hp').style.width=s.hp+'%';$('stam').style.width=s.stamina+'%';$('gear').textContent=s.equipped+'  ·  '+count(s,tonic)+' tonics';$('vitals').hidden=!this.level.combat||s.scene==='arena'&&s.flags.guardian;$('bossHud').hidden=!this.boss||this.boss.hp<=0||this.cine.running||!!stage||this.ui.screen!==''
+  $('game').classList.toggle('chapter-complete',s.complete)
   if(this.boss)$('bossHud').querySelector('i').style.width=100*this.boss.hp/this.boss.max+'%'
  }
  eligible(o){
@@ -152,7 +153,21 @@ class Game{
   curtain.style.opacity='0';await timed(fade);this.busy=false
   this.notify('Rested  ·  Health and stamina restored'+(found?'  ·  +1 field tonic':''))
  }
- async finish(){this.busy=true;$('curtain').style.opacity=1;await timed(850);this.s.complete=true;this.flag('night');this.ui.open('ending');$('curtain').style.opacity=0;this.busy=false}
+ async finish(){
+  this.busy=true
+  const curtain=$('curtain')
+  curtain.style.opacity=1
+  await timed(850)
+  this.s.complete=true
+  this.s.x=Math.round(this.p.x)
+  this.flag('night')
+  this.ui.open('ending')
+  curtain.style.opacity=0
+  await timed(3200)
+  this.ui.close()
+  this.busy=false
+  this.sync()
+ }
  retry(){this.ui.close();if(this.s.scene==='arena'&&this.s.flags.guardianTonicsGiven)this.s=guardianRetryState(this.s);this.s.hp=100;this.s.stamina=100;this.travel(this.s.checkpoint)}
  toMenu(persist=true){if(persist)this.persist();this.cine.cancel();this.keys.clear();this.encounter?.finish();this.mode='menu';this.ui.menu();sound.scene('menu')}
  input(){
@@ -166,6 +181,7 @@ class Game{
    if(this.cine.running){if(code==='Escape'&&!repeat){this.ui.open('pause');return true}if(!repeat&&['Space','Enter','KeyE'].includes(code))this.cine.advance();return ['Space','Enter','KeyE','ArrowDown','ArrowUp'].includes(code)}
    if(repeat)return ['Space','ArrowLeft','ArrowRight'].includes(code)
    if(code==='Escape'){this.ui.open('pause');this.persist();return true}
+   if(this.s.complete&&!['KeyA','KeyD','ArrowLeft','ArrowRight'].includes(code))return false
    if(code==='KeyI'||code==='KeyR'){this.ui.open(code==='KeyI'?'inventory':'journal');return true}
    if(code==='KeyE'){this.interact();return true}if(code==='KeyQ'){this.potion();return true}
    this.keys.add(code);this.p.command(code==='ShiftRight'?'ShiftLeft':code,this.s,this.fx,this.level.combat);return ['Space','ArrowLeft','ArrowRight','ShiftLeft','KeyJ','KeyK'].includes(code)
@@ -204,7 +220,7 @@ class Game{
    if(this.cine.mode==='guardian'&&this.cine.elapsed<2&&this.time>(this.nextDust||0)){this.render.burst(this.boss.x+Math.sin(this.time*15)*19,this.boss.y-68,'#a8a18a',3);this.nextDust=this.time+.27}
    if(this.cine.mode==='ending'&&this.cine.finishWait)this.p.x+=(this.d.x-12-this.p.x)*Math.min(1,dt*.9);this.cine.tick(dt);this.sync();return}
   this.p.update(dt,this.keys,this.s,this.level,this.fx);this.doorTime=Math.max(0,this.doorTime-dt)
-  if(this.s.flags.tree)this.d.update(dt,this.p,this.level,this.enemies,this.fx,this.boss)
+  if(this.s.flags.tree&&!this.s.complete)this.d.update(dt,this.p,this.level,this.enemies,this.fx,this.boss)
   updateEnemies(dt,this);if(!this.ui.screen)updateBoss(dt,this)
   if(this.ui.screen||this.cine.running||this.encounter.stage){$('prompt').hidden=true;return}
   if(this.s.scene==='meadow'&&this.s.kills.length&&!this.s.flags.banter){this.say('banter',()=>this.flag('banter'),{focus:this.d.x});return}

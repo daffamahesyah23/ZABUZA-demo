@@ -1165,3 +1165,8 @@ A new journey opens on the bedroom playfield. Najwa’s gameplay sprite sits up 
 The basic attack interval is 0.35 seconds. At a Guardian retry, Daffa gives three tonics if none or one remain, two when two remain, one when three remain, and none when four or more remain. The new dialogue and gift belong to the death checkpoint; continuing after receiving the gift cannot duplicate it.
 
 Settings offers English and conversational Indonesian. The main menu slot button switches between three independent journeys. The existing chapter key is slot 1; slots 2 and 3 have separate keys. Language preference applies across slots.
+
+### Sanctuary puzzles and chapter completion
+The Seed Gallery presents an inscription on a stone. Its imagery hints at the order of the three symbols. The gate evaluates the sequence once all three stones have been pressed. The Chamber of Light has six orientations for each mirror. It starts from one of several linked configurations, each proven reachable by reversing a series of turns. The layout stays in the save. The beam provides immediate visual feedback as each mirror moves.
+
+The completion title fades away automatically. Najwa can walk around the overlook while Daffa stays by the fire. Completed saves resume at the overlook without replaying the ending or offering any further objectives.

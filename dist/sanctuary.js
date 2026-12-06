@@ -3,6 +3,13 @@ const ease=t=>t*t*(3-2*t)
 const mix=(a,b,t)=>a+(b-a)*t
 const mirrorTime=.36
 export const lightStops=[2,1,1]
+export const mirrorPositions=6
+const wrap=value=>(value%mirrorPositions+mirrorPositions)%mirrorPositions
+export function scrambledMirrors(){
+ // Reverse a sequence of linked turns so every layout has a known solution.
+ const turns=[2+Math.floor(Math.random()*3),2+Math.floor(Math.random()*4),2+Math.floor(Math.random()*4)]
+ return lightStops.map((stop,i)=>wrap(stop-turns[i]-(turns[i-1]??0)))
+}
 export function lightPath(level,turns){
  const mirrors=level.things.filter(o=>o.prop==='mirror').map(o=>[o.x,level.ground+(o.dy||0)-22])
  const door=level.things.find(o=>o.prop==='sunDoor'),end=[door.x,level.ground-69]
@@ -10,7 +17,7 @@ export function lightPath(level,turns){
  const angles=mirrors.map((m,i)=>{
   const incoming=Math.atan2(m[1]-points[i][1],m[0]-points[i][0])
   const outgoing=Math.atan2(points[i+2][1]-m[1],points[i+2][0]-m[0])
-  return (incoming+outgoing)/2+(turns[i].value-lightStops[i])*Math.PI/3
+  return (incoming+outgoing)/2+(turns[i].value-lightStops[i])*Math.PI/mirrorPositions
  })
  const ray=points.slice(0,2)
  for(let i=0;i<mirrors.length;i++){
@@ -26,6 +33,9 @@ export function lightPath(level,turns){
 }
 export class Sanctuary{
  constructor(g){
+  if(g.s.scene==='light'&&!g.s.flags.light&&!g.s.flags.mirrorsScrambled){
+   g.s.mirrors=scrambledMirrors();g.s.flags.mirrorsScrambled=true
+  }
   this.g=g;this.failure=0;this.failedTrial=[];this.turns=g.s.mirrors.map(value=>({from:value,to:value,value,elapsed:mirrorTime}))
   this.gate=g.s.flags[g.s.scene]?1:0;this.opening=false;this.focus=null
  }
@@ -45,14 +55,14 @@ export class Sanctuary{
   const {s}=this.g;if(s.flags.light)return
   for(const dial of [index,index+1]){
    const a=this.turns[dial];if(!a)continue
-   a.from=a.value;a.to+=1;a.elapsed=0;s.mirrors[dial]=(s.mirrors[dial]+1)%3
+   a.from=a.value;a.to+=1;a.elapsed=0;s.mirrors[dial]=wrap(s.mirrors[dial]+1)
   }
   this.g.fx('mirror-turn');this.g.persist()
  }
  open(key){
   const g=this.g;if(g.s.flags[key]||this.opening)return;this.opening=true;this.gate=0;this.focus=g.level.things.find(o=>o.id==='exit').x
   g.fx(key==='light'?'sun-door':'stone-gate');g.flag(key)
-  g.cine.begin(key==='sequence'?[['Najwa','How did you know that?'],['Daffa','Lucky guess.']]:[],()=>{this.focus=null},{mode:'gate',focus:this.focus,lead:1.8})
+  g.cine.begin([],()=>{this.focus=null},{mode:'gate',focus:this.focus,lead:1.8})
  }
  tick(dt){
   const g=this.g,s=g.s

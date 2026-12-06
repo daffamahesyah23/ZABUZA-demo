@@ -127,8 +127,7 @@ export const idLines = {
     'Mungkin mereka mengira semua orang sudah tahu siapa penulisnya.'
   ],
   seedclue: [
-    'Ada relief memanjang di bagian bawah batu. Mula-mula sebutir benih di tanah kering, lalu hujan membasahi kulitnya, lalu bunga menghadap matahari.',
-    'Mulai saja dari awal ceritanya. Siapa tahu batu-batu itu ingat kelanjutannya.'
+    'Aku tidur di bawah tanah, menyimpan hari esok di dalam diriku. Yang jatuh dari atas membangunkanku. Baru setelah itu aku meraih hangat yang dulu tak bisa kulihat.'
   ],
   lucky: [
     'Coba tekan takik di bawah tepinya. Nah.',

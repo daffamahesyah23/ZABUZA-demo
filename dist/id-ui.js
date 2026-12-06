@@ -1,6 +1,9 @@
 // Indonesian copy for interface text. Inventory keys and save identifiers stay in English.
 // Each row contains a source string and its translation, separated by a vertical bar.
 const copy = `
+Stone Inscription|Prasasti Batu
+Read the inscription on the stone|Baca tulisan di batu
+Read the stone and deduce the order of the symbols|Baca tulisan di batu dan tebak urutan lambangnya
 CHAPTER I|BAB I
 Every legend leaves something untold.|Setiap legenda menyimpan kisah yang belum terungkap.
 Side-scrolling world of Elaris|Dunia Elaris dalam tampilan samping

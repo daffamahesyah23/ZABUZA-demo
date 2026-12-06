@@ -135,7 +135,7 @@ export class Renderer{
   for(const o of objects){
    if(o.x<this.cam-90||o.x>this.cam+740||o.id==='tree'&&s.flags.tree||o.once&&s.flags[o.id]||o.id==='reward'&&(!s.flags.guardian||s.flags.reward))continue
    const y=gy+(o.artY??o.dy??0)
-   if(unmarked(o)&&!cine.running&&!g.encounter.stage&&g.eligible(o)&&!(o.id==='exit'&&g.boss&&!s.flags.reward))drawProp(c,['exit','back'].includes(o.id)?'travelArrow':'friezeMark',o.x,y-43,{time:t,variant:o.id==='back'?1:0})
+   if((unmarked(o)||o.marker)&&!cine.running&&!g.encounter.stage&&g.eligible(o)&&!(o.id==='exit'&&g.boss&&!s.flags.reward))drawProp(c,['exit','back'].includes(o.id)?'travelArrow':'friezeMark',o.x,y-43,{time:g.config.reduced?0:t,variant:o.id==='back'?1:0})
    if(o.actor)this.actor(o.actor,o.x,y,cine.running&&cine.who===({edrin:'Raihan',healer:'Healer',daffa:'Daffa',suri:'Suri',mina:'Tsuraya',rani:'Rani'}[o.actor])?'talk':o.actor==='suri'?'sit':'idle',direction(o.x,p.x))
    if(o.prop){
     const effects=g.sanctuary,trial=effects.failure?effects.failedTrial:s.seedTrial
@@ -156,7 +156,7 @@ export class Renderer{
   }
   if(g.boss)this.boss(g.boss)
   if(s.flags.tree||s.scene==='night'){
-   const companion=g.d;const state=g.encounter.stage?companion.state:cine.running?(cine.mode==='ending'?'sit':cine.mode==='block'?(cine.elapsed<.72?'run':'guard'):cine.who==='Daffa'?'talk':'idle'):companion.state
+   const companion=g.d;const state=s.complete?'sit':g.encounter.stage?companion.state:cine.running?(cine.mode==='ending'?'sit':cine.mode==='block'?(cine.elapsed<.72?'run':'guard'):cine.who==='Daffa'?'talk':'idle'):companion.state
    const stride=['walk','run'].includes(state)&&!cine.running&&!g.encounter.stage
    const poseProgress=stride?(companion.distance/47)%1:state==='light'&&!g.encounter.stage?1-companion.timer/.31:undefined
    this.actor('daffa',companion.x,companion.y,state,cine.running&&!g.encounter.stage?direction(companion.x,p.x):companion.face,{progress:poseProgress})

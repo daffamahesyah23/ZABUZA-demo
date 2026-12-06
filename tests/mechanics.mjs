@@ -46,15 +46,31 @@ assert.equal(count(migrated,tonic),2);item(migrated,tonic,2);assert.equal(count(
 assert.equal(consume(migrated,tonic),true);assert.equal(count(migrated,tonic),3)
 assert.equal(consume(migrated,tonic,3),true);assert.ok(!(tonic in migrated.inventory));assert.equal(consume(migrated,tonic),false)
 assert.ok(!migrated.inventory['Daffa’s Letter'])
-const {Sanctuary,lightPath}=await import('../dist/sanctuary.js')
+const {Sanctuary,lightPath,lightStops,mirrorPositions,scrambledMirrors}=await import('../dist/sanctuary.js')
 const ss=fresh();ss.scene='sequence';const sounds=[],sg={s:ss,level:scenes.sequence,fx:k=>sounds.push(k),persist(){},flag(k){ss.flags[k]=true},cine:{begin(){}}}
 const stones=new Sanctuary(sg)
 stones.press('rain');stones.press('rain');assert.deepEqual(ss.seedTrial,['rain']);stones.press('seed');assert.equal(stones.failure,0);assert.ok(!sounds.includes('seed-fail'))
 stones.press('sun');assert.ok(stones.failure>0);assert.ok(!ss.flags.sequence);stones.tick(1)
 for(const stone of ['seed','rain','sun'])stones.press(stone)
 assert.ok(ss.flags.sequence);stones.tick(.6);assert.ok(stones.gate>0&&stones.gate<1);stones.tick(1);assert.equal(stones.gate,1)
-ss.scene='light';sg.level=scenes.light;const mirrors=new Sanctuary(sg);assert.equal(lightPath(sg.level,mirrors.turns).ray.length,3);mirrors.turn(0);mirrors.tick(.16);assert.ok(mirrors.turns[0].value>0&&mirrors.turns[0].value<1)
-mirrors.turn(1);mirrors.turn(1);mirrors.tick(.36);assert.ok(!ss.flags.light);mirrors.turn(0);mirrors.turn(2);mirrors.turn(2);mirrors.tick(.36);assert.ok(ss.flags.light);assert.deepEqual(lightPath(sg.level,mirrors.turns).ray.at(-1),[674,sg.level.ground-69])
+const mod=v=>(v%mirrorPositions+mirrorPositions)%mirrorPositions
+for(let n=0;n<100;n++){
+ const initial=scrambledMirrors()
+ const moves=[]
+ for(let i=0;i<3;i++)moves.push(mod(lightStops[i]-initial[i]-(moves[i-1]??0)))
+ assert.ok(moves.reduce((a,b)=>a+b)>=6)
+ ss.scene='light';ss.flags={mirrorsScrambled:true};ss.mirrors=initial;sg.level=scenes.light
+ const mirrors=new Sanctuary(sg)
+ for(const [index,count] of moves.entries()){
+  const before=mirrors.turns[index].value
+  mirrors.turn(index);mirrors.tick(.16)
+  assert.ok(mirrors.turns[index].value>before&&mirrors.turns[index].value<before+1)
+  for(let i=1;i<count;i++)mirrors.turn(index)
+  mirrors.tick(.36)
+  assert.equal(!!ss.flags.light,index===2)
+ }
+ assert.deepEqual(lightPath(sg.level,mirrors.turns).ray.at(-1),[674,sg.level.ground-69])
+}
 for(const kind of ['wolf','wisp']){
  const s=fresh(),level=scenes.trail,p=new Player(540,level.ground),e=spawnEnemies(level,{...s,scene:'trail'}).find(e=>e.kind===kind)
  e.x=550;e.timer=0;const states=new Set(),g={p,s,level,fx,time:0,enemies:[e],damage(){},impact(){},persist(){},notify(){}}

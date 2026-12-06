@@ -34,7 +34,9 @@
 .bagList{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:0 19px}.inventory .invRow p{font-size:14px;line-height:1.2;margin:3px 0}.inventory .back{margin-top:8px;padding-top:6px}
 .play #prompt{bottom:auto;left:0;top:0;transform:translate(-50%,-100%);padding:5px 9px;max-width:min(90%,340px);text-align:center;white-space:normal;line-height:1.12;font-size:clamp(13px,1.25vw,17px)}
 #prompt:after{content:'';position:absolute;left:var(--tip,50%);top:100%;width:6px;height:6px;background:#1c231e;border-bottom:1px solid #b79b62;border-right:1px solid #b79b62;transform:translate(-50%,-3px) rotate(45deg)}
-#center.ending{background:#090d0d;cursor:pointer}
+#center.ending{background:#090d0d;animation:completionFade .55s 2.65s both}
+@keyframes completionFade{from{opacity:1}to{opacity:0}}
+.chapter-complete .objective,.chapter-complete #pouch,.chapter-complete #touch button:not([data-key^="Arrow"]){display:none}
 .completionTitle{font:500 clamp(20px,4vw,64px) Pixel;letter-spacing:.14em;color:var(--ivory);text-align:center;animation:chapterReveal 2s ease-out both}
 @keyframes chapterReveal{from{opacity:0;letter-spacing:.3em;filter:blur(3px)}to{opacity:1;letter-spacing:.14em;filter:blur(0)}}
 .sealBed{margin:12px auto;width:min(260px,48vh,70vw);padding:7px;background:#494b40;border:2px ridge #a99a75;box-shadow:inset 0 0 0 2px #1b231f,1px 3px 8px #09110f}
