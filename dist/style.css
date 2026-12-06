@@ -84,3 +84,18 @@
 #coreTarget{border:3px solid #ff3042;background:#980b27cc;box-shadow:0 0 0 2px #480915,0 0 10px #d7102e;animation:coreRing .7s ease-in-out infinite alternate}
 #coreTarget:after{inset:32%;background:#ff4b55}
 @keyframes coreRing{to{border-color:#ff6870;box-shadow:0 0 0 4px #720a24,0 0 15px #ff1b35}}
+
+/* Mobile game controls stay large enough to tap and never select page text. */
+@media(pointer:coarse){
+ html,body,#game{touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+ #touch button{min-width:52px;min-height:52px;font-size:16px;padding:10px}
+ #abilities button{min-width:58px;min-height:64px;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+ .combat-controls #touch button[data-key="ShiftLeft"],
+ .combat-controls #touch button[data-key="KeyJ"],
+ .combat-controls #touch button[data-key="KeyQ"]{display:none}
+}
+@media(pointer:coarse) and (max-width:660px) and (orientation:portrait){
+ #touch button{min-width:48px;min-height:52px;font-size:15px;padding:8px}
+ #abilities{bottom:12%;right:3%;gap:5px}
+ #abilities button{width:58px;min-width:58px}
+}

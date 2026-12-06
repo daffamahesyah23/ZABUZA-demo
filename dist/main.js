@@ -172,6 +172,7 @@ class Game{
   }
   $('coreTarget').onclick=()=>{this.unlock();this.respond('target')}
   window.addEventListener('keydown',e=>{if(!e.repeat)this.unlock();if(press(e.code,e.repeat))e.preventDefault()});window.addEventListener('keyup',e=>this.keys.delete(e.code))
+  $('game').addEventListener('contextmenu',e=>{if(matchMedia('(pointer:coarse)').matches)e.preventDefault()})
   for(const b of document.querySelectorAll('#touch button,#abilities button')){b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);this.unlock();press(b.dataset.key)};b.onpointerup=b.onpointercancel=()=>this.keys.delete(b.dataset.key)}
   window.addEventListener('blur',()=>{this.keys.clear();if(this.mode==='play'&&!this.ui.screen&&!this.cine.running&&!this.busy){this.persist();this.ui.open('pause')}})
   document.addEventListener('visibilitychange',()=>{if(document.hidden){this.keys.clear();this.persist()}})
@@ -186,6 +187,7 @@ class Game{
   }
   const combat=this.mode==='play'&&this.level?.combat&&!this.cine.running&&!this.encounter?.stage&&!this.ui.screen&&!this.busy
   $('abilities').hidden=!combat
+  $('game').classList.toggle('combat-controls',combat)
   if(combat){const buttons=$('abilities').children;buttons[0].style.setProperty('--cool',Math.max(0,this.p.attackCooldown/basicAttackCooldown));buttons[1].style.setProperty('--cool',Math.max(0,this.p.dashCooldown/2));buttons[0].disabled=this.p.attackCooldown>0;buttons[1].disabled=this.p.dashCooldown>0||!this.p.onGround;buttons[2].disabled=!count(this.s,tonic);buttons[2].querySelector('small').textContent='Tonic × '+count(this.s,tonic)}
 
   if(this.noticeTime>0){this.noticeTime-=dt;if(this.noticeTime<=0)$('notice').classList.remove('show')}
