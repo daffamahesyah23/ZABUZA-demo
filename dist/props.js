@@ -545,6 +545,6 @@ export function drawProp(ctx,kind,x,y,{time=0,active=false,variant=0,open=active
   }
   ctx.save()
   ctx.imageSmoothingEnabled=false
-  ctx.drawImage(stamp,Math.round(x)-ox,Math.round(y)-oy)
+  ctx.drawImage(stamp,Math.round(x)-ox,Math.round(y)-oy+(kind==='friezeMark'?Math.round(Math.sin(time*3)*2):0))
   ctx.restore()
 }

@@ -3,7 +3,7 @@ const N='Najwa', D='Daffa', H='Healer', E='Raihan', G='Suri'
 const o=(id,x,label,extra={})=>({id,x,label,...extra})
 export const scripts={
  wake:[[N,"Why am I crying?"],[N,"I had a nightmare. I know I did. But what was it about?"],[N,"It's gone. All I remember is how scared I felt."]],
- letter:[[D,"Meet me near the old tree.\n\nDon't take forever this time.\n\n— Daffa"],[N,"He'll say I'm late even if I run."]],
+ letter:[["Daffa’s Letter","Meet me near the old tree.\n\nDon't take forever this time.\n\n— Daffa"],[N,"He'll say I'm late even if I run."]],
  books:[[N,"Mother pressed a fern between these pages. The green has gone, but every vein is still there."]],
  memento:[[N,"Two heights cut into the doorpost. He stood on his toes for that last one."]],
  market:[['Tsuraya',"Good morning, Najwa! You’re out before the market bell."],[N,"Good morning, Tsuraya. Daffa is waiting by the old tree."],['Tsuraya',"Then follow the river and cross the wooden bridge. He passed here with enough questions for three people."],[N,"Has he been asking about the ruins again?"],['Tsuraya',"Raihan brought a stone tablet back yesterday. He thinks the marks belong to an old sanctuary east of the meadow."],[N,"Everyone’s talking about it."],['Tsuraya',"People need something to hope for. Suri’s mother came for rice this morning. The healer stayed with her all night."],[N,"Is the Ashening getting worse?"],['Tsuraya',"The kingdom used to send physicians along this road. Now our letters go out and nothing comes back."],[N,"I’ll stop at the healer’s after I find Daffa."],['Tsuraya',"Take care of each other. Beyond the village, watch the wolves’ shoulders. And rest at the drover’s shelter before the sanctuary."]],

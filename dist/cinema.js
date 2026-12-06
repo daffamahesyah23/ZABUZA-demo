@@ -15,7 +15,7 @@ export class Cinema{
  show(){
   if(this.index>=this.lines.length){if(this.tail){this.wait=this.tail;this.finishWait=true;$('caption').hidden=true;return}this.end();return}
   const [name,source]=this.lines[this.index];const line=this.g.language.line(this.script,this.index,source);this.who=name;this.text=line;this.length=this.g.config.instant?line.length:0;this.clock=0
-  $('caption').hidden=false;$('speaker').textContent=name;$('line').textContent=line.slice(0,this.length);$('advance').textContent=this.length===line.length?'◆':'···'
+  $('caption').hidden=false;$('speaker').textContent=this.g.language.text(name);$('line').textContent=line.slice(0,this.length);$('advance').textContent=this.length===line.length?'◆':'···'
   $('portrait').hidden=this.mode==='opening'||!portraitKind[name];this.portrait()
  }
  portrait(){if($('portrait').hidden||!portraitKind[this.who])return;const c=$('portrait').getContext('2d');c.clearRect(0,0,50,50);drawPortrait(c,portraitKind[this.who],0,0,50,this.g.time)}
