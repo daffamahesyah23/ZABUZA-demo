@@ -56,11 +56,18 @@ function rune(p, v, x, y, color, shadow) {
   }
 }
 
-function tablet({box,line,poly}){
+function tablet({box,line,poly},variant){
   poly(ink,[[-12,-24],[-9,-28],[8,-28],[12,-25],[12,-8],[10,-6],[10,-2],[7,0],[-10,0],[-13,-4]])
   poly('#6e7968',[[-11,-24],[-8,-27],[7,-27],[10,-24],[10,-8],[8,-5],[8,-2],[-9,-2],[-11,-5]])
   box('#505d52',-9,-23,17,19);box('#8c9480',-7,-26,13)
   line(chalk,-11,-23,-8,-26);line('#49584d',-10,-3,6,-3);box('#bbc0a1',-8,-25,4)
+  if(variant===1){
+    for(const [y,left,right] of [[-21,-6,5],[-17,-6,3],[-13,-5,6],[-9,-6,2]]){
+      box('#a7af93',left,y,3)
+      box('#a7af93',left+5,y,right-left-4)
+    }
+    return
+  }
   // The blade passes through the ring instead of touching its rim.
   line('#37473f',-5,-18,-2,-21);line('#37473f',-2,-21,3,-21);line('#37473f',3,-21,5,-18)
   line('#899584',-5,-17,-3,-15);line('#899584',3,-15,5,-17)
@@ -323,10 +330,6 @@ function movingSlab(ctx,p,half,height,open,isSun){
     }
     box('#cbb585',-1,cy-3,3,6);box('#9daa87',-half+7,-12,4)
   }else{
-    // A fractured seed surrounded by three engravings echoes the sequence pillars.
-    for(let i=0;i<3;i++)rune(p,i,(i-1)*10,-height+17,'#b8b28b','#47574b')
-    poly('#3c5044',[[-10,-28],[-6,-37],[0,-33],[7,-39],[11,-36],[8,-25],[1,-17],[-6,-20]])
-    line('#8f9c7e',-6,-34,0,-25);line('#a6ad88',0,-18,0,-25);line('#a6ad88',0,-25,8,-35)
     line('#32493c',-half+6,-16,-half+10,-20);line('#7e8b73',-half+10,-20,-half+11,-21)
   }
   ctx.restore()

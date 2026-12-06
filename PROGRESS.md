@@ -59,4 +59,4 @@ Run a timed, unassisted first playthrough and record scene-by-scene pacing, deat
 - [x] Verified the three-stone order still evaluates only after the full attempt.
 - [x] Solved 100 generated mirror layouts in the mechanics suite and completed the randomized chamber in Chromium.
 - [x] Completed the chapter, walked at the overlook without an objective, then reloaded and continued walking from the saved position.
-- [x] Removed the pictorial Seed Gallery clue and checked the masonry in Chromium. Verified reset, order-dependent gear turns, all 29 starting layouts, all 256 optical states and the full chapter route with the four-mirror puzzle.
+- [x] The Seed Gallery retains the wall mural and written clue. The stone gate slab uses a plain face. Verified reset, order-dependent gear turns, all 29 starting layouts, all 256 optical states and the full chapter route with the four-mirror puzzle.
