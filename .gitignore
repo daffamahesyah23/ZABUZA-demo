@@ -1,2 +1,11 @@
 work/
 __pycache__/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*.json
+.DS_Store
+.pytest_cache/
+node_modules/

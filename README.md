@@ -1,34 +1,58 @@
 # ZABUZA
-## Chapter I · Beyond the Horizon
 
-Play Najwa, a young woman from Teluknaga. A morning errand with Daffa takes them from the village to a sanctuary beneath the mountains.
+**Chapter I · Beyond the Horizon** is a side-scrolling, story-driven browser game set in Elaris. Play as Najwa and travel with Daffa from Teluknaga to an ancient sanctuary. Explore, speak with villagers, collect useful items, solve sanctuary puzzles and face the Hollow Guardian.
 
-### Play
+## Play
 
-Extract the release archive and open **Play ZABUZA.html** in a current Chromium, Firefox or Safari browser. The standalone game embeds the entire score and all artwork. Allow audio with a click or keypress. The game saves in the current browser profile. Keep the same HTML location when continuing a local-file save. Browser storage policies may differ for local files.
+The game runs in a modern desktop or mobile browser. It includes English and Indonesian text, three local save slots, keyboard and touch controls, original pixel-art scenes, animated characters, music and sound effects. Saves stay in the browser on the same website address.
 
-To run the editable game, open a terminal in this directory and run `python -m http.server 3000 --directory dist`. Open `http://localhost:3000`. This version can also be deployed on a static web host. It has no third-party runtime dependencies.
+The playable site is built directly from [dist](dist). No package installation or bundler is needed. For local play, run:
 
-### Controls
+```sh
+python -m http.server 3000 --directory dist
+```
 
-| Input | Action |
+Then open http://localhost:3000. Audio starts after a click or keypress.
+
+## Controls
+
+| Key | Action |
 | --- | --- |
-| A/D or left/right arrows | Walk or run |
+| A / D or ← / → | Move |
 | Space | Jump |
-| Shift | Grounded dash with a 2-second cooldown |
-| J | Attack with a 0.35-second cooldown |
-| E | Inspect, talk, advance text |
+| Shift | Dodge or dash while grounded |
+| J | Light attack |
+| E | Interact or advance dialogue |
 | Q | Drink a field tonic |
-| I / R | Inventory / journal |
-| Esc | Pause or return |
-| Up/down and Enter | Navigate menus |
+| I | Inventory |
+| R | Quest journal |
+| Esc | Pause |
+| ↑ / ↓ and Enter | Navigate menus |
 
-Touch controls appear on coarse-pointer devices. The interaction prompt and dialogue panel also respond to a tap. Choose Settings for English or Indonesian dialogue and menus, instant text, reduced motion and independent audio levels. Select a slot at the title screen to start or continue one of three separate journeys. An existing save is available in slot 1.
+The on-screen controls appear on touch devices. Change language, audio levels, dialogue speed and motion settings in the menu.
 
-### Development and recovery
+## Deploy to GitHub Pages
 
-Read AGENTS.md and SESSION_HANDOFF.md before continuing development. GAME_DESIGN.md preserves the full creative brief and includes spoilers. PROGRESS.md records verified milestones and pending checks. ASSET_MANIFEST.md and LICENSES.md document art, score and type. See tests/chapter.py for the uninterrupted browser playthrough and qa/ for the captured scenes.
+1. Create an empty GitHub repository, for example `zabuza`.
+2. Push this project to its `main` branch using the commands below. Replace the URL with your repository URL.
 
-Regenerate the downloadable archive with `python tools/package_game.py`. The HTML file in the release is a generated export. Edit the JavaScript, HTML and CSS inside dist/ and rebuild it to make changes.
+```sh
+git remote add github https://github.com/YOUR_USERNAME/zabuza.git
+git push -u github main
+```
 
-The upper-right objective tracks your next action. Click the bottom-center Inventory tab or press I to manage the satchel. Interaction prompts follow objects. In the Guardian encounter use Shift or tap the dodge cue to evade the sweep. When Daffa’s sword breaks, click or tap the ten blinking body targets in order to break the exposed core. Click the completion title or press Enter to return to the menu.
+3. In the repository, open **Settings → Pages** and select **GitHub Actions** as the build and deployment source.
+4. Open **Actions** and wait for **Deploy ZABUZA to GitHub Pages** to finish. The game will be at `https://YOUR_USERNAME.github.io/zabuza/`.
+
+The workflow publishes only `dist`. All game paths are relative to the site directory, so a Pages project URL works without a repository-specific base path. The generated [offline archive](dist/downloads/ZABUZA-Chapter-I.zip) is also available from the game's Credits screen. If the repository uses a branch name other than `main`, update the branch in [.github/workflows/pages.yml](.github/workflows/pages.yml).
+
+Do not commit access tokens or private keys. GitHub Actions uses the repository's built-in `GITHUB_TOKEN` for Pages deployment. Before connecting a personal repository, review `git status` and `git ls-files` for anything you do not want to publish.
+
+## Project files
+
+- `dist/` contains the complete deployable game and assets.
+- `tests/` contains browser and game-mechanics checks.
+- `GAME_DESIGN.md` preserves the chapter design and story.
+- `ASSET_MANIFEST.md` and `LICENSES.md` describe the assets and licenses.
+
+To regenerate the downloadable offline archive after game changes, run `python tools/package_game.py`.
