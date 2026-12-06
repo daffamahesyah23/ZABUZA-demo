@@ -76,7 +76,7 @@ class Game{
  }
  eligible(o){
   const s=this.s,f=s.flags
-  if(f.passage&&['hand','river','leaf'].includes(o.id)||f.light&&o.id.startsWith('mirror'))return false
+  if(f.passage&&['hand','river','leaf'].includes(o.id)||f.light&&(o.id.startsWith('mirror')||o.id==='lightReset'))return false
   if(o.id==='tree'&&f.tree||o.id==='herb'&&!f.sick||o.once&&f[o.id])return false
   if(o.id==='reward'&&(!f.guardian||f.reward))return false
   if(o.id==='shellgift'&&(!f.sick||!count(s,'River Shell')))return false
@@ -100,7 +100,7 @@ class Game{
   if(this.cine.running){this.cine.advance();return}
   this.nearby();const o=this.near;if(!o)return
   const {s}=this,f=s.flags,id=o.id
-  if(!['seed','rain','sun','mirror0','mirror1','mirror2'].includes(id))this.fx('interact')
+  if(!['seed','rain','sun','mirror0','mirror1','mirror2','mirror3','lightReset'].includes(id))this.fx('interact')
   
   if(id==='back'){this.travel(route[route.indexOf(s.scene)-1],false,true);return}
   if(id==='exit'){
@@ -109,6 +109,7 @@ class Game{
    this.fx('door');this.travel(route[route.indexOf(s.scene)+1]);return
   }
   if(['seed','rain','sun'].includes(id)){this.sanctuary.press(id);return}
+  if(id==='lightReset'){this.sanctuary.reset();return}
   if(id.startsWith('mirror')){this.sanctuary.turn(Number(id.slice(-1)));return}
   if(['hand','river','leaf'].includes(id)){if(id==='hand'&&f.muralclue){this.sanctuary.open('passage')}else{this.notify(f.muralclue?'This figure gives. Look for the one that receives.':'Trace the story from the beginning of the hall.');this.fx('wrong')}return}
   if(id==='reward'){this.collectReward();return}

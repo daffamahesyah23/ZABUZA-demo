@@ -148,10 +148,22 @@ def run(browser):
     interact('inscription');exit_to('sequence');interact('seedclue');interact('rain');assert see('g.s.seedTrial.length===1&&!g.sanctuary.failure');interact('seed');assert see('g.s.seedTrial.length===2&&!g.sanctuary.failure');interact('sun');assert see('g.sanctuary.failure>0&&!g.s.flags.sequence');tick(58)
     for id in ('seed','rain','sun'):interact(id)
     exit_to('light');interact('lightclue')
-    for i,stop in enumerate((2,1,1)):
-        for _ in range((stop-see(f'g.s.mirrors[{i}]'))%6):
-            interact(f'mirror{i}')
-        tick(30)
+    initial=see('g.s.mirrorStart')
+    interact('mirror3');assert see('g.s.mirrors')!=initial
+    interact('lightReset');assert see('g.s.mirrors')==initial
+    moves=page.evaluate("""async()=>{
+        const {linkedTurn,lightStops}=await import('/sanctuary.js')
+        const initial=observer.s.mirrors,queue=[[initial,[]]],seen=new Set([initial.join('')])
+        for(const [stops,moves] of queue){
+            if(stops.every((stop,i)=>stop===lightStops[i]))return moves
+            for(let i=0;i<4;i++){
+                const next=linkedTurn(stops,i),key=next.join('')
+                if(!seen.has(key)){seen.add(key);queue.push([next,[...moves,i]])}
+            }
+        }
+    }""")
+    assert len(moves)>=5
+    for i in moves:interact(f'mirror{i}');tick(30)
     chat();assert see('g.s.flags.light&&g.sanctuary.gate===1')
     exit_to('passage');interact('muralclue');interact('leaf');assert not see('!!g.s.flags.passage')
     interact('hand');assert not see('g.eligible(g.level.things.find(o=>o.id==="hand"))');stock=see('(g.s.inventory["Field tonic"]||0)+3');exit_to('arena')

@@ -186,6 +186,23 @@ function registeredGround(key,image,width,ground,floor) {
   plate.width=Math.round(sourceWidth*ratio);plate.height=Math.round(H*ratio);
   const brush=plate.getContext('2d');brush.imageSmoothingQuality='high';
   brush.drawImage(image,0,0,plate.width,plate.height);
+  if(key==='sequence'){
+    // Cover the planted-symbol mural with plain masonry from the same wall.
+    const x=plate.width*.396,y=plate.height*.236,w=plate.width*.328,h=plate.height*.207;
+    const patch=document.createElement('canvas');
+    patch.width=Math.ceil(w);patch.height=Math.ceil(h);
+    const masonry=patch.getContext('2d');
+    masonry.drawImage(plate,x,plate.height*.448,w,plate.height*.157,0,0,w,h);
+    const feather=(length,horizontal)=>{
+      const mask=masonry.createLinearGradient(0,0,horizontal?length:0,horizontal?0:length);
+      for(const [stop,alpha] of [[0,0],[.07,1],[.93,1],[1,0]])mask.addColorStop(stop,'rgba(0,0,0,'+alpha+')');
+      masonry.globalCompositeOperation='destination-in';
+      masonry.fillStyle=mask;masonry.fillRect(0,0,w,h);
+    };
+    feather(w,true);
+    feather(h,false);
+    brush.drawImage(patch,x,y);
+  }
   paint.drawImage(plate,left,top,sourceWidth*scale,H*scale);
   const result={layer,width,ground,scale,left,top};
   if(paintedGround.size>=3) paintedGround.delete(paintedGround.keys().next().value);

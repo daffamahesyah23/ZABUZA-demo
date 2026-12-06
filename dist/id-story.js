@@ -135,8 +135,8 @@ export const idLines = {
     'Cuma kebetulan tebakanku benar.'
   ],
   lightclue: [
-    'Lihat jalur tembaga di lantai? Dulu cahayanya melewati jalur itu.',
-    'Ada tiga cermin. Dua yang pertama masing-masing berbagi roda gigi dengan cermin di sebelah kanannya. Mulai dari yang terkena sinar matahari, lalu ikuti pantulannya satu per satu.'
+    'Ikuti berkas cahaya dari celah di atas. Sisi yang mengilap memantulkan cahaya. Bagian belakang yang berlapis tembaga menahannya.',
+    'Setiap kali diputar, cermin bergerak seperempat putaran. Roda giginya bergantian memutar cermin kanan maju dan cermin kiri mundur. Cermin pertama dan terakhir juga saling terhubung.'
   ],
   muralclue: [
     'Ukiran pertama mengulurkan daun. Yang kedua menuangkan air. Cuma tangan kosong itu yang bisa menerima.',

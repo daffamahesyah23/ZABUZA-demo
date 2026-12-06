@@ -46,31 +46,54 @@ assert.equal(count(migrated,tonic),2);item(migrated,tonic,2);assert.equal(count(
 assert.equal(consume(migrated,tonic),true);assert.equal(count(migrated,tonic),3)
 assert.equal(consume(migrated,tonic,3),true);assert.ok(!(tonic in migrated.inventory));assert.equal(consume(migrated,tonic),false)
 assert.ok(!migrated.inventory['Daffa’s Letter'])
-const {Sanctuary,lightPath,lightStops,mirrorPositions,scrambledMirrors}=await import('../dist/sanctuary.js')
+const {Sanctuary,lightPath,lightStops,linkedTurn,scrambledMirrors}=await import('../dist/sanctuary.js')
 const ss=fresh();ss.scene='sequence';const sounds=[],sg={s:ss,level:scenes.sequence,fx:k=>sounds.push(k),persist(){},flag(k){ss.flags[k]=true},cine:{begin(){}}}
 const stones=new Sanctuary(sg)
 stones.press('rain');stones.press('rain');assert.deepEqual(ss.seedTrial,['rain']);stones.press('seed');assert.equal(stones.failure,0);assert.ok(!sounds.includes('seed-fail'))
 stones.press('sun');assert.ok(stones.failure>0);assert.ok(!ss.flags.sequence);stones.tick(1)
 for(const stone of ['seed','rain','sun'])stones.press(stone)
 assert.ok(ss.flags.sequence);stones.tick(.6);assert.ok(stones.gate>0&&stones.gate<1);stones.tick(1);assert.equal(stones.gate,1)
-const mod=v=>(v%mirrorPositions+mirrorPositions)%mirrorPositions
-for(let n=0;n<100;n++){
- const initial=scrambledMirrors()
- const moves=[]
- for(let i=0;i<3;i++)moves.push(mod(lightStops[i]-initial[i]-(moves[i-1]??0)))
- assert.ok(moves.reduce((a,b)=>a+b)>=6)
- ss.scene='light';ss.flags={mirrorsScrambled:true};ss.mirrors=initial;sg.level=scenes.light
- const mirrors=new Sanctuary(sg)
- for(const [index,count] of moves.entries()){
-  const before=mirrors.turns[index].value
-  mirrors.turn(index);mirrors.tick(.16)
-  assert.ok(mirrors.turns[index].value>before&&mirrors.turns[index].value<before+1)
-  for(let i=1;i<count;i++)mirrors.turn(index)
-  mirrors.tick(.36)
-  assert.equal(!!ss.flags.light,index===2)
+function solveMirrors(initial){
+ const queue=[[initial,[]]],seen=new Set([initial.join('')])
+ for(const [stops,moves] of queue){
+  if(lightPath(scenes.light,stops.map(value=>({value}))).reached)return moves
+  for(let i=0;i<4;i++){
+   const next=linkedTurn(stops,i),key=next.join('')
+   if(!seen.has(key)){seen.add(key);queue.push([next,[...moves,i]])}
+  }
  }
- assert.deepEqual(lightPath(sg.level,mirrors.turns).ray.at(-1),[674,sg.level.ground-69])
 }
+assert.notDeepEqual(linkedTurn(linkedTurn(lightStops,0),1),linkedTurn(linkedTurn(lightStops,1),0))
+const opticalSolutions=[]
+for(let n=0;n<256;n++){
+ const stops=[0,2,4,6].map(shift=>(n>>shift)&3)
+ if(lightPath(scenes.light,stops.map(value=>({value}))).reached)opticalSolutions.push(stops)
+}
+assert.deepEqual(opticalSolutions,[lightStops])
+const tested=new Set()
+for(let n=0;n<256;n++){
+ const initial=scrambledMirrors(()=>n/256),key=initial.join('')
+ if(tested.has(key))continue
+ tested.add(key)
+ const moves=solveMirrors(initial)
+ assert.ok(moves?.length>=5)
+ ss.scene='light';ss.flags={};ss.mirrorStart=initial;ss.mirrors=initial.slice();sg.level=scenes.light
+ const mirrors=new Sanctuary(sg)
+ mirrors.turn(moves[0]);mirrors.tick(.16)
+ assert.notDeepEqual(ss.mirrors,initial)
+ assert.notDeepEqual(mirrors.turns.map(t=>t.value),ss.mirrors)
+ mirrors.reset()
+ assert.deepEqual(ss.mirrors,initial)
+ assert.deepEqual(mirrors.turns.map(t=>t.value),initial)
+ for(const [step,index] of moves.entries()){
+  mirrors.turn(index);mirrors.tick(.36)
+  assert.equal(!!ss.flags.light,step===moves.length-1)
+ }
+ assert.equal(lightPath(sg.level,mirrors.turns).ray.length,6)
+}
+assert.equal(tested.size,29)
+const legacyLight=restore({version:3,scene:'light',flags:{light:true},mirrors:[2,1,1]})
+assert.deepEqual(new Sanctuary({s:legacyLight}).turns.map(t=>t.value),lightStops)
 for(const kind of ['wolf','wisp']){
  const s=fresh(),level=scenes.trail,p=new Player(540,level.ground),e=spawnEnemies(level,{...s,scene:'trail'}).find(e=>e.kind===kind)
  e.x=550;e.timer=0;const states=new Set(),g={p,s,level,fx,time:0,enemies:[e],damage(){},impact(){},persist(){},notify(){}}

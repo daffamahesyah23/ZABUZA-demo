@@ -11,7 +11,7 @@ export const defaults={music:.55,ambience:.45,sfx:.65,dialogue:.36,instant:false
 function read(key){try{return JSON.parse(localStorage.getItem(key))}catch{return null}}
 export function settings(){return {...defaults,...read(prefs)}}
 export function setSettings(value){try{localStorage.setItem(prefs,JSON.stringify(value))}catch{}}
-export function fresh(){return {version:3,chapter:1,scene:'bedroom',checkpoint:'bedroom',x:122,hp:100,stamina:100,exp:0,equipped:'Village Blade',inventory:{'Village Blade':1},tonicsFound:0,flags:{},kills:[],seedTrial:[],mirrors:[0,0,0],complete:false}}
+export function fresh(){return {version:3,chapter:1,scene:'bedroom',checkpoint:'bedroom',x:122,hp:100,stamina:100,exp:0,equipped:'Village Blade',inventory:{'Village Blade':1},tonicsFound:0,flags:{},kills:[],seedTrial:[],mirrors:[0,0,0,0],complete:false}}
 export function restore(data){
  if(!data||![1,2,3].includes(data.version)||!scenes[data.scene])return null
  const s={...fresh(),...data,version:3,flags:{...data.flags}}
@@ -30,7 +30,6 @@ export function restore(data){
   const held=Math.min(5,count(s,tonic))
   if(held)s.inventory[tonic]=held
   s.tonicsFound=Math.min(5,Math.max(held,3+(s.flags.chest1?2:0)+(s.flags.cache?2:0)+Math.floor(s.kills.length/3)))
-  s.mirrors=s.flags.light?[2,1,1]:[...(s.mirrors||[0,0]).slice(0,2),0]
  }
  // Older arena checkpoints included two extra gift tonics.
  if(s.guardianTonicStock!=null){

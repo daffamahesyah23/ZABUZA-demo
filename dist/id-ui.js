@@ -211,6 +211,8 @@ Pass the stone gate|Lewati gerbang batu
 Trace the copper inlay|Telusuri jalur tembaga
 Rotate the lower mirror|Putar cermin bawah
 Rotate the high mirror|Putar cermin atas
+Reset the mirrors|Atur ulang cermin
+Rotate the third mirror|Putar cermin ketiga
 Rotate the final mirror|Putar cermin terakhir
 Pass the sun door|Lewati pintu matahari
 Read the three offerings|Amati ketiga persembahan

@@ -56,18 +56,11 @@ function rune(p, v, x, y, color, shadow) {
   }
 }
 
-function tablet({box,line,poly},variant){
+function tablet({box,line,poly}){
   poly(ink,[[-12,-24],[-9,-28],[8,-28],[12,-25],[12,-8],[10,-6],[10,-2],[7,0],[-10,0],[-13,-4]])
   poly('#6e7968',[[-11,-24],[-8,-27],[7,-27],[10,-24],[10,-8],[8,-5],[8,-2],[-9,-2],[-11,-5]])
   box('#505d52',-9,-23,17,19);box('#8c9480',-7,-26,13)
   line(chalk,-11,-23,-8,-26);line('#49584d',-10,-3,6,-3);box('#bbc0a1',-8,-25,4)
-  if(variant===1){
-    for(const [y,left,right] of [[-21,-6,5],[-17,-6,3],[-13,-5,6],[-9,-6,2]]){
-      box('#a7af93',left,y,3)
-      box('#a7af93',left+5,y,right-left-4)
-    }
-    return
-  }
   // The blade passes through the ring instead of touching its rim.
   line('#37473f',-5,-18,-2,-21);line('#37473f',-2,-21,3,-21);line('#37473f',3,-21,5,-18)
   line('#899584',-5,-17,-3,-15);line('#899584',3,-15,5,-17)
@@ -135,8 +128,10 @@ function mirror({box,line,poly},v,active){
   const rx=Math.round(Math.cos(radians)*11), ry=Math.round(Math.sin(radians)*11)
   const x=-rx,y=-22-ry,ex=rx,ey=-22+ry
   for(let i=-2;i<=2;i++){line(ink,x+i,y,ex+i,ey);line(ink,x,y+i,ex,ey+i)}
-  line(copper,x-1,y-1,ex-1,ey-1);line(active?gleam:'#bdd2c3',x,y-1,ex,ey-1)
-  line(active?teal:'#759592',x,y,ex,ey);line('#536f6a',x+1,y,ex+1,ey);line(gold,x+2,y,ex+2,ey)
+  const frontX=Math.round(2*Math.sin(radians)),frontY=-Math.round(2*Math.cos(radians))
+  line(copper,x-frontX,y-frontY,ex-frontX,ey-frontY)
+  line('#759592',x,y,ex,ey)
+  line(active?gleam:'#d4e9da',x+frontX,y+frontY,ex+frontX,ey+frontY)
   for(const [a,b] of [[x,y],[ex,ey]]){box(bronze,a-2,b-1,5,3);box(straw,a-2,b-2,4,2)}
   box(bronze,-2,-23,4,3);box(straw,-1,-23,2);box(gold,-2,-18,4,4);box(ink,-1,-17)
 }
