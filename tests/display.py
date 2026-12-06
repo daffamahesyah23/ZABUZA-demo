@@ -21,7 +21,9 @@ with sync_playwright() as pw:
     p.locator('#fullscreen').click();assert not p.evaluate('!!document.fullscreenElement')
     p.locator('#mute').click();assert p.locator('#mute').get_attribute('aria-label')=='Unmute audio'
     p.locator('[data-act=settings]').click();p.locator('[data-setting=instant]').check();p.locator('[data-setting=reduced]').check();p.locator('[data-act=back]').click()
-    p.locator('[data-act=new]').focus();p.keyboard.press('Enter');p.wait_for_selector('#caption');p.keyboard.press('e');p.wait_for_selector('#caption',state='hidden')
+    p.locator('[data-act=new]').focus();p.keyboard.press('Enter');p.wait_for_selector('#caption')
+    for _ in range(3):p.keyboard.press('e')
+    p.wait_for_selector('#caption',state='hidden')
     p.keyboard.down('d');p.wait_for_timeout(1100);p.keyboard.up('d')
     p.wait_for_selector('#prompt');assert 'letter' in p.locator('#prompt').inner_text().lower()
     p.keyboard.press('e');p.keyboard.press('e');p.keyboard.press('e')
@@ -31,6 +33,13 @@ with sync_playwright() as pw:
     p.set_viewport_size({'width':390,'height':844});p.keyboard.press('Escape');p.locator('[data-act=menu]').click()
     for locator in ['#titleMenu','#menuFooter','[data-act=new]']:
         r=p.locator(locator).bounding_box();assert 0<=r['x'] and r['x']+r['width']<=391 and r['y']>=0 and r['y']+r['height']<=845,(locator,r)
+    p.locator('#slotChoice').click();p.locator('[data-act=slot-2]').click()
+    assert p.locator('[data-act=continue]').is_disabled()
+    p.locator('[data-act=settings]').click();p.locator('[data-act=language]').click()
+    p.locator('[data-act=back]').click();assert p.evaluate('document.documentElement.lang')=='id'
+    p.reload();assert p.evaluate('document.documentElement.lang')=='id'
+    p.locator('#slotChoice').click();p.locator('[data-act=slot-1]').click()
+    assert p.locator('[data-act=continue]').is_enabled()
     assert not errors,errors
     assert not remote,remote
     print('PASS self-contained single-document launch, local saved letter and Continue, keyboard, fonts, fullscreen enter/exit, portrait bounds, zero external requests')

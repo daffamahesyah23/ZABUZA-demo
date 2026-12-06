@@ -1159,3 +1159,10 @@ The Healer’s Garden has a small cottage and a sparse planting bed. The meadow,
 Daffa seeks nearby enemies, closes into sword range and can strike roughly every three quarters of a second. His blade chips one HP per confirmed contact and cannot land a finishing blow. His movement accelerates and decelerates continuously, and the walking cycle follows the distance his feet cover.
 
 Daffa's first Guardian gift is three extra tonics. A defeat restores health and stamina while retaining exactly the number of undrunk tonics. The finisher moves into a closer view of the Guardian and uses ten deep-red circular targets. Equipping the Ancient Iron Sword changes Najwa's drawn sword and the scabbard visible during walking and rest.
+
+### Dream, navigation, language and save slots
+A new journey opens on the bedroom playfield. Najwa’s gameplay sprite sits up on the bed, opens her eyes and sheds a tear. She steps down before her first caption appears. She remembers being frightened but cannot recall her nightmare. The upper-right and leftward exits that formerly had exclamation marks now have small directional arrows. Other objectless interactions keep the exclamation mark.
+
+The basic attack interval is 0.35 seconds. At a Guardian retry, Daffa gives three tonics if none or one remain, two when two remain, one when three remain, and none when four or more remain. The new dialogue and gift belong to the death checkpoint; continuing after receiving the gift cannot duplicate it.
+
+Settings offers English and conversational Indonesian. The main menu slot button switches between three independent journeys. The existing chapter key is slot 1; slots 2 and 3 have separate keys. Language preference applies across slots.

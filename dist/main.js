@@ -1,3 +1,4 @@
+import {Language} from './language.js'
 import {scenes,scripts,route,objective} from './story.js'
 import {sound} from './audio.js'
 import {Player,Companion,clamp,basicAttackCooldown} from './movement.js'
@@ -15,7 +16,7 @@ const timed=ms=>new Promise(resolve=>setTimeout(resolve,ms))
 class Game{
  constructor(){
   this.config=settings();this.keys=new Set();this.mode='menu';this.time=0;this.shake=0;this.freeze=0;this.busy=false;this.doorTime=0;this.noticeTime=0;this.s=null;this.level=null
-  this.cine=new Cinema(this);this.ui=new UI(this);this.render=new Renderer(this);this.ui.menu();this.fx=key=>sound.fx(key)
+  this.language=new Language(this);this.cine=new Cinema(this);this.ui=new UI(this);this.render=new Renderer(this);this.ui.menu();this.fx=key=>sound.fx(key)
   this.mix();sound.scene('menu');this.input();this.last=performance.now();requestAnimationFrame(t=>this.frame(t))
  }
  unlock(){sound.unlock();this.mix()}
@@ -25,7 +26,7 @@ class Game{
   sound.volumes(c.mute?{music:0,sfx:0,ambience:0,dialogue:0}:{...c,music:c.music*musicLevel})
  }
  notify(message){$('notice').textContent=message;$('notice').classList.add('show');this.noticeTime=3.2}
- persist(){if(this.s&&this.s.hp>0&&!save(this.s))this.notify('Browser storage is unavailable. Keep this tab open.')}
+ persist(){if(this.mode==='play'&&this.s&&this.s.hp>0&&!save(this.s))this.notify('Browser storage is unavailable. Keep this tab open.')}
  async start(cont){
   if(this.busy)return;this.ui.close();this.s=cont?load():fresh();if(!this.s)this.s=fresh()
   this.mode='play';$('game').classList.add('play');if(this.s.complete){this.enter('night',true);this.cine.cancel();this.ui.open('ending');return}
@@ -50,7 +51,7 @@ class Game{
  }
  afterEnter(restore){
   const s=this.s
-  if(s.scene==='bedroom'&&!s.flags.wake)this.say('wake',()=>{this.flag('wake');this.notify('A / D or ← / →  Move   ·   E  Interact   ·   Esc  Pause')},{lead:1.6,mode:'opening',focus:180})
+  if(s.scene==='bedroom'&&!s.flags.wake)this.say('wake',()=>{this.flag('wake');this.notify('A / D or ← / →  Move   ·   E  Interact   ·   Esc  Pause')},{lead:4.56,mode:'opening',focus:110})
   if(s.scene==='exterior'&&!s.flags.exterior)this.say('exterior',()=>this.flag('exterior'),{focus:450,lead:.65})
   if(s.scene==='meadow'&&!restore)this.notify('J  Attack  ('+basicAttackCooldown+'s)   ·   Shift  Dodge   ·   Q  Potion')
   if(s.scene==='arena'&&!s.flags.guardian){
@@ -58,14 +59,18 @@ class Game{
    if(!s.flags.guardianGiftSeen)this.say('guardianGift',()=>{
     this.flag('guardianGiftSeen');this.fx('pickup');guide()
    },{focus:this.d.x})
-   else guide()
+   else if(s.respawnGift>0){
+    const gift=s.respawnGift
+    const dialogue='Here, take '+gift+' more '+(gift===1?'tonic':'tonics')+', Najwa. We go back in together.'
+    this.cine.begin([['Daffa',dialogue]],()=>{s.inventory[tonic]=count(s,tonic)+gift;s.respawnGift=0;this.fx('pickup');this.persist();guide()},{focus:this.d.x})
+   }else guide()
   }
   if(s.scene==='night')this.say('night',()=>this.finish(),{mode:'ending',lead:2.5,tail:4.5,focus:282})
  }
  flag(id){this.s.flags[id]=true;this.sync();this.persist()}
- say(name,done,options={}){this.cine.begin(scripts[name],done,options)}
+ say(name,done,options={}){this.cine.begin(scripts[name],done,{...options,script:name})}
  sync(){if(!this.s||!this.level)return
-  const s=this.s;const stage=this.encounter?.stage;const goal=['fatal','line','advance'].includes(stage)?'Reach the Guardian’s exposed core':stage==='evade'?'Dodge the Guardian’s sweep':stage==='core'?'Shatter the Guardian’s magic core':objective(s);if($('goal').textContent!==goal)$('goal').textContent=goal;$('pouch').hidden=this.mode!=='play'||!!stage||this.cine.running||this.busy;$('hp').style.width=s.hp+'%';$('stam').style.width=s.stamina+'%';$('gear').textContent=s.equipped+'  ·  '+count(s,tonic)+' tonics';$('vitals').hidden=!this.level.combat||s.scene==='arena'&&s.flags.guardian;$('bossHud').hidden=!this.boss||this.boss.hp<=0||this.cine.running||!!stage||this.ui.screen!==''
+  const s=this.s;const stage=this.encounter?.stage;const goal=this.language.text(['fatal','line','advance'].includes(stage)?'Reach the Guardian’s exposed core':stage==='evade'?'Dodge the Guardian’s sweep':stage==='core'?'Shatter the Guardian’s magic core':objective(s));if($('goal').textContent!==goal)$('goal').textContent=goal;$('pouch').hidden=this.mode!=='play'||!!stage||this.cine.running||this.busy;$('hp').style.width=s.hp+'%';$('stam').style.width=s.stamina+'%';$('gear').textContent=s.equipped+'  ·  '+count(s,tonic)+' tonics';$('vitals').hidden=!this.level.combat||s.scene==='arena'&&s.flags.guardian;$('bossHud').hidden=!this.boss||this.boss.hp<=0||this.cine.running||!!stage||this.ui.screen!==''
   if(this.boss)$('bossHud').querySelector('i').style.width=100*this.boss.hp/this.boss.max+'%'
  }
  eligible(o){
@@ -188,7 +193,12 @@ class Game{
   if(this.cine.mode==='relic'&&this.cine.running)this.relicOpen=Math.min(1,(this.relicOpen||0)+dt/.95);this.sanctuary.tick(dt);this.shake=Math.max(0,this.shake-dt);if(this.freeze>0){this.freeze-=dt;return}
   if(this.encounter.stage){this.encounter.tick(dt);this.sync();return}
   if(this.cine.running){
-   if(this.cine.mode==='opening'&&this.cine.elapsed<1.6){this.p.x=105+Math.max(0,this.cine.elapsed-.64)*17;this.p.y=this.level.ground-Math.max(0,1-this.cine.elapsed)*12}
+   if(this.cine.mode==='opening'){
+    const age=this.cine.elapsed,sit=Math.min(1,Math.max(0,(age-.72)/.82)),step=Math.min(1,Math.max(0,(age-3.35)/1.09))
+    this.p.x=120-10*sit+12*step
+    this.p.y=this.level.ground-40+12*sit+28*step
+    this.p.face=1
+   }
    if(this.cine.mode==='guardian'&&this.cine.elapsed<2&&this.time>(this.nextDust||0)){this.render.burst(this.boss.x+Math.sin(this.time*15)*19,this.boss.y-68,'#a8a18a',3);this.nextDust=this.time+.27}
    if(this.cine.mode==='ending'&&this.cine.finishWait)this.p.x+=(this.d.x-12-this.p.x)*Math.min(1,dt*.9);this.cine.tick(dt);this.sync();return}
   this.p.update(dt,this.keys,this.s,this.level,this.fx);this.doorTime=Math.max(0,this.doorTime-dt)

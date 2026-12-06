@@ -16,14 +16,14 @@ To run the editable game, open a terminal in this directory and run `python -m h
 | A/D or left/right arrows | Walk or run |
 | Space | Jump |
 | Shift | Grounded dash with a 2-second cooldown |
-| J | Attack with a 0.25-second cooldown |
+| J | Attack with a 0.35-second cooldown |
 | E | Inspect, talk, advance text |
 | Q | Drink a field tonic |
 | I / R | Inventory / journal |
 | Esc | Pause or return |
 | Up/down and Enter | Navigate menus |
 
-Touch controls appear on coarse-pointer devices. The interaction prompt and dialogue panel also respond to a tap. Choose Settings for instant dialogue, reduced motion and independent audio levels.
+Touch controls appear on coarse-pointer devices. The interaction prompt and dialogue panel also respond to a tap. Choose Settings for English or Indonesian dialogue and menus, instant text, reduced motion and independent audio levels. Select a slot at the title screen to start or continue one of three separate journeys. An existing save is available in slot 1.
 
 ### Development and recovery
 

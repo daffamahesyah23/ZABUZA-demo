@@ -3,7 +3,7 @@ const W = 640, H = 360;
 const scenes = {
   title:    { floor: 282, air: 'sunset' },
   bedroom:  { floor: 302, air: 'room' },
-  village:  { floor: 289, originalX: 375, air: 'village' },
+  village:  { floor: 305, air: 'village' },
   tree:     { floor: 307, air: 'pond' },
   healer:   { floor: 286, air: 'garden' },
   shop:     { floor: 302, air: 'shop' },
@@ -142,17 +142,6 @@ function water(c,t,x,y,w,color) {
   c.globalAlpha=1;
 }
 
-function chimney(c,t) {
-  c.fillStyle='#d4c6a6';
-  for(let i=0;i<5;i++){
-    const age=wrap(t*.16+i*.2,1);
-    c.globalAlpha=.2*(1-age);
-    const x=60 + age*12 + Math.sin(age*6)*3, y=86-age*32;
-    pixel(c,x,y,2+Math.floor(age*6),2);pixel(c,x+2,y-1,2+Math.floor(age*3),2);
-  }
-  c.globalAlpha=1;
-}
-
 function butterfly(c,t,x,y) {
   const xx=x+Math.cos(t*.65)*9, yy=y+Math.sin(t*.86)*5;
   c.fillStyle='#d8b660'; pixel(c,xx,yy);
@@ -197,20 +186,7 @@ function registeredGround(key,image,width,ground,floor) {
   plate.width=Math.round(sourceWidth*ratio);plate.height=Math.round(H*ratio);
   const brush=plate.getContext('2d');brush.imageSmoothingQuality='high';
   brush.drawImage(image,0,0,plate.width,plate.height);
-  if(key==='village'){
-    // Level the center of the original painted deck and both shore approaches.
-    const deck=[[0,289],[735,289],[760,289],[795,284],[838,279],[900,275],[960,274],[1015,277]];
-    let span=0;
-    for(let x=0;x<width;x++){
-      const u=Math.max(0,Math.min(sourceWidth-.001,(x-left)/scale));
-      while(span<deck.length-2&&u>deck[span+1][0])span++;
-      const [a,b]=deck.slice(span,span+2);
-      const row=a[1]+(b[1]-a[1])*(u-a[0])/(b[0]-a[0]);
-      const y=Math.round(ground-row*scale);
-      paint.drawImage(plate,Math.floor(u*plate.width/sourceWidth),0,1,plate.height,x,y,1,H*scale);
-      if(y>0)paint.drawImage(plate,Math.floor(u*plate.width/sourceWidth),0,1,1,x,0,1,y);
-    }
-  }else paint.drawImage(plate,left,top,sourceWidth*scale,H*scale);
+  paint.drawImage(plate,left,top,sourceWidth*scale,H*scale);
   const result={layer,width,ground,scale,left,top};
   if(paintedGround.size>=3) paintedGround.delete(paintedGround.keys().next().value);
   paintedGround.set(key,result);
@@ -243,7 +219,7 @@ export function drawScenery(c,key,options={}) {
     c.translate(left,top);
     c.scale(scale,scale);
     c.translate(scene.originalX || 0,0);
-    if(scene.air==='village') {chimney(c,time);water(c,time,470,306,124,'#f6e2a0');}
+    if(scene.air==='village') water(c,time,1182,344,118,'#f6e2a0');
     if(scene.air==='pond') water(c,time,70,241,215,'#f3e9aa');
     if(scene.air==='shop'){lamp(c,time,181,78);lamp(c,time,494,109);}
     if(scene.air==='garden') butterfly(c,time,550,252);

@@ -21,6 +21,22 @@ function walkingGuardian(c,frame,distance){
  }
  c.drawImage(guardian,frame*192,0,192,hip+1,-110,-158+weight,192,hip+1)
 }
+// Stage the awakening with the same sprite and world coordinates used during play.
+function wakingSprite(c, age, x, y, weapon) {
+ const rise=Math.min(1,Math.max(0,(age-.72)/.82))
+ const eased=rise*rise*(3-2*rise)
+ c.save()
+ c.translate(Math.round(x),Math.round(y))
+ c.rotate((eased-1)*Math.PI/2)
+ drawActor(c,'najwa',0,0,{state:'sit',progress:age<1.32?.93:0,face:1,weapon})
+ const tear=(age-1.64)/1.28
+ if(tear>=0&&tear<1){
+  const drop=Math.round(tear*tear*13),cheek=3+Math.min(1,Math.round(tear*3))
+  c.fillStyle='#70abc1';c.fillRect(cheek,-18+drop,2,2)
+  c.fillStyle='#dff8ff';c.fillRect(cheek,-18+drop,1,1)
+ }
+ c.restore()
+}
 const unmarked=o=>!o.actor&&!o.prop&&o.promptHeight===undefined
 const direction=(a,b)=>Math.sign(b-a)||1
 export class Renderer{
@@ -53,7 +69,7 @@ export class Renderer{
   if(b.state==='windup'&&!g.encounter.stage){
    const reach=b.move==='charge'?130:b.move==='slash'?87:55,cx=b.face<0?b.x-reach:b.x
    c.fillStyle='#d6384266';c.fillRect(cx,b.y-4,reach,4);c.fillStyle='#ff6976';c.fillRect(cx,b.y-1,reach,1)
-   c.font='10px Pixel';c.textAlign='center';c.fillStyle='#191e22e8';const t=attacks[b.move],w=c.measureText(t).width;c.fillRect(b.x-w/2-4,b.y-131,w+8,14);c.fillStyle='#f7c481';c.fillText(t,b.x,b.y-121)
+   c.font='10px Pixel';c.textAlign='center';c.fillStyle='#191e22e8';const t=g.language.text(attacks[b.move]),w=c.measureText(t).width;c.fillRect(b.x-w/2-4,b.y-131,w+8,14);c.fillStyle='#f7c481';c.fillText(t,b.x,b.y-121)
   }
   for(const w of b.waves){
    c.save();c.translate(Math.round(w.x),b.y);c.fillStyle='#f6d192';c.beginPath();c.moveTo(-12,0);c.quadraticCurveTo(-8,-20,6,-27);c.quadraticCurveTo(-3,-12,12,0);c.fill();c.fillStyle='#fff2d6';c.fillRect(-3,-15,3,15);c.restore()
@@ -118,7 +134,7 @@ export class Renderer{
   for(const o of objects){
    if(o.x<this.cam-90||o.x>this.cam+740||o.id==='tree'&&s.flags.tree||o.once&&s.flags[o.id]||o.id==='reward'&&(!s.flags.guardian||s.flags.reward))continue
    const y=gy+(o.artY??o.dy??0)
-   if(unmarked(o)&&!cine.running&&!g.encounter.stage&&g.eligible(o)&&!(o.id==='exit'&&g.boss&&!s.flags.reward))drawProp(c,'friezeMark',o.x,y-43,{time:t})
+   if(unmarked(o)&&!cine.running&&!g.encounter.stage&&g.eligible(o)&&!(o.id==='exit'&&g.boss&&!s.flags.reward))drawProp(c,['exit','back'].includes(o.id)?'travelArrow':'friezeMark',o.x,y-43,{time:t,variant:o.id==='back'?1:0})
    if(o.actor)this.actor(o.actor,o.x,y,cine.running&&cine.who===({edrin:'Raihan',healer:'Healer',daffa:'Daffa',suri:'Suri',mina:'Tsuraya',rani:'Rani'}[o.actor])?'talk':o.actor==='suri'?'sit':'idle',direction(o.x,p.x))
    if(o.prop){
     const effects=g.sanctuary,trial=effects.failure?effects.failedTrial:s.seedTrial
@@ -145,9 +161,10 @@ export class Renderer{
    this.actor('daffa',companion.x,companion.y,state,cine.running&&!g.encounter.stage?direction(companion.x,p.x):companion.face,{progress:poseProgress})
   }
   let pose=p.state,face=p.face
-  if(cine.running&&!g.encounter.stage){pose=cine.mode==='opening'&&cine.elapsed<.8?'sit':cine.mode==='opening'&&cine.elapsed<1.6?'walk':cine.mode==='ending'?'sit':cine.mode==='block'?'guard':cine.who==='Najwa'?'talk':'idle';if(cine.mode==='ending')face=1;else if(cine.focus)face=direction(p.x,cine.focus)}
+  if(cine.running&&!g.encounter.stage){pose=cine.mode==='opening'&&cine.elapsed<4.44?'walk':cine.mode==='ending'?'sit':cine.mode==='block'?'guard':cine.who==='Najwa'?'talk':'idle';if(cine.mode==='ending'||cine.mode==='opening')face=1;else if(cine.focus)face=direction(p.x,cine.focus)}
   if(p.invincible>.25&&p.action!=='dodge'&&!cine.running)c.globalAlpha=.72
-  this.actor('najwa',p.x,p.y,pose,face,{weapon:s.equipped,progress:g.encounter.stage==='core'&&g.encounter.pulse>0?1-g.encounter.pulse/.27:!g.encounter.stage&&!cine.running&&p.action?Math.min(1,p.actionTime/p.duration):undefined});c.globalAlpha=1
+  if(cine.running&&cine.mode==='opening'&&cine.elapsed<3.35)wakingSprite(c,cine.elapsed,p.x,p.y,s.equipped)
+  else this.actor('najwa',p.x,p.y,pose,face,{weapon:s.equipped,progress:g.encounter.stage==='core'&&g.encounter.pulse>0?1-g.encounter.pulse/.27:!g.encounter.stage&&!cine.running&&p.action?Math.min(1,p.actionTime/p.duration):undefined});c.globalAlpha=1
   if(cine.mode==='tablet'&&cine.running&&cine.index>=2&&cine.index<=5){c.save();c.translate(350,204);c.scale(1.8,1.8);drawProp(c,'unknownSword',0,0,{time:t,active:true});c.restore()}
   if(cine.running&&cine.mode==='throne'&&cine.index>=2&&cine.index<=5){
    c.save();c.translate(403,gy-26);c.scale(1.85,1.85)

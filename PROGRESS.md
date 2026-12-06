@@ -48,3 +48,9 @@ Run a timed, unassisted first playthrough and record scene-by-scene pacing, deat
 - Verified all 14 scenery registrations after replacing four landscapes, including the Waterfall Trail bridge.
 - Browser-tested the location title at upper center and docked at the upper left, the shelter blackout before full healing, the old carving mark, and a three-tonic gift that stays consumed across death/retry.
 - Verified the equipped blade selects distinct artwork in idle, walking, seated and attack poses. The exposed Guardian shoulder uses stone shading beneath the red interactive targets.
+
+## Bedroom opening, language and save slots
+- [x] Inspected the bedroom awakening in Chromium. Najwa sits up on the bed in her gameplay sprite, a tear runs down her cheek, and the nightmare dialogue uses captions.
+- [x] Checked independent saves in three slots, migration of the original save into slot 1, Indonesian dialogue and the selected slot after reload.
+- [x] Checked 0.35-second attacks and Guardian retry supplies. A second reload after a retry preserves the granted count.
+- [x] Checked scrolling and ground registration in the simplified Riverside, Old Tree and campfire scenery. Edge travel markers use left and right arrows.

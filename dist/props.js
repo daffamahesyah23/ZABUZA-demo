@@ -508,7 +508,13 @@ function friezeMark({box,poly}){
  box('#e9bd68',-2,-14,4,8);box('#fff0b8',-2,-14,1,6)
  box('#3e3429',-3,-3,6,5);box('#ffe19b',-2,-2,4,3)
 }
-const drawings={shopBell,roadMap,friezeMark,milestone,binoculars,offeringSign,unknownSword,tablet,herb,chest,mechanism,mirror,mural,pedestal,lantern,fragment,map:mapArt,campfire,platform,sword,letter,letters,shell,basket,satchel,flower}
+function travelArrow({poly},variant){
+ const face=variant===1?-1:1
+ const turn=points=>points.map(([x,y])=>[x*face,y])
+ poly('#49392b',turn([[-7,-9],[0,-9],[0,-14],[9,-7],[0,0],[0,-5],[-7,-5]]))
+ poly('#ffdd95',turn([[-6,-8],[2,-8],[2,-11],[7,-7],[2,-3],[2,-6],[-6,-6]]))
+}
+const drawings={travelArrow,shopBell,roadMap,friezeMark,milestone,binoculars,offeringSign,unknownSword,tablet,herb,chest,mechanism,mirror,mural,pedestal,lantern,fragment,map:mapArt,campfire,platform,sword,letter,letters,shell,basket,satchel,flower}
 const animated = new Set(['binoculars','unknownSword','herb','mechanism','lantern','fragment','campfire','flower'])
 
 export function drawProp(ctx,kind,x,y,{time=0,active=false,variant=0,open=active?1:0,failure=0}={}){

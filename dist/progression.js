@@ -1,5 +1,10 @@
 import {scenes} from './story.js'
 const slot='zabuza.chapter1.v1', prefs='zabuza.settings.v1'
+let selected=1
+try{const saved=Number(localStorage.getItem('zabuza.selectedSlot'));if([1,2,3].includes(saved))selected=saved}catch{}
+export function activeSlot(){return selected}
+export function selectSlot(n){if(![1,2,3].includes(n))return;selected=n;try{localStorage.setItem('zabuza.selectedSlot',String(n))}catch{}}
+const keyFor=n=>n===1?slot:slot+'.'+n
 export const tonic='Field tonic'
 export const seedOrder=['seed','rain','sun']
 export const defaults={music:.55,ambience:.45,sfx:.65,dialogue:.36,instant:false,reduced:false,mute:false}
@@ -34,8 +39,8 @@ export function restore(data){
  }
  return s
 }
-export function load(){return restore(read(slot))}
-export function save(s){try{localStorage.setItem(slot,JSON.stringify({...s,settings:settings()}));return true}catch{return false}}
+export function load(n=selected){return restore(read(keyFor(n)))}
+export function save(s){try{localStorage.setItem(keyFor(selected),JSON.stringify({...s,settings:settings()}));return true}catch{return false}}
 export function count(s,name){return s.inventory[name]||0}
 export function item(s,name,amount=1){if(name!==tonic){s.inventory[name]=1;return 1}
  const grant=Math.max(0,Math.min(amount,5-s.tonicsFound))
@@ -48,6 +53,7 @@ export function receiveGuardianTonics(s){
  s.flags.guardianTonicsGiven=true
 }
 export function guardianRetryState(s){
- return {...s,hp:100,stamina:100,x:scenes.arena.start||43,inventory:{...s.inventory}}
+ const remaining=count(s,tonic)
+ return {...s,respawnGift:remaining<=3?(remaining===0?3:4-remaining):0,hp:100,stamina:100,x:scenes.arena.start||43,inventory:{...s.inventory}}
 }
 export function consume(s,name,amount=1){const qty=count(s,name);if(qty<amount)return false;if(qty===amount)delete s.inventory[name];else s.inventory[name]=qty-amount;return true}

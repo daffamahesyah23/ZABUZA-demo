@@ -39,3 +39,5 @@ The title, bedroom and shop plates are new original adaptations of the supplied 
 - healer.webp, meadow.webp, ridge.webp and trail.webp are revised original side-view landscapes. The healer cottage occupies about a fifth of the world width. The aqueduct and waterfall silhouettes and walkable bridge retain their scene registration.
 - najwa-ancient.png matches the original Najwa atlas layout. It carries the Ancient Iron Sword through 96 frames with a dark teal scabbard, brass fittings and a wider silver-edged blade.
 - guardian.png keeps its original four-cell layout. The exposed frame replaces the gold square glyph on the Guardian's arm with sampled stone armor texture so the interactive red circle is legible.
+- The opening uses the seated frames in najwa.png, animated against the bedroom plate, with a two-pixel tear drawn on her cheek. tree.webp and night.webp are simplified Old Tree and campfire plates. village.webp depicts the riverside and its timber bridge.
+- id-story.js and id-ui.js supply the bundled Indonesian dialogue and interface. Slot keys, item identifiers and story triggers retain their original values in either language.

@@ -1,5 +1,5 @@
 export const clamp=(value,min,max)=>Math.max(min,Math.min(max,value))
-export const basicAttackCooldown=.25
+export const basicAttackCooldown=.35
 const approach=(value,target,speed)=>value+Math.sign(target-value)*Math.min(Math.abs(target-value),speed)
 export function terrain(level,x){return level.ground}
 export class Player{

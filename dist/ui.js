@@ -1,6 +1,6 @@
 import {basicAttackCooldown} from './movement.js'
 import {scenes,route,chapters,objective} from './story.js'
-import {load,setSettings,count,tonic} from './progression.js'
+import {activeSlot,selectSlot,load,setSettings,count,tonic} from './progression.js'
 export const $=id=>document.getElementById(id)
 const audioIcon='<svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path d="M15 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14"/></svg>'
 const muteIcon='<svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l5 6m0-6-5 6"/></svg>'
@@ -15,6 +15,7 @@ export class UI{
    else if(canvas.dataset.icon==='tonic'){c.fillStyle='#977955';c.fillRect(10,2,8,4);c.fillStyle='#d5dfc2';c.fillRect(10,6,8,4);c.fillRect(6,10,16,14);c.fillStyle='#995953';c.fillRect(8,15,12,7);c.fillStyle='#f5e6c1';c.fillRect(8,11,2,6)}
    else{for(let j=0;j<3;j++){c.fillRect(2,7+j*6,10-j*2,2)}c.beginPath();c.moveTo(13,3);c.lineTo(25,14);c.lineTo(13,25);c.lineTo(18,14);c.closePath();c.fill()}
   }
+  $('slotChoice').onclick=()=>this.open('slots');
   $('pouch').onclick=()=>this.open('inventory');$('qte').onclick=()=>{g.unlock();g.respond('tap')}
   $('fullscreen').innerHTML=fullIcon;this.audioIcon()
   $('mute').onclick=()=>{g.unlock();g.config.mute=!g.config.mute;this.applied()}
@@ -46,10 +47,12 @@ export class UI{
   animation.onfinish=()=>{banner.hidden=true;game.classList.remove('announcing');animation.cancel();this.locationAnimation=null}
  }
  select(index){this.selected=index;[...$('titleActions').children].forEach((b,i)=>b.classList.toggle('selected',i===index))}
- menu(){this.close();$('qte').hidden=true;$('pouch').hidden=true;$('game').classList.remove('play','cine');$('hud').hidden=true;$('touch').hidden=true;$('bossHud').hidden=true;$('prompt').hidden=true;$('caption').hidden=true;$('notice').classList.remove('show');$('curtain').style.opacity=0;$('titleActions').querySelector('[data-act=continue]').disabled=!load();this.select(0)}
+ menu(){this.close();$('slotChoice').textContent='Slot '+activeSlot()+' / 3';$('qte').hidden=true;$('pouch').hidden=true;$('game').classList.remove('play','cine');$('hud').hidden=true;$('touch').hidden=true;$('bossHud').hidden=true;$('prompt').hidden=true;$('caption').hidden=true;$('notice').classList.remove('show');$('curtain').style.opacity=0;$('titleActions').querySelector('[data-act=continue]').disabled=!load();this.select(0)}
  close(){this.screen='';$('center').className='';$('center').hidden=true;$('center').innerHTML='';this.g.keys.clear()}
  act(key){const g=this.g;g.unlock();if(!key.startsWith('study-'))g.fx('confirm')
   if(key==='new'){if(load())this.open('replace');else g.start(false)}
+  else if(key.startsWith('slot-')){selectSlot(Number(key.slice(5)));this.menu()}
+  else if(key==='language'){g.config.language=g.config.language==='id'?'en':'id';setSettings(g.config);g.language.refresh();this.open('settings')}
   else if(key==='begin')g.start(false)
   else if(key==='continue')g.start(true)
   else if(key==='back'){if(this.screen==='inventory'&&this.origin!=='pause')this.close();else if(['settings','credits','replace'].includes(this.screen)&&g.mode==='menu')this.close();else if(['settings','inventory','journal','controls'].includes(this.screen))this.open('pause');else this.close()}
@@ -80,11 +83,12 @@ export class UI{
   const g=this.g,s=g.s;if(screen==='inventory'&&this.screen!=='inventory')this.origin=this.screen;this.screen=screen;$('center').className=screen;g.keys.clear();$('center').hidden=false;$('prompt').hidden=true
   if(screen==='ending'){$('center').innerHTML='<button class="completionTitle" data-act="menu" aria-label="Chapter 1 completed. Return to main menu">CHAPTER 1 COMPLETED</button>';return}
   let title='',eyebrow='Zabuza · Chapter I',body='',back=true
+  if(screen==='slots'){title=g.config.language==='id'?'Pilih slot simpan':'Choose save slot';body=[1,2,3].map(n=>{const data=load(n),place=data?(g.config.language==='id'?g.language.text(scenes[data.scene].name):scenes[data.scene].name):(g.config.language==='id'?'Kosong':'Empty');return btn('slot-'+n,'Slot '+n+' · '+place+(n===activeSlot()?' ✓':''))}).join('')}
   if(screen==='settings'){title='Settings';body=['music','ambience','sfx','dialogue'].map((k,i)=>'<label>'+['Music','Ambience','Sound effects','Dialogue sounds'][i]+'<input aria-label="'+k+'" data-setting="'+k+'" type="range" min="0" max="100" value="'+Math.round(g.config[k]*100)+'"><output>'+Math.round(g.config[k]*100)+'%</output></label>').join('')+
-   ['instant','reduced','mute'].map((k,i)=>'<label>'+['Instant dialogue text','Reduced motion','Mute all audio'][i]+'<input type="checkbox" data-setting="'+k+'" '+(g.config[k]?'checked':'')+'></label>').join('')+btn('fullscreen','Toggle Fullscreen')}
+   ['instant','reduced','mute'].map((k,i)=>'<label>'+['Instant dialogue text','Reduced motion','Mute all audio'][i]+'<input type="checkbox" data-setting="'+k+'" '+(g.config[k]?'checked':'')+'></label>').join('')+btn('language',g.config.language==='id'?'Bahasa · Indonesia':'Language · English')+btn('fullscreen','Toggle Fullscreen')}
   if(screen==='credits'){title='Credits';body='<p>An original journey through Elaris, created from the ZABUZA chapter brief and Najwa and Daffa’s character references.</p><h3>Art & music</h3><p>Title logo and Najwa–Daffa illustration supplied by the creator. Illustrated landscapes, animated pixel sprites and eight original scores. The closing piano theme is <i>A Promise Beneath the Stars</i>.</p><h3>Typography</h3><p>Pixelify Sans, used under the SIL Open Font License.</p>'}
   if(screen==='credits'&&!globalThis.zabuzaAsset)body+='<p><a class="download" href="downloads/ZABUZA-Chapter-I.zip" download>Download game &amp; project files</a></p>'
-  if(screen==='replace'){title='Begin again?';body='<p>A new journey will replace the saved checkpoint on this browser.</p>'+btn('begin','Start New Journey');}
+  if(screen==='replace'){title='Begin again?';body='<p>A new journey will replace the checkpoint in this slot.</p>'+btn('begin','Start New Journey');}
   if(screen==='pause'){title='Journey Paused';eyebrow=scenes[s.scene].name;body=[['resume','Resume Journey'],['inventory','Inventory & Equipment'],['journal','Quest Journal'],['controls','Controls'],['settings','Settings'],['menu','Save & Return to Menu']].map(([a,b])=>btn(a,b)).join('');back=false}
   if(screen==='controls'){title='Controls';body='<p>A / D or ← / → &nbsp; Move</p><p>Space &nbsp; Jump　 Shift &nbsp; Dodge</p><p>J &nbsp; Attack ('+basicAttackCooldown+' s)　 Shift &nbsp; Dash (2 s)</p><p>E &nbsp; Interact / advance dialogue</p><p>Q &nbsp; Drink potion　 I &nbsp; Inventory</p><p>Esc &nbsp; Pause　 R &nbsp; Quest journal</p>'}
   if(screen==='inventory'){

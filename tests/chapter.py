@@ -119,6 +119,10 @@ def run(browser):
     page.locator('[data-setting=dialogue]').fill('22');page.locator('[data-act=back]').click()
     page.locator('[data-act=credits]').click();page.get_by_role('button',name='Back',exact=True).click()
     page.locator('[data-act=new]').click();page.wait_for_function('observer.p&&!observer.busy')
+    tick(93);shot('20-nightmare')
+    assert see("g.s.scene==='bedroom' && g.cine.mode==='opening' && g.p.y<g.level.ground")
+    tick(200)
+    assert page.locator('#portrait').is_hidden() and page.locator('#caption').is_visible()
     chat();shot('02-bedroom')
     interact('books');interact('letter');exit_to('village');at(599);shot('03-village')
     interact('bridge');exit_to('tree');interact('tree','04-old-tree');exit_to('healer')
@@ -157,7 +161,7 @@ def run(browser):
         tick(60)
     assert see('g.ui.screen==="defeat"'),state()
     page.locator('[data-act=retry]').click();page.wait_for_function('!observer.busy');chat()
-    assert see('g.s.inventory["Field tonic"]')==stock-1
+    assert see('g.s.inventory["Field tonic"]')==(4 if stock-1<=3 else stock-1)
     # Advance on a visible target, using only direction, attack and potion inputs.
     page.add_script_tag(content=(ROOT/"tests/guardian-controls.js").read_text())
     block_seen=False

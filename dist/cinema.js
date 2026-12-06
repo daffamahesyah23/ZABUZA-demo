@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id)
 export class Cinema{
  constructor(game){this.g=game;this.lines=[];this.running=false;this.wait=0;this.mode='';this.focus=null}
  begin(lines,done,options={}){
-  this.lines=lines||[];this.index=0;this.done=done;this.running=true;this.mode=options.mode||'dialogue';this.focus=options.focus??null
+  this.script=options.script;this.lines=lines||[];this.index=0;this.done=done;this.running=true;this.mode=options.mode||'dialogue';this.focus=options.focus??null
   const p=this.g.p
   const partner=this.g.level.things.find(o=>o.actor&&o.x===this.focus)
   this.stageX=partner&&Math.abs(p.x-partner.x)<28?partner.x+(p.x<=partner.x+3?-34:34):null
@@ -14,11 +14,11 @@ export class Cinema{
  }
  show(){
   if(this.index>=this.lines.length){if(this.tail){this.wait=this.tail;this.finishWait=true;$('caption').hidden=true;return}this.end();return}
-  const [name,line]=this.lines[this.index];this.who=name;this.text=line;this.length=this.g.config.instant?line.length:0;this.clock=0
+  const [name,source]=this.lines[this.index];const line=this.g.language.line(this.script,this.index,source);this.who=name;this.text=line;this.length=this.g.config.instant?line.length:0;this.clock=0
   $('caption').hidden=false;$('speaker').textContent=name;$('line').textContent=line.slice(0,this.length);$('advance').textContent=this.length===line.length?'◆':'···'
-  $('portrait').hidden=!portraitKind[name];this.portrait()
+  $('portrait').hidden=this.mode==='opening'||!portraitKind[name];this.portrait()
  }
- portrait(){if(!portraitKind[this.who])return;const c=$('portrait').getContext('2d');c.clearRect(0,0,50,50);drawPortrait(c,portraitKind[this.who],0,0,50,this.g.time)}
+ portrait(){if($('portrait').hidden||!portraitKind[this.who])return;const c=$('portrait').getContext('2d');c.clearRect(0,0,50,50);drawPortrait(c,portraitKind[this.who],0,0,50,this.g.time)}
  tick(dt){if(!this.running)return;this.elapsed+=dt
   if(this.stageX!==null){const p=this.g.p;p.x+=(this.stageX-p.x)*Math.min(1,dt*8);p.face=Math.sign(this.focus-p.x)||1}
   if(this.wait>0){this.wait-=dt;if(this.wait<=0){this.wait=0;if(this.finishWait)this.end();else this.show()}return}

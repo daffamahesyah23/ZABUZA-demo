@@ -66,7 +66,7 @@ console.log('PASS legacy save migration, consumable stacks, deferred three-stone
 const air=new Player(20,200),airSave=fresh();air.onGround=false;air.command('ShiftLeft',airSave,fx,true);assert.equal(air.action,'')
 air.onGround=true;air.command('ShiftLeft',airSave,fx,true);assert.equal(air.dashCooldown,2)
 air.action='';air.command('KeyK',airSave,fx,true);assert.equal(air.action,'')
-air.command('KeyJ',airSave,fx,true);assert.equal(air.attackCooldown,.25);air.action='';air.command('KeyJ',airSave,fx,true);assert.equal(air.action,'')
+air.command('KeyJ',airSave,fx,true);assert.equal(air.attackCooldown,.35);air.action='';air.command('KeyJ',airSave,fx,true);assert.equal(air.action,'')
 const {terrain}=await import('../dist/movement.js');assert.ok(terrain(scenes.village,1200)===terrain(scenes.village,1000))
 console.log('PASS grounded dash, exact cooldown starts, removed heavy input, bridge terrain')
 
@@ -87,10 +87,10 @@ console.log('PASS finite chapter supplies, save persistence, far-right stomp and
 
 const rapid=new Player(100,279),duelist=fresh()
 rapid.command('KeyJ',duelist,fx,true)
-for(let i=0;i<14;i++)rapid.update(step,new Set(),duelist,scenes.meadow,fx)
+for(let i=0;i<20;i++)rapid.update(step,new Set(),duelist,scenes.meadow,fx)
 rapid.command('KeyJ',duelist,fx,true);assert.equal(duelist.stamina>90,true)
 rapid.update(step,new Set(),duelist,scenes.meadow,fx);rapid.command('KeyJ',duelist,fx,true)
-assert.equal(rapid.actionTime,0);assert.equal(rapid.attackCooldown,.25)
+assert.equal(rapid.actionTime,0);assert.equal(rapid.attackCooldown,.35)
 const {receiveGuardianTonics,guardianRetryState}=await import('../dist/progression.js')
 for(const carried of [0,3,5]){
  const s=fresh();item(s,tonic,carried);receiveGuardianTonics(s)
@@ -100,8 +100,12 @@ for(const carried of [0,3,5]){
  const retry=guardianRetryState(resumed);assert.equal(count(retry,tonic),carried+1)
  assert.equal(count(guardianRetryState(retry),tonic),carried+1)
 }
-console.log('PASS consecutive quarter-second attacks and Guardian gift, save and retry with 0, 3 or 5 carried tonics')
+console.log('PASS consecutive 0.35-second attacks and Guardian gift, save and retry with 0, 3 or 5 carried tonics')
 
 const oldArena=fresh();oldArena.scene='arena';oldArena.inventory[tonic]=7;oldArena.guardianTonicStock=8
 const updatedSave=restore(oldArena);assert.equal(count(updatedSave,tonic),5)
 receiveGuardianTonics(updatedSave);assert.equal(count(updatedSave,tonic),5);assert.equal(count(restore(updatedSave),tonic),5)
+
+for(const [held,bonus] of [[0,3],[1,3],[2,2],[3,1],[4,0],[6,0]]){
+ const s=fresh();s.inventory[tonic]=held;assert.equal(guardianRetryState(s).respawnGift,bonus)
+}

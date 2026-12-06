@@ -2,7 +2,7 @@
 const N='Najwa', D='Daffa', H='Healer', E='Raihan', G='Suri'
 const o=(id,x,label,extra={})=>({id,x,label,...extra})
 export const scripts={
- wake:[[N,"Already morning? The birds have been up for hours."]],
+ wake:[[N,"Why am I crying?"],[N,"I had a nightmare. I know I did. But what was it about?"],[N,"It's gone. All I remember is how scared I felt."]],
  letter:[[D,"Meet me near the old tree.\n\nDon't take forever this time.\n\n— Daffa"],[N,"He'll say I'm late even if I run."]],
  books:[[N,"Mother pressed a fern between these pages. The green has gone, but every vein is still there."]],
  memento:[[N,"Two heights cut into the doorpost. He stood on his toes for that last one."]],

@@ -50,3 +50,5 @@ The latest combat tuning uses basicAttackCooldown in movement.js. Guardian suppl
 
 ### Current revision
 Guardian supplies now use flags.guardianTonicsGiven, and a retry keeps the remaining inventory. Older five-tonic arena saves migrate on load. The separate cinematic flag tracks whether the gift dialogue has been heard. Companion movement and assists are in movement.js. UI.showLocation docks the scene banner, and Game.rest restores the party during a blackout. actors.js selects the ancient sword atlas based on equipped equipment.
+
+The bedroom awakening uses the existing gameplay sprite. Renderer stages its turn from lying down to sitting, draws the falling tear at the eye, and returns to the walking pose. The opening dialogue uses captions only. The language module handles story text before the typewriter and translates UI labels in place. Slot 1 uses the previous storage key. Guardian retry eligibility and the pending gift amount are recorded by guardianRetryState, then granted once on completion of the companion's dialogue.
