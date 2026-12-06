@@ -17,7 +17,7 @@ Implement the game, not just a development plan.
 ## 2. GAME IDENTITY
 
 - Title: ZABUZA
-- Chapter I: Beyond the Horizon
+- Chapter I: ZABUZA
 - Genre: Story-driven fantasy action RPG
 - Perspective: Strictly 2D side-scrolling
 - Movement: Left and right, with jumping and dodging
@@ -801,7 +801,6 @@ Display:
 
 CHAPTER I COMPLETE
 
-Beyond the Horizon
 
 "And so, their journey began."
 

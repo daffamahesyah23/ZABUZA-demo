@@ -1,6 +1,6 @@
 # ZABUZA
 
-**Chapter I · Beyond the Horizon** is a side-scrolling, story-driven browser game set in Elaris. Play as Najwa and travel with Daffa from Teluknaga to an ancient sanctuary. Explore, speak with villagers, collect useful items, solve sanctuary puzzles and face the Hollow Guardian.
+**Chapter I** is a side-scrolling, story-driven browser game set in Elaris. Play as Najwa and travel with Daffa from Teluknaga to an ancient sanctuary. Explore, speak with villagers, collect useful items, solve sanctuary puzzles and face the Hollow Guardian.
 
 ## Play
 

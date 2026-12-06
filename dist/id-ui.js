@@ -2,9 +2,7 @@
 // Each row contains a source string and its translation, separated by a vertical bar.
 const copy = `
 CHAPTER I|BAB I
-Beyond the Horizon|Di Balik Cakrawala
 Every legend leaves something untold.|Setiap legenda menyimpan kisah yang belum terungkap.
-ZABUZA, Beyond the Horizon|ZABUZA, Di Balik Cakrawala
 Side-scrolling world of Elaris|Dunia Elaris dalam tampilan samping
 Main menu|Menu utama
 Main Menu|Menu Utama
