@@ -35,3 +35,7 @@ The title, bedroom and shop plates are new original adaptations of the supplied 
 - exterior.webp, sequence.webp, light.webp, passage.webp and arena.webp: revised sanctuary plates with clearer silhouettes and space for interactive mechanisms. The passage door is drawn once by the foreground gate renderer. The village near plane registers the deck center across the span; Waterfall Trail registers its deck at source row 269 on a 360-pixel stage.
 - dist/audio.js synthesizes blade-clash and blade-fracture at their respective animation cues. The Guardian walk articulates both legs from the existing guardian.png atlas as a function of distance traveled.
 - shopBell, roadMap and friezeMark in dist/props.js are pixel props. The handbell and map register to the real counters on shop.webp. The existing painted open ledger is the ledger interaction.
+
+- healer.webp, meadow.webp, ridge.webp and trail.webp are revised original side-view landscapes. The healer cottage occupies about a fifth of the world width. The aqueduct and waterfall silhouettes and walkable bridge retain their scene registration.
+- najwa-ancient.png matches the original Najwa atlas layout. It carries the Ancient Iron Sword through 96 frames with a dark teal scabbard, brass fittings and a wider silver-edged blade.
+- guardian.png keeps its original four-cell layout. The exposed frame replaces the gold square glyph on the Guardian's arm with sampled stone armor texture so the interactive red circle is legible.

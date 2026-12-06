@@ -77,3 +77,10 @@
 #coreTarget{width:clamp(34px,4vmin,54px);height:clamp(34px,4vmin,54px);touch-action:manipulation}
 @media(max-aspect-ratio:1/1){#menuBackdrop:after{background-size:auto 64%;background-position:calc(100% + 16vw) bottom;opacity:.42}#titleMenu{top:32%;left:5%;width:72%}#titleActions{margin-left:10%}#titleActions button{font-size:clamp(22px,5.6vw,34px);min-height:38px}}
 @media(max-height:430px) and (orientation:landscape){#titleMenu{top:44%;width:39%}#titleActions{gap:0}#titleActions button{padding-block:2px}}
+
+#sceneBanner{position:absolute;top:14%;inset-inline:0;margin:auto;width:max-content;max-width:91%;text-align:center;z-index:6;pointer-events:none;transform-origin:top left;font:500 clamp(28px,min(6vw,8vh),76px)/1.05 Pixel,monospace;color:#fff3d9;text-shadow:0 2px 1px #25211c,0 0 14px #121917}
+#game.announcing .location{visibility:hidden}
+#game:not(.play) #sceneBanner{display:none}
+#coreTarget{border:3px solid #ff3042;background:#980b27cc;box-shadow:0 0 0 2px #480915,0 0 10px #d7102e;animation:coreRing .7s ease-in-out infinite alternate}
+#coreTarget:after{inset:32%;background:#ff4b55}
+@keyframes coreRing{to{border-color:#ff6870;box-shadow:0 0 0 4px #720a24,0 0 15px #ff1b35}}

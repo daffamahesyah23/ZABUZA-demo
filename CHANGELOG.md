@@ -25,3 +25,5 @@
 - Moved ordinary enemies directly into forward lunges, limited the chapter to five earned tonics, coupled three mirrors and locked solved offering carvings. Improved the Guardian walk, anonymous controls guide, five-second rockfall, close-up sword sounds and ten-point core finisher.
 - Anchored Raihan's bell, ledger and road map prompts to their physical objects, added a Seed Gallery clue marker and shortened the basic attack cooldown to 0.25 seconds.
 - Added Daffa's pre-boss tonic gift, a separate anonymous controls guide and an arena-specific supply checkpoint that restores the original starting stock after defeat.
+- Repainted the garden, meadow, aqueduct and waterfall. Added animated location titles, exclamation marks for unrepresented interactions and a full blackout before shelter healing.
+- Smoothed Daffa's walking and added active low-damage assists. Revised his Guardian gift to three one-time tonics and retained consumption through defeat. Increased finisher zoom, switched to red circular targets and added Najwa’s equipped sword sprite set.

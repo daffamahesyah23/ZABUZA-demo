@@ -140,14 +140,14 @@ def run(browser):
     fight()
     # Jump to the optional elevated satchel via the first stepping stone.
     at(842);press('Space');tick(45);at(870);press('Space');page.keyboard.down('d');tick(34);page.keyboard.up('d');tick(20)
-    interact('cache');exit_to('trail');fight();interact('shelter');assert see('g.s.tonicsFound===5');exit_to('exterior');chat();at(310);shot('07-sanctuary-entrance')
+    interact('cache');exit_to('trail');fight();interact('shelter');page.wait_for_function('!observer.busy');assert see('g.s.tonicsFound===5');exit_to('exterior');chat();at(310);shot('07-sanctuary-entrance')
     interact('inscription');exit_to('sequence');interact('seedclue');interact('rain');assert see('g.s.seedTrial.length===1&&!g.sanctuary.failure');interact('seed');assert see('g.s.seedTrial.length===2&&!g.sanctuary.failure');interact('sun');assert see('g.sanctuary.failure>0&&!g.s.flags.sequence');tick(58)
     for id in ('seed','rain','sun'):interact(id)
     exit_to('light');interact('lightclue');interact('mirror0');interact('mirror0');interact('mirror1');interact('mirror1');interact('mirror2');interact('mirror2');tick(30);chat();assert see('g.s.flags.light&&g.sanctuary.gate===1')
     exit_to('passage');interact('muralclue');interact('leaf');assert not see('!!g.s.flags.passage')
-    interact('hand');assert not see('g.eligible(g.level.things.find(o=>o.id==="hand"))');stock=see('(g.s.inventory["Field tonic"]||0)+5');exit_to('arena')
-    assert see('g.cine.who==="Daffa"&&g.cine.text.includes("Five field tonics")');chat()
-    assert see('g.s.guardianTonicStock')==stock==see('g.s.inventory["Field tonic"]')
+    interact('hand');assert not see('g.eligible(g.level.things.find(o=>o.id==="hand"))');stock=see('(g.s.inventory["Field tonic"]||0)+3');exit_to('arena')
+    assert see('g.cine.who==="Daffa"&&g.cine.text.includes("Three field tonics")');chat()
+    assert stock==see('g.s.inventory["Field tonic"]')
     for _ in range(200):
         if see('g.s.hp<90'):break
         tick(12)
@@ -157,7 +157,7 @@ def run(browser):
         tick(60)
     assert see('g.ui.screen==="defeat"'),state()
     page.locator('[data-act=retry]').click();page.wait_for_function('!observer.busy');chat()
-    assert see('g.s.inventory["Field tonic"]')==stock
+    assert see('g.s.inventory["Field tonic"]')==stock-1
     # Advance on a visible target, using only direction, attack and potion inputs.
     page.add_script_tag(content=(ROOT/"tests/guardian-controls.js").read_text())
     block_seen=False

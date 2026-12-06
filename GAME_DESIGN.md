@@ -1152,3 +1152,10 @@ The Chamber of Light uses three coupled mirrors. Each spindle turns itself and i
 
 ### Shop interactions and the Guardian supply checkpoint
 The brass handbell and unfolded road map sit on Raihan's counters beside the open ledger. Each prompt points above its object. An amber exclamation mark identifies the planting frieze in the Seed Gallery. Najwa's basic attack can start every 0.25 seconds while she has stamina. At the entrance to the Hollow Throne, Daffa gives Najwa five extra field tonics. The game saves the sum of these tonics and her carried supply for each retry of this encounter. Continuing a live attempt keeps its remaining supply.
+
+### Chapter presentation and companion update
+The Healer’s Garden has a small cottage and a sparse planting bed. The meadow, aqueduct and waterfall route retain their side-on paths, with fewer foreground details. Each arrival announces the location at the upper center and then moves the name to its HUD position. Objectless interactions have amber exclamation marks, including the old carving and broken aqueduct. The drover's shelter fades fully to black before it restores health and stamina.
+
+Daffa seeks nearby enemies, closes into sword range and can strike roughly every three quarters of a second. His blade chips one HP per confirmed contact and cannot land a finishing blow. His movement accelerates and decelerates continuously, and the walking cycle follows the distance his feet cover.
+
+Daffa's first Guardian gift is three extra tonics. A defeat restores health and stamina while retaining exactly the number of undrunk tonics. The finisher moves into a closer view of the Guardian and uses ten deep-red circular targets. Equipping the Ancient Iron Sword changes Najwa's drawn sword and the scabbard visible during walking and rest.

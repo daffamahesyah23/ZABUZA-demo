@@ -28,7 +28,7 @@ export class GuardianSequence{
   if(this.stage!=='core'||code!=='target')return false
   const target=document.getElementById('coreTarget');if(target.hidden||Number(target.dataset.point)!==this.hits)return false
   target.hidden=true;this.hits++;this.pulse=.27;g.shake=.12;g.fx(this.hits===corePoints.length?'qte-success':'hit')
-  const b=g.boss;g.render.burst(b.x+this.side*7,b.y-53,'#eedba3',5+this.hits)
+  const b=g.boss,point=corePoints[this.hits-1];g.render.burst(b.x+point[0]*(b.face>0?-1:1),b.y+point[1],'#ed7564',5)
   this.prompt('Tap','Strike the glowing point  ·  '+this.hits+' / '+corePoints.length,this.hits/corePoints.length)
   if(this.hits===corePoints.length){document.getElementById('coreTarget').hidden=true;this.set('fracture');b.hp=0;b.state='collapsing';g.fx('boss-dissolve');g.shake=.42;g.render.burst(b.x,b.y-53,'#e3c58d',26)}
   return true
@@ -75,10 +75,6 @@ export class GuardianSequence{
    const x=this.breakX+side*(5+31*Math.min(1,t)),y=Math.min(b.y-2,this.breakY-42*t+84*t*t)
    c.save();c.translate(Math.round(x),Math.round(y));c.rotate(side*(.55+Math.min(t,1)*4));c.fillStyle='#c3cfcb';c.fillRect(-1,-9,2,11);c.fillStyle='#f2e5c5';c.fillRect(-1,-10,1,4);c.restore()
   }
-  if(['line','advance','core','fracture'].includes(this.stage)){
-   const radius=this.stage==='fracture'?Math.max(0,7-this.age*16):4+Math.sin(g.time*6)+this.pulse*8
-   const x=b.x+(b.face>0?-14:14),y=b.y-54
-   c.save();c.translate(Math.round(x),Math.round(y));c.rotate(Math.PI/4);c.fillStyle='#a8c8ad';c.fillRect(-radius,-radius,2*radius,2*radius);c.fillStyle='#ffe9af';c.fillRect(-radius/2,-radius/2,radius,radius);c.restore()
-  }
+
  }
 }

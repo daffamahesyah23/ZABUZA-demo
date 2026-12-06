@@ -27,8 +27,9 @@ for(const direction of [-1,1]){
  updateEnemies(0,g);assert.equal(e.hp,hp,'one impact per swing')
  p.hit.clear();p.face=-direction;updateEnemies(0,g);assert.equal(e.hp,hp,'attack does not hit behind Najwa')
 }
-const companion=new Companion(100,279),foe={hp:3,x:120,state:'idle'}
-companion.update(step,new Player(140,279),scenes.meadow,[foe],fx);assert.equal(foe.hp,1)
+const companion=new Companion(100,279),foe={hp:3,x:120,y:279,state:'idle'}
+for(let i=0;i<20;i++)companion.update(step,new Player(140,279),scenes.meadow,[foe],fx);assert.equal(foe.hp,2)
+for(let i=0;i<100;i++)companion.update(step,new Player(140,279),scenes.meadow,[foe],fx);assert.equal(foe.hp,1)
 const types=new Set(),phases=new Set()
 for(const hp of [1400,800,300]){
  const boss=spawnBoss();Object.assign(boss,{hp,state:'approach',blocked:true,x:210,timer:0})
@@ -93,10 +94,14 @@ assert.equal(rapid.actionTime,0);assert.equal(rapid.attackCooldown,.25)
 const {receiveGuardianTonics,guardianRetryState}=await import('../dist/progression.js')
 for(const carried of [0,3,5]){
  const s=fresh();item(s,tonic,carried);receiveGuardianTonics(s)
- assert.equal(count(s,tonic),carried+5);consume(s,tonic,2)
+ assert.equal(count(s,tonic),carried+3);consume(s,tonic,2)
  const resumed=restore(JSON.parse(JSON.stringify(s)));receiveGuardianTonics(resumed)
- assert.equal(count(resumed,tonic),carried+3)
- const retry=guardianRetryState(resumed);assert.equal(count(retry,tonic),carried+5)
- assert.equal(count(guardianRetryState(retry),tonic),carried+5)
+ assert.equal(count(resumed,tonic),carried+1)
+ const retry=guardianRetryState(resumed);assert.equal(count(retry,tonic),carried+1)
+ assert.equal(count(guardianRetryState(retry),tonic),carried+1)
 }
 console.log('PASS consecutive quarter-second attacks and Guardian gift, save and retry with 0, 3 or 5 carried tonics')
+
+const oldArena=fresh();oldArena.scene='arena';oldArena.inventory[tonic]=7;oldArena.guardianTonicStock=8
+const updatedSave=restore(oldArena);assert.equal(count(updatedSave,tonic),5)
+receiveGuardianTonics(updatedSave);assert.equal(count(updatedSave,tonic),5);assert.equal(count(restore(updatedSave),tonic),5)

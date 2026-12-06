@@ -23,6 +23,7 @@ function load(path) {
 }
 for (const kind of PEOPLE) sheets[kind] = load('./assets/characters/' + kind + '.png');
 for (const kind of ['slime', 'wolf', 'wisp']) sheets[kind] = load('./assets/enemies/' + kind + '.png');
+sheets.ancient = load('./assets/characters/najwa-ancient.png');
 const portraits = load('./assets/characters/portraits.png');
 export const actorsReady = Promise.all([...Object.values(sheets), portraits].map(image => image.decode()));
 // Keep a failed decode observable to clients that await actorsReady without an unhandled rejection.
@@ -43,7 +44,7 @@ function actorName(name) {
  */
 export function drawActor(ctx, kind, x, y, options = {}) {
   kind = actorName(kind);
-  const image = sheets[kind];
+  const image = kind==='najwa' && options.weapon==='Ancient Iron Sword' ? sheets.ancient : sheets[kind];
   if (!image || !image.complete || !image.naturalWidth) return;
   const { state = 'idle', face = 1, time = 0, scale = 1, progress, stateTime } = options;
   const human = PEOPLE.includes(kind);

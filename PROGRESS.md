@@ -43,3 +43,8 @@ Run a timed, unassisted first playthrough and record scene-by-scene pacing, deat
 ## Shop targets and arena supplies
 - Verified each shop prompt against its object's screen coordinates and activated the ledger, road map and bell. Inspected the amber exclamation mark in the Seed Gallery.
 - Verified two successive basic attacks at 0.25 seconds. Confirmed that 3 carried tonics become 8 on entering the Guardian scene, 7 remain after one drink and Continue, and the death checkpoint and Retry both restore 8.
+
+## Companion, environment and travel revision
+- Verified all 14 scenery registrations after replacing four landscapes, including the Waterfall Trail bridge.
+- Browser-tested the location title at upper center and docked at the upper left, the shelter blackout before full healing, the old carving mark, and a three-tonic gift that stays consumed across death/retry.
+- Verified the equipped blade selects distinct artwork in idle, walking, seated and attack poses. The exposed Guardian shoulder uses stone shading beneath the red interactive targets.

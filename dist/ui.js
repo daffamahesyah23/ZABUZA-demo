@@ -29,6 +29,22 @@ export class UI{
  applied(){setSettings(this.g.config);this.g.mix();this.audioIcon()}
  audioIcon(){const b=$('mute');b.innerHTML=this.g.config.mute?muteIcon:audioIcon;const label=this.g.config.mute?'Unmute audio':'Mute audio';b.setAttribute('aria-label',label);b.title=label}
  async fullscreen(){try{if(document.fullscreenElement)await document.exitFullscreen();else await $('game').requestFullscreen()}catch{this.g.notify('Fullscreen is unavailable in this browser view.')}}
+ showLocation(){
+  this.locationAnimation?.cancel()
+  const banner=$('sceneBanner'),label=$('location'),game=$('game')
+  banner.textContent=label.textContent;banner.hidden=false;game.classList.add('announcing')
+  const origin=banner.getBoundingClientRect(),destination=label.getBoundingClientRect()
+  const dx=destination.left-origin.left,dy=destination.top-origin.top
+  const dock='translate('+dx+'px,'+dy+'px) scale('+Math.min(1,destination.height/origin.height)+')'
+  const reduced=this.g.config.reduced||matchMedia('(prefers-reduced-motion:reduce)').matches
+  const animation=banner.animate(reduced?[{opacity:1},{opacity:0}]:[
+   {opacity:0,transform:'translateY(8px)',offset:0},
+   {opacity:1,transform:'none',offset:.17},{opacity:1,transform:'none',offset:.63},
+   {opacity:.95,transform:dock,offset:1}
+  ],{duration:reduced?750:2200,easing:'ease-in-out',fill:'forwards'})
+  this.locationAnimation=animation
+  animation.onfinish=()=>{banner.hidden=true;game.classList.remove('announcing');animation.cancel();this.locationAnimation=null}
+ }
  select(index){this.selected=index;[...$('titleActions').children].forEach((b,i)=>b.classList.toggle('selected',i===index))}
  menu(){this.close();$('qte').hidden=true;$('pouch').hidden=true;$('game').classList.remove('play','cine');$('hud').hidden=true;$('touch').hidden=true;$('bossHud').hidden=true;$('prompt').hidden=true;$('caption').hidden=true;$('notice').classList.remove('show');$('curtain').style.opacity=0;$('titleActions').querySelector('[data-act=continue]').disabled=!load();this.select(0)}
  close(){this.screen='';$('center').className='';$('center').hidden=true;$('center').innerHTML='';this.g.keys.clear()}

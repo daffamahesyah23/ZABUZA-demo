@@ -9,7 +9,8 @@ export function setSettings(value){try{localStorage.setItem(prefs,JSON.stringify
 export function fresh(){return {version:3,chapter:1,scene:'bedroom',checkpoint:'bedroom',x:122,hp:100,stamina:100,exp:0,equipped:'Village Blade',inventory:{'Village Blade':1},tonicsFound:0,flags:{},kills:[],seedTrial:[],mirrors:[0,0,0],complete:false}}
 export function restore(data){
  if(!data||![1,2,3].includes(data.version)||!scenes[data.scene])return null
- const s={...fresh(),...data,version:3}
+ const s={...fresh(),...data,version:3,flags:{...data.flags}}
+ if(data.version>=2)s.inventory={...s.inventory}
  if(data.version===1){
   s.inventory=Object.fromEntries((data.inventory||[]).map(name=>[name,1]))
   if(data.potions>0)s.inventory[tonic]=data.potions
@@ -26,6 +27,11 @@ export function restore(data){
   s.tonicsFound=Math.min(5,Math.max(held,3+(s.flags.chest1?2:0)+(s.flags.cache?2:0)+Math.floor(s.kills.length/3)))
   s.mirrors=s.flags.light?[2,1,1]:[...(s.mirrors||[0,0]).slice(0,2),0]
  }
+ // Older arena checkpoints included two extra gift tonics.
+ if(s.guardianTonicStock!=null){
+  if(!s.flags.guardian){const qty=Math.max(0,count(s,tonic)-2);if(qty)s.inventory[tonic]=qty;else delete s.inventory[tonic]}
+  s.flags.guardianTonicsGiven=true;delete s.guardianTonicStock
+ }
  return s
 }
 export function load(){return restore(read(slot))}
@@ -37,11 +43,11 @@ export function item(s,name,amount=1){if(name!==tonic){s.inventory[name]=1;retur
  return grant}
 // Daffa's reserve is separate from the five tonics found along the road.
 export function receiveGuardianTonics(s){
- if(s.guardianTonicStock!=null)return
- s.guardianTonicStock=count(s,tonic)+5
- s.inventory[tonic]=s.guardianTonicStock
+ if(s.flags.guardianTonicsGiven)return
+ s.inventory[tonic]=count(s,tonic)+3
+ s.flags.guardianTonicsGiven=true
 }
 export function guardianRetryState(s){
- return {...s,hp:100,stamina:100,x:scenes.arena.start||43,inventory:{...s.inventory,[tonic]:s.guardianTonicStock}}
+ return {...s,hp:100,stamina:100,x:scenes.arena.start||43,inventory:{...s.inventory}}
 }
 export function consume(s,name,amount=1){const qty=count(s,name);if(qty<amount)return false;if(qty===amount)delete s.inventory[name];else s.inventory[name]=qty-amount;return true}

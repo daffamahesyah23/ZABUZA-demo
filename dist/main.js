@@ -35,7 +35,7 @@ class Game{
   if(this.busy)return;this.busy=true;this.loadingProgress=0;$('loading').hidden=false;this.keys.clear();this.cine.cancel();this.doorTime=.8;$('prompt').hidden=true;$('curtain').style.transitionDuration=this.config.reduced?'.08s':'.42s';$('curtain').style.opacity=1
   try{const [plates]=await Promise.all([preloadScenery([scenes[key].art]),actorsReady,timed(this.config.reduced?160:590)]);if(!plates.every(Boolean))throw new Error('Location art could not load');this.loadingProgress=1;await timed(260);this.enter(key,restore,fromRight);await timed(this.config.reduced?60:180)}
   catch(err){console.error(err);$('loading').hidden=true;this.busy=false;this.toMenu(false);this.notify('A game asset could not load. Reopen the journey to retry.');return}
-  $('loading').hidden=true;$('curtain').style.opacity=0;this.busy=false;this.afterEnter(restore)
+  $('loading').hidden=true;$('curtain').style.opacity=0;this.busy=false;this.ui.showLocation();this.afterEnter(restore)
  }
  enter(key,restore=false,fromRight=false){
   const s=this.s,oldX=s.x;this.level=scenes[key];s.scene=key;s.checkpoint=key;const x=restore?oldX:fromRight?this.level.width-90:this.level.start||43
@@ -106,7 +106,7 @@ class Game{
   if(id.startsWith('mirror')){this.sanctuary.turn(Number(id.slice(-1)));return}
   if(['hand','river','leaf'].includes(id)){if(id==='hand'&&f.muralclue){this.sanctuary.open('passage')}else{this.notify(f.muralclue?'This figure gives. Look for the one that receives.':'Trace the story from the beginning of the hall.');this.fx('wrong')}return}
   if(id==='reward'){this.collectReward();return}
-  if(['chest1','cache','shelter'].includes(id)){if(id==='shelter'){this.say('shelter',()=>{s.hp=100;s.stamina=100;const found=!f.shelter&&item(s,tonic);this.flag(id);this.notify('Rested  ·  Health and stamina restored'+(found?'  ·  +1 field tonic':''))},{focus:o.x});return}
+  if(['chest1','cache','shelter'].includes(id)){if(id==='shelter'){this.say('shelter',()=>this.rest(),{focus:o.x});return}
    if(f[id]){this.notify('Already collected.');return}const found=item(s,tonic,id==='cache'?1:2);this.flag(id);this.fx('pickup');this.notify(found?('Field tonic × '+found):'The pouch is empty.');return
   }
   let script=id
@@ -127,7 +127,7 @@ class Game{
  }
  damage(amount,dir){const p=this.p;if(p.invincible>0||this.s.hp<=0)return
   this.s.hp=Math.max(0,this.s.hp-amount);this.fx('hurt');this.shake=.12;p.invincible=.82;p.start('hurt',.23);p.x=clamp(p.x+dir*8,18,this.level.width-16);this.render.burst(p.x,p.y-21,'#c78670',5)
-  if(!this.s.hp){if(this.s.scene==='arena'&&this.s.guardianTonicStock!=null)save(guardianRetryState(this.s));p.start('defeat',1);p.state='defeat';p.actionTime=.9;this.keys.clear();this.fx('defeat');this.ui.open('defeat')}this.sync()
+  if(!this.s.hp){if(this.s.scene==='arena'&&this.s.flags.guardianTonicsGiven)save(guardianRetryState(this.s));p.start('defeat',1);p.state='defeat';p.actionTime=.9;this.keys.clear();this.fx('defeat');this.ui.open('defeat')}this.sync()
  }
  impact(x,y){this.freeze=.045;this.shake=.09;this.fx('hit');this.render.burst(x,y)}
  respond(code){if(!this.ui.screen&&!this.busy)return this.encounter?.respond(code)}
@@ -135,8 +135,20 @@ class Game{
  collectReward(){this.relicOpen=0;this.cine.begin([],()=>this.say('rewards',()=>{this.ui.open('reward');this.fx('pickup')},{focus:403,mode:'throne',lead:.65}),{mode:'relic',focus:403,lead:1.3})}
  rewardCollected(){if(!this.s.flags.reward){this.s.exp+=250;for(const i of ['Ancient Iron Sword','Ancient Map','Three-Seal Inscription'])item(this.s,i);this.flag('reward')}this.notify('Relics added to your inventory.')}
  potion(){const s=this.s;if(s.hp>=100){this.notify('Health is full.');return}if(!consume(s,tonic)){this.notify('Your tonic pouch is empty.');return}s.hp=Math.min(100,s.hp+35);this.fx('potion');this.render.burst(this.p.x,this.p.y-18,'#a3bb88');this.sync();this.persist()}
+ async rest(){
+  if(this.busy)return
+  this.busy=true;this.keys.clear();$('prompt').hidden=true
+  const curtain=$('curtain'),fade=this.config.reduced?80:460
+  curtain.style.transitionDuration=fade+'ms';curtain.style.opacity='1'
+  await timed(fade+100)
+  this.s.hp=100;this.s.stamina=100
+  const found=!this.s.flags.shelter&&item(this.s,tonic)
+  this.flag('shelter');await timed(this.config.reduced?80:380)
+  curtain.style.opacity='0';await timed(fade);this.busy=false
+  this.notify('Rested  ·  Health and stamina restored'+(found?'  ·  +1 field tonic':''))
+ }
  async finish(){this.busy=true;$('curtain').style.opacity=1;await timed(850);this.s.complete=true;this.flag('night');this.ui.open('ending');$('curtain').style.opacity=0;this.busy=false}
- retry(){this.ui.close();if(this.s.scene==='arena'&&this.s.guardianTonicStock!=null)this.s=guardianRetryState(this.s);this.s.hp=100;this.s.stamina=100;this.travel(this.s.checkpoint)}
+ retry(){this.ui.close();if(this.s.scene==='arena'&&this.s.flags.guardianTonicsGiven)this.s=guardianRetryState(this.s);this.s.hp=100;this.s.stamina=100;this.travel(this.s.checkpoint)}
  toMenu(persist=true){if(persist)this.persist();this.cine.cancel();this.keys.clear();this.encounter?.finish();this.mode='menu';this.ui.menu();sound.scene('menu')}
  input(){
   const press=(code,repeat=false)=>{
@@ -164,7 +176,7 @@ class Game{
   if(!$('loading').hidden){
    this.loadingProgress=Math.min(this.loadingProgress===1?1:.9,this.loadingProgress+dt*.5)
    $('loading').querySelector('i').style.width=(this.loadingProgress*100)+'%'
-   const c=$('runner').getContext('2d');c.clearRect(0,0,120,60);drawActor(c,'najwa',60,56,{state:'run',time:this.time})
+   const c=$('runner').getContext('2d');c.clearRect(0,0,120,60);drawActor(c,'najwa',60,56,{state:'run',time:this.time,weapon:this.s?.equipped})
    $('runner').style.left=(10+this.loadingProgress*80)+'%'
   }
   const combat=this.mode==='play'&&this.level?.combat&&!this.cine.running&&!this.encounter?.stage&&!this.ui.screen&&!this.busy
@@ -180,7 +192,7 @@ class Game{
    if(this.cine.mode==='guardian'&&this.cine.elapsed<2&&this.time>(this.nextDust||0)){this.render.burst(this.boss.x+Math.sin(this.time*15)*19,this.boss.y-68,'#a8a18a',3);this.nextDust=this.time+.27}
    if(this.cine.mode==='ending'&&this.cine.finishWait)this.p.x+=(this.d.x-12-this.p.x)*Math.min(1,dt*.9);this.cine.tick(dt);this.sync();return}
   this.p.update(dt,this.keys,this.s,this.level,this.fx);this.doorTime=Math.max(0,this.doorTime-dt)
-  if(this.s.flags.tree)this.d.update(dt,this.p,this.level,this.enemies,this.fx)
+  if(this.s.flags.tree)this.d.update(dt,this.p,this.level,this.enemies,this.fx,this.boss)
   updateEnemies(dt,this);if(!this.ui.screen)updateBoss(dt,this)
   if(this.ui.screen||this.cine.running||this.encounter.stage){$('prompt').hidden=true;return}
   if(this.s.scene==='meadow'&&this.s.kills.length&&!this.s.flags.banter){this.say('banter',()=>this.flag('banter'),{focus:this.d.x});return}

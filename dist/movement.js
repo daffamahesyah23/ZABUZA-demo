@@ -34,20 +34,42 @@ export class Player{
  get striking(){return this.action==='light'?this.actionTime>=.06&&this.actionTime<=.17:this.action==='heavy'&&this.actionTime>=.19&&this.actionTime<=.43}
 }
 export class Companion{
- constructor(x,y){this.x=x;this.y=y;this.state='idle';this.face=1;this.cool=0;this.timer=0;this.action='';this.mode='waiting'}
- update(dt,p,level,enemies,fx){
-  this.cool-=dt;this.timer-=dt
-  if(this.timer>0){this.state=this.action;return}
-  const target=p.x-p.face*36,delta=target-this.x
-  const foe=enemies.find(e=>e.hp>1&&Math.abs(e.x-this.x)<49)
-  const threat=enemies.find(e=>e.state==='strike'&&Math.abs(e.x-this.x)<45)
-  if(threat&&this.cool<.2){this.action='dodge';this.timer=.3;this.x=clamp(this.x-18*Math.sign(threat.x-this.x),12,level.width-15);this.mode='evading'}
-  else if(foe&&this.cool<=0){this.action='light';this.face=Math.sign(foe.x-this.x)||1;this.timer=.35;this.cool=2.3;foe.hp=Math.max(1,foe.hp-6);this.mode='assisting';fx('light')}
-  else{const speed=Math.abs(delta)>90?145:104,step=Math.abs(delta)>12?Math.sign(delta)*Math.min(Math.abs(delta)-9,speed*dt):0
-   this.x=clamp(this.x+step,10,level.width-10);if(step)this.face=Math.sign(step);this.state=step?(Math.abs(delta)>58?'run':'walk'):'idle';this.mode=step?(speed>110?'catching up':'following'):'waiting'
+ constructor(x,y){
+  Object.assign(this,{x,y,vx:0,distance:0,state:'idle',face:1,cool:0,timer:0,target:null,mode:'waiting'})
+ }
+ update(dt,p,level,enemies,fx,boss=null){
+  this.cool=Math.max(0,this.cool-dt)
+  if(this.timer>0){
+   this.timer=Math.max(0,this.timer-dt)
+   if(this.target&&this.timer<=.17){
+    const e=this.target
+    if(e.hp>1&&Math.abs(e.x-this.x)<=46&&Math.abs(this.y-e.y)<52)e.hp-=Math.min(1,e.hp-1)
+    this.target=null
+   }
+   if(this.timer>0)return
   }
-  let dest=terrain(level,this.x)
-  for(const [x,dy] of level.platforms||[])if(Math.abs(this.x-x)<34)dest=level.ground+dy
-  this.y=approach(this.y,dest,dt*155)
+  let foe=null,nearest=118
+  for(const e of boss?[...enemies,boss]:enemies){
+   const distance=Math.abs(e.x-this.x)
+   if(e.hp>1&&distance<nearest&&Math.abs(p.x-e.x)<135){foe=e;nearest=distance}
+  }
+  if(foe&&nearest<=38&&this.cool===0&&Math.abs(this.y-foe.y)<52){
+   this.state='light';this.mode='assisting';this.face=Math.sign(foe.x-this.x)||this.face
+   this.target=foe;this.timer=.31;this.cool=.76;this.vx=0;fx('light');return
+  }
+  const side=foe?(Math.sign(this.x-foe.x)||-p.face):0
+  const goal=foe?foe.x+side*31:p.x-p.face*36,delta=goal-this.x
+  const limit=Math.abs(delta)>90?145:104
+  const velocity=clamp(delta*5,-limit,limit)
+  this.vx=approach(this.vx,velocity,680*dt)
+  const step=this.vx*dt
+  this.x=clamp(this.x+step,10,level.width-10);this.distance+=Math.abs(step)
+  const speed=Math.abs(this.vx)
+  if(speed>5)this.face=Math.sign(this.vx)
+  this.state=speed>65?'run':speed>5?'walk':'idle'
+  this.mode=foe?'closing in':speed>108?'catching up':speed>5?'following':'waiting'
+  let floor=terrain(level,this.x)
+  for(const [x,dy] of level.platforms||[])if(Math.abs(this.x-x)<34)floor=level.ground+dy
+  this.y=approach(this.y,floor,dt*155)
  }
 }

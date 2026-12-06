@@ -21,6 +21,7 @@ function walkingGuardian(c,frame,distance){
  }
  c.drawImage(guardian,frame*192,0,192,hip+1,-110,-158+weight,192,hip+1)
 }
+const unmarked=o=>!o.actor&&!o.prop&&o.promptHeight===undefined
 const direction=(a,b)=>Math.sign(b-a)||1
 export class Renderer{
  constructor(g){this.g=g;this.ctx=$('world').getContext('2d');this.air=$('air').getContext('2d');this.cam=0;this.zoom=1;this.parts=[];this.lastTitle=0}
@@ -91,10 +92,10 @@ export class Renderer{
   const {p,s,level,cine}=g
   const focus=g.encounter.stage?g.encounter.focus:cine.running&&cine.focus!==null?cine.focus:p.x+p.face*31
   const reveal=s.scene==='meadow'&&p.x<480?1+.07*Math.max(0,1-p.x/480):1
-  const closeup={fatal:2.2,line:1.76,advance:2.18,core:2.45,fracture:1.8}
+  const closeup={fatal:2.2,line:1.76,advance:2.18,core:3.65,fracture:1.8}
   const desired=g.encounter.stage?(closeup[g.encounter.stage]||1.1):cine.running?(cine.mode==='ending'&&cine.finishWait?1:['throne','throneReveal'].includes(cine.mode)?1.21:cine.mode==='tablet'?1.15:1.055):reveal
   this.zoom+=(desired-this.zoom)*Math.min(1,dt*2.8)
-  const gy=level.ground,z=g.config.reduced?(g.encounter.stage==='core'?2:1):this.zoom
+  const gy=level.ground,z=g.config.reduced?(g.encounter.stage==='core'?2.9:1):this.zoom
   const tight=!!closeup[g.encounter.stage]&&z>1.03
   const half=tight?320/z:320,camTarget=Math.max(half,Math.min(level.width-half,focus))-320
   this.cam+=(camTarget-this.cam)*Math.min(1,dt*5)
@@ -107,15 +108,17 @@ export class Renderer{
   drawScenery(c,level.art,{time:t,camera:this.cam,width:level.width,ground:gy,reducedMotion:g.config.reduced})
   c.translate(-Math.round(this.cam),0)
   if(g.near&&!cine.running&&!g.encounter.stage&&!g.ui.screen){
-   const o=g.near,height=o.promptHeight??(o.actor?52:o.prop==='stoneGate'?87:o.prop==='sunDoor'?101:o.prop==='mechanism'||o.prop==='mirror'?49:33)
+   const o=g.near,height=o.promptHeight??(unmarked(o)?62:o.actor?52:o.prop==='stoneGate'?87:o.prop==='sunDoor'?101:o.prop==='mechanism'||o.prop==='mirror'?49:33)
    this.anchorPrompt(o,pivot+(o.x-Math.round(this.cam)-pivot)*z+shakeX,py+(gy+(o.artY??o.dy??0)-height-py)*z)
   }
 
   for(const [x,dy] of level.platforms||[])drawProp(c,'platform',x,gy+dy+10,{time:t})
   this.light=s.scene==='light'?lightPath(level,g.sanctuary.turns):null
-  for(const o of level.things){
+  const objects=g.backtrack?[...level.things,g.backtrack]:level.things
+  for(const o of objects){
    if(o.x<this.cam-90||o.x>this.cam+740||o.id==='tree'&&s.flags.tree||o.once&&s.flags[o.id]||o.id==='reward'&&(!s.flags.guardian||s.flags.reward))continue
    const y=gy+(o.artY??o.dy??0)
+   if(unmarked(o)&&!cine.running&&!g.encounter.stage&&g.eligible(o)&&!(o.id==='exit'&&g.boss&&!s.flags.reward))drawProp(c,'friezeMark',o.x,y-43,{time:t})
    if(o.actor)this.actor(o.actor,o.x,y,cine.running&&cine.who===({edrin:'Raihan',healer:'Healer',daffa:'Daffa',suri:'Suri',mina:'Tsuraya',rani:'Rani'}[o.actor])?'talk':o.actor==='suri'?'sit':'idle',direction(o.x,p.x))
    if(o.prop){
     const effects=g.sanctuary,trial=effects.failure?effects.failedTrial:s.seedTrial
@@ -127,7 +130,7 @@ export class Renderer{
     if(o.id==='reward')drawProp(c,'tablet',o.x+19,y,{time:t})
    }
    if(o.id==='exit'&&g.doorTime>0){c.fillStyle='rgba(19,24,22,'+(.3*g.doorTime)+')';c.fillRect(o.x-13,gy-58,26,58)}
-   if(g.near===o&&o.promptHeight===undefined&&!cine.running&&!g.ui.screen){let by=y-(o.actor?52:35)+Math.sin(t*3)*2;c.fillStyle='#2a3023';c.fillRect(o.x-2,by-2,5,5);c.fillStyle='#e2bf77';c.fillRect(o.x,by-2,1,5);c.fillRect(o.x-2,by,5,1)}
+   if(g.near===o&&!unmarked(o)&&o.promptHeight===undefined&&!cine.running&&!g.ui.screen){let by=y-(o.actor?52:35)+Math.sin(t*3)*2;c.fillStyle='#2a3023';c.fillRect(o.x-2,by-2,5,5);c.fillStyle='#e2bf77';c.fillRect(o.x,by-2,1,5);c.fillRect(o.x-2,by,5,1)}
   }
   if(s.scene==='light')this.beam()
   if(s.scene==='night')drawProp(c,'campfire',335,gy+3,{time:t,active:true})
@@ -137,12 +140,14 @@ export class Renderer{
   if(g.boss)this.boss(g.boss)
   if(s.flags.tree||s.scene==='night'){
    const companion=g.d;const state=g.encounter.stage?companion.state:cine.running?(cine.mode==='ending'?'sit':cine.mode==='block'?(cine.elapsed<.72?'run':'guard'):cine.who==='Daffa'?'talk':'idle'):companion.state
-   this.actor('daffa',companion.x,companion.y,state,cine.running&&!g.encounter.stage?direction(companion.x,p.x):companion.face)
+   const stride=['walk','run'].includes(state)&&!cine.running&&!g.encounter.stage
+   const poseProgress=stride?(companion.distance/47)%1:state==='light'&&!g.encounter.stage?1-companion.timer/.31:undefined
+   this.actor('daffa',companion.x,companion.y,state,cine.running&&!g.encounter.stage?direction(companion.x,p.x):companion.face,{progress:poseProgress})
   }
   let pose=p.state,face=p.face
   if(cine.running&&!g.encounter.stage){pose=cine.mode==='opening'&&cine.elapsed<.8?'sit':cine.mode==='opening'&&cine.elapsed<1.6?'walk':cine.mode==='ending'?'sit':cine.mode==='block'?'guard':cine.who==='Najwa'?'talk':'idle';if(cine.mode==='ending')face=1;else if(cine.focus)face=direction(p.x,cine.focus)}
   if(p.invincible>.25&&p.action!=='dodge'&&!cine.running)c.globalAlpha=.72
-  this.actor('najwa',p.x,p.y,pose,face,{progress:g.encounter.stage==='core'&&g.encounter.pulse>0?1-g.encounter.pulse/.27:!g.encounter.stage&&!cine.running&&p.action?Math.min(1,p.actionTime/p.duration):undefined});c.globalAlpha=1
+  this.actor('najwa',p.x,p.y,pose,face,{weapon:s.equipped,progress:g.encounter.stage==='core'&&g.encounter.pulse>0?1-g.encounter.pulse/.27:!g.encounter.stage&&!cine.running&&p.action?Math.min(1,p.actionTime/p.duration):undefined});c.globalAlpha=1
   if(cine.mode==='tablet'&&cine.running&&cine.index>=2&&cine.index<=5){c.save();c.translate(350,204);c.scale(1.8,1.8);drawProp(c,'unknownSword',0,0,{time:t,active:true});c.restore()}
   if(cine.running&&cine.mode==='throne'&&cine.index>=2&&cine.index<=5){
    c.save();c.translate(403,gy-26);c.scale(1.85,1.85)
