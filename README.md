@@ -1,18 +1,30 @@
 # ZABUZA
 
-**Chapter I · Beyond the Horizon** is a side-scrolling, story-driven browser game set in Elaris. Play as Najwa and travel with Daffa from Teluknaga to an ancient sanctuary. Explore, speak with villagers, collect useful items, solve sanctuary puzzles and face the Hollow Guardian.
+### Chapter I 
 
-## Play
 
-The game runs in a modern desktop or mobile browser. It includes English and Indonesian text, three local save slots, keyboard and touch controls, original pixel-art scenes, animated characters, music and sound effects. Saves stay in the browser on the same website address.
+**ZABUZA** is a 2D side-scrolling, story-driven adventure set in the world of Elaris.
 
-The playable site is built directly from [dist](dist). No package installation or bundler is needed. For local play, run:
+Follow Najwa and Daffa as they embark on a journey beyond the familiar. Through unfamiliar landscapes, unexpected encounters, and quiet moments together, discover a story about friendship, adventure, and the things that make a journey worth remembering.
 
-```sh
-python -m http.server 3000 --directory dist
-```
+## About the Game
 
-Then open http://localhost:3000. Audio starts after a click or keypress.
+ZABUZA combines atmospheric pixel art, environmental storytelling, exploration, and action in a narrative-driven experience.
+
+Take your time, explore the world, meet its inhabitants, and let the story unfold naturally.
+
+## Features
+
+- Atmospheric 2D pixel-art environments
+- Story-driven adventure and exploration
+- Animated characters and cinematic sequences
+- Interactive NPCs and dialogue
+- Combat, puzzles, and inventory systems
+- Music and immersive sound effects
+- English and Indonesian language support
+- Three local save slots
+- Desktop and mobile browser support
+- Customizable audio, dialogue speed, and motion settings
 
 ## Controls
 
@@ -20,39 +32,23 @@ Then open http://localhost:3000. Audio starts after a click or keypress.
 | --- | --- |
 | A / D or ← / → | Move |
 | Space | Jump |
-| Shift | Dodge or dash while grounded |
-| J | Light attack |
-| E | Interact or advance dialogue |
-| Q | Drink a field tonic |
+| Shift | Dodge / Dash |
+| J | Attack |
+| E | Interact / Continue dialogue |
+| Q | Use healing item |
 | I | Inventory |
 | R | Quest journal |
 | Esc | Pause |
 | ↑ / ↓ and Enter | Navigate menus |
 
-The on-screen controls appear on touch devices. Change language, audio levels, dialogue speed and motion settings in the menu.
+Touch controls are available on mobile devices.
 
-## Deploy to GitHub Pages
+## Playing the Game
 
-1. Create an empty GitHub repository, for example `zabuza`.
-2. Push this project to its `main` branch using the commands below. Replace the URL with your repository URL.
+ZABUZA can be played directly through a modern web browser. No installation is required.
 
-```sh
-git remote add github https://github.com/YOUR_USERNAME/zabuza.git
-git push -u github main
-```
+Progress is saved locally in your browser.
 
-3. In the repository, open **Settings → Pages** and select **GitHub Actions** as the build and deployment source.
-4. Open **Actions** and wait for **Deploy ZABUZA to GitHub Pages** to finish. The game will be at `https://YOUR_USERNAME.github.io/zabuza/`.
+## A Note to Players
 
-The workflow publishes only `dist`. All game paths are relative to the site directory, so a Pages project URL works without a repository-specific base path. The generated [offline archive](dist/downloads/ZABUZA-Chapter-I.zip) is also available from the game's Credits screen. If the repository uses a branch name other than `main`, update the branch in [.github/workflows/pages.yml](.github/workflows/pages.yml).
-
-Do not commit access tokens or private keys. GitHub Actions uses the repository's built-in `GITHUB_TOKEN` for Pages deployment. Before connecting a personal repository, review `git status` and `git ls-files` for anything you do not want to publish.
-
-## Project files
-
-- `dist/` contains the complete deployable game and assets.
-- `tests/` contains browser and game-mechanics checks.
-- `GAME_DESIGN.md` preserves the chapter design and story.
-- `ASSET_MANIFEST.md` and `LICENSES.md` describe the assets and licenses.
-
-To regenerate the downloadable offline archive after game changes, run `python tools/package_game.py`.
+ZABUZA is best experienced without knowing what lies ahead. Take your time, pay attention to the little things, and enjoy the journey.
