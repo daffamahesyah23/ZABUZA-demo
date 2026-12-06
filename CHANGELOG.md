@@ -28,3 +28,5 @@
 - Repainted the garden, meadow, aqueduct and waterfall. Added animated location titles, exclamation marks for unrepresented interactions and a full blackout before shelter healing.
 - Smoothed Daffa's walking and added active low-damage assists. Revised his Guardian gift to three one-time tonics and retained consumption through defeat. Increased finisher zoom, switched to red circular targets and added Najwa’s equipped sword sprite set.
 - Introduced the tearful in-room sprite awakening, 0.35-second attacks, directional scene-edge arrows, Indonesian text and three independently selectable save slots. Updated the Guardian's respawn dialogue and supply rules and simplified Teluknaga Riverside, the Old Tree and the campfire.
+
+- Matched Riverside walking, shadows and shell pickup to the top face of the timber bridge, with short approaches on both banks.

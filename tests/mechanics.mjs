@@ -67,7 +67,7 @@ const air=new Player(20,200),airSave=fresh();air.onGround=false;air.command('Shi
 air.onGround=true;air.command('ShiftLeft',airSave,fx,true);assert.equal(air.dashCooldown,2)
 air.action='';air.command('KeyK',airSave,fx,true);assert.equal(air.action,'')
 air.command('KeyJ',airSave,fx,true);assert.equal(air.attackCooldown,.35);air.action='';air.command('KeyJ',airSave,fx,true);assert.equal(air.action,'')
-const {terrain}=await import('../dist/movement.js');assert.ok(terrain(scenes.village,1200)===terrain(scenes.village,1000))
+const {terrain}=await import('../dist/movement.js');assert.deepEqual([1080,1106,1120,1235,1376,1390,1410].map(x=>terrain(scenes.village,x)),[305,301,297,297,297,301,305])
 console.log('PASS grounded dash, exact cooldown starts, removed heavy input, bridge terrain')
 
 const ration=fresh();assert.equal(count(ration,tonic),0)

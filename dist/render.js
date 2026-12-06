@@ -1,4 +1,5 @@
 import {drawActor} from './actors.js'
+import {terrain} from './movement.js'
 import {drawScenery,drawTitleAir} from './scenery.js'
 import {drawProp} from './props.js'
 import {corePoints} from './encounter.js'
@@ -44,7 +45,7 @@ export class Renderer{
  burst(x,y,color='#e7c988',count=8){for(let i=0;i<count;i++){const a=Math.PI*2*i/count;this.parts.push({x,y,vx:Math.cos(a)*(30+i*4),vy:-40+Math.sin(a)*35,life:.3+i%4*.1,color})}}
  actor(kind,x,y,state='idle',face=1,extra={}){
   const c=this.ctx,g=this.g
-  c.fillStyle='#1018135e';c.beginPath();c.ellipse(Math.round(x),g.level.ground+1,kind==='wolf'?16:10,2,0,0,7);c.fill()
+  c.fillStyle='#1018135e';c.beginPath();c.ellipse(Math.round(x),terrain(g.level,x)+1,kind==='wolf'?16:10,2,0,0,7);c.fill()
   drawActor(c,kind,x,y,{state,face,time:g.time,...extra})
  }
  boss(b){const c=this.ctx,g=this.g,sleep=b.state==='sleep',dead=b.hp<=0

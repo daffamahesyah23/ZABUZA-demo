@@ -1,7 +1,12 @@
 export const clamp=(value,min,max)=>Math.max(min,Math.min(max,value))
 export const basicAttackCooldown=.35
 const approach=(value,target,speed)=>value+Math.sign(target-value)*Math.min(Math.abs(target-value),speed)
-export function terrain(level,x){return level.ground}
+export function terrain(level,x){
+ if(level.art!=='village')return level.ground
+ // The planks run from x=1120 to 1376. The sandy banks meet them at either end.
+ const rise=clamp(Math.min((x-1092)/28,(1404-x)/28),0,1)
+ return level.ground-8*rise
+}
 export class Player{
  constructor(x,y){Object.assign(this,{x,y,vx:0,vy:0,face:1,onGround:true,coyote:.09,buffer:0,invincible:0,action:'',actionTime:0,duration:0,hit:new Set(),state:'idle',step:0,land:0,attackCooldown:0,dashCooldown:0})}
  start(action,duration){this.action=action;this.actionTime=0;this.duration=duration;this.hit.clear()}
