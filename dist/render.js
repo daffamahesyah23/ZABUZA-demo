@@ -157,7 +157,8 @@ export class Renderer{
    c.filter='none';if(e.hp<e.max){c.fillStyle='#17201d';c.fillRect(e.x-11,e.y-35,22,3);c.fillStyle='#bd815c';c.fillRect(e.x-10,e.y-34,20*e.hp/e.max,1)}
   }
   if(g.boss)this.boss(g.boss)
-  if(s.flags.tree||s.scene==='night'){
+  const sleeping=g.forest.ride?.kind==='wake'
+  if((s.flags.tree||s.scene==='night')&&!sleeping){
    const companion=g.d;const state=s.complete&&!g.forest.active?'sit':g.encounter.stage?companion.state:cine.running?(cine.mode==='ending'?'sit':cine.mode==='block'?(cine.elapsed<.72?'run':'guard'):cine.who==='Daffa'?'talk':'idle'):companion.state
    const stride=['walk','run'].includes(state)&&!cine.running&&!g.encounter.stage
    const poseProgress=stride?(companion.distance/47)%1:state==='light'&&!g.encounter.stage?1-companion.timer/.31:undefined
@@ -167,7 +168,7 @@ export class Renderer{
   if(cine.running&&!g.encounter.stage){pose=cine.mode==='opening'&&cine.elapsed<4.44?'walk':cine.mode==='ending'?'sit':cine.mode==='block'?'guard':cine.who==='Najwa'?'talk':'idle';if(cine.mode==='ending'||cine.mode==='opening')face=1;else if(cine.focus)face=direction(p.x,cine.focus)}
   if(p.invincible>.25&&p.action!=='dodge'&&!cine.running)c.globalAlpha=.72
   if(cine.running&&cine.mode==='opening'&&cine.elapsed<3.35)wakingSprite(c,cine.elapsed,p.x,p.y,s.equipped)
-  else this.actor('najwa',p.x,p.y,pose,face,{weapon:s.equipped,progress:g.encounter.stage==='core'&&g.encounter.pulse>0?1-g.encounter.pulse/.27:!g.encounter.stage&&!cine.running&&p.action?Math.min(1,p.actionTime/p.duration):undefined});c.globalAlpha=1
+  else if(!sleeping)this.actor('najwa',p.x,p.y,pose,face,{weapon:s.equipped,progress:g.encounter.stage==='core'&&g.encounter.pulse>0?1-g.encounter.pulse/.27:!g.encounter.stage&&!cine.running&&p.action?Math.min(1,p.actionTime/p.duration):undefined});c.globalAlpha=1
   if(cine.mode==='tablet'&&cine.running&&cine.index>=2&&cine.index<=5){c.save();c.translate(350,204);c.scale(1.8,1.8);drawProp(c,'unknownSword',0,0,{time:t,active:true});c.restore()}
   if(cine.running&&cine.mode==='throne'&&cine.index>=2&&cine.index<=5){
    c.save();c.translate(403,gy-26);c.scale(1.85,1.85)

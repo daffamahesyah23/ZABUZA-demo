@@ -5,6 +5,7 @@ import {Rootbound,drawRoots} from './rootbound.js'
 import {tonic,count} from './progression.js'
 import {sound} from './audio.js'
 import {Caves} from './caves.js'
+import {Wake,drawCamp,CAMP} from './camp.js'
 import {drawProp} from './props.js'
 const $=id=>document.getElementById(id)
 const extra={
@@ -95,7 +96,11 @@ export class Forest{
  after(){
   const g=this.g,s=g.s
   if(this.caves.after())return
-  if(s.scene==='dawn'&&!s.flags.ii_open)this.say('morning',()=>g.flag('ii_open'),{focus:g.d.x,lead:.6})
+  if(s.scene==='dawn'&&!s.flags.ii_open){
+   // Both wake beside the cold fire before the opening conversation (§3).
+   g.p.x=s.x=CAMP.najwa;g.p.face=1;g.d.x=CAMP.daffa;g.d.face=-1;g.keys.clear()
+   this.ride={kind:'wake',wake:new Wake(),done:()=>{g.p.face=1;g.d.face=-1;this.say('morning',()=>g.flag('ii_open'),{focus:g.d.x,lead:.2})}}
+  }
   if(s.scene==='ferrybank'&&!s.flags.ii_bank)this.banner('CHAPTER II',this.tr('The Forest That Remembers','Hutan yang Mengingat'),()=>this.say('bank',()=>g.flag('ii_bank'),{focus:220}))
   if(s.scene==='chamber'&&!s.flags.ii_liberated){g.shake=.2;this.say('king',()=>this.banner('THE ROOTBOUND KING',this.tr('Guardian of the First Seal','Penjaga Segel Pertama')),{lead:.65,focus:this.king.x})}
  }
@@ -179,6 +184,7 @@ export class Forest{
  }
  motion(dt){
   if(!this.ride)return false
+  if(this.ride.kind==='wake'){const g=this.g,r=this.ride;r.wake.tick(dt);g.p.x=CAMP.najwa;g.d.x=CAMP.daffa;g.p.vx=g.d.vx=0;if(r.wake.done){this.ride=null;r.done()}return true}
   if(this.caves.motion(dt))return true
   const g=this.g,r=this.ride;r.t=Math.min(1,r.t+dt/3.8);const k=r.t*r.t*(3-2*r.t)
   g.p.x=r.x+k*(846-r.x);g.p.y=r.y;g.d.x=g.p.x-24;g.d.y=g.p.y;g.p.state=g.d.state='idle';g.s.x=g.p.x
@@ -214,7 +220,7 @@ export class Forest{
     drawProp(c,'stoneGate',x,gy,{active:!!g.s.flags[key],open})
    }
   }
-  if(g.s.scene==='dawn')drawProp(c,'ashRing',330,gy,{})
+  if(g.s.scene==='dawn'){drawCamp(c,g,t);if(this.ride?.kind==='wake')this.ride.wake.draw(c,g,t)}
   for(const o of pending(g.s))if(o.root)drawRoots(c,o.x,gy,53,t)
   if(g.s.scene==='ferrybank'&&ferrySprite.naturalWidth){
    const x=this.ride?.kind==='cross'?g.p.x:g.s.flags.ii_cross?800:500
