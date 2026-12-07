@@ -1,7 +1,7 @@
 // Crescent Break over Najwa's frozen `heavy` atlas row. The effect is sixteen frames painted, lit and bloomed in
 // pixelcore (tools/pixelcore/crescent): light gathers on the raised blade, a moon-shaped arc sweeps from behind her
 // head to the ground in front, a thin crescent wave carries the reach forward, the arc breaks into motes.
-const sheet=new Image();sheet.src=new URL('./assets/props/crescent.png',import.meta.url).href
+const sheet=new Image();sheet.src=new URL('./assets/props/crescent.png',import.meta.url)
 const N=16,CW=120,CH=80,FX=30,FY=72,LENGTH=.59
 export function drawCrescent(c,p){
  if(p.action!=='heavy'||!sheet.complete||!sheet.naturalWidth)return

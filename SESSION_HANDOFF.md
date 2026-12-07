@@ -162,3 +162,16 @@ Next steps:
 1. The user wants the Arunika backgrounds split by puzzle. The open question is how far: the Abandoned District holds the records board together with the documents, the carving and the Heartwood gate. Wait for their choice of split and names.
 2. Update `tests/forest-retry.py` for the drag-based getek board and re-run every suite. Then run chapter.py and feedback.py.
 3. Update CHAPTER_II_REVISION.md Part A (A.9). Push to main and deploy only when the user asks.
+
+## 2026-12-07 (night) — Arunika batch (branch `claude/nice-babbage-5l0sq3`, not on main)
+Done: the user's four Arunika paintings; pixelcore Arunika objects; pixelcore art for the waterworks board; a new drag-and-drop Missing Records board (`records-board.js`); the five-stage Crescent lesson (`training.js`) with Daffa sitting it out; a pixelcore Crescent Break effect; the objective HUD with its place; Abiyan running in at the Heartwood gate; `arunika` and `abandoned` themes. See `CHAPTER_II_REVISION.md` A.9.
+Notes for the next agent:
+- Modules that load an image at import (`arunika-art.js`, `irrigation-board.js`, `records-board.js`) guard `typeof Image` so the Node suites can import them. Write asset URLs as `new URL('./assets/…',import.meta.url)` without `.href`: the offline packer rewrites that expression to a string.
+- The irrigation canvas carries `data-turns` (its current turns), which `forest-retry.py` reads.
+- The pixelcore board sources are in `tools/pixelcore/boards/main.js`. A point light made the records render blotchy, so it uses flat ambient light plus a painted lamp glow.
+- "Every puzzle" in the brief was read as the Arunika puzzles (waterworks and records). The Workshop DOM boards (offerings, counterweight, gears) are unchanged.
+
+Next three steps:
+1. Wait for the user's review of this batch. Push to `main` only when asked.
+2. If they want it, give the Heartwood boards (offerings, counterweight, gears) the same pixelcore canvas treatment.
+3. A human playtest of the lesson's dodge timing and both Arunika boards on a phone.

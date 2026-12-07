@@ -61,3 +61,10 @@
 - Cave gates reroll on every arrival.
 - `irrigation-board.js`: an 8×6 pipe-rotation waterworks board with one tank, animation and SFX. Channel-cleaning objectives removed.
 - New pixelcore backgrounds for Arunika Residential and Waterworks (`tools/pixelcore/`).
+
+## 2026-12-07 — Arunika batch (branch)
+- The user's four Arunika paintings, with the maps re-laid to them.
+- Pixelcore Arunika object atlas; pixelcore art for the waterworks board; a new drag-and-drop Missing Records board with a pixelcore archive, a wax seal and parchment conclusions.
+- New Crescent lesson with animated dummies and five interactive stages; Daffa sits it out and rejoins. Pixelcore Crescent Break effect.
+- Objective HUD names the task and its place. Abiyan runs in for the goodbye at the Heartwood gate.
+- New `arunika` and `abandoned` themes; new paper, pin and stamp SFX.

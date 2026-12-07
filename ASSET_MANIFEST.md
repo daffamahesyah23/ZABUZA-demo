@@ -62,3 +62,10 @@ Chapter II reuses the existing original score. New synthesized foley covers valv
 - `dist/assets/backgrounds/ch2/arunikaHomes.webp` (1700×360) and `arunikaWater.webp` (1300×360), lossless. Rendered with the pixelcore skill's WebGL2 engine from `tools/pixelcore/arunika-*/main.js` + `plan.json`, as 480×360 tiles joined by `tools/pixelcore/stitch.sh`. Original, code-generated.
 - `dist/assets/characters/trader.png` (800×840): the Everwold merchant (the former Fatih design, with the cower row). `fatih.png` (800×784) is redrawn as a young man. `portraits.png` is widened to 350×50 (column 13 = trader; columns 0–8 unchanged). All three come from `tools/paint_chapter2_npcs.py --write`.
 - `dist/irrigation-board.js`: the waterworks board, drawn procedurally. No image files.
+
+### 2026-12-07 — Arunika batch (Claude Code)
+- `dist/assets/backgrounds/ch2/arunikaHomes.webp`, `arunikaWater.webp`, `arunikaForge.webp`, `arunikaDistrict.webp`: the user's own paintings (supplied as `arunika.zip`), fitted to 360 px stage height by `tools/integrate_art.py`. They supersede the pixelcore Homes/Water plates listed above (`tools/pixelcore/arunika-*` remains as their source, unused).
+- `dist/assets/props/arunika.png` (512×78) with `dist/arunika-sprites.js`: Arunika objects and the training dummy set, rendered in pixelcore from `tools/pixelcore/arunika-props/` and cut by its `slice.py`. Original, code-generated.
+- `dist/assets/props/crescent.png` (480×320, 16 frames of 120×80): the Crescent Break effect, pixelcore `tools/pixelcore/crescent/`, made straight-alpha by `alpha.py`.
+- `dist/assets/props/waterworks-board.png` (480×204) and `records-board.png` (480×360): puzzle board art, pixelcore `tools/pixelcore/boards/main.js` (`?part=water`, `?part=records`); outside the opaque backdrop the alpha comes from the depth view. Original, code-generated.
+- `dist/assets/audio/arunika.ogg` and `abandoned.ogg`: new cues from `dist/assets/audio/score.py` (`python3 score.py arunika abandoned`). Original, synthesized.

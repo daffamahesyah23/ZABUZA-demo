@@ -126,3 +126,7 @@
 .mechanic.irrigation{width:min(860px,97%)}.irrigation .getekCanvas{max-width:min(800px,calc((90dvh - 250px)*320/204));cursor:pointer}
 @media(max-height:500px){.irrigation .getekCanvas{max-width:min(800px,calc((95dvh - 130px)*320/204))}}
 #goalWhere{color:var(--pale);font-size:clamp(11px,.95vw,15px);letter-spacing:.06em}#goalWhere::before{content:'◆ ';color:var(--gold);font-size:.8em}
+.mechanic.records{width:min(760px,97%)}.records .conclusions{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}.records .conclusions[hidden]{display:none}.records .conclusions button{font:14px/1.25 Pixel;text-align:left;padding:7px 10px;color:#2a2117;background:repeating-linear-gradient(0deg,#e3cf9e 0 3px,#d8c290 3px 4px);border:1px solid #7a5d36;box-shadow:inset 0 -2px #b89a64;border-radius:0}.records .conclusions button:hover,.records .conclusions button:focus-visible{outline:2px solid var(--gold);outline-offset:1px;color:#1a140c}.records .conclusions .right{background:#e9d9a6;box-shadow:inset 0 0 0 2px #6e8c3a}.records .conclusions .wrong{background:#cdb488;color:#6a1c1a;box-shadow:inset 0 0 0 2px #a83a2a}
+@media(max-width:560px){.records .conclusions{grid-template-columns:1fr}}
+.records .getekCanvas{max-width:min(800px,calc((90dvh - 290px)*320/204))}@media(max-height:500px){.records .getekCanvas{max-width:min(800px,calc((95dvh - 150px)*320/204))}}
+.records.deducing .getekCanvas{max-width:min(640px,calc((90dvh - 400px)*320/204))}

@@ -43,14 +43,14 @@ def run(page):
     # Test both orientations with touch while an unsolved board is open.
     for width,height in [(390,844),(844,390)]:
         page.evaluate('observer.toMenu(false)')
-        page.evaluate("""async()=>{const {fresh,save}=await import('/progression.js');const s=fresh();Object.assign(s,{chapter:2,scene:'arunikaWater',checkpoint:'arunikaWater',x:1020});for(const id of ['nada','diagram','reservoir','channel1','channel2'])s.flags['ii_'+id]=true;save(s)}""")
-        page.set_viewport_size({'width':width,'height':height});start();walk(1020);touch()
+        page.evaluate("""async()=>{const {fresh,save}=await import('/progression.js'),{sequence}=await import('/forest-story.js');const s=fresh();Object.assign(s,{chapter:2,scene:'arunikaWater',checkpoint:'arunikaWater',x:680,equipped:'Ancient Iron Sword'});for(const o of sequence.flat()){if(o.id==='ii_water')break;s.flags[o.id]=true}Object.assign(s.flags,{tree:true,chapter1Complete:true});save(s)}""")
+        page.set_viewport_size({'width':width,'height':height});start();walk(722);touch()
         pane=page.locator('.mechanic');assert pane.is_visible()
         assert pane.evaluate('(el)=>el.scrollWidth<=el.clientWidth+1')
-        cell=pane.locator('.socket:not([disabled])').first
-        before=cell.text_content();cell.tap();assert cell.text_content()!=before
-        pane.locator('.confirm').tap();assert page.locator('.boardFeedback').is_visible()
-        page.get_by_role('button',name='Reset',exact=True).tap();assert cell.text_content()==before
+        cv=pane.locator('canvas');box=cv.bounding_box()
+        cv.tap(position={'x':(56+13)*box['width']/320,'y':(24+13)*box['height']/204})
+        turned=cv.get_attribute('data-turns');assert turned,turned
+        page.get_by_role('button',name='Reset',exact=True).tap();assert cv.get_attribute('data-turns')!=turned
     assert not errors,errors
     print('PASS mobile continue, chest gate, zero carried tonics, three full boss deaths, retry/reload, five supplies on every entry, no repeat chest, skill and quest persistence')
 if __name__=='__main__':

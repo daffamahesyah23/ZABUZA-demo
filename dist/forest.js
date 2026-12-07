@@ -2,6 +2,7 @@ import {pending,routeLink,actorSpot,forestMaps,currentGroup,placeId} from './for
 import {lines} from './forest-lines.js'
 import {Workshop} from './forest-puzzles.js'
 import {IrrigationBoard} from './irrigation-board.js'
+import {RecordsBoard} from './records-board.js'
 import {GetekBoard} from './getek-board.js'
 import {Rootbound,drawRoots} from './rootbound.js'
 import {tonic,count} from './progression.js'
@@ -148,7 +149,7 @@ export class Forest{
   if(this.idle(o)){const [who,en,id]=ambient[o.actor];this.speak([[who,en,id]],null,{focus:o.x});return}
   if(g.enemies.some(e=>e.hp>0&&Math.abs(e.x-o.x)<200)){g.notify(this.tr('Drive the creatures away first.','Usir monster di sekitar sini dulu.'));return}
   if(o.root){g.notify(this.tr('Face the roots and use Crescent Break · L','Hadap ke akar dan gunakan tebas sabit · L'));return}
-  if(o.board){const open=()=>o.board==='ferry'?new GetekBoard(g,o,done):o.board==='water'?new IrrigationBoard(g,o,done):new Workshop(g,o,done)
+  if(o.board){const open=()=>o.board==='ferry'?new GetekBoard(g,o,done):o.board==='water'?new IrrigationBoard(g,o,done):o.board==='records'?new RecordsBoard(g,o,done):new Workshop(g,o,done)
    if(o.board==='balance'&&!s.flags.ii_help)this.say('help',()=>{g.flag('ii_help');open()},{focus:o.x});else open();return}
   if(o.training){$('prompt').hidden=true;g.keys.clear();this.training=new Training(this,o);this.training.intro=true;return}
   if(o.id==='ii_stock'){g.fx('pickup');this.speak([['','Three field tonics, wrapped in dry moss.','Tiga tonik tersimpan dalam lumut kering.']],done,{focus:o.x,lead:.36});return}

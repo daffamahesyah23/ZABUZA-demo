@@ -71,6 +71,10 @@ export function solveIrrigation(p){
  }
  const s=rs*cols;go(s,3,new Set([s]),[]);return best
 }
+// The wall, frame, cistern and tank, and every pipe square dry and wet, painted and lit in pixelcore
+// (tools/pixelcore/boards, ?part=water). Square i = wet*15 + mask-1 sits at (324 + i%5*31, 2 + ⌊i/5⌋*29).
+const art=typeof Image==='undefined'?{}:new Image();if(art.src!==undefined)art.src=new URL('./assets/props/waterworks-board.png',import.meta.url)
+const tileAt=(mask,wet)=>{const i=(wet?15:0)+mask-1;return [324+(i%5)*31,2+Math.floor(i/5)*29]}
 const px=(c,color,x,y,w=1,h=1)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h)}
 // Colours after the user's reference: bright green pipes with a dark outline, a lit band and collar rings,
 // blue water with bubbles, set in pale bevelled stone squares inside a dark timber frame.
@@ -125,7 +129,7 @@ export class IrrigationBoard{
   this.feedback=el('p','');this.feedback.className='boardFeedback';this.feedback.setAttribute('role','status')
   const actions=el('footer','')
   const btn=(label,fn)=>{const n=el('button',label,actions);n.type='button';n.onclick=e=>{e.stopPropagation();fn()};return n}
-  btn(this.tr('Reset','Ulangi'),()=>{if(this.win)return;this.turns=this.p.turns.slice();this.spin={};this.moves=0;this.reflow(true);this.g.fx('valve')})
+  btn(this.tr('Reset','Ulangi'),()=>{if(this.win)return;this.turns=this.p.turns.slice();this.spin={};this.moves=0;this.canvas.dataset.turns=this.turns.join('');this.reflow(true);this.g.fx('valve')})
   btn(this.tr('Step away','Tinggalkan'),()=>this.close())
   canvas.addEventListener('pointerdown',e=>this.press(e))
   host.replaceChildren(wrap);this.wrap=wrap
@@ -138,7 +142,7 @@ export class IrrigationBoard{
  }
  turn(i){
   if(this.win)return
-  this.turns[i]=(this.turns[i]+1)%4;this.spin[i]={t:0};this.moves++;this.g.fx('pipe-turn');this.reflow()
+  this.turns[i]=(this.turns[i]+1)%4;this.canvas.dataset.turns=this.turns.join('');this.spin[i]={t:0};this.moves++;this.g.fx('pipe-turn');this.reflow()
  }
  // Squares that newly carry water start filling one after another along the current.
  reflow(silent=false){
@@ -166,6 +170,7 @@ export class IrrigationBoard{
  splash(){const y=GY+this.p.rd*T+T/2;for(let i=0;i<2;i++)this.motes.push({x:GX+COLS*T+14+Math.random()*4,y:y-2,vx:10+Math.random()*30,vy:-30-Math.random()*40,life:.4+Math.random()*.3,max:.7,color:Math.random()<.5?WATER.lit:WATER.bubble})}
  draw(){
   const c=this.c,t=this.t,p=this.p;c.imageSmoothingEnabled=false
+  if(art.complete&&art.naturalWidth)return this.drawArt(c,t,p)
   // Waterworks wall: dark planks, a timber frame around the stone squares.
   px(c,'#1b2320',0,0,W,H);for(let x=0;x<W;x+=16){px(c,'#232d29',x,0,15,H);px(c,'#2a3531',x+1,0,2,H)}
   px(c,'#130f0b',GX-6,GY-6,COLS*T+12,ROWS*T+12);px(c,'#5d4026',GX-5,GY-5,COLS*T+10,ROWS*T+10);px(c,'#83603b',GX-5,GY-5,COLS*T+10,1);px(c,'#3a2616',GX-4,GY-4,COLS*T+8,ROWS*T+8)
@@ -177,6 +182,29 @@ export class IrrigationBoard{
    const at=this.wetAt.get(i),wet=at===undefined||s?0:Math.max(0,(t-at)/.1)
    c.save();c.translate(x+T/2,y+T/2);if(s)c.rotate((1-(1-k)*(1-k))*Math.PI/2)
    pipe(c,mask,wet,t,i*.37);c.restore()
+  }
+  for(const q of this.motes){c.globalAlpha=Math.max(0,q.life/q.max);px(c,q.color,q.x,q.y,1,1)}c.globalAlpha=1
+ }
+ drawArt(c,t,p){
+  c.drawImage(art,0,0,W,H,0,0,W,H)
+  // the cistern's surface ripples; the tank fills once the spring reaches it
+  const sy=GY+p.rs*T+T/2;for(let i=0;i<30;i++)px(c,(i+Math.floor(t*8))%7<2?WATER.lit:WATER.body,11+i,sy-13,1,2)
+  // short pipe stubs carry the spring into the first square and the last square into the tank
+  const ty=GY+p.rd*T+T/2
+  for(const [x0,x1,y] of [[42,GX,sy],[GX+COLS*T,GX+COLS*T+7,ty]]){px(c,PIPE.ink,x0,y-HALF-1,x1-x0,HALF*2+2);px(c,PIPE.body,x0,y-HALF,x1-x0,HALF*2);px(c,PIPE.dark,x0,y+HALF-1,x1-x0,1);px(c,PIPE.lit,x0,y-HALF+1,x1-x0,2)}
+  px(c,WATER.body,42,sy-3,GX-42,6);px(c,WATER.lit,42,sy-1,GX-42,1)
+  const tx=GX+COLS*T+6,tw=W-tx-6,fill=this.win?Math.min(1,Math.max(0,(this.win.t-this.win.arrive)/1.2)):0,level=Math.round(36*fill)
+  if(level>0){px(c,WATER.deep,tx+3,ty+17-level,tw-6,level);px(c,WATER.body,tx+4,ty+17-level,tw-8,level-1);px(c,WATER.lit,tx+3,ty+17-level,tw-6,1)}
+  if(this.win&&this.win.t>this.win.arrive){px(c,WATER.body,GX+COLS*T,ty-3,6,6);px(c,WATER.lit,GX+COLS*T,ty-1,6,1)}
+  for(let i=0;i<COLS*ROWS;i++){
+   const x=GX+(i%COLS)*T,y=GY+Math.floor(i/COLS)*T,s=this.spin[i],k=s?Math.min(1,s.t/.13):1
+   const mask=rot(p.base[i],s?(this.turns[i]+3)%4:this.turns[i]),at=this.wetAt.get(i),wet=at===undefined||s?0:Math.max(0,Math.min(1,(t-at)/.1))
+   c.save();c.translate(x+T/2,y+T/2);if(s)c.rotate((1-(1-k)*(1-k))*Math.PI/2)
+   const [dx,dy]=tileAt(mask,0);c.drawImage(art,dx,dy,T,T,-T/2,-T/2,T,T)
+   // water fills the square from its joint outward
+   if(wet>0){const r=Math.max(1,Math.round(T/2*wet)),[wx,wy]=tileAt(mask,1);c.drawImage(art,wx+T/2-r,wy+T/2-r,r*2,r*2,-r,-r,r*2,r*2)
+    if(wet>=1)for(const d of [0,1,2,3].filter(d=>mask&(1<<d)))for(let b=0;b<2;b++){const f=(t*1.4+b*.5+i*.37)%1,rr=Math.round(4+f*5),o=b?1:-2;band(c,d,rr,rr+2,o,o+1,WATER.bubble)}}
+   c.restore()
   }
   for(const q of this.motes){c.globalAlpha=Math.max(0,q.life/q.max);px(c,q.color,q.x,q.y,1,1)}c.globalAlpha=1
  }

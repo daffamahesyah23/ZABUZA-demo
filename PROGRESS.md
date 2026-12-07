@@ -113,3 +113,13 @@ Details: `CHAPTER_II_REVISION.md` A.8.
 - [~] Pixelcore Arunika Residential and Waterworks backgrounds: integrated and seen in game captures.
 - [!] tests/forest-retry.py is outdated for the drag-based getek board.
 - [ ] Split the Arunika backgrounds per puzzle: waiting for the user's choice.
+
+### 2026-12-07 Arunika batch (branch, Claude Code)
+Details: `CHAPTER_II_REVISION.md` A.9.
+- [x] tests/forest-retry.py updated: it now checks the pipe board by touch (this resolves the `[!]` above).
+- [~] The user's four Arunika paintings with re-laid maps: integrated and seen in game captures.
+- [~] Pixelcore Arunika objects, waterworks board art, the new Missing Records board: forest.py solves both boards by pointer input; seen in captures.
+- [~] Crescent lesson (five interactive stages, Daffa sits out and rejoins) and the pixelcore Crescent Break effect: forest.py plays the lesson by keys; seen in captures.
+- [~] Objective HUD with place, Abiyan's run-in at the Heartwood gate, `arunika`/`abandoned` themes: implemented and passed through by forest.py.
+- [x] Regression in a scratch copy: mechanics, forest-rules, forest.py, forest-retry.py, caves.py, chapter.py, feedback.py and the offline display test all pass.
+- [ ] A real-time human playtest of the lesson's timing (dodge window) and both boards. A listener check of the two new themes.

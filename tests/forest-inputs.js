@@ -55,6 +55,19 @@ async function irrigation(){
  for(let i=0;i<60&&g.ui.screen==='forestBoard';i++)await wait(80)
  if(g.ui.screen==='forestBoard')throw Error('Puzzle failed: water '+document.querySelector('.boardFeedback')?.textContent)
 }
+// The archive is solved by hand: drag each document to its slot, tap the tags to the months, pin, then conclude.
+async function records(){
+ const {SLOT,TAG,HOME,ORDER}=await import('/records-board.js'),cv=document.querySelector('.records canvas'),r=cv.getBoundingClientRect()
+ const ev=(type,x,y)=>cv.dispatchEvent(new PointerEvent(type,{clientX:r.left+x*r.width/320,clientY:r.top+y*r.height/204,bubbles:true,pointerId:1,pointerType:'mouse',isPrimary:true}))
+ for(const [k,i] of [0,1,2,3,4].entries()){const h=HOME(ORDER.indexOf(i)),q=SLOT(k);ev('pointerdown',h.x+20,h.y+15);for(let s=1;s<=6;s++)ev('pointermove',h.x+20+(q.x+23-h.x-20)*s/6,h.y+15+(q.y+17-h.y-15)*s/6);ev('pointerup',q.x+23,q.y+17);await wait(20)}
+ for(const [k,m] of [1,2,4,5,7].entries()){const q=TAG(k);for(let j=1;j<m;j++)ev('pointerdown',q.x+q.w-4,q.y+8)}
+ await captureForest('board-records-set')
+ document.querySelector('.records footer button').click();await wait(400)
+ if(!document.querySelector('.records .conclusions:not([hidden])'))throw Error('Records did not reach the conclusion: '+document.querySelector('.boardFeedback')?.textContent)
+ document.querySelector('.records [data-answer="1"]').click()
+ for(let i=0;i<60&&g.ui.screen==='forestBoard';i++)await wait(80)
+ if(g.ui.screen==='forestBoard')throw Error('Puzzle failed: records '+document.querySelector('.boardFeedback')?.textContent)
+}
 function board(k){
  const test=()=>document.querySelector('.mechanic .confirm').click()
  if(k==='water'){for(const i of [3,7,8,11,12,13,18,19])for(let j=0;j<(4-(i*7+3)%4)%4;j++)click(i);[25,27,28].forEach(click)}
@@ -64,14 +77,21 @@ function board(k){
  else if(k==='gears'){[1,6,12,17,18,19].forEach(click)}
  test();if(g.ui.screen==='forestBoard')throw Error('Puzzle failed: '+k+' '+document.querySelector('.boardFeedback')?.textContent)
 }
+// Bayu's five stages, played with the release keys: J, a dodge on the arm's flash and a counter, L to break the guard,
+// L then J J before it returns, and one L that reaches both dummies.
 function train(){
  const a=g.forest.training
- for(let i=0;a===g.forest.training&&i<3500;i++){
-  if(a.stage===1&&!a.dodged){if(a.t%2.4>1.32&&a.t%2.4<1.51&&Math.abs(g.p.x-a.x)<55){tap('ShiftLeft');tick(22)}else{walk(a.x-28);tick(2)}}
-  else if(Math.abs(g.p.x-(a.x-23))>4)walk(a.x-23)
-  else if(g.p.face<0)walk(a.x,2)
-  else{tap(a.stage===0||a.stage===1||a.stage===3&&a.guard?'KeyJ':'KeyL');tick(5)}
- }if(g.forest.training)throw Error('Training stalled at '+a.stage)
+ for(let i=0;a===g.forest.training&&i<4000;i++){
+  if(g.cine.running){chat();continue}
+  if(a.stage<0||a.stage>4){tick(5);continue}
+  if(a.stage===1&&a.dodged){const d=a.x-g.p.x;if(Math.abs(d)>34)walk(a.x,3);else if(d*g.p.face<0)walk(a.x,1);else{tap('KeyJ');tick(6)}continue}
+  const spot=a.x-(a.stage===4?36:30)
+  if(Math.abs(g.p.x-spot)>4){walk(spot,6);continue}
+  if(g.p.face<0){walk(a.x,1);continue}
+  if(a.stage===1){if(a.arm>.52&&a.arm<.6){tap('ShiftLeft');tick(20)}else tick(1);continue}
+  const main=a.dummies[0]
+  tap(a.stage===0||a.stage===1||a.stage===3&&!main.shield?'KeyJ':'KeyL');tick(6)
+ }if(g.forest.training)throw Error('Training stalled at '+JSON.stringify({stage:a.stage,hits:a.hits,dodged:a.dodged,arm:a.arm,x:a.x,px:g.p.x,face:g.p.face}))
 }
 function king(){
  const b=g.forest.king
@@ -111,7 +131,7 @@ window.forestStep=async()=>{
  if(['ii_trader','ii_bayu','ii_stock','ii_hardened','ii_capital'].includes(o.id))await captureForest(o.id)
  if(g.s.flags[o.id]||g.s.complete)return o.id
  if(o.root){if(g.p.face*(o.x-g.p.x)<-12)walk(o.x);tap('KeyL');tick(48);chat();if(!g.s.flags[o.id]){tick(400);tap('KeyL');tick(48);chat()}}
- else{tap('KeyE');chat();if(o.board){await captureForest('board-'+o.board);if(o.board==='ferry')await getek();else if(o.board==='water')await irrigation();else board(o.board)}if(o.training){await captureForest('08-training');train()}if(g.forest.ride){tick(45);await captureForest('ride-'+o.id);for(let n=0;g.forest.ride&&n<40;n++){tick(60);chat()}}}
+ else{tap('KeyE');chat();if(o.board){await captureForest('board-'+o.board);if(o.board==='ferry')await getek();else if(o.board==='water')await irrigation();else if(o.board==='records')await records();else board(o.board)}if(o.training){await captureForest('08-training');train()}if(g.forest.ride){tick(45);await captureForest('ride-'+o.id);for(let n=0;g.forest.ride&&n<40;n++){tick(60);chat()}}}
  if(!o.to&&!g.s.flags[o.id])throw Error('Objective stalled: '+o.id+' at '+g.p.x+' near '+g.near?.id+' ui '+g.ui.screen)
  return o.id
 }

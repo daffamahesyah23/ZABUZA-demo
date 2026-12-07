@@ -1,7 +1,8 @@
 // Arunika props and the practice dummy, painted and lit in pixelcore (tools/pixelcore/arunika-props) and cut into
 // one atlas. Each rect carries its foot point, so a sprite stands on the ground line at x like every other prop.
 import {ARUNIKA_SPRITES} from './arunika-sprites.js'
-const atlas=new Image();atlas.src=new URL('./assets/props/arunika.png',import.meta.url).href
+// Node test runs import this module through props.js, where there is no Image: the atlas then simply never loads.
+const atlas=typeof Image==='undefined'?{}:new Image();if(atlas.src!==undefined)atlas.src=new URL('./assets/props/arunika.png',import.meta.url)
 export const hasSprite=name=>name in ARUNIKA_SPRITES
 export function drawSprite(c,name,x,y,{face=1,alpha=1,rot=0,shadow=true,lift=0}={}){
  const r=ARUNIKA_SPRITES[name];if(!r||!atlas.complete||!atlas.naturalWidth)return

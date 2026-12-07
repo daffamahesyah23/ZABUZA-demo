@@ -313,6 +313,10 @@ function fx(key = '') {
   }
   switch (k) {
     case 'gear-click': tone(210,115,.065,.11,'triangle');noise(.055,.13,2300,750,.66);break;
+    // The records board: a sheet slid across the desk, a brass tack pressed into cork, the wax seal coming down.
+    case 'paper': noise(.17,.16,3200,5600,.45);noise(.09,.08,1800,2600,.5,'sfx',.07);break;
+    case 'pin': tone(1320,1040,.035,.06,'square');noise(.04,.1,4200,2400,.6);break;
+    case 'stamp': noise(.14,.38,620,160,.9);tone(118,66,.16,.17,'triangle');break;
     case 'valve': noise(.22,.23,1500,490,.85);tone(340,175,.15,.065,'triangle');break;
     // A pipe section clunks a quarter turn in its collar; water finding a new run gurgles through it.
     case 'pipe-turn': tone(260,190,.05,.09,'square','sfx',.0);noise(.06,.16,1800,900,.7);tone(520,470,.035,.05,'triangle','sfx',.03);break;
