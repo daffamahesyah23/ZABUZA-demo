@@ -45,3 +45,6 @@
 
 ## 2026-12-07 — Chapter II major revision begins
 - Stored the user's revision brief verbatim in CHAPTER_II_REVISION.md, with a status tracker. Pointed CLAUDE.md, AGENTS.md, PROGRESS.md and SESSION_HANDOFF.md to it.
+
+## 2026-12-07 — Chapter II NPC sprites redrawn
+- Replaced the fatih, nada, bayu and abiyan atlases and portrait columns 9–12 with sprites drawn by `tools/paint_chapter2_npcs.py` on the frozen 80×56 rig. Fatih has a caping and rattan pack, Nada a kebaya, shawl and cane, Bayu a leather apron, beard and hammer, and Abiyan is now a barefoot boy. The user approved the preview. Other portrait columns are unchanged byte for byte.
