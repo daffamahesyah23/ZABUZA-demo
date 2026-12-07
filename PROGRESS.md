@@ -104,3 +104,12 @@ Details: `CHAPTER_II_REVISION.md` A.8.
 - [x] Regression in a scratch copy: all seven suites pass.
 - [ ] Arunika onward (split areas, irrigation board, forge, evidence board) to the same standard.
 - [~] Real-time human playtest of the new boards and caves.
+
+### 2026-12-07 revision batch (branch)
+- [~] Title fade before the campfire, getek drag fixes, raft boarding walk: implemented; not yet checked by a person in real time.
+- [~] Everwold merchant, young Fatih, the Nada/Abiyan dialogue changes: implemented; forest.py passes through them.
+- [x] Cave gate reroll on arrival (rules test plus caves.py).
+- [~] Irrigation board (rules test passes; forest.py solves it through pointer taps). Needs a real-time playtest.
+- [~] Pixelcore Arunika Residential and Waterworks backgrounds: integrated and seen in game captures.
+- [!] tests/forest-retry.py is outdated for the drag-based getek board.
+- [ ] Split the Arunika backgrounds per puzzle: waiting for the user's choice.

@@ -139,7 +139,7 @@ export class Renderer{
    if(o.x<this.cam-90||o.x>this.cam+740||o.id==='tree'&&s.flags.tree||o.once&&s.flags[o.id]||o.id==='reward'&&(!s.flags.guardian||s.flags.reward))continue
    const y=(level.profile?terrain(level,o.x):gy)+(o.artY??o.dy??0)
    if((unmarked(o)||o.marker)&&!cine.running&&!g.encounter.stage&&g.eligible(o)&&!(o.id==='exit'&&g.boss&&!s.flags.reward))drawProp(c,o.marker??(['exit','back'].includes(o.id)?'travelArrow':'friezeMark'),o.x,y-43,{time:g.config.reduced?0:t,variant:o.id==='back'||o.link&&o.x<level.width/2?1:0})
-   if(o.actor)this.actor(o.actor,o.x,y,cine.running&&cine.who===({fatih:'Fatih',bayu:'Bayu',abiyan:'Abiyan',nada:'Nada',edrin:'Raihan',healer:'Healer',daffa:'Daffa',suri:'Suri',mina:'Tsuraya',rani:'Rani'}[o.actor])?'talk':o.actor==='suri'?'sit':o.actor==='fatih'&&s.scene==='everwold'&&g.enemies.some(e=>e.hp>0)?'cower':'idle',direction(o.x,p.x))
+   if(o.actor)this.actor(o.actor,o.x,y,cine.running&&cine.who===({trader:'Merchant',fatih:'Fatih',bayu:'Bayu',abiyan:'Abiyan',nada:'Nada',edrin:'Raihan',healer:'Healer',daffa:'Daffa',suri:'Suri',mina:'Tsuraya',rani:'Rani'}[o.actor])?'talk':o.actor==='suri'?'sit':o.actor==='trader'&&s.scene==='everwold'&&g.enemies.some(e=>e.hp>0)?'cower':'idle',direction(o.x,p.x))
    if(o.prop&&o.prop!=='rootWall'){
     const effects=g.sanctuary,trial=effects.failure?effects.failedTrial:s.seedTrial
     let variant=o.variant||0,active=!!s.flags[o.id],failure=0
@@ -159,15 +159,16 @@ export class Renderer{
    c.filter='none';if(e.hp<e.max){c.fillStyle='#17201d';c.fillRect(e.x-11,e.y-35,22,3);c.fillStyle='#bd815c';c.fillRect(e.x-10,e.y-34,20*e.hp/e.max,1)}
   }
   if(g.boss)this.boss(g.boss)
-  const sleeping=g.forest.ride?.kind==='wake'
+  const sleeping=g.forest.ride?.kind==='wake',riding=['cross','gate','guide'].includes(g.forest.ride?.kind)
   if((s.flags.tree||s.scene==='night')&&!sleeping){
-   const companion=g.d;const state=s.complete&&!g.forest.active?'sit':g.encounter.stage?companion.state:cine.running?(cine.mode==='ending'?'sit':cine.mode==='block'?(cine.elapsed<.72?'run':'guard'):cine.who==='Daffa'?'talk':'idle'):companion.state
-   const stride=['walk','run'].includes(state)&&!cine.running&&!g.encounter.stage
+   // During a scripted walk (boarding the raft, a cave gate, Daffa's lead) the steps win over the talking pose.
+   const companion=g.d,stepping=riding&&['walk','jump'].includes(companion.state);const state=s.complete&&!g.forest.active?'sit':g.encounter.stage||stepping?companion.state:cine.running?(cine.mode==='ending'?'sit':cine.mode==='block'?(cine.elapsed<.72?'run':'guard'):cine.who==='Daffa'?'talk':'idle'):companion.state
+   const stride=['walk','run'].includes(state)&&(!cine.running||stepping)&&!g.encounter.stage
    const poseProgress=stride?(companion.distance/47)%1:state==='light'&&!g.encounter.stage?1-companion.timer/.31:undefined
    this.actor('daffa',companion.x,companion.y,state,cine.running&&!g.encounter.stage?direction(companion.x,p.x):companion.face,{progress:poseProgress})
   }
   let pose=p.state,face=p.face
-  if(cine.running&&!g.encounter.stage){pose=cine.mode==='opening'&&cine.elapsed<4.44?'walk':cine.mode==='ending'?'sit':cine.mode==='block'?'guard':cine.who==='Najwa'?'talk':'idle';if(cine.mode==='ending'||cine.mode==='opening')face=1;else if(cine.focus)face=direction(p.x,cine.focus)}
+  if(cine.running&&!g.encounter.stage&&!(riding&&['walk','jump'].includes(p.state))){pose=cine.mode==='opening'&&cine.elapsed<4.44?'walk':cine.mode==='ending'?'sit':cine.mode==='block'?'guard':cine.who==='Najwa'?'talk':'idle';if(cine.mode==='ending'||cine.mode==='opening')face=1;else if(cine.focus)face=direction(p.x,cine.focus)}
   if(p.invincible>.25&&p.action!=='dodge'&&!cine.running)c.globalAlpha=.72
   if(cine.running&&cine.mode==='opening'&&cine.elapsed<3.35)wakingSprite(c,cine.elapsed,p.x,p.y,s.equipped)
   else if(!sleeping)this.actor('najwa',p.x,p.y,pose,face,{weapon:s.equipped,progress:g.encounter.stage==='core'&&g.encounter.pulse>0?1-g.encounter.pulse/.27:!g.encounter.stage&&!cine.running&&p.action?Math.min(1,p.actionTime/p.duration):undefined});c.globalAlpha=1

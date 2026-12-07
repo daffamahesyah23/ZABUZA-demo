@@ -2,7 +2,8 @@ import assert from 'node:assert/strict'
 import {flow,gearTrain,evaluate,initial,sockets} from '../dist/forest-puzzles.js'
 import {fresh,count,consume,tonic,restore} from '../dist/progression.js'
 import {pending,forestMaps,sequence,routeLink,targetMap,actorSpot} from '../dist/forest-story.js'
-import {makeCave,mistake,HELP_AFTER} from '../dist/cave-rules.js'
+import {makeCave,mistake,arrive,HELP_AFTER} from '../dist/cave-rules.js'
+import {irrigationPuzzle,irrigate,solveIrrigation,rot} from '../dist/irrigation-board.js'
 import {getekCheck,getekInitial} from '../dist/getek-board.js'
 globalThis.Image=class {decode(){return Promise.resolve()}}
 const {guarantee}=await import('../dist/forest.js')
@@ -57,7 +58,7 @@ let rigs=0,hauls=[]
   if(goal==='supplies'&&s.scene.startsWith('cave'))s.scene='cave3'
   for(let hop=0;s.scene!==goal&&!(goal==='cave1'&&s.scene.startsWith('cave'));hop++){const l=routeLink(s);assert(l,'no route from '+s.scene+' to '+goal);assert(hop<8);s.scene=l.to}
   const p=pending(s);assert(p.length,'empty objective in '+s.scene);order.push(...p.map(o=>o.id))
-  for(const actor of ['fatih','nada','bayu','abiyan'])assert(actorSpot(s,actor),actor+' has no place')
+  for(const actor of ['trader','fatih','nada','bayu','abiyan'])assert(actorSpot(s,actor),actor+' has no place')
   for(const o of p)s.flags[o.id]=true}
  assert.equal(order.length,sequence.flat().length);assert.equal(order.at(-1),'ii_capital')
  assert(!order.some(id=>/trail|lift/.test(id)),'removed puzzles must not return')
@@ -65,4 +66,12 @@ let rigs=0,hauls=[]
 // Nada stays where she last spoke until her next scene, through a reload.
 {const s={...fresh(),chapter:2,scene:'arunikaHomes',flags:{}};for(const o of sequence.flat()){s.flags[o.id]=true;if(o.id==='ii_nada')break}
  for(const id of ['ii_water','ii_abiyan','ii_repaired']){s.flags[id]=true;const spot=actorSpot(restore(JSON.parse(JSON.stringify(s))),'nada');assert.equal(spot.id,'ii_nada')}}
-console.log('PASS global objective sequence and routing, NPC persistence, 27 clueless cave patterns redrawn after mistakes and saved state, objective gates, relic counts 0/1/2/4/8, repeated deaths, chest revisits, save reload, '+rigs+' raft pulley rigs (1 solution), all valve configurations and '+checked+' gear configurations ('+solutions+' solutions)')
+// Arunika spring pipes: the authored board is unsolved as dealt, its reference turns solve it, and an
+// exhaustive route search finds no way to the tank shorter than the winding intended path.
+{const p=irrigationPuzzle();assert.equal(p.base.length,48);assert(!irrigate(p,p.turns).solved,'dealt solved')
+ assert(irrigate(p,p.solution).solved,'reference turns fail');const route=solveIrrigation(p);assert(route&&route.length>=25,'short cut through the decoys: '+route?.length)
+ const again=irrigationPuzzle();assert.deepEqual(again.turns,p.turns)
+ let taps=0;for(const i of p.path)taps+=(p.solution[i]-p.turns[i]+4)%4;assert(taps>=30,'too few turns: '+taps)
+ // Arriving in a cave redraws only that cave's true gate.
+ const c=makeCave(()=>0);c.pattern=[0,0,0];arrive(c,1,()=>.99);assert.deepEqual(c.pattern,[0,2,0])}
+console.log('PASS global objective sequence and routing, NPC persistence, 27 clueless cave patterns redrawn after mistakes and saved state, objective gates, relic counts 0/1/2/4/8, repeated deaths, chest revisits, save reload, '+rigs+' raft pulley rigs (1 solution), the 8×6 spring-pipe board (no short cut, reference turns solve it), cave arrival redraws, all valve configurations and '+checked+' gear configurations ('+solutions+' solutions)')

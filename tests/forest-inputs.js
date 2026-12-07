@@ -42,6 +42,19 @@ async function getek(){
  for(let i=0;i<60&&g.ui.screen==='forestBoard';i++)await wait(80)
  if(g.ui.screen==='forestBoard')throw Error('Puzzle failed: ferry '+document.querySelector('.boardFeedback')?.textContent)
 }
+// The spring pipes are turned by hand: pointer taps on each square until it sits at the solver's turn.
+async function irrigation(){
+ const {irrigationPuzzle,solveIrrigation,irrigate,rot}=await import('/irrigation-board.js'),p=irrigationPuzzle(),cv=document.querySelector('.getekCanvas'),r=cv.getBoundingClientRect()
+ const tapAt=i=>{const x=56+(i%8)*26+13,y=24+Math.floor(i/8)*26+13;cv.dispatchEvent(new PointerEvent('pointerdown',{clientX:r.left+x*r.width/320,clientY:r.top+y*r.height/204,bubbles:true,pointerId:1,pointerType:'mouse',isPrimary:true}))}
+ const route=solveIrrigation(p);if(!route)throw Error('Irrigation board has no solution')
+ // Find, square by square along the route, the turn that joins it to the squares before and after.
+ const turns=p.turns.slice(),need=new Map();route.forEach((i,n)=>{const side=j=>j===undefined?null:[[-8,0],[1,1],[8,2],[-1,3]].find(([o])=>i+o===j)[1];let m=0;const a=n?side(route[n-1]):3,b=n<route.length-1?side(route[n+1]):1;m=(1<<a)|(1<<b);need.set(i,m)})
+ for(const [i,m] of need){let k=0;while(k<4&&(rot(p.base[i],(turns[i]+k)%4)&m)!==m)k++;for(let j=0;j<k;j++){tapAt(i);await wait(20)};turns[i]=(turns[i]+k)%4}
+ if(!irrigate(p,turns).solved)throw Error('Irrigation route did not solve')
+ await captureForest('board-water-flowing')
+ for(let i=0;i<60&&g.ui.screen==='forestBoard';i++)await wait(80)
+ if(g.ui.screen==='forestBoard')throw Error('Puzzle failed: water '+document.querySelector('.boardFeedback')?.textContent)
+}
 function board(k){
  const test=()=>document.querySelector('.mechanic .confirm').click()
  if(k==='water'){for(const i of [3,7,8,11,12,13,18,19])for(let j=0;j<(4-(i*7+3)%4)%4;j++)click(i);[25,27,28].forEach(click)}
@@ -95,10 +108,10 @@ window.forestStep=async()=>{
  if(o.fight){at(510);await captureForest('14-king');king();chat();return o.id}
  const approach=o.id==='ii_hardened'?o.x-23:o.x;at(approach);if(g.cine.running)chat()
  for(const enemy of g.enemies.filter(e=>e.hp>0&&Math.abs(e.x-o.x)<200)){fight(enemy);at(o.x)}
- if(['ii_fatih','ii_bayu','ii_stock','ii_hardened','ii_capital'].includes(o.id))await captureForest(o.id)
+ if(['ii_trader','ii_bayu','ii_stock','ii_hardened','ii_capital'].includes(o.id))await captureForest(o.id)
  if(g.s.flags[o.id]||g.s.complete)return o.id
  if(o.root){if(g.p.face*(o.x-g.p.x)<-12)walk(o.x);tap('KeyL');tick(48);chat();if(!g.s.flags[o.id]){tick(400);tap('KeyL');tick(48);chat()}}
- else{tap('KeyE');chat();if(o.board){await captureForest('board-'+o.board);if(o.board==='ferry')await getek();else board(o.board)}if(o.training){await captureForest('08-training');train()}if(g.forest.ride){tick(45);await captureForest('ride-'+o.id);for(let n=0;g.forest.ride&&n<40;n++){tick(60);chat()}}}
+ else{tap('KeyE');chat();if(o.board){await captureForest('board-'+o.board);if(o.board==='ferry')await getek();else if(o.board==='water')await irrigation();else board(o.board)}if(o.training){await captureForest('08-training');train()}if(g.forest.ride){tick(45);await captureForest('ride-'+o.id);for(let n=0;g.forest.ride&&n<40;n++){tick(60);chat()}}}
  if(!o.to&&!g.s.flags[o.id])throw Error('Objective stalled: '+o.id+' at '+g.p.x+' near '+g.near?.id+' ui '+g.ui.screen)
  return o.id
 }

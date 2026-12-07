@@ -528,7 +528,7 @@ function travelArrow({poly},variant){
  poly('#ffdd95',turn([[-6,-8],[2,-8],[2,-11],[7,-7],[2,-3],[2,-6],[-6,-6]]))
 }
 const drawings={...forestProps,travelArrow,resetArrow,shopBell,roadMap,friezeMark,milestone,binoculars,offeringSign,unknownSword,tablet,herb,chest,mechanism,mirror,mural,pedestal,lantern,fragment,map:mapArt,campfire,platform,sword,letter,letters,shell,basket,satchel,flower}
-const animated = new Set(['winch','jettyWinch','oldBanner','binoculars','unknownSword','herb','mechanism','lantern','fragment','campfire','flower'])
+const animated = new Set(['winch','jettyWinch','oldBanner','springCistern','pipeManifold','binoculars','unknownSword','herb','mechanism','lantern','fragment','campfire','flower'])
 
 export function drawProp(ctx,kind,x,y,{time=0,active=false,variant=0,open=active?1:0,failure=0}={}){
   const isGate=kind==='stoneGate'||kind==='sunDoor'

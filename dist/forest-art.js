@@ -251,9 +251,68 @@ export const supplyArt={
  }
 }
 
+// Arunika Waterworks: the green spring pipes of the board, in the world at the characters' scale.
+const GP={ink:'#2f5418',dark:'#5c9a2a',body:'#86c847',lit:'#b4e27a'},AQ={deep:'#2f78c4',body:'#4d9be0',lit:'#7cc0f0',foam:'#d2ecfb'}
+function gpipe(p,x,y,w,h){p.box(GP.ink,x-1,y-1,w+2,h+2);p.box(GP.body,x,y,w,h);if(w>h){p.box(GP.lit,x,y,w,1);p.box(GP.dark,x,y+h-1,w,1)}else{p.box(GP.lit,x,y,1,h);p.box(GP.dark,x+w-1,y,1,h)}}
+function collar(p,x,y,w,h){p.box(GP.ink,x-1,y-1,w+2,h+2);p.box(GP.dark,x,y,w,h);p.box(GP.lit,x,y,w,1)}
+export const waterArt={
+ // The waterworks plan: a weathered sheet pinned to a post, its pipe runs inked in green and blue.
+ pipeDiagram(p){
+  contact(p,-4,4)
+  p.box(R.ink,-2,-30,4,30);p.box(R.oak[2],-1,-29,2,29);p.box(R.oak[4],-1,-29,1,12)
+  p.box(R.ink,-11,-31,22,17);p.box(R.linen[2],-10,-30,20,15);p.box(R.linen[3],-10,-30,20,1);p.box(R.linen[1],-10,-16,20,1)
+  p.box(R.linen[1],9,-30,1,15);p.box(R.linen[0],-10,-17,4,2)
+  p.box('#5c9a2a',-8,-26,7,1);p.box('#5c9a2a',-2,-26,1,6);p.box('#5c9a2a',-2,-21,9,1);p.box('#5c9a2a',6,-27,1,6)
+  p.box(AQ.deep,-9,-27,2,3);p.box('#8b4a3a',6,-28,3,2);p.box(R.linen[0],-6,-23,2,1);p.box(R.linen[0],2,-25,3,1)
+  p.box(R.brass[3],-1,-31,2,2);p.box(R.brass[4],-1,-31,1,1)
+ },
+ // The spring cistern: a mossy stone basin brimming with water, a green pipe leaving it low on one side.
+ springCistern(p,v,on,f=0){
+  contact(p,-15,16)
+  p.box(R.ink,-15,-15,30,15);p.box(R.stone[2],-14,-14,28,13);p.box(R.stone[3],-14,-14,28,2);p.box(R.stone[1],-14,-2,28,1)
+  for(const [x,y] of [[-8,-10],[2,-11],[-3,-6],[8,-6],[-12,-6]])p.box(R.stone[1],x,y,5,1)
+  p.box(R.ink,-13,-17,26,3);p.box(AQ.deep,-12,-17,24,2);p.box(AQ.body,-11,-17,22,1)
+  for(let i=0;i<4;i++)p.box(AQ.lit,-10+((i*6+f*3)%20),-17,2,1)
+  p.box(R.grass[1],-15,-16,5,2);p.box(R.grass[2],-14,-16,3,1);p.box(R.grass[1],10,-3,5,2)
+  gpipe(p,14,-7,8,4);collar(p,14,-8,2,6);p.box(AQ.body,22,-6,1,2);p.box(AQ.foam,22,-6,1,1)
+ },
+ // Where the pipes meet: a manifold of green elbows and tees on a timber rack, a red valve wheel on top.
+ pipeManifold(p,v,on,f=0){
+  contact(p,-17,17)
+  p.box(R.ink,-17,-6,34,6);p.box(R.oak[2],-16,-5,32,4);p.box(R.oak[3],-16,-5,32,1)
+  gpipe(p,-15,-15,30,5);gpipe(p,-12,-25,4,10);gpipe(p,8,-23,4,8);gpipe(p,-3,-15,5,9)
+  collar(p,-13,-17,6,2);collar(p,7,-17,6,2);collar(p,-4,-9,7,2);collar(p,-16,-16,2,7);collar(p,14,-16,2,7)
+  // Valve wheel: a red rim and spokes on a brass stem.
+  p.box(R.brass[2],-11,-29,2,4)
+  p.box(R.ink,-15,-33,10,5);p.box('#a33b2e',-14,-32,8,3);p.box('#d35b44',-14,-32,8,1);p.box(R.ink,-11,-32,2,3)
+  // Leaks drip from a collar until the board is solved.
+  if(!on){const d=(f*3)%7;p.box(AQ.lit,10,-14+d,1,2);p.box(AQ.body,9,-1,3,1)}else{p.box(AQ.body,-2,-12,3,1)}
+ },
+ // Two wooden buckets with iron hoops and rope handles, one brimming.
+ waterBuckets(p){
+  contact(p,-13,13)
+  for(const [x,full] of [[-6,true],[7,false]]){
+   p.poly(R.ink,[[x-7,-13],[x+7,-13],[x+6,0],[x-6,0]]);p.poly(R.oak[2],[[x-6,-12],[x+6,-12],[x+5,-1],[x-5,-1]])
+   p.box(R.oak[4],x-5,-12,2,11);p.box(R.oak[1],x+3,-12,1,11);p.box(R.oak[0],x-1,-12,1,11)
+   for(const y of [-10,-4]){p.box(R.iron[1],x-6,y,12,2);p.box(R.iron[3],x-6,y,12,1)}
+   p.box(R.ink,x-6,-14,12,2);if(full){p.box(AQ.deep,x-5,-14,10,1);p.box(AQ.lit,x-4,-14,3,1)}else p.box(R.oak[0],x-5,-14,10,1)
+   p.line(R.hemp[3],x-5,-14,x-2,-19);p.line(R.hemp[3],x-2,-19,x+2,-19);p.line(R.hemp[3],x+2,-19,x+5,-14)
+  }
+ },
+ // A tall clay water jar (tempayan) by a doorstep, a wooden lid set askew.
+ waterJar(p){
+  contact(p,-9,9)
+  p.poly(R.ink,[[-6,-22],[6,-22],[10,-14],[9,-4],[5,0],[-5,0],[-9,-4],[-10,-14]])
+  p.poly('#9a5a38',[[-5,-21],[5,-21],[9,-14],[8,-4],[4,-1],[-4,-1],[-8,-4],[-9,-14]])
+  p.box('#c07a4c',-7,-17,3,10);p.box('#d99a68',-6,-16,1,6);p.box('#6e3c24',5,-15,3,11);p.box('#7c452a',-8,-11,16,1)
+  p.box(R.ink,-7,-24,14,3);p.box(R.oak[3],-6,-24,12,1);p.box(R.oak[2],-6,-23,12,1);p.box(R.oak[4],-2,-25,4,1)
+ }
+}
+
 export const forestProps={
  ...objectArt,
  ...supplyArt,
+ ...waterArt,
  largeCog:p=>cog(p,0,-10,11),smallCog:p=>cog(p,0,-7,8),
  winch(p,v,on,f){p.box('#533e2d',-15,-3,34,4);p.box('#886343',-12,-21,4,19);p.box('#ad8256',9,-19,4,17);p.box('#574831',-13,-17,27,4);cog(p,-6,-13,9,on?f:0);cog(p,7,-13,6,on?3-f:0);p.line('#d9c092',11,-14,19,-19);p.box('#70533a',17,-21,5,4)},
  coil(p){for(let n=0;n<3;n++){const x=n*3-5;p.poly('#8d724c',[[x-6,-4],[x-4,-9],[x+3,-10],[x+7,-6],[x+4,-1],[x-4,-1]]);p.box('#504535',x-2,-7,5,4);p.line('#dcc499',x-5,-7,x+1,-9)}p.line('#b3976c',6,-3,14,-1)},
@@ -274,7 +333,7 @@ export const forestProps={
  bindingDevice(p){cog(p,0,-10,11);p.box('#4c5250',-4,-14,9,8);p.line('#d9c68e',-3,-9,0,-13);p.line('#d9c68e',0,-13,3,-9)}
 }
 export const propFor={
- ii_bread:'breadBasket',ii_tonics:'tonicCrate',ii_broken:'brokenSword',ii_drive:'driveGear',ii_transmit:'smallGear',ii_rope:'ropeCoil',ii_pin:'lockPin',ii_brake:'brakeLever',ii_ferry:'jettyWinch',ii_bottles:'medicineBottles',ii_crates:'medicineCrate',ii_shipment:'shipmentDoc',ii_banner:'oldBanner',ii_buckets:'buckets',ii_iron:'rack',ii_fuel:'charcoal',ii_lift:'winch',ii_offerings:'inscriptionBowls',ii_seed:'seedPod',ii_waterJar:'ampoule',ii_coin:'coin',ii_feather:'feather',ii_pebble:'markerStone',ii_device:'bindingDevice',ii_gear1:'smallCog',ii_gear4:'winch'
+ ii_bread:'breadBasket',ii_tonics:'tonicCrate',ii_broken:'brokenSword',ii_drive:'driveGear',ii_transmit:'smallGear',ii_rope:'ropeCoil',ii_pin:'lockPin',ii_brake:'brakeLever',ii_ferry:'jettyWinch',ii_bottles:'medicineBottles',ii_crates:'medicineCrate',ii_shipment:'shipmentDoc',ii_banner:'oldBanner',ii_buckets:'waterBuckets',ii_diagram:'pipeDiagram',ii_reservoir:'springCistern',ii_water:'pipeManifold',ii_house1:'waterJar',ii_house2:'waterJar',ii_iron:'rack',ii_fuel:'charcoal',ii_lift:'winch',ii_offerings:'inscriptionBowls',ii_seed:'seedPod',ii_waterJar:'ampoule',ii_coin:'coin',ii_feather:'feather',ii_pebble:'markerStone',ii_device:'bindingDevice',ii_gear1:'smallCog',ii_gear4:'winch'
 }
 export function dock(c,left,right,y,cam){
  const start=Math.max(left,Math.floor((cam-28)/18)*18),end=Math.min(right,cam+665)

@@ -1,0 +1,1868 @@
+{
+"version": 1,
+"size": [
+480,
+360
+],
+"scene": [
+1300,
+360
+],
+"seed": 1,
+"tones": "local",
+"source": {
+"kind": "brief"
+},
+"palette": {
+"colors": [
+4479587,
+7704217,
+11126482,
+14876415,
+15007231,
+3229759,
+5796712,
+8560788,
+11718595,
+15007732,
+2638091,
+4876078,
+7245904,
+10008956,
+12903594,
+1454865,
+3298092,
+5207112,
+7509355,
+9877648,
+3485992,
+5656903,
+8025192,
+10459533,
+12959668,
+1848580,
+3692065,
+5666878,
+7969636,
+10469258,
+3955559,
+7114910,
+10471640,
+14286847,
+14417919,
+4801334,
+7630173,
+10656392,
+13748920,
+16775399,
+4406576,
+7038036,
+9866876,
+12761769,
+15788504,
+3101795,
+5997718,
+9091276,
+12775167,
+14155775,
+2563087,
+4207140,
+5917242,
+7627860,
+9338736,
+1126408,
+2837794,
+4615228,
+6785885,
+9022592,
+4143919,
+6643794,
+9341048,
+12104355,
+14999504,
+4998970,
+7893859,
+11051664,
+14341314,
+16709864,
+1589072,
+3892601,
+6262436,
+9156813,
+12182776,
+3809798,
+5848352,
+8018490,
+10058332,
+12163966,
+3218950,
+5060125,
+6967348,
+8809810,
+10717809,
+4406576,
+6972245,
+9801084,
+12695976,
+15656919,
+2627592,
+4205851,
+5915696,
+7494986,
+9205605,
+4270851,
+6638114,
+9071680,
+11440487,
+13875088,
+5059860,
+7690549,
+10518616,
+13281924,
+16111538,
+1654529,
+3760931,
+5933636,
+8565102,
+11393434,
+4141857,
+6509888,
+9075298,
+11641226,
+14273204,
+7040619,
+11185834,
+15659758,
+16186102,
+16185846,
+2702864,
+4875057,
+7244370,
+9876092,
+12704936,
+3954782,
+6982289,
+10272968,
+14022911,
+14680063,
+2368804,
+4079678,
+5921882,
+7895672,
+9935255
+],
+"ramps": {
+"r1": [
+4479587,
+7704217,
+11126482,
+14876415,
+15007231
+],
+"r2": [
+3229759,
+5796712,
+8560788,
+11718595,
+15007732
+],
+"r3": [
+2638091,
+4876078,
+7245904,
+10008956,
+12903594
+],
+"r4": [
+1454865,
+3298092,
+5207112,
+7509355,
+9877648
+],
+"r5": [
+3485992,
+5656903,
+8025192,
+10459533,
+12959668
+],
+"r6": [
+1848580,
+3692065,
+5666878,
+7969636,
+10469258
+],
+"r7": [
+3955559,
+7114910,
+10471640,
+14286847,
+14417919
+],
+"r8": [
+4801334,
+7630173,
+10656392,
+13748920,
+16775399
+],
+"r9": [
+4406576,
+7038036,
+9866876,
+12761769,
+15788504
+],
+"r10": [
+3101795,
+5997718,
+9091276,
+12775167,
+14155775
+],
+"r11": [
+2563087,
+4207140,
+5917242,
+7627860,
+9338736
+],
+"r12": [
+1126408,
+2837794,
+4615228,
+6785885,
+9022592
+],
+"r13": [
+4143919,
+6643794,
+9341048,
+12104355,
+14999504
+],
+"r14": [
+4998970,
+7893859,
+11051664,
+14341314,
+16709864
+],
+"r15": [
+1589072,
+3892601,
+6262436,
+9156813,
+12182776
+],
+"r16": [
+3809798,
+5848352,
+8018490,
+10058332,
+12163966
+],
+"r17": [
+3218950,
+5060125,
+6967348,
+8809810,
+10717809
+],
+"r18": [
+4406576,
+6972245,
+9801084,
+12695976,
+15656919
+],
+"r19": [
+2627592,
+4205851,
+5915696,
+7494986,
+9205605
+],
+"r20": [
+4270851,
+6638114,
+9071680,
+11440487,
+13875088
+],
+"r21": [
+5059860,
+7690549,
+10518616,
+13281924,
+16111538
+],
+"r22": [
+1654529,
+3760931,
+5933636,
+8565102,
+11393434
+],
+"r23": [
+4141857,
+6509888,
+9075298,
+11641226,
+14273204
+],
+"r24": [
+7040619,
+11185834,
+15659758,
+16186102,
+16185846
+],
+"r25": [
+2702864,
+4875057,
+7244370,
+9876092,
+12704936
+],
+"r26": [
+3954782,
+6982289,
+10272968,
+14022911,
+14680063
+],
+"r27": [
+2368804,
+4079678,
+5921882,
+7895672,
+9935255
+]
+}
+},
+"planes": [
+{
+"name": "play",
+"depth": 0,
+"value": [
+32,
+79
+]
+},
+{
+"name": "bg1",
+"depth": 0.33,
+"value": [
+34,
+89
+]
+},
+{
+"name": "bg2",
+"depth": 0.67,
+"value": [
+44,
+86
+]
+},
+{
+"name": "bg3",
+"depth": 1,
+"value": [
+60,
+76
+]
+},
+{
+"name": "sky",
+"depth": 1,
+"value": [
+73,
+100
+]
+}
+],
+"shapes": [
+{
+"id": "sky",
+"plane": "sky",
+"role": "mass",
+"shape": {
+"box": [
+0,
+0,
+1,
+0.6
+]
+},
+"form": {
+"kind": "flat"
+},
+"material": {
+"ramp": "r1",
+"body": 2,
+"cast": "none"
+},
+"tone": 11126482
+},
+{
+"id": "hills",
+"plane": "bg3",
+"role": "mass",
+"shape": {
+"outline": [
+[
+0,
+0.3889
+],
+[
+0.0714,
+0.3368
+],
+[
+0.1429,
+0.3589
+],
+[
+0.2143,
+0.4243
+],
+[
+0.2857,
+0.4578
+],
+[
+0.3571,
+0.425
+],
+[
+0.4286,
+0.3689
+],
+[
+0.5,
+0.3618
+],
+[
+0.5714,
+0.4228
+],
+[
+0.6429,
+0.495
+],
+[
+0.7143,
+0.5046
+],
+[
+0.7857,
+0.4407
+],
+[
+0.8571,
+0.3672
+],
+[
+0.9286,
+0.3543
+],
+[
+1,
+0.4167
+],
+[
+1,
+0.6944
+],
+[
+0,
+0.6944
+]
+]
+},
+"form": {
+"kind": "relief"
+},
+"material": {
+"ramp": "r2",
+"body": 2,
+"pattern": {
+"cell": 0.05,
+"kind": "clumps"
+},
+"cast": "none"
+},
+"tone": 8560788
+},
+{
+"id": "terraces",
+"plane": "bg2",
+"role": "mass",
+"shape": {
+"outline": [
+[
+0,
+0.5556
+],
+[
+0,
+0.5334
+],
+[
+0.1231,
+0.5334
+],
+[
+0.1231,
+0.5501
+],
+[
+0.2615,
+0.5501
+],
+[
+0.2615,
+0.5334
+],
+[
+0.4154,
+0.5334
+],
+[
+0.4154,
+0.5556
+],
+[
+0.5462,
+0.5556
+],
+[
+0.5462,
+0.5445
+],
+[
+0.7154,
+0.5445
+],
+[
+0.7154,
+0.5612
+],
+[
+0.8615,
+0.5612
+],
+[
+0.8615,
+0.5612
+],
+[
+1,
+0.5612
+],
+[
+1,
+0.7556
+],
+[
+0,
+0.7556
+]
+]
+},
+"form": {
+"kind": "plane",
+"pitch": 30,
+"ridged": {
+"along": "v",
+"period": 0.04,
+"profile": "step"
+}
+},
+"material": {
+"ramp": "r3",
+"body": 2,
+"pattern": {
+"cell": 0.02,
+"kind": "streaks"
+},
+"cast": "none"
+},
+"tone": 7245904
+},
+{
+"id": "grove0",
+"plane": "bg2",
+"role": "mass",
+"shape": {
+"box": [
+0.0462,
+0.4167,
+0.0923,
+0.1667
+],
+"kind": "ellipse",
+"edge": {
+"kind": "scallop",
+"amp": 0.02,
+"cell": 0.04
+}
+},
+"form": {
+"kind": "relief"
+},
+"material": {
+"ramp": "r4",
+"body": 2,
+"pattern": {
+"cell": 0.03,
+"kind": "clumps"
+},
+"cast": "none"
+},
+"tone": 5207112,
+"group": "groves"
+},
+{
+"id": "grove1",
+"plane": "bg2",
+"role": "mass",
+"shape": {
+"box": [
+0.3923,
+0.4167,
+0.0769,
+0.1667
+],
+"kind": "ellipse",
+"edge": {
+"kind": "scallop",
+"amp": 0.02,
+"cell": 0.04
+}
+},
+"form": {
+"kind": "relief"
+},
+"material": {
+"ramp": "r4",
+"body": 2,
+"pattern": {
+"cell": 0.03,
+"kind": "clumps"
+},
+"cast": "none"
+},
+"tone": 5207112,
+"group": "groves"
+},
+{
+"id": "grove2",
+"plane": "bg2",
+"role": "mass",
+"shape": {
+"box": [
+0.7,
+0.4167,
+0.1077,
+0.1667
+],
+"kind": "ellipse",
+"edge": {
+"kind": "scallop",
+"amp": 0.02,
+"cell": 0.04
+}
+},
+"form": {
+"kind": "relief"
+},
+"material": {
+"ramp": "r4",
+"body": 2,
+"pattern": {
+"cell": 0.03,
+"kind": "clumps"
+},
+"cast": "none"
+},
+"tone": 5207112,
+"group": "groves"
+},
+{
+"id": "cliff",
+"plane": "bg1",
+"role": "mass",
+"shape": {
+"outline": [
+[
+0,
+0.1667
+],
+[
+0.0692,
+0.2222
+],
+[
+0.1308,
+0.3611
+],
+[
+0.1769,
+0.5556
+],
+[
+0.2,
+0.7667
+],
+[
+0,
+0.7667
+]
+],
+"edge": {
+"kind": "chip",
+"amp": 0.02,
+"cell": 0.04
+}
+},
+"form": {
+"kind": "relief"
+},
+"material": {
+"ramp": "r5",
+"body": 2,
+"pattern": {
+"cell": 0.04,
+"kind": "cells"
+},
+"cast": "none"
+},
+"tone": 8025192
+},
+{
+"id": "cliffmoss",
+"plane": "bg1",
+"role": "mass",
+"shape": {
+"outline": [
+[
+0,
+0.1556
+],
+[
+0.0692,
+0.2111
+],
+[
+0.1154,
+0.3056
+],
+[
+0.0923,
+0.3333
+],
+[
+0.0462,
+0.2667
+],
+[
+0,
+0.2778
+]
+],
+"edge": {
+"kind": "scallop",
+"amp": 0.015,
+"cell": 0.03
+}
+},
+"form": {
+"kind": "relief"
+},
+"material": {
+"ramp": "r6",
+"body": 2,
+"pattern": {
+"cell": 0.02,
+"kind": "clumps"
+},
+"cast": "none"
+},
+"tone": 5666878
+},
+{
+"id": "fall",
+"plane": "bg1",
+"role": "mass",
+"shape": {
+"box": [
+0.1154,
+0.3333,
+0.0123,
+0.4167
+]
+},
+"form": {
+"kind": "flat"
+},
+"material": {
+"ramp": "r7",
+"body": 2,
+"pattern": {
+"cell": 0.01,
+"kind": "streaks"
+},
+"cast": "none"
+},
+"tone": 10471640
+},
+{
+"id": "aqueduct",
+"plane": "bg1",
+"role": "mass",
+"shape": {
+"box": [
+0.1538,
+0.4167,
+0.7385,
+0.0611
+]
+},
+"form": {
+"kind": "flat"
+},
+"material": {
+"ramp": "r8",
+"body": 2,
+"pattern": {
+"cell": 0.02,
+"kind": "courses"
+},
+"cast": "none"
+},
+"tone": 10656392
+},
+{
+"id": "pier0",
+"plane": "bg1",
+"role": "mass",
+"shape": {
+"box": [
+0.1908,
+0.4778,
+0.0185,
+0.2889
+]
+},
+"form": {
+"kind": "flat"
+},
+"material": {
+"ramp": "r9",
+"body": 2,
+"pattern": {
+"cell": 0.02,
+"kind": "courses"
+},
+"cast": "none"
+},
+"tone": 9866876,
+"group": "piers"
+},
+{
+"id": "pier1",
+"plane": "bg1",
+"role": "mass",
+"shape": {
+"box": [
+0.2754,
+0.4778,
+0.0185,
+0.2889
+]
+},
+"form": {
+"kind": "flat"
+},
+"material": {
+"ramp": "r9",
+"body": 2,
+"pattern": {
+"cell": 0.02,
+"kind": "courses"
+},
+"cast": "none"
+},
+"tone": 9866876,
+"group": "piers"
+},
+{
+"id": "pier2",
+"plane": "bg1",
+"role": "mass",
+"shape": {
+"box": [
+0.36,
+0.4778,
+0.0185,
+0.2889
+]
+},
+"form": {
+"kind": "flat"
+},
+"material": {
+"ramp": "r9",
+"body": 2,
+"pattern": {
+"cell": 0.02,
+"kind": "courses"
+},
+"cast": "none"
+},
+"tone": 9866876,
+"group": "piers"
+},
+{
+"id": "pier3",
+"plane": "bg1",
+"role": "mass",
+"shape": {
+"box": [
+0.4446,
+0.4778,
+0.0185,
+0.2889
+]
+},
+"form": {
+"kind": "flat"
+},
+"material": {
+"ramp": "r9",
+"body": 2,
+"pattern": {
+"cell": 0.02,
+"kind": "courses"
+},
+"cast": "none"
+},
+"tone": 9866876,
+"group": "piers"
+},
+{
+"id": "pier4",
+"plane": "bg1",
+"role": "mass",
+"shape": {
+"box": [
+0.5292,
+0.4778,
+0.0185,
+0.2889
+]
+},
+"form": {
+"kind": "flat"
+},
+"material": {
+"ramp": "r9",
+"body": 2,
+"pattern": {
+"cell": 0.02,
+"kind": "courses"
+},
+"cast": "none"
+},
+"tone": 9866876,
+"group": "piers"
+},
+{
+"id": "pier5",
+"plane": "bg1",
+"role": "mass",
+"shape": {
+"box": [
+0.6138,
+0.4778,
+0.0185,
+0.2889
+]
+},
+"form": {
+"kind": "flat"
+},
+"material": {
+"ramp": "r9",
+"body": 2,
+"pattern": {
+"cell": 0.02,
+"kind": "courses"
+},
+"cast": "none"
+},
+"tone": 9866876,
+"group": "piers"
+},
+{
+"id": "pier6",
+"plane": "bg1",
+"role": "mass",
+"shape": {
+"box": [
+0.6985,
+0.4778,
+0.0185,
+0.2889
+]
+},
+"form": {
+"kind": "flat"
+},
+"material": {
+"ramp": "r9",
+"body": 2,
+"pattern": {
+"cell": 0.02,
+"kind": "courses"
+},
+"cast": "none"
+},
+"tone": 9866876,
+"group": "piers"
+},
+{
+"id": "pier7",
+"plane": "bg1",
+"role": "mass",
+"shape": {
+"box": [
+0.7831,
+0.4778,
+0.0185,
+0.2889
+]
+},
+"form": {
+"kind": "flat"
+},
+"material": {
+"ramp": "r9",
+"body": 2,
+"pattern": {
+"cell": 0.02,
+"kind": "courses"
+},
+"cast": "none"
+},
+"tone": 9866876,
+"group": "piers"
+},
+{
+"id": "pier8",
+"plane": "bg1",
+"role": "mass",
+"shape": {
+"box": [
+0.8677,
+0.4778,
+0.0185,
+0.2889
+]
+},
+"form": {
+"kind": "flat"
+},
+"material": {
+"ramp": "r9",
+"body": 2,
+"pattern": {
+"cell": 0.02,
+"kind": "courses"
+},
+"cast": "none"
+},
+"tone": 9866876,
+"group": "piers"
+},
+{
+"id": "aqwater",
+"plane": "bg1",
+"role": "mass",
+"shape": {
+"box": [
+0.1538,
+0.4056,
+0.7385,
+0.0139
+]
+},
+"form": {
+"kind": "flat"
+},
+"material": {
+"ramp": "r10",
+"body": 2,
+"light": {
+"reflect": 0.4,
+"gloss": 0.5
+},
+"cast": "none"
+},
+"tone": 9091276
+},
+{
+"id": "trunk0",
+"plane": "bg1",
+"role": "mass",
+"shape": {
+"box": [
+0.5331,
+0.3056,
+0.0108,
+0.4611
+]
+},
+"form": {
+"kind": "round",
+"of": "cylinder"
+},
+"material": {
+"ramp": "r11",
+"body": 2,
+"pattern": {
+"cell": 0.015,
+"kind": "streaks"
+},
+"cast": "none"
+},
+"tone": 5917242,
+"group": "trunks"
+},
+{
+"id": "canopy0",
+"plane": "bg1",
+"role": "mass",
+"shape": {
+"box": [
+0.4885,
+0.0833,
+0.1,
+0.3056
+],
+"kind": "ellipse",
+"edge": {
+"kind": "scallop",
+"amp": 0.025,
+"cell": 0.04
+}
+},
+"form": {
+"kind": "relief"
+},
+"material": {
+"ramp": "r12",
+"body": 2,
+"pattern": {
+"cell": 0.03,
+"kind": "clumps"
+},
+"cast": "none"
+},
+"tone": 4615228,
+"group": "trees"
+},
+{
+"id": "trunk1",
+"plane": "bg1",
+"role": "mass",
+"shape": {
+"box": [
+0.9408,
+0.3056,
+0.0108,
+0.4611
+]
+},
+"form": {
+"kind": "round",
+"of": "cylinder"
+},
+"material": {
+"ramp": "r11",
+"body": 2,
+"pattern": {
+"cell": 0.015,
+"kind": "streaks"
+},
+"cast": "none"
+},
+"tone": 5917242,
+"group": "trunks"
+},
+{
+"id": "canopy1",
+"plane": "bg1",
+"role": "mass",
+"shape": {
+"box": [
+0.8885,
+0.0833,
+0.1154,
+0.3056
+],
+"kind": "ellipse",
+"edge": {
+"kind": "scallop",
+"amp": 0.025,
+"cell": 0.04
+}
+},
+"form": {
+"kind": "relief"
+},
+"material": {
+"ramp": "r12",
+"body": 2,
+"pattern": {
+"cell": 0.03,
+"kind": "clumps"
+},
+"cast": "none"
+},
+"tone": 4615228,
+"group": "trees"
+},
+{
+"id": "wall",
+"plane": "play",
+"role": "mass",
+"shape": {
+"box": [
+0.1769,
+0.7278,
+0.8231,
+0.0889
+]
+},
+"form": {
+"kind": "flat"
+},
+"material": {
+"ramp": "r13",
+"body": 2,
+"pattern": {
+"cell": 0.025,
+"kind": "courses"
+},
+"cast": "form"
+},
+"tone": 9341048
+},
+{
+"id": "wallcap",
+"plane": "play",
+"role": "mass",
+"shape": {
+"box": [
+0.1738,
+0.7167,
+0.8292,
+0.0167
+]
+},
+"form": {
+"kind": "flat"
+},
+"material": {
+"ramp": "r14",
+"body": 2,
+"cast": "form"
+},
+"tone": 11051664
+},
+{
+"id": "channel",
+"plane": "play",
+"role": "mass",
+"shape": {
+"box": [
+0,
+0.8056,
+1,
+0.0222
+]
+},
+"form": {
+"kind": "flat"
+},
+"material": {
+"ramp": "r15",
+"body": 2,
+"light": {
+"reflect": 0.5,
+"gloss": 0.6
+},
+"cast": "form"
+},
+"tone": 6262436
+},
+{
+"id": "wheel",
+"plane": "play",
+"role": "mass",
+"shape": {
+"box": [
+0.6154,
+0.5444,
+0.0646,
+0.2333
+],
+"kind": "ellipse"
+},
+"form": {
+"kind": "round",
+"of": "sphere"
+},
+"material": {
+"ramp": "r16",
+"body": 2,
+"pattern": {
+"cell": 0.02,
+"kind": "boards"
+},
+"cast": "form"
+},
+"tone": 8018490
+},
+{
+"id": "flume",
+"plane": "play",
+"role": "mass",
+"shape": {
+"box": [
+0.5846,
+0.5111,
+0.0692,
+0.0222
+]
+},
+"form": {
+"kind": "flat"
+},
+"material": {
+"ramp": "r17",
+"body": 2,
+"pattern": {
+"cell": 0.012,
+"kind": "boards"
+},
+"cast": "form"
+},
+"tone": 6967348
+},
+{
+"id": "wellbase",
+"plane": "play",
+"role": "mass",
+"shape": {
+"box": [
+0.8708,
+0.75,
+0.0431,
+0.0778
+]
+},
+"form": {
+"kind": "round",
+"of": "cylinder"
+},
+"material": {
+"ramp": "r18",
+"body": 2,
+"pattern": {
+"cell": 0.02,
+"kind": "courses"
+},
+"cast": "form"
+},
+"tone": 9801084
+},
+{
+"id": "wellpost",
+"plane": "play",
+"role": "mass",
+"shape": {
+"box": [
+0.8738,
+0.6167,
+0.0369,
+0.1389
+]
+},
+"form": {
+"kind": "flat"
+},
+"material": {
+"ramp": "r19",
+"body": 2,
+"pattern": {
+"cell": 0.012,
+"kind": "boards"
+},
+"cast": "form"
+},
+"tone": 5915696
+},
+{
+"id": "wellroof",
+"plane": "play",
+"role": "mass",
+"shape": {
+"outline": [
+[
+0.8646,
+0.6278
+],
+[
+0.8923,
+0.5722
+],
+[
+0.92,
+0.6278
+]
+]
+},
+"form": {
+"kind": "plane",
+"pitch": 40
+},
+"material": {
+"ramp": "r20",
+"body": 2,
+"pattern": {
+"cell": 0.012,
+"kind": "streaks"
+},
+"cast": "form"
+},
+"tone": 9071680
+},
+{
+"id": "shedwall",
+"plane": "play",
+"role": "mass",
+"shape": {
+"box": [
+0.9385,
+0.6444,
+0.0615,
+0.1722
+]
+},
+"form": {
+"kind": "flat"
+},
+"material": {
+"ramp": "r21",
+"body": 2,
+"pattern": {
+"cell": 0.016,
+"kind": "boards"
+},
+"cast": "form"
+},
+"tone": 10518616
+},
+{
+"id": "shedroof",
+"plane": "play",
+"role": "mass",
+"shape": {
+"outline": [
+[
+0.9292,
+0.65
+],
+[
+0.9462,
+0.5722
+],
+[
+1,
+0.5722
+],
+[
+1,
+0.65
+]
+]
+},
+"form": {
+"kind": "plane",
+"pitch": 40
+},
+"material": {
+"ramp": "r20",
+"body": 2,
+"pattern": {
+"cell": 0.012,
+"kind": "streaks"
+},
+"cast": "form"
+},
+"tone": 9071680
+},
+{
+"id": "fern0",
+"plane": "play",
+"role": "mass",
+"shape": {
+"box": [
+0.2615,
+0.7444,
+0.0308,
+0.0722
+],
+"kind": "ellipse",
+"edge": {
+"kind": "scallop",
+"amp": 0.02,
+"cell": 0.03
+}
+},
+"form": {
+"kind": "relief"
+},
+"material": {
+"ramp": "r22",
+"body": 2,
+"pattern": {
+"cell": 0.02,
+"kind": "streaks"
+},
+"cast": "form"
+},
+"tone": 5933636,
+"group": "plants"
+},
+{
+"id": "fern1",
+"plane": "play",
+"role": "mass",
+"shape": {
+"box": [
+0.3462,
+0.7444,
+0.0308,
+0.0722
+],
+"kind": "ellipse",
+"edge": {
+"kind": "scallop",
+"amp": 0.02,
+"cell": 0.03
+}
+},
+"form": {
+"kind": "relief"
+},
+"material": {
+"ramp": "r22",
+"body": 2,
+"pattern": {
+"cell": 0.02,
+"kind": "streaks"
+},
+"cast": "form"
+},
+"tone": 5933636,
+"group": "plants"
+},
+{
+"id": "fern2",
+"plane": "play",
+"role": "mass",
+"shape": {
+"box": [
+0.4769,
+0.7444,
+0.0308,
+0.0722
+],
+"kind": "ellipse",
+"edge": {
+"kind": "scallop",
+"amp": 0.02,
+"cell": 0.03
+}
+},
+"form": {
+"kind": "relief"
+},
+"material": {
+"ramp": "r22",
+"body": 2,
+"pattern": {
+"cell": 0.02,
+"kind": "streaks"
+},
+"cast": "form"
+},
+"tone": 5933636,
+"group": "plants"
+},
+{
+"id": "fern3",
+"plane": "play",
+"role": "mass",
+"shape": {
+"box": [
+0.6923,
+0.7444,
+0.0308,
+0.0722
+],
+"kind": "ellipse",
+"edge": {
+"kind": "scallop",
+"amp": 0.02,
+"cell": 0.03
+}
+},
+"form": {
+"kind": "relief"
+},
+"material": {
+"ramp": "r22",
+"body": 2,
+"pattern": {
+"cell": 0.02,
+"kind": "streaks"
+},
+"cast": "form"
+},
+"tone": 5933636,
+"group": "plants"
+},
+{
+"id": "fern4",
+"plane": "play",
+"role": "mass",
+"shape": {
+"box": [
+0.8154,
+0.7444,
+0.0308,
+0.0722
+],
+"kind": "ellipse",
+"edge": {
+"kind": "scallop",
+"amp": 0.02,
+"cell": 0.03
+}
+},
+"form": {
+"kind": "relief"
+},
+"material": {
+"ramp": "r22",
+"body": 2,
+"pattern": {
+"cell": 0.02,
+"kind": "streaks"
+},
+"cast": "form"
+},
+"tone": 5933636,
+"group": "plants"
+},
+{
+"id": "road",
+"plane": "play",
+"role": "mass",
+"shape": {
+"box": [
+0,
+0.8278,
+1,
+0.1722
+]
+},
+"form": {
+"kind": "plane",
+"pitch": 70,
+"horizon": 0.5
+},
+"material": {
+"ramp": "r23",
+"body": 2,
+"pattern": {
+"cell": 0.04,
+"kind": "tiles"
+},
+"cast": "none"
+},
+"tone": 9075298
+},
+{
+"id": "cloud",
+"plane": "sky",
+"role": "mass",
+"shape": {
+"box": [
+0,
+0,
+0.01,
+0.01
+]
+},
+"form": {
+"kind": "flat"
+},
+"material": {
+"ramp": "r24",
+"body": 2,
+"cast": "none"
+},
+"tone": 15659758
+},
+{
+"id": "palm",
+"plane": "bg2",
+"role": "mass",
+"shape": {
+"box": [
+0.5,
+0.5,
+0.005,
+0.005
+]
+},
+"form": {
+"kind": "relief"
+},
+"material": {
+"ramp": "r25",
+"body": 2,
+"cast": "none"
+},
+"tone": 7244370
+},
+{
+"id": "paddy",
+"plane": "bg2",
+"role": "mass",
+"shape": {
+"box": [
+0.6,
+0.5,
+0.005,
+0.005
+]
+},
+"form": {
+"kind": "flat"
+},
+"material": {
+"ramp": "r26",
+"body": 2,
+"cast": "none"
+},
+"tone": 10272968
+},
+{
+"id": "iron",
+"plane": "play",
+"role": "mass",
+"shape": {
+"box": [
+0.6,
+0.5,
+0.004,
+0.004
+]
+},
+"form": {
+"kind": "flat"
+},
+"material": {
+"ramp": "r27",
+"body": 2,
+"cast": "form"
+},
+"tone": 5921882
+}
+],
+"light": {
+"key": {
+"azimuth": 145,
+"elevation": 50,
+"behind": false,
+"color": 16773332,
+"intensity": 1.1
+},
+"fill": {
+"near": 0.45,
+"far": 0.55
+},
+"haze": {
+"color": 11847884,
+"from": 0.2,
+"to": 0.6
+},
+"lamps": [],
+"mirrors": [
+{
+"axis": "y",
+"line": 0.406,
+"plane": "bg1"
+},
+{
+"axis": "y",
+"line": 0.806,
+"plane": "play"
+}
+]
+},
+"motion": [],
+"regions": [
+{
+"name": "aqueduct",
+"box": [
+0.1538,
+0.4167,
+0.7385,
+0.0611
+],
+"shape": "aqueduct"
+},
+{
+"name": "wall",
+"box": [
+0.1769,
+0.7278,
+0.8231,
+0.0889
+],
+"shape": "wall"
+},
+{
+"name": "road",
+"box": [
+0,
+0.8333,
+1,
+0.1667
+],
+"shape": "road"
+}
+]
+}

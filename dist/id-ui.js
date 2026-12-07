@@ -3,6 +3,7 @@
 const copy = `
 Chapter II|Bab II
 CHAPTER II|BAB II
+Merchant|Pedagang
 The Forest That Remembers|Hutan yang Mengingat
 Campfire Hill — Morning|Bukit Api Unggun — Pagi
 Everwold Entrance|Gerbang Everwold

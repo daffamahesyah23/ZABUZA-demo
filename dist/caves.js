@@ -1,4 +1,4 @@
-import {makeCave,mistake,HELP_AFTER,SIGN_NAMES,SIDES,CAVES,GATES} from './cave-rules.js'
+import {makeCave,mistake,arrive,HELP_AFTER,SIGN_NAMES,SIDES,CAVES,GATES} from './cave-rules.js'
 import {spawnEnemies} from './combat.js'
 import {forestMaps,sequence} from './forest-story.js'
 const $=id=>document.getElementById(id)
@@ -67,7 +67,7 @@ export class Caves{
  pass(gate,guided=false){
   const s=this.s,c=s.cave,g=this.g,f=this.forest,at=this.index
   if(gate===c.pattern[at]){
-   if(at<2){f.go(CAVES[at+1],80);return}
+   if(at<2){if(!guided)arrive(c,at+1);g.persist();f.go(CAVES[at+1],80);return}
    if(guided){c.helped=true;c.guide=false}
    f.complete(sequence.flat().find(o=>o.id==='ii_caves'));f.go('supplies',90);return
   }

@@ -36,6 +36,8 @@ export function restore(data){
   if(!s.flags.guardian){const qty=Math.max(0,count(s,tonic)-2);if(qty)s.inventory[tonic]=qty;else delete s.inventory[tonic]}
   s.flags.guardianTonicsGiven=true;delete s.guardianTonicStock
  }
+ // The Everwold rescue was Fatih's until the 2026-12-07 revision gave it to a travelling merchant.
+ if(s.flags.ii_fatih){s.flags.ii_trader=true;delete s.flags.ii_fatih}
  return s
 }
 export function load(n=selected){return restore(read(keyFor(n)))}

@@ -144,3 +144,21 @@ Next three steps:
 
 ### Chapter II page (user request, same day)
 `dist/chapter2/index.html` (Pages: `/chapter2/`) is a copy of the river review page without its end point. It starts at Campfire Hill — Morning from a seeded, finished Chapter I and plays to the end of Chapter II, with saves under the `zabuza.chapter2:` localStorage prefix, apart from the main game's slots. It isn't linked from the game, and `tools/package_game.py` skips it.
+
+## 2026-12-07 (late) — revision batch from the user's test notes (branch only, not on main)
+Done, uncommitted until now:
+- The Chapter II title card now fades in on black before the Campfire Hill wake cutscene; Everwold Entrance no longer shows it.
+- Getek board: the tap-select ring is gone (it was the stray circle); parts are dragged only, with whole-cubby hit areas; press/drag state is cleared on pointer cancel and during animations.
+- Najwa and Daffa walk (legs move) while boarding the raft.
+- A new Everwold merchant NPC (kind `trader`, `trader.png`, the old caping design) replaces Fatih there and stays put. He asks their business and explains that only Arunika folk know the way through the caves.
+- Fatih at Arunika Entrance is now a young man (`fatih.png` redrawn). He asks how they arrived, and explains the village. Nada gains the "why is the village hard to reach / the main road was closed" exchange. Abiyan's first talk is now only an introduction; the bracelet gift line stays, because the goodbye refers to it.
+- Each cave rerolls its correct gate on every arrival (`cave-rules.js` `arrive`).
+- The waterworks puzzle is `dist/irrigation-board.js`: an 8×6 rotate-the-pipe board with one tank, green pipes, blue water with bubbles, a rising tank level and SFX (`pipe-turn`, `pipe-fill`). The shortest route is 29 squares (seed 224). The "clean the channel" objectives are removed. New waterworks props are in `forest-art.js` `waterArt`.
+- New backgrounds for Arunika Residential (1700×360) and Waterworks (1300×360) were built with the pixelcore engine at stage density. The sources are in `tools/pixelcore/`, and `scenery.js` draws them 1:1.
+
+Tests in a scratch copy: mechanics, forest-rules, forest.py (full Chapter II plus free roam) and caves.py PASS. forest-retry.py FAILS only because it still looks for the old ferry-board sockets: update it to drag the getek parts.
+
+Next steps:
+1. The user wants the Arunika backgrounds split by puzzle. The open question is how far: the Abandoned District holds the records board together with the documents, the carving and the Heartwood gate. Wait for their choice of split and names.
+2. Update `tests/forest-retry.py` for the drag-based getek board and re-run every suite. Then run chapter.py and feedback.py.
+3. Update CHAPTER_II_REVISION.md Part A (A.9). Push to main and deploy only when the user asks.

@@ -17,5 +17,7 @@ export function makeCave(rand=Math.random){
 }
 // A wrong gate: the count of mistakes never resets, and the true way moves.
 export function mistake(cave,rand=Math.random){cave.mistakes++;cave.pattern=draw(rand);return cave}
+// Walking into a cave draws its true gate afresh, so a cave is never the same twice; a reload keeps it.
+export function arrive(cave,index,rand=Math.random){cave.pattern[index]=Math.floor(rand()*3);return cave}
 // Daffa steps in once the total, not a streak, reaches this.
 export const HELP_AFTER=10

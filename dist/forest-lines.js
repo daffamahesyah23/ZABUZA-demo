@@ -149,33 +149,6 @@ export const lines = {
    "Kemarin kita juga cuma lihat reruntuhan. Pedangku patah."
   ]
  ],
- "fatih": [
-  [
-   "Fatih",
-   "Where did you two come from?",
-   "Kalian datang dari mana?"
-  ],
-  [
-   "Najwa",
-   "Teluknaga.",
-   "Teluknaga."
-  ],
-  [
-   "Fatih",
-   "That's quite a journey. Where are you heading?",
-   "Jauh juga. Mau ke mana?"
-  ],
-  [
-   "Najwa",
-   "We're looking for something in this forest.",
-   "Kami lagi mencari sesuatu di hutan ini."
-  ],
-  [
-   "Fatih",
-   "Then you should visit Arunika. Find a woman named Nada. She knows Everwold better than anyone.",
-   "Mampirlah ke Arunika. Cari perempuan bernama Nada. Dia paling kenal Everwold."
-  ]
- ],
  "wagon": [
   [
    "Najwa",
@@ -228,33 +201,43 @@ export const lines = {
    "Nada",
    "No. I simply didn't expect it to have spread that far.",
    "Belum. Ibu cuma nggak menyangka penyakitnya sudah sampai sejauh itu."
+  ],
+  [
+   "Najwa",
+   "Why is Arunika so hard to reach? We had to come through the caves.",
+   "Kenapa Arunika susah sekali didatangi? Kami sampai harus lewat gua."
+  ],
+  [
+   "Nada",
+   "It wasn’t always like this. There was a main road, wide enough for the royal wagons.",
+   "Dulu nggak begini. Ada jalan utama, cukup lebar buat kereta kerajaan."
+  ],
+  [
+   "Nada",
+   "As things here got worse, the road to Arunika was closed. Since then, only the caves are left.",
+   "Waktu keadaan di sini makin memburuk, jalan menuju Arunika ditutup. Sejak itu, cuma gua yang tersisa."
   ]
  ],
  "abiyan": [
   [
    "Abiyan",
-   "Are you a knight?",
-   "Kakak kesatria?"
+   "Hi! Are you the travellers Kak Fatih told everyone about?",
+   "Halo! Kakak-kakak ini yang diceritain Kak Fatih, ya?"
   ],
   [
    "Najwa",
-   "No.",
-   "Bukan."
+   "I suppose we are. I’m Najwa, and this is Daffa.",
+   "Kayaknya iya. Aku Najwa, ini Daffa."
   ],
   [
    "Abiyan",
-   "But you have a sword.",
-   "Tapi Kakak bawa pedang."
+   "I’m Abiyan! I live with Nek Nada, by the well.",
+   "Aku Abiyan! Aku tinggal sama Nek Nada, dekat sumur."
   ],
   [
    "Daffa",
-   "She's a knight who specializes in carrying water.",
-   "Dia kesatria khusus angkut air."
-  ],
-  [
-   "Najwa",
-   "Do you want me to pour this on you?",
-   "Mau aku siram?"
+   "Nice to meet you, Abiyan.",
+   "Salam kenal, Abiyan."
   ]
  ],
  "bayu": [
@@ -741,6 +724,58 @@ export const lines = {
    "Daffa",
    "Then let's rest. We'll keep going tomorrow.",
    "Kalau begitu, ayo istirahat. Besok kita lanjut."
+  ]
+ ],
+ "trader": [
+  [
+   "Merchant",
+   "Th-thank you. I thought those root beasts would make firewood out of me.",
+   "Ma-makasih. Kukira makhluk akar itu bakal bikin aku jadi kayu bakar."
+  ],
+  [
+   "Merchant",
+   "Not many people come this deep into Everwold. What brings you two this way?",
+   "Jarang ada orang masuk sedalam ini ke Everwold. Ada urusan apa kalian lewat sini?"
+  ],
+  [
+   "Najwa",
+   "We’re looking for something hidden in this forest.",
+   "Kami lagi mencari sesuatu yang tersembunyi di hutan ini."
+  ],
+  [
+   "Merchant",
+   "Then you’ll want Arunika. It’s a village past the hill, the only people who still live this deep.",
+   "Kalau begitu kalian perlu ke Arunika. Desa di balik bukit, satu-satunya yang masih bertahan sedalam ini."
+  ],
+  [
+   "Daffa",
+   "Past the hill? I don’t see a road.",
+   "Di balik bukit? Aku nggak lihat ada jalan."
+  ],
+  [
+   "Merchant",
+   "There isn’t one. The only way to Arunika is through that cave.",
+   "Memang nggak ada. Satu-satunya jalan ke Arunika ya lewat gua itu."
+  ],
+  [
+   "Merchant",
+   "Three gates in every hall, and only one goes on. Nobody gets through except Arunika folk. They learn the way from their parents, and their parents learned it before them.",
+   "Tiap ruangan ada tiga gerbang, dan cuma satu yang benar. Nggak ada yang bisa lewat selain orang Arunika. Mereka hafal polanya turun-temurun dari orang tua mereka."
+  ],
+  [
+   "Najwa",
+   "And you?",
+   "Kalau Bapak?"
+  ],
+  [
+   "Merchant",
+   "Me? I sell my wares here at the mouth and wait for them to come out. I’m not fool enough to go in.",
+   "Saya? Saya jualan di mulut gua ini, nunggu mereka keluar. Saya nggak senekat itu buat masuk."
+  ],
+  [
+   "Daffa",
+   "Good thing we are.",
+   "Untung kami cukup nekat."
   ]
  ]
 }

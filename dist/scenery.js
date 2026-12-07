@@ -26,11 +26,13 @@ for(const key of ['arunika','heartwood','chamber','overlook'])scenes[key]={panor
 // The user's Chapter II paintings, fitted to stage density by tools/integrate_art.py (dist/assets/backgrounds/ch2).
 const painted=(air='field')=>({panorama:true,air})
 Object.assign(scenes,{dawn:{...painted(),plate:'ch2/dawn'},ferrybank:{...painted(),plate:'ch2/ferrybank'},everwold:{...painted('ruin'),plate:'ch2/everwold'},
- cave1:{...painted('cave'),plate:'ch2/cave1'},cave2:{...painted('cave'),plate:'ch2/cave2'},cave3:{...painted('cave'),plate:'ch2/cave3'},supplies:{...painted('ruin'),plate:'ch2/supplies'}})
+ cave1:{...painted('cave'),plate:'ch2/cave1'},cave2:{...painted('cave'),plate:'ch2/cave2'},cave3:{...painted('cave'),plate:'ch2/cave3'},supplies:{...painted('ruin'),plate:'ch2/supplies'},
+ // Arunika residential and waterworks plates, built with the pixelcore engine (tools/pixelcore) at stage density.
+ arunikaHomes:{...painted(),plate:'ch2/arunikaHomes'},arunikaWater:{...painted(),plate:'ch2/arunikaWater'}})
 // Interim crops for the Arunika areas until their paintings arrive.
 const borrow=(plate,plateWidth,offset)=>({panorama:true,air:'field',plate,plateWidth,offset})
 Object.assign(scenes,{
- arunikaHomes:borrow('arunika',5240,1500),arunikaWater:borrow('arunika',5240,700),arunikaForge:borrow('arunika',5240,2300),arunikaDistrict:borrow('arunika',5240,3600)})
+ arunikaForge:borrow('arunika',5240,2300),arunikaDistrict:borrow('arunika',5240,3600)})
 const ledge=new Image()
 ledge.src=new URL('./assets/props/overlook-ledge.png',import.meta.url)
 const plates = new Map();

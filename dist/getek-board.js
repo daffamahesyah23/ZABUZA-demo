@@ -56,7 +56,7 @@ function plate(c,x,y,w,h){px(c,R.ink,x-1,y-1,w+2,h+2);px(c,R.iron[2],x,y,w,h);px
 function ring(c,x,y,r,color){for(let a=0;a<Math.PI*2;a+=.7/r)px(c,color,x+Math.cos(a)*r,y+Math.sin(a)*r)}
 export class GetekBoard{
  constructor(game,o,done){
-  this.g=game;this.o=o;this.done=done;this.s=getekInitial();this.fails=0;this.drag=null;this.sel=null;this.anim=null;this.flash=null;this.msg=null;this.t=0;this.anims={};this.motes=[];this.hot=null;this.brakeK=0
+  this.g=game;this.o=o;this.done=done;this.s=getekInitial();this.fails=0;this.drag=null;this.anim=null;this.flash=null;this.msg=null;this.t=0;this.anims={};this.motes=[];this.hot=null;this.brakeK=0
   this.build();this.loop=this.loop.bind(this);this.last=performance.now();requestAnimationFrame(this.loop)
  }
  tr(en,id){return this.g.language.enabled?id:en}
@@ -75,7 +75,7 @@ export class GetekBoard{
   this.testButton=btn(this.tr('Test mechanism','Uji mekanisme'),()=>this.test(),'confirm')
   btn(this.tr('Reset','Ulangi'),()=>{if(this.anim)return;this.s=getekInitial();this.say(null);g.fx('gear-click')})
   btn(this.tr('Step away','Tinggalkan'),()=>this.close())
-  canvas.addEventListener('pointerdown',e=>this.down(e));canvas.addEventListener('pointermove',e=>this.move(e));canvas.addEventListener('pointerup',e=>this.up(e));canvas.addEventListener('pointercancel',()=>{this.drag=null})
+  canvas.addEventListener('pointerdown',e=>this.down(e));canvas.addEventListener('pointermove',e=>this.move(e));canvas.addEventListener('pointerup',e=>this.up(e));canvas.addEventListener('pointercancel',()=>{if(this.drag)this.glide(this.drag.k,{x:this.drag.x,y:this.drag.y});this.drag=null;this.press=null})
   host.replaceChildren(wrap);this.wrap=wrap
  }
  close(){this.closed=true;this.g.ui.close()}
@@ -89,26 +89,30 @@ export class GetekBoard{
  glide(k,from){const to=this.home(k);this.anims[k]={x:from.x,y:from.y,t:0,time:Math.min(.32,.1+Math.hypot(to.x-from.x,to.y-from.y)/700),hop:this.s.at[k]?4:10,landed:!!this.s.at[k]}}
  burst(x,y,colors,n,speed=40,up=20){for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=speed*(.4+Math.random()*.6);this.motes.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-up,life:.35+Math.random()*.35,max:.7,size:Math.random()<.3?2:1,color:colors[i%colors.length]})}}
  hitPart(x,y){
-  for(const k of [...ORDER].reverse()){const p=this.pos(k),r=PARTS[k].r||12;if(Math.hypot(x-p.x,y-p.y)<=r+3)return k}
+  // Shelf parts are drawn at twice world size, so their whole cubby is the target; fitted parts use their radius.
+  for(const k of [...ORDER].reverse()){const p=this.pos(k)
+   if(!this.s.at[k]&&!this.anims[k]&&this.drag?.k!==k){if(Math.abs(x-p.x)<27&&y>p.y-30&&y<p.y+24)return k;continue}
+   if(Math.hypot(x-p.x,y-p.y)<=(PARTS[k].r||12)+4)return k}
   return null
  }
  locked(k){return !!this.s.at.pin&&k!=='pin'}
  down(e){
-  if(this.anim)return;const [x,y]=this.point(e);try{this.canvas.setPointerCapture(e.pointerId)}catch{}
+  // A second finger is ignored; a press whose release was lost (outside the window) is simply replaced.
+  if(this.anim||!e.isPrimary)return;if(this.drag)this.glide(this.drag.k,{x:this.drag.x,y:this.drag.y});this.drag=null;const [x,y]=this.point(e);try{this.canvas.setPointerCapture(e.pointerId)}catch{}
   this.press={x,y,moved:false}
   const k=this.hitPart(x,y)
   if(k&&!(this.s.at[k]&&this.tap(x,y,true))){this.drag={k,x,y,ox:x,oy:y}}
  }
  move(e){if(!this.drag){const [x,y]=this.point(e);this.hover(x,y)}if(!this.drag||!this.press)return;const [x,y]=this.point(e);if(Math.hypot(x-this.press.x,y-this.press.y)>3)this.press.moved=true;if(this.press.moved){this.drag.x=x;this.drag.y=y}}
  up(e){
-  if(this.anim||!this.press)return;const [x,y]=this.point(e),press=this.press;this.press=null;const drag=this.drag;this.drag=null
+  if(!this.press)return;const [x,y]=this.point(e),press=this.press;this.press=null;const drag=this.drag;this.drag=null
+  if(this.anim){if(drag)this.glide(drag.k,{x,y});return}
   if(drag&&press.moved){this.drop(drag.k,x,y);return}
   // A tap: select a shelf part, place the selected part, or work a fitted control.
   if(this.tap(x,y))return
   const k=this.hitPart(x,y)
-  if(k&&!this.s.at[k]){this.sel=this.sel===k?null:k;this.g.fx('gear-click');return}
+  if(k&&!this.s.at[k]){this.say({en:'Drag the part onto the frame.',id:'Seret bagiannya ke rangka.'});this.g.fx('gear-click');return}
   if(k&&this.s.at[k]){this.drop(k,-99,-99);return}
-  if(this.sel){const k=this.sel;this.sel=null;this.drop(k,x,y,this.pos(k))}
  }
  hover(x,y){const s=this.s;let hot=null
   if(s.at.rope)GUIDES.forEach((q,i)=>{if(Math.hypot(x-q.x,y-q.y)<9)hot={guide:i}})
@@ -215,7 +219,6 @@ export class GetekBoard{
   }
   // Where a part in hand would go: every matching fitting glows faintly, nearest strongest.
   if(this.drag){const kind=PARTS[this.drag.k].fits;for(const q of Object.values(SPOTS))if(q.kind===kind){const d=Math.hypot(this.drag.x-q.x,this.drag.y-q.y);ring(c,q.x,q.y,(PARTS[this.drag.k].r||9)+3,d<16?'#f6dc9a':'#8f7a4f')}}
-  if(this.sel){const q=this.pos(this.sel);ring(c,q.x,q.y,(PARTS[this.sel].r||12)+4,'#f1d193')}
   const f=this.flash;if(f&&SPOTS[f.part]&&Math.floor(t*8)%2)ring(c,SPOTS[f.part].x,SPOTS[f.part].y,f.part==='drum'?26:18,'#e0553f')
   for(const q of this.motes){c.globalAlpha=Math.max(0,q.life/q.max);px(c,q.color,q.x,q.y,q.size,q.size)}c.globalAlpha=1
   c.restore()

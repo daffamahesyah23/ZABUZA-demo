@@ -314,6 +314,9 @@ function fx(key = '') {
   switch (k) {
     case 'gear-click': tone(210,115,.065,.11,'triangle');noise(.055,.13,2300,750,.66);break;
     case 'valve': noise(.22,.23,1500,490,.85);tone(340,175,.15,.065,'triangle');break;
+    // A pipe section clunks a quarter turn in its collar; water finding a new run gurgles through it.
+    case 'pipe-turn': tone(260,190,.05,.09,'square','sfx',.0);noise(.06,.16,1800,900,.7);tone(520,470,.035,.05,'triangle','sfx',.03);break;
+    case 'pipe-fill': noise(.34,.2,900,1700,.6);tone(420,620,.12,.04,'sine','sfx',.05);tone(560,780,.1,.035,'sine','sfx',.14);break;
     case 'water-flow': noise(.92,.35,1950,460,.58);noise(.68,.23,2400,860,.5);break;
     case 'lift-start': stoneKnock(0,.6);stoneKnock(.22,.38);tone(94,158,.76,.11,'triangle');break;
     case 'root-split': noise(.17,.45,3200,410,.9);tone(120,55,.18,.13,'triangle');break;

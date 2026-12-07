@@ -54,3 +54,10 @@
 - Root-born Everwold monsters replace the reused Chapter I creatures in Chapter II.
 - Clueless caves; Daffa guides after ten mistakes in total; ambushes no longer reload the cave; Daffa walks while guiding.
 - Stone archway gates and hanging lamps in the caves; new evidence props at Abandoned Royal Supplies; a claim sound; Fatih cowers until the forest monsters are cleared.
+
+## 2026-12-07 — revision batch (branch)
+- The Chapter II title fades in before the campfire cutscene. Getek board drag fixes. Walking legs while boarding the raft.
+- New Everwold merchant (`trader`) replaces Fatih there. Fatih is redrawn as a young man at Arunika Entrance. New merchant, Fatih and Nada dialogue. Abiyan's first talk is now an introduction.
+- Cave gates reroll on every arrival.
+- `irrigation-board.js`: an 8×6 pipe-rotation waterworks board with one tank, animation and SFX. Channel-cleaning objectives removed.
+- New pixelcore backgrounds for Arunika Residential and Waterworks (`tools/pixelcore/`).

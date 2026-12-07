@@ -1,6 +1,7 @@
 import {pending,routeLink,actorSpot,forestMaps} from './forest-story.js'
 import {lines} from './forest-lines.js'
 import {Workshop} from './forest-puzzles.js'
+import {IrrigationBoard} from './irrigation-board.js'
 import {GetekBoard} from './getek-board.js'
 import {Rootbound,drawRoots} from './rootbound.js'
 import {tonic,count} from './progression.js'
@@ -12,7 +13,7 @@ import {terrain} from './movement.js'
 import {drawProp} from './props.js'
 const $=id=>document.getElementById(id)
 const extra={
- arrive:[['Fatih','This is Arunika. Fewer lamps than there used to be.','Ini Arunika. Lampunya tak sebanyak dulu.'],['Najwa','Where can we find Nada?','Di mana kami bisa ketemu Nada?'],['Fatih','Past the gate, among the houses. Tell her I sent you.','Lewat gerbang, di antara rumah-rumah. Bilang saja aku yang menyuruh.']],
+ arrive:[['Fatih','Hold on. Strangers? Nobody comes to Arunika anymore. How did you two get here?','Eh, tunggu. Orang asing? Udah lama nggak ada yang datang ke Arunika. Kalian sampai sini lewat mana?'],['Najwa','We crossed the river from Campfire Hill, went through Everwold, then through the caves.','Kami nyebrang sungai dari Campfire Hill, lewat Hutan Everwold, terus tembus gua.'],['Daffa','With a little luck.','Modal sedikit untung.'],['Fatih','Through the caves? Even we only know the way because our parents taught us.','Lewat gua? Kami aja hafal jalannya karena diajari orang tua.'],['Fatih','Well, welcome to Arunika. I’m Fatih.','Ya udah, selamat datang di Arunika. Aku Fatih.'],['Fatih','It’s a small village. Farmers and woodcutters, mostly. The spring under the hill used to keep every field green.','Desanya kecil. Kebanyakan petani sama penebang kayu. Dulu mata air di bawah bukit bikin semua ladang hijau.'],['Fatih','Now the water barely runs, and more of us fall sick every season. There are fewer lamps than there used to be.','Sekarang airnya hampir nggak ngalir, dan tiap musim makin banyak yang sakit. Lampunya nggak sebanyak dulu.'],['Najwa','We’re looking for someone who knows Everwold well.','Kami lagi cari orang yang paham betul soal Everwold.'],['Fatih','Then you want Nada. Past the gate, among the houses. Tell her Fatih sent you.','Berarti kalian cari Nada. Lewat gerbang, di antara rumah-rumah. Bilang aja Fatih yang nyuruh.']],
  pack:[['Daffa','You take the food. I’ll roll up the blankets. Leave the coals cold.','Kamu kemasi makanan, ya. Biar aku gulung selimut. Baranya harus padam dulu.']],
  returnBayu:[['Bayu','Three cuts in the binding and not one in the guardian. That’s how I know you learned the lesson.','Tiga tebasan ke pengikat, tak satu pun ke penjaganya. Kamu sudah paham pelajarannya.']],
  letterRoad:[['Fatih','I’m taking the medicine road toward Teluknaga. Anything I can carry?','Aku mau lewat jalur obat ke Teluknaga. Ada yang mau dititipkan?']],
@@ -20,7 +21,6 @@ const extra={
  write:[['Letter to Suri','Suri,\n\nI haven’t found Zabuza yet, but we’ve managed to break the first seal.','Suri,\n\nAku belum menemukan Zabuza, tapi kami berhasil memecahkan segel pertama.'],['Letter to Suri','There’s a tree here bigger than all the houses in Teluknaga. I also met a child named Abiyan, who gave me a bracelet. I think you two would get along.','Di sini ada pohon yang lebih besar dari semua rumah di Teluknaga. Aku juga kenal anak bernama Abiyan. Dia memberiku gelang. Kayaknya kalian bakal akrab.'],['Letter to Suri','I’ve learned a new sword technique. I’ll show you when I come home. Remember to take your medicine. Wait for us, okay?\n\n— Najwa','Aku belajar jurus pedang baru. Nanti kutunjukkan kalau sudah pulang. Jangan lupa minum obat. Tunggu kami, ya?\n\n— Najwa'],['Letter to Suri','P.S. Najwa can cut down trees now. Be careful.\n\n— Daffa','P.S. Sekarang Najwa bisa menebang pohon. Hati-hati.\n\n— Daffa'],...lines.postscript]
 }
 const additions={
- fatih:[['Fatih','The road to Arunika runs under the hill now, through the old caves.','Jalan ke Arunika sekarang lewat bawah bukit, menembus gua tua.'],['Fatih','Three doors in every hall, and the carvings worn blank. Pick the wrong one and the caves turn you around. I’ve lost whole days in there.','Tiap ruangan ada tiga pintu, ukirannya sudah aus semua. Salah pilih, gua bakal memutarmu balik. Aku pernah tersesat berhari-hari di sana.']],
  nada:[['Nada','Royal workers installed measuring devices here. Months later our fingers started turning to ash. Medicine came at first, then the road closed. Now even the well is dry.','Petugas kerajaan memasang alat ukur di sini. Beberapa bulan kemudian, jari kami mulai jadi abu. Obat sempat datang, lalu jalan ditutup. Sekarang sumur pun kering.']],
  abiyan:[['Abiyan','Here. I braided it myself, by the well.','Ini buat Kakak. Aku sendiri yang menganyamnya di sumur.']],
  bayu:[['Bayu','Bring iron stock and fuel. While the new blade heats, I can show you what left those nicks in yours.','Ambil besi dan arang. Sambil menunggu bilah baru panas, akan kutunjukkan kenapa pedangmu penuh takik.']],
@@ -28,12 +28,13 @@ const additions={
 }
 // Short lines for an NPC who has nothing new to say yet.
 const ambient={
- fatih:['Fatih','Arunika has been kind to me. Kinder than the road, anyway.','Arunika selalu baik padaku. Lebih baik daripada jalanan, setidaknya.'],
+ trader:['Merchant','Mind the gates in there. Pick one and don’t look back.','Hati-hati sama gerbangnya. Pilih satu, jangan ragu.'],
+ fatih:['Fatih','If you need anything in Arunika, just shout. Everyone knows me.','Kalau butuh apa-apa di Arunika, panggil aja. Semua orang kenal aku.'],
  nada:['Nada','Rest when you need to. The forest will still be there.','Istirahatlah kalau perlu. Hutannya tidak akan ke mana-mana.'],
  bayu:['Bayu','Mind your edge. A blade remembers how it is used.','Jaga mata pedangmu. Bilah selalu ingat cara ia dipakai.'],
  abiyan:['Abiyan','Kak Najwa! Are you going on an adventure again?','Kak Najwa! Mau bertualang lagi, ya?']
 }
-const names={fatih:'Fatih',nada:'Nada',bayu:'Bayu',abiyan:'Abiyan'}
+const names={trader:['Merchant','Pedagang'],fatih:'Fatih',nada:'Nada',bayu:'Bayu',abiyan:'Abiyan'}
 const pickups={bread:'Travel bread',broken:'Broken sword',abiyan:'Grass bracelet',shipment:'Royal shipment document',legend:'Heartwood key',write:'Letter to Suri',device:'Royal Binding Device'}
 const components={
  drive:'Drive gear',transmit:'Transmission gear',rope:'Spare rope',pin:'Locking pin',brake:'Brake lever',
@@ -87,7 +88,7 @@ export class Forest{
   if(o.actor)return actorSpot(s,o.actor)===o
   if(o.link||o.root||o.fight||o.pickup||o.transient)return this.eligible(o)
   return true}
- label(o){if(o.gate!==undefined||o.caveTablet)return this.caves.label(o);return this.idle(o)?this.tr('Talk to ','Bicara dengan ')+names[o.actor]:null}
+ label(o){if(o.gate!==undefined||o.caveTablet)return this.caves.label(o);const n=names[o.actor];return this.idle(o)?this.tr('Talk to ','Bicara dengan ')+(Array.isArray(n)?this.tr(...n):n):null}
  go(to,arrive){
   const g=this.g,back=forestMaps[to].links.find(l=>l.to===g.s.scene),w=forestMaps[to].width
   g.arriveX=arrive??(back?(back.x<w/2?back.x+60:back.x-60):undefined);g.travel(to)
@@ -111,14 +112,19 @@ export class Forest{
    // Both wake beside the cold fire before the opening conversation (§3).
    g.p.x=s.x=CAMP.najwa;g.p.face=1;g.d.x=CAMP.daffa;g.d.face=-1;g.keys.clear()
    this.ride={kind:'wake',wake:new Wake(),done:()=>{g.p.face=1;g.d.face=-1;this.say('morning',()=>g.flag('ii_open'),{focus:g.d.x,lead:.2})}}
+   // The chapter opens on its title, which fades away to the two sleepers; the wake waits beneath it.
+   this.banner(this.tr('CHAPTER II','BAB II'),this.tr('The Forest That Remembers','Hutan yang Mengingat'),null,{fade:true})
   }
-  if(s.scene==='ferrybank'&&!s.flags.ii_bank)this.banner('CHAPTER II',this.tr('The Forest That Remembers','Hutan yang Mengingat'),()=>this.say('bank',()=>g.flag('ii_bank'),{focus:220}))
+  if(s.scene==='ferrybank'&&!s.flags.ii_bank)this.say('bank',()=>g.flag('ii_bank'),{focus:220})
   if(s.scene==='chamber'&&!s.flags.ii_liberated){g.shake=.2;this.say('king',()=>this.banner('THE ROOTBOUND KING',this.tr('Guardian of the First Seal','Penjaga Segel Pertama')),{lead:.65,focus:this.king.x})}
  }
- banner(a,b,done){
+ banner(a,b,done,{fade=false}={}){
   const g=this.g;g.ui.screen='forestTitle';g.keys.clear();const host=$('center');host.hidden=false;host.className='forestTitle';host.replaceChildren()
   const box=document.createElement('div');box.className='forestTitleCard';const title=document.createElement('strong');title.textContent=a;const subtitle=document.createElement('p');subtitle.textContent=b;box.append(title,subtitle);host.append(box)
-  setTimeout(()=>{if(g.ui.screen==='forestTitle'){g.ui.close();done?.()}},g.config.reduced?850:2400)
+  const close=()=>{if(g.ui.screen==='forestTitle'){g.ui.close();done?.()}},hold=g.config.reduced?850:fade?3000:2400
+  // `fade`: an opaque title over the scene, which then dissolves to reveal it.
+  if(fade){host.classList.add('opening');setTimeout(()=>{if(g.ui.screen==='forestTitle')host.classList.add('fading')},hold);setTimeout(close,hold+(g.config.reduced?0:1100))}
+  else setTimeout(close,hold)
  }
  updateHud(){
   const g=this.g,b=this.king,show=this.active&&b&&b.mode!=='peace'&&!g.cine.running&&!g.ui.screen&&!g.busy
@@ -138,7 +144,7 @@ export class Forest{
   if(this.idle(o)){const [who,en,id]=ambient[o.actor];this.speak([[who,en,id]],null,{focus:o.x});return}
   if(g.enemies.some(e=>e.hp>0&&Math.abs(e.x-o.x)<200)){g.notify(this.tr('Drive the creatures away first.','Usir monster di sekitar sini dulu.'));return}
   if(o.root){g.notify(this.tr('Face the roots and use Crescent Break · L','Hadap ke akar dan gunakan tebas sabit · L'));return}
-  if(o.board){const open=()=>o.board==='ferry'?new GetekBoard(g,o,done):new Workshop(g,o,done)
+  if(o.board){const open=()=>o.board==='ferry'?new GetekBoard(g,o,done):o.board==='water'?new IrrigationBoard(g,o,done):new Workshop(g,o,done)
    if(o.board==='balance'&&!s.flags.ii_help)this.say('help',()=>{g.flag('ii_help');open()},{focus:o.x});else open();return}
   if(o.training){sound.scene('forge');$('prompt').hidden=true;this.training={stage:0,hits:0,guard:false,dodged:false,t:0,x:o.x+23,o};g.notify(this.goal());return}
   if(o.id==='ii_stock'){g.fx('pickup');this.speak([['','Three field tonics, wrapped in dry moss.','Tiga tonik tersimpan dalam lumut kering.']],done,{focus:o.x,lead:.36});return}
