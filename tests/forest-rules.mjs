@@ -3,6 +3,7 @@ import {flow,gearTrain,evaluate,initial,sockets} from '../dist/forest-puzzles.js
 import {fresh,count,consume,tonic,restore} from '../dist/progression.js'
 import {pending,forestMaps,sequence,routeLink,targetMap,actorSpot} from '../dist/forest-story.js'
 import {makeCave,mistake,HELP_AFTER} from '../dist/cave-rules.js'
+import {getekCheck,getekInitial} from '../dist/getek-board.js'
 globalThis.Image=class {decode(){return Promise.resolve()}}
 const {guarantee}=await import('../dist/forest.js')
 for(const [start,total] of [[0,5],[1,5],[2,5],[4,7],[8,11]]){
@@ -34,6 +35,15 @@ assert.equal(evaluate('records',{cards:[0,1,2,3,4],months:[1,2,4,5,7],deduction:
 assert.equal(evaluate('balance',{side:[1,2,1,2,2,1]}),null)
 assert(evaluate('balance',{side:[2,1,2,1,1,2]}))
 assert.equal(evaluate('offerings',{bowls:[0,1,2]}),null)
+// The raft pulley board: every reachable rig is judged, and exactly one hauls the raft.
+let rigs=0,hauls=[]
+{const shafts=[null,'s1','s2','s3']
+ for(const drive of shafts)for(const transmit of shafts){if(drive&&drive===transmit)continue
+  for(const rope of [null,'drum'])for(const brake of [null,'mount'])for(const pin of [null,'h1','h2'])for(const g0 of [0,1])for(const g1 of [0,1])for(const braked of [false,true])for(const crank of [-1,1]){
+   const s={at:{drive,transmit,rope,brake,pin},guides:[g0,g1],braked,crank};rigs++;const fault=getekCheck(s)
+   if(!fault)hauls.push(s);else assert(fault.en&&fault.id&&fault.part,'every fault names a part in both languages')}}
+ assert.equal(hauls.length,1);assert.deepEqual(hauls[0],{at:{drive:'s2',transmit:'s1',rope:'drum',brake:'mount',pin:'h1'},guides:[1,1],braked:false,crank:1})
+ assert(getekCheck(getekInitial()))}
 // Caves: no clues; every one of the 27 gate patterns occurs, a wrong gate redraws the way and counts toward Daffa's help.
 {let seed=7;const rand=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648},patterns=new Set()
  for(let i=0;i<3000;i++){const c=makeCave(rand);patterns.add(c.pattern.join(''));for(const signs of c.signs)assert.equal(new Set(signs).size,3)
@@ -55,4 +65,4 @@ assert.equal(evaluate('offerings',{bowls:[0,1,2]}),null)
 // Nada stays where she last spoke until her next scene, through a reload.
 {const s={...fresh(),chapter:2,scene:'arunikaHomes',flags:{}};for(const o of sequence.flat()){s.flags[o.id]=true;if(o.id==='ii_nada')break}
  for(const id of ['ii_water','ii_abiyan','ii_repaired']){s.flags[id]=true;const spot=actorSpot(restore(JSON.parse(JSON.stringify(s))),'nada');assert.equal(spot.id,'ii_nada')}}
-console.log('PASS global objective sequence and routing, NPC persistence, 27 clueless cave patterns redrawn after mistakes and saved state, objective gates, relic counts 0/1/2/4/8, repeated deaths, chest revisits, save reload, all valve configurations and '+checked+' gear configurations ('+solutions+' solutions)')
+console.log('PASS global objective sequence and routing, NPC persistence, 27 clueless cave patterns redrawn after mistakes and saved state, objective gates, relic counts 0/1/2/4/8, repeated deaths, chest revisits, save reload, '+rigs+' raft pulley rigs (1 solution), all valve configurations and '+checked+' gear configurations ('+solutions+' solutions)')

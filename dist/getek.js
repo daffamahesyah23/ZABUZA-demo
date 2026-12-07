@@ -4,7 +4,7 @@ import {plateImage} from './scenery.js'
 // World layout of the crossing. `deck` is where feet stand on the raft at rest; `water` is its waterline.
 // The far side (2026-12-07 painting): a plank stage runs from the water's edge up onto the flat right bank,
 // and the braced pulley frame stands back on the dirt clearing, clear of the shore rocks.
-export const RIVER={land:850,deck:300,water:304,jetty:[298,420],near:414,far:912,ropeY:230,landY:292,landing:[784,876],shore:818,dock:744}
+export const RIVER={land:850,deck:300,water:304,jetty:[298,420],ramp:[258,298],near:414,far:912,ropeY:230,landY:292,landing:[784,876],shore:818,dock:744}
 const px=(c,color,x,y,w=1,h=1)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h)}
 const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2
 // A deterministic set of glints sampled from the painting's own water pixels, so they never sit on land.
@@ -103,9 +103,20 @@ export function drawLanding(c){
  px(c,'#3c2c1e',a+1,y-9,4,12);px(c,'#7d5a37',a+2,y-9,1,12);px(c,'#b69468',a,y-6,6,2)
  px(c,'#3c2c1e',a,y,b-a,4);for(let x=a;x<b;x+=6){px(c,(x/6)%2?'#8f6c46':'#a17b51',x,y-1,5,4);px(c,'#c09668',x,y-1,5,1)}
 }
-// A short plank jetty on the near bank, standing on posts in the shallows.
+// A short plank jetty on the near bank, standing on posts in the shallows. Its landward end runs down a
+// plank ramp onto a stone footing set in the path, so the boards meet the ground.
 export function drawJetty(c){
- const [a,b]=RIVER.jetty,y=RIVER.deck
+ const [a,b]=RIVER.jetty,y=RIVER.deck,[r0,r1]=RIVER.ramp,ground=312
+ // Stone footing under the ramp's foot and where the deck begins.
+ for(const [x,w,h] of [[r0-3,12,3],[r0+14,12,6]]){px(c,'#2c302c',x-1,ground-h+1,w+2,h);px(c,'#4f564f',x,ground-h+1,w,h-1);px(c,'#737b70',x,ground-h+1,w,1);px(c,'#9aa194',x+1,ground-h+1,3,1);px(c,'#4b6e30',x-2,ground,3,1);px(c,'#6f9443',x+w-1,ground,2,1)}
+ // Where the ramp meets the deck it stands on a trestle in the shallows.
+ for(const x of [r1-12,r1-4]){px(c,'#3c2c1e',x,y+1,3,16);px(c,'#6a4d31',x,y+1,1,16);px(c,'#a9d3e6',x-1,y+13,5,1)}
+ // The ramp: planks laid across two stringers, each plank a step of the slope.
+ for(let x=r0;x<r1;x+=4){const k=(x-r0)/(r1-r0),top=Math.round(ground-1-(ground-1-y)*k);px(c,'#3c2c1e',x,top,4,3);px(c,(x/4)%2?'#8f6c46':'#a17b51',x,top-1,4,3);px(c,'#c09668',x,top-1,4,1)}
+ for(let x=r0+2;x<r1;x+=1){const k=(x-r0)/(r1-r0),top=Math.round(ground-1-(ground-1-y)*k);px(c,'#2f2116',x,top+2,1,1)}
+ // Handrail posts at the head of the ramp with a rope rail.
+ for(const x of [r0+2,r1-2]){const k=(x-r0)/(r1-r0),top=Math.round(ground-1-(ground-1-y)*k);px(c,'#3c2c1e',x-1,top-14,3,14);px(c,'#7d5a37',x,top-14,1,14)}
+ {const t0=ground-15,t1=y-15;for(let x=r0+2;x<=r1-2;x++){const k=(x-r0-2)/(r1-r0-4);px(c,'#b69468',x,Math.round(t0+(t1-t0)*k+Math.sin(k*Math.PI)*3),1,1)}}
  for(let x=a+8;x<b;x+=26){px(c,'#3c2c1e',x,y,4,16);px(c,'#6a4d31',x,y,1,16);px(c,'#a9d3e6',x-1,y+12,6,1)}
  px(c,'#3c2c1e',a,y,b-a,4);for(let x=a;x<b;x+=6){px(c,(x/6)%2?'#8f6c46':'#a17b51',x,y-1,5,4);px(c,'#c09668',x,y-1,5,1)}
 }

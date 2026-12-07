@@ -14,7 +14,7 @@ function bowl(p,x){
 // Chapter II objective objects, redrawn (2026-12-07) after the pixelcore method: each object is a silhouette
 // that reads at 1×, a material ramp of four or five steps lit from the upper left, a one-pixel ink edge as
 // the cast wears, clusters of two pixels or more, and a contact shadow so it sits on the ground.
-const R={
+export const R={
  ink:'#1f2220',shadow:'#1a2418',
  rattan:['#4a3119','#7a5530','#a0743f','#c4955a','#e0b878'],
  crust:['#5a2f14','#8a4f22','#c07a3a','#e2a55c','#f6d08e'],
@@ -35,7 +35,7 @@ const R={
 function contact(p,x0,x1,y=0){p.box(R.shadow+'99',x0+1,y,x1-x0-1,1);p.box(R.shadow+'55',x0,y+1,x1-x0+1,1)}
 // Any mask, filled with a ramp lit from the upper left and edged in ink wherever a neighbour is outside it.
 // `normal(x,y)` gives the surface's lean toward the light (-1 shade … 1 lit) at that pixel.
-function solid(p,cx,cy,r,ramp,inside,normal){
+export function solid(p,cx,cy,r,ramp,inside,normal){
  // The ink edge sits just outside the mask, so thin parts (teeth, strands) keep their colour.
  for(let y=-r-2;y<=r+2;y++)for(let x=-r-2;x<=r+2;x++)if(!inside(x,y)&&(inside(x-1,y)||inside(x+1,y)||inside(x,y-1)||inside(x,y+1)))p.box(R.ink,cx+x,cy+y)
  for(let y=-r-1;y<=r+1;y++)for(let x=-r-1;x<=r+1;x++){
@@ -45,11 +45,11 @@ function solid(p,cx,cy,r,ramp,inside,normal){
  }
 }
 const toward=(x,y,r)=>(-(x+.5)-(y+.5))/(Math.SQRT2*r)
-function litDisc(p,cx,cy,r,ramp,{inner=0}={}){
+export function litDisc(p,cx,cy,r,ramp,{inner=0}={}){
  solid(p,cx,cy,Math.ceil(r),ramp,(x,y)=>{const d=Math.hypot(x+.5,y+.5);return d<=r&&d>=inner},(x,y)=>toward(x,y,r))
 }
 // A gear standing on edge: square teeth on a turned rim, a dark recess with spokes, a keyed hub.
-function gearArt(p,cx,cy,r,teeth,ramp,turn=0){
+export function gearArt(p,cx,cy,r,teeth,ramp,turn=0){
  const root=r-2.2,spokes=4
  const tooth=(x,y)=>{const d=Math.hypot(x+.5,y+.5);if(d<=root)return true;if(d>r)return false
   const a=((Math.atan2(y+.5,x+.5)/(2*Math.PI)*teeth+turn)%1+1)%1;return a>.18&&a<.62}

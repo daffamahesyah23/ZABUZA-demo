@@ -1,6 +1,7 @@
 import {pending,routeLink,actorSpot,forestMaps} from './forest-story.js'
 import {lines} from './forest-lines.js'
 import {Workshop} from './forest-puzzles.js'
+import {GetekBoard} from './getek-board.js'
 import {Rootbound,drawRoots} from './rootbound.js'
 import {tonic,count} from './progression.js'
 import {sound} from './audio.js'
@@ -137,7 +138,7 @@ export class Forest{
   if(this.idle(o)){const [who,en,id]=ambient[o.actor];this.speak([[who,en,id]],null,{focus:o.x});return}
   if(g.enemies.some(e=>e.hp>0&&Math.abs(e.x-o.x)<200)){g.notify(this.tr('Drive the creatures away first.','Usir monster di sekitar sini dulu.'));return}
   if(o.root){g.notify(this.tr('Face the roots and use Crescent Break · L','Hadap ke akar dan gunakan tebas sabit · L'));return}
-  if(o.board){const open=()=>new Workshop(g,o,done)
+  if(o.board){const open=()=>o.board==='ferry'?new GetekBoard(g,o,done):new Workshop(g,o,done)
    if(o.board==='balance'&&!s.flags.ii_help)this.say('help',()=>{g.flag('ii_help');open()},{focus:o.x});else open();return}
   if(o.training){sound.scene('forge');$('prompt').hidden=true;this.training={stage:0,hits:0,guard:false,dodged:false,t:0,x:o.x+23,o};g.notify(this.goal());return}
   if(o.id==='ii_stock'){g.fx('pickup');this.speak([['','Three field tonics, wrapped in dry moss.','Tiga tonik tersimpan dalam lumut kering.']],done,{focus:o.x,lead:.36});return}

@@ -26,10 +26,25 @@ function at(x){
  }throw Error('Walking stalled at '+g.p.x+' toward '+x)
 }
 function click(n){const b=document.querySelector('.mechanic [data-action="'+n+'"]');if(!b)throw Error('Missing board control '+n);b.click()}
+// The raft pulley is solved by hand: pointer drags from the shelf and taps on the frame's controls.
+async function getek(){
+ const cv=document.querySelector('.getekCanvas'),r=cv.getBoundingClientRect(),at=(x,y)=>({clientX:r.left+x*r.width/320,clientY:r.top+y*r.height/204,bubbles:true,pointerId:1,pointerType:'mouse',isPrimary:true})
+ const ev=(type,x,y)=>cv.dispatchEvent(new PointerEvent(type,at(x,y)))
+ const drag=async([x,y],[u,v])=>{ev('pointerdown',x,y);for(let i=1;i<=6;i++)ev('pointermove',x+(u-x)*i/6,y+(v-y)*i/6);ev('pointerup',u,v);await wait(40)}
+ const tapAt=async(x,y)=>{ev('pointerdown',x,y);ev('pointerup',x,y);await wait(40)}
+ const test=async()=>{document.querySelector('.mechanic .confirm').click();await wait(60)}
+ await test();if(!document.querySelector('.boardFeedback').textContent)throw Error('Missing pulley feedback')
+ await wait(900)
+ await drag([46,176],[150,92]);await drag([103,176],[119,92]);await drag([160,176],[178,92])
+ await tapAt(220,48);await tapAt(262,48);await drag([217,176],[178,120]);await tapAt(190,112)
+ await drag([274,176],[208,92]);await tapAt(190,112);await tapAt(74,100)
+ await captureForest('board-ferry-rigged');await test()
+ for(let i=0;i<60&&g.ui.screen==='forestBoard';i++)await wait(80)
+ if(g.ui.screen==='forestBoard')throw Error('Puzzle failed: ferry '+document.querySelector('.boardFeedback')?.textContent)
+}
 function board(k){
  const test=()=>document.querySelector('.mechanic .confirm').click()
- if(k==='ferry'){test();if(!document.querySelector('.boardFeedback'))throw Error('Missing tension feedback');click(0);document.querySelectorAll('.mechanic footer button')[1].click();[0,1,1,2,3,2,4].forEach(click)}
- else if(k==='water'){for(const i of [3,7,8,11,12,13,18,19])for(let j=0;j<(4-(i*7+3)%4)%4;j++)click(i);[25,27,28].forEach(click)}
+ if(k==='water'){for(const i of [3,7,8,11,12,13,18,19])for(let j=0;j<(4-(i*7+3)%4)%4;j++)click(i);[25,27,28].forEach(click)}
  else if(k==='records'){[2,4,1,3,0].forEach((b,i)=>{click(b);click(5+2*i);for(let j=0;j<[0,1,3,4,6][i];j++)click(6+2*i)});test();click(1)}
  else if(k==='offerings'){[0,1,1,2,2,2].forEach(click)}
  else if(k==='balance'){[0,1,1,2,3,3,4,4,5].forEach(click)}
@@ -70,11 +85,12 @@ window.forestStep=async()=>{
  if(!o){const l=routeLink(g.s);if(!l)throw Error('No objective and no route in '+g.s.scene);at(l.x);tap('KeyE');tick(2);while(g.busy)await wait(60);return 'link '+l.to}
  if(o.id==='ii_caves'){
   if(g.s.cave?.ambush){for(const e of g.enemies.filter(e=>e.hp>0))fight(e);tick(120);while(g.busy)await wait(60);return 'ambush'}
-  if(g.forest.ride){tick(600);while(g.busy)await wait(60);return 'guided'}
+  while(g.busy)await wait(60)
+  if(g.forest.ride||g.s.cave.guide){tick(600);while(g.busy)await wait(60);return 'guided'}
   // No clues: take wrong gates (the true way is redrawn each time) until Daffa offers to lead.
   const at0=['cave1','cave2','cave3'].indexOf(g.s.scene),choice=(g.s.cave.pattern[at0]+1)%3,before=g.s.cave.mistakes
   at(GATES[g.s.scene][choice]);if(at0===0&&before===0)await captureForest('cave-gates');tap('KeyE');tick(70);while(g.busy)await wait(60)
-  if(g.s.cave.mistakes!==before+1||g.s.scene!=='cave1')throw Error('Wrong gate did not count and send back to Cave I')
+  if(g.s.cave.mistakes!==before+1||g.s.scene!=='cave1')throw Error('Wrong gate did not count and send back to Cave I '+JSON.stringify([before,g.s.cave.mistakes,g.s.scene,g.p.x,choice,GATES[g.s.scene]?.[choice],g.forest.ride?.kind,g.cine.running,g.ui.screen,g.near?.id]))
   return 'gate '+choice}
  if(o.fight){at(510);await captureForest('14-king');king();chat();return o.id}
  const approach=o.id==='ii_hardened'?o.x-23:o.x;at(approach);if(g.cine.running)chat()
@@ -82,7 +98,7 @@ window.forestStep=async()=>{
  if(['ii_fatih','ii_bayu','ii_stock','ii_hardened','ii_capital'].includes(o.id))await captureForest(o.id)
  if(g.s.flags[o.id]||g.s.complete)return o.id
  if(o.root){if(g.p.face*(o.x-g.p.x)<-12)walk(o.x);tap('KeyL');tick(48);chat();if(!g.s.flags[o.id]){tick(400);tap('KeyL');tick(48);chat()}}
- else{tap('KeyE');chat();if(o.board){await captureForest('board-'+o.board);board(o.board)}if(o.training){await captureForest('08-training');train()}if(g.forest.ride){tick(45);await captureForest('ride-'+o.id);for(let n=0;g.forest.ride&&n<40;n++){tick(60);chat()}}}
+ else{tap('KeyE');chat();if(o.board){await captureForest('board-'+o.board);if(o.board==='ferry')await getek();else board(o.board)}if(o.training){await captureForest('08-training');train()}if(g.forest.ride){tick(45);await captureForest('ride-'+o.id);for(let n=0;g.forest.ride&&n<40;n++){tick(60);chat()}}}
  if(!o.to&&!g.s.flags[o.id])throw Error('Objective stalled: '+o.id+' at '+g.p.x+' near '+g.near?.id+' ui '+g.ui.screen)
  return o.id
 }
