@@ -18,7 +18,12 @@ const scenes = {
   night:    { floor: 300, air: 'night' }
 };
 
-scenes.dawn={floor:300,air:'field'}
+// Chapter II revision: native-density parallax plates painted by tools/paint_chapter2.py.
+// Each layer is 640 + (world - 640) * rate pixels wide; `front` passes over the actors.
+export const layered={
+ dawn:{layers:[['sky',0],['far',.08],['valley',.22],['hills',.5],['ground',1]],front:1.2,air:'field'}
+}
+for(const [key,scene] of Object.entries(layered))scenes[key]=scene
 for(const key of ['ferrybank','everwold','arunika','heartwood','chamber','overlook'])scenes[key]={panorama:true,air:'field'}
 const ledge=new Image()
 ledge.src=new URL('./assets/props/overlook-ledge.png',import.meta.url)
@@ -30,6 +35,11 @@ const wrap = (n, period) => (n % period + period) % period;
 function loadPlate(key) {
   if (loading.has(key)) return loading.get(key);
   if (!scenes[key]) return Promise.resolve(false);
+  if(scenes[key].layers){
+    const names=[...scenes[key].layers.map(([name])=>name),...scenes[key].front?['front']:[]]
+    const promise=Promise.all(names.map(name=>new Promise(resolve=>{const image=new Image();image.onload=()=>resolve([name,image]);image.onerror=()=>resolve(null);image.src=new URL('./assets/backgrounds/ch2/'+key+'-'+name+'.png',import.meta.url)}))).then(list=>{if(list.some(x=>!x))return false;plates.set(key,Object.fromEntries(list));return true})
+    loading.set(key,promise);return promise
+  }
   const promise = new Promise(resolve => {
     const image = new Image();
     image.onload = () => {
@@ -209,6 +219,12 @@ export function drawScenery(c,key,options={}) {
     c.fillStyle='#171f20';c.fillRect(0,0,W,H);
     return;
   }
+  if(scene.layers){
+    c.save();c.imageSmoothingEnabled=false
+    for(const [name,rate] of scene.layers)c.drawImage(image[name],-Math.round(camera*rate),0)
+    if(!reducedMotion){if(scene.air==='field')flight(c,time,camera);if(['ruin','cave','pond'].includes(scene.air))leaves(c,time,camera,scene.air==='cave'?'ruin':scene.air);else dust(c,time,camera,scene.air)}
+    c.restore();return
+  }
   if(scene.panorama){
     // Authored adjoining panels have their painted ground registered to collision height.
     const widthOnStage=key==='overlook'?Math.round(image.naturalWidth*H/image.naturalHeight):width
@@ -255,6 +271,13 @@ export function drawScenery(c,key,options={}) {
     else dust(c,time,camera,scene.air);
   }
   c.restore();
+}
+
+// Foreground parallax passes in front of the actors. Called in screen space.
+export function drawForeground(c,key,camera=0){
+  const scene=scenes[key],image=plates.get(key)
+  if(!scene?.front||!image?.front)return
+  c.save();c.imageSmoothingEnabled=false;c.drawImage(image.front,-Math.round(camera*scene.front),0);c.restore()
 }
 
 export function drawTitleAir(c,time=0,reducedMotion=false) {

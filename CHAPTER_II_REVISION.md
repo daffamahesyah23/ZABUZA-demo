@@ -21,7 +21,7 @@ No part of this revision existed in the repository or on any remote branch. The 
 Root cause of the Nada bug (§15): `Forest.visible()` (`dist/forest.js`) shows only the *first unfinished* objective that names an actor. Nada has two Arunika objectives (x 260 and x 4600), so after the first talk she jumps to x 4600 and seems to vanish. Fatih, Bayu and Abiyan use the same rule.
 
 ### A.2 Technical decisions
-- **Asset production.** No image-generation tool is available in this environment. All new pixel art is authored procedurally in Python (PIL + numpy) by generator scripts committed under `tools/` (`tools/paint_chapter2.py` and friends), so every new asset is reproducible. Art is drawn at the **native 1:1 stage density** (360 px tall plates, characters ~25 px), never upscaled.
+- **Asset production (revised 2026-12-07).** The first procedural background preview was rejected by the user ("artstyle latarnya masih jelek, ikuti artstyle chapter 1"). Chapter I backgrounds are image-generated illustrations, and Claude Code has no image generator. **Decision by the user: the user generates background images from `ART_BRIEF_CHAPTER_II.md` and uploads them to `art-inbox/`; the coding agent integrates them** (cut, scale to native 360 px density, register ground, parallax, in-game check). Sprites (NPCs, monsters), small props, water animation and puzzle UI art stay code-made, as in Chapter I. `tools/paint_chapter2.py` / `tools/pixelkit.py` only produce interim development plates, which must not ship.
 - **Map model.** New maps reuse `forestMaps` and the ordered-objective-group system. Caves use a new `gate` object kind handled by `forest.js`.
 - **Save data.** New fields are added through `restore()` in `progression.js` (no second save system). Cave state lives in `s.cave = {pattern:[a,b,c], step, mistakes, helped, done}`.
 
@@ -29,7 +29,7 @@ Root cause of the Nada bug (§15): `Forest.visible()` (`dist/forest.js`) shows o
 | # | Stage / item | Spec § | Status |
 |---|---|---|---|
 | 1 | Save this spec, plan in PROGRESS/HANDOFF | 24, 25 | [x] |
-| 2a | New Campfire Hill morning plate (wide, native density) | 2, 3 | [ ] |
+| 2a | New Campfire Hill morning plate (wide, native density) | 2, 3 | [!] waiting for user art (kit A); layered renderer done |
 | 2b | New NPC atlases: Fatih, Nada, Bayu, Abiyan | 4 | [ ] |
 | 2c | New Chapter II enemy sprites (distinct species) | 5 | [ ] |
 | 2d | New Chapter II object art | 6 | [ ] |

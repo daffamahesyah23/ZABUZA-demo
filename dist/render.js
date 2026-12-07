@@ -1,6 +1,6 @@
 import {drawActor} from './actors.js'
 import {terrain} from './movement.js'
-import {drawScenery,drawTitleAir} from './scenery.js'
+import {drawScenery,drawTitleAir,drawForeground} from './scenery.js'
 import {drawProp} from './props.js'
 import {corePoints} from './encounter.js'
 import {lightPath} from './sanctuary.js'
@@ -183,6 +183,7 @@ export class Renderer{
   }
 
   for(const part of this.parts){if(!g.ui.screen){const step=cine.running&&cine.mode==='block'&&cine.elapsed<1.25?dt*.27:dt;part.life-=step;part.x+=part.vx*step;part.y+=part.vy*step;part.vy+=120*step}c.fillStyle=part.color;c.fillRect(Math.round(part.x),Math.round(part.y),2,2)}
-  this.parts=this.parts.filter(a=>a.life>0);c.restore()
+  this.parts=this.parts.filter(a=>a.life>0)
+  c.translate(Math.round(this.cam),0);drawForeground(c,level.art,this.cam);c.restore()
  }
 }
