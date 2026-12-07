@@ -362,6 +362,13 @@ function fx(key = '') {
       break;
     case 'boss-dissolve': guardianDissolve(); break;
     case 'pickup': case 'item': case 'reward': chime([69,76,79,83], 'sfx', .145,.079); break;
+    case 'claim':
+      // Claiming a quest object: a cloth-and-hand rustle, a soft wooden knock, then a rising sparkle.
+      noise(.09, .16, 1200, 3400, .9);
+      tone(196, 140, .09, .16, 'triangle', 'sfx', .03);
+      chime([76, 83, 88], 'sfx', .11, .058);
+      tone(2637, 2620, .42, .035, 'sine', 'sfx', .2);
+      break;
     case 'potion': chime([64,67,74], 'sfx', .12,.057); noise(.21,.09,740,1430); break;
     case 'door': noise(.43,.25,450,160,2.1); tone(189,91,.25,.095,'triangle'); break;
     case 'save': chime([69,76], 'sfx', .054,.073); break;

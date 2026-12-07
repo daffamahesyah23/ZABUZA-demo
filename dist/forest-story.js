@@ -1,5 +1,5 @@
 import {propFor} from './forest-art.js'
-import {GATES,TABLETS} from './cave-rules.js'
+import {GATES} from './cave-rules.js'
 // Chapter II runs as one ordered sequence of objective groups across all its maps (CHAPTER_II_REVISION.md §21).
 // Objects within a group may be done in any order. Each object belongs to one map (`map`), or to several (`maps`).
 const obj=(id,x,label,indo,prop,extra={})=>({id:'ii_'+id,x,label,indo,prop,...extra})
@@ -114,7 +114,7 @@ export const forestMaps={
 const presence=[]
 for(const group of sequence)for(const o of group)if(o.rest){const [mapKey,x]=o.rest;presence.push({id:'ii_presence_'+o.actor,x,actor:o.actor,map:mapKey,presence:true,label:'',indo:''})}
 export const sequenceIndex=new Map(sequence.flatMap((group,i)=>group.map(o=>[o.id,i])))
-for(const [key,xs] of Object.entries(GATES))forestMaps[key].fixtures=[{id:'caveTablet',x:TABLETS[key],label:'Read the carving',indo:'Baca ukiran',prop:'tablet',caveTablet:true},...xs.map((x,gate)=>({id:'gate'+gate,x,gate,label:'',indo:'',promptHeight:56}))]
+for(const [key,xs] of Object.entries(GATES))forestMaps[key].fixtures=[...xs.map((x,gate)=>({id:'gate'+gate,x,gate,label:'',indo:'',promptHeight:56}))]
 for(const [key,level] of Object.entries(forestMaps)){
  level.art=key
  level.groups=sequence.map(group=>group.filter(o=>o.map===key)).filter(group=>group.length)

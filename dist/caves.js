@@ -1,13 +1,8 @@
-import {makeCave,SIGN_NAMES,SIDES,CAVES,GATES} from './cave-rules.js'
+import {makeCave,mistake,HELP_AFTER,SIGN_NAMES,SIDES,CAVES,GATES} from './cave-rules.js'
 import {spawnEnemies} from './combat.js'
 import {forestMaps,sequence} from './forest-story.js'
 const $=id=>document.getElementById(id)
 const LAMPS=[330,382,434]
-const tablets={
- cave1:c=>[`A row of carved signs: ${c.row.map(k=>SIGN_NAMES[k][0]).join(' · ')}. Beneath it: “Count the flames that still keep watch. Walk that many signs along the row, and pass beneath the last.”`,`Deretan tanda terukir: ${c.row.map(k=>SIGN_NAMES[k][1]).join(' · ')}. Di bawahnya: “Hitung api yang masih berjaga. Melangkahlah sebanyak itu di sepanjang deretan, lalu lewati tanda terakhir.”`],
- cave2:()=>['“Every root in this hall bows toward the true way. The root that guards it bows to no one.”','“Setiap akar di ruangan ini membungkuk ke arah jalan yang benar. Akar yang menjaganya tak membungkuk pada siapa pun.”'],
- cave3:()=>['“The last door wears the sign the dark has refused twice.”','“Pintu terakhir memakai tanda yang dua kali ditolak kegelapan.”']
-}
 const help=[
  ['Daffa','Want to try my luck this time?','Kali ini mau coba keberuntunganku?'],
  ['Najwa','Do you even know the way out?','Emangnya kamu tahu jalan keluarnya?'],
@@ -24,6 +19,7 @@ const outNormal=[
  ['Daffa','Remind me never to argue with a carving again.','Ingatkan aku buat nggak pernah ngeyel sama ukiran lagi.'],
  ['Najwa','Look over there. Those wagons carry the royal crest.','Lihat ke sana. Kereta-kereta itu berlambang kerajaan.']
 ]
+// Ambushes wait in Cave I, where a wrong gate always leads back; they stand between Najwa and the gates.
 const ambushes=[[['wolf',420],['wisp',610]],[['bark',460],['wolf',700]],[['wisp',380],['wolf',560],['wisp',760]],[['bark',400],['wisp',640]]]
 export class Caves{
  constructor(forest){this.forest=forest;this.g=forest.g;this.clear=0}
@@ -42,21 +38,19 @@ export class Caves{
   if(s.scene==='supplies'&&s.flags.ii_caves&&!s.flags.ii_caveExit){f.speak(s.cave?.helped?outHelped:outNormal,()=>g.flag('ii_caveExit'),{focus:g.p.x+80});return true}
   if(!this.pendingCaves||s.cave.ambush)return false
   if(s.cave.guide){this.walk();return true}
-  if(s.cave.mistakes>=10&&!s.cave.helped&&s.scene==='cave1'){f.speak(help,()=>{s.cave.guide=true;g.persist();this.walk()},{focus:g.d.x});return true}
-  if(s.scene==='cave1'&&!s.flags.ii_caveIn){f.speak([['Daffa','Three doors. Which one, navigator?','Tiga pintu. Yang mana, penunjuk jalan?'],['Najwa','Fatih said the carvings never say it plainly. Let’s look around first.','Kata Fatih ukirannya nggak pernah terang-terangan. Lihat-lihat dulu.']],()=>g.flag('ii_caveIn'),{focus:g.p.x+40});return true}
+  if(s.cave.mistakes>=HELP_AFTER&&!s.cave.helped&&s.scene==='cave1'){f.speak(help,()=>{s.cave.guide=true;g.persist();this.walk()},{focus:g.d.x});return true}
+  if(s.scene==='cave1'&&!s.flags.ii_caveIn){f.speak([['Daffa','Three doors. Which one, navigator?','Tiga pintu. Yang mana, penunjuk jalan?'],['Najwa','The carvings are worn smooth. Nothing here says which way.','Ukirannya sudah aus. Nggak ada yang nunjukin jalannya.'],['Daffa','Then we pick one and keep walking.','Ya udah, pilih satu terus jalan aja.']],()=>g.flag('ii_caveIn'),{focus:g.p.x+40});return true}
   return false
  }
- things(){return this.inCave?forestMaps[this.s.scene].things.filter(o=>o.gate!==undefined||o.caveTablet):[]}
- eligible(o){if(o.caveTablet)return true;return this.pendingCaves&&!this.s.cave.ambush&&!this.s.cave.guide}
+ things(){return this.inCave?forestMaps[this.s.scene].things.filter(o=>o.gate!==undefined):[]}
+ eligible(o){return this.pendingCaves&&!this.s.cave.ambush&&!this.s.cave.guide}
  label(o){const tr=this.g.language.enabled
-  if(o.caveTablet)return tr?'Baca ukiran':'Read the carving'
   const sign=SIGN_NAMES[this.s.cave.signs[this.index][o.gate]],side=SIDES[o.gate]
   return tr?`Masuk gerbang ${side[1]} · ${sign[1]}`:`Enter the ${side[0]} gate · ${sign[0]}`}
  goal(){const s=this.s;if(!this.pendingCaves)return null
   if(s.cave.ambush)return this.forest.tr('Drive off the creatures','Usir para monster')
   return null}
  interact(o){const f=this.forest,g=this.g
-  if(o.caveTablet){const [en,id]=tablets[this.s.scene](this.s.cave);f.speak([['',en,id]],null,{focus:o.x});return}
   g.keys.clear();$('prompt').hidden=true;g.fx('stone-gate');f.ride={kind:'gate',gate:o.gate,x:o.x,t:0,from:g.p.x}
  }
  // Daffa leads Najwa to the true gate of the cave they are in.
@@ -78,22 +72,21 @@ export class Caves{
    if(guided){c.helped=true;c.guide=false}
    f.complete(sequence.flat().find(o=>o.id==='ii_caves'));f.go('supplies',90);return
   }
-  c.mistakes++;g.fx('wrong')
-  if(Math.random()<.5){c.battles++;c.ambush={map:CAVES[Math.floor(Math.random()*3)],n:c.battles,set:Math.floor(Math.random()*ambushes.length)};g.persist();f.go(c.ambush.map,80);return}
+  mistake(c);g.fx('wrong')
+  if(Math.random()<.5){c.battles++;c.ambush={map:'cave1',n:c.battles,set:Math.floor(Math.random()*ambushes.length)}}
   g.persist();f.go('cave1',80)
  }
  tick(dt){
   const s=this.s,a=s.cave?.ambush;if(!a||a.map!==s.scene)return
   if(this.g.enemies.some(e=>e.id.startsWith('ambush.')&&e.hp>0))return
   if(!this.clear){this.g.notify(this.forest.tr('The passage behind you is clear.','Lorong di belakangmu sudah aman.'))}
-  this.clear+=dt;if(this.clear>1.4&&!this.g.cine.running){s.cave.ambush=null;s.kills=s.kills.filter(k=>!k.startsWith('ambush.'));this.clear=0;this.g.persist();this.forest.go('cave1',80)}
+  // Najwa stays where she fought: the gates open to her again, and the maze goes on from here.
+  this.clear+=dt;if(this.clear>1.4&&!this.g.cine.running){s.cave.ambush=null;s.kills=s.kills.filter(k=>!k.startsWith('ambush.'));this.clear=0;this.g.persist();this.after()}
  }
  draw(c,t){
   if(!this.inCave||!this.s.cave)return
   const g=this.g,gy=g.level.ground,cave=this.s.cave,at=this.index
   GATES[this.s.scene].forEach((x,i)=>drawGate(c,x,gy,cave.signs[at][i],this.forest.ride?.kind==='gate'&&this.forest.ride.gate===i?this.forest.ride.t:0))
-  if(at===0)LAMPS.forEach((x,i)=>drawLamp(c,x,gy,i<cave.lamps,t))
-  if(at===1)GATES.cave2.forEach((x,i)=>drawRoot(c,x,gy,cave.roots[i]))
  }
 }
 // 7×7 carvings above each gate's lintel.

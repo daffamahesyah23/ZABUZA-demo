@@ -1,4 +1,4 @@
-"""Everwold caves in Chromium: saved pattern, wrong-gate consequences, Daffa's one-time guide after ten mistakes."""
+"""Everwold caves in Chromium: saved pattern, wrong gates redraw the way, ambushes are fought in place, Daffa's one-time guide after ten mistakes in total."""
 from pathlib import Path
 import mimetypes,os,json
 from playwright.sync_api import sync_playwright
@@ -40,9 +40,12 @@ def run(page):
             assert page.evaluate("observer.s.scene===observer.s.cave.ambush.map && observer.enemies.some(e=>e.id.startsWith('ambush.')&&e.hp>0)")
             assert not page.evaluate("observer.level.things.filter(o=>o.gate!==undefined).some(o=>observer.eligible(o))")
             page.evaluate("()=>{for(const e of observer.enemies)if(e.id.startsWith('ambush.')){e.hp=0;observer.s.kills.push(e.id)}}")
-            page.evaluate('()=>{for(let i=0;i<120;i++)observer.update(1/60)}');settle()
+            page.evaluate('()=>{for(let i=0;i<120;i++)observer.update(1/60)}')
+            # Clearing an ambush keeps Najwa where she fought; the maze still needs a gate.
+            assert page.evaluate("observer.s.scene==='cave1' && !observer.busy && !observer.s.cave.ambush")
+            if n==0:assert page.evaluate("observer.level.things.filter(o=>o.gate!==undefined).some(o=>observer.eligible(o))")
         assert page.evaluate("observer.s.scene==='cave1'"),page.evaluate('observer.s.scene')
-    assert cave()['mistakes']==10 and cave()['pattern']==pattern
+    assert cave()['mistakes']==10
     # The tenth mistake hands the way to Daffa, once, in Cave I.
     page.wait_for_function('observer.cine.running')
     chat()
@@ -61,7 +64,7 @@ def run(page):
     old=page.evaluate('observer.p.x');walk(old+60);assert page.evaluate('observer.p.x')>old+40
     start();assert not page.evaluate('observer.cine.running')
     assert not errors,errors
-    print('PASS saved cave pattern across reloads, wrong gates break the streak (ambush or Cave I), ten cumulative mistakes, Daffa guide once with exact lines, resume after reload, control restored')
+    print('PASS saved cave pattern across reloads, wrong gates send back to Cave I with the way redrawn, ambushes cleared in place, ten cumulative mistakes, Daffa guide once with exact lines, resume after reload, control restored')
 if __name__=='__main__':
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'),args=['--no-sandbox'])

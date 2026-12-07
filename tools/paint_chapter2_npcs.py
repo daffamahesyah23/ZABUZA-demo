@@ -131,6 +131,9 @@ def npc(kind,state,f,n,portrait_scale=False):
     if state=='hurt':lean=[-2,-3,-2,-1][f];bob=1
     if attack:lean=([-1,-2,0,2,3,2,1,0] if state=='light' else [-2,-3,-3,-2,1,3,4,3,2,0])[f];bob=1 if abs(lean)>1 else 0
     if state=='guard':bob=2+breath
+    cower=state=='cower'
+    # Cowering: squatting low behind his pack, head down, hands over the hat, trembling a pixel.
+    if cower:bob=6;lean=f%2
     if state=='dodge':bob=[1,2,3,4,4,3,2,1][f];lean=[1,2,3,4,4,3,2,1][f]
     if state=='defeat':bob=[0,1,3,5,8,10,12,12][f];lean=[-1,-2,-2,-3,-4,-5,-6,-6][f]
     stoop=1 if kind=='nada' else 0
@@ -142,6 +145,7 @@ def npc(kind,state,f,n,portrait_scale=False):
             ax=base+v*span;ay=-max(0,cos(phase)*side)*(4 if run else 2)
             kx=base+v*span*.7+max(0,cos(phase)*side)*2;ky=-5+bob
         elif sit:ax=base+6;ay=-.5;kx=base+6;ky=-4
+        elif cower:ax=base+(1 if side==1 else -1);ay=0;kx=base+6;ky=-7
         elif state in ['jump','fall','dodge']:
             ax=base+(4 if side==1 else -4);ay=(-3 if side==1 else -1) if state=='fall' else (-4 if side==1 else -2)
             kx=base+(5 if side==1 else -2);ky=-6+bob*.3
@@ -166,7 +170,7 @@ def npc(kind,state,f,n,portrait_scale=False):
     # Back arm.
     back=dict(fatih=((c['ivoryMid'],c['ivoryDark']),None),nada=((c['coat'],c['coatDark']),None),
               bayu=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),abiyan=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])))[kind]
-    sleeve_arm(p,c,(4,-20),(6-opp,-16),(5-opp,-12),True,*back)
+    sleeve_arm(p,c,(4,-20),(6-opp,-16) if not cower else (8,-15),(5-opp,-12) if not cower else (7,-10),True,*back)
     # Torso, by character.
     if kind=='bayu':
         p.poly(c['ink'],(-7,-23),(0,-24),(5,-23),(7,-21),(7,-16),(6,-12),(7,-10),(5,-9),(-6,-9),(-7,-11),(-7,-16),(-8,-20))
@@ -221,6 +225,7 @@ def npc(kind,state,f,n,portrait_scale=False):
         if kind=='abiyan':hx,hy=-2,-12;ex,ey=-5,-16
     if kind=='nada' and walk:hx,hy=4-opp*.3,-12;ex,ey=-1-opp*.3,-15
     if sit:hx,hy=3,-10;ex,ey=-4,-12
+    if cower:hx,hy=5,-10;ex,ey=1,-15
     if attack and kind=='bayu':
         # Bayu demonstrates with a forge hammer, never a sword.
         k=f/(n-1);hx,hy=-3+10*k,-22+10*k;ex,ey=hx-4,hy+4
@@ -230,8 +235,8 @@ def npc(kind,state,f,n,portrait_scale=False):
         # Walking cane from the front hand to the ground.
         p.line(c['ink'],(hx+2,hy-1),(hx+4,0-bob),w=3);p.line('#7a5638',(hx+2,hy-1),(hx+4,-1-bob));p.line('#9c7450',(hx+1,hy-1),(hx+3,hy-1))
     hp=p.shift
-    p.shift=(lean+stoop,bob+stoop)
-    face(p,c,state in ['idle','talk','sit','guard'] and f==7,state=='talk' and f%4 in (1,2),kind)
+    p.shift=(lean+stoop+(2 if cower else 0),bob+stoop+(4 if cower else 0))
+    face(p,c,cower or state in ['idle','talk','sit','guard'] and f==7,state=='talk' and f%4 in (1,2),kind)
     HEADS[kind](p,c)
     p.shift=hp
     front=dict(fatih=((c['ivory'],c['ivoryMid']),None),nada=((c['coat'],c['coatDark']),None),
@@ -270,9 +275,12 @@ def portrait(kind,blinking=False):
     top={'fatih':-45,'abiyan':-44}.get(kind,-42);left=-14 if kind=='fatih' else -13
     return sprite.crop((AX+left,AY+top,AX+left+25,AY+top+25))
 
+# Fatih alone has a fifteenth row: cowering while creatures hold the Everwold road (actors.js `cower`).
+EXTRA=dict(fatih=dict(cower=4))
 def atlas(kind):
-    sheet=Image.new('RGBA',(CW*max(STATES.values()),CH*len(STATES)))
-    for row,(name,n) in enumerate(STATES.items()):
+    rows=dict(STATES)|EXTRA.get(kind,{})
+    sheet=Image.new('RGBA',(CW*max(rows.values()),CH*len(rows)))
+    for row,(name,n) in enumerate(rows.items()):
         for f in range(n):sheet.alpha_composite(npc(kind,name,f,n),(f*CW,row*CH))
     return sheet
 

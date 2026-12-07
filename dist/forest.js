@@ -19,7 +19,7 @@ const extra={
  write:[['Letter to Suri','Suri,\n\nI haven’t found Zabuza yet, but we’ve managed to break the first seal.','Suri,\n\nAku belum menemukan Zabuza, tapi kami berhasil memecahkan segel pertama.'],['Letter to Suri','There’s a tree here bigger than all the houses in Teluknaga. I also met a child named Abiyan, who gave me a bracelet. I think you two would get along.','Di sini ada pohon yang lebih besar dari semua rumah di Teluknaga. Aku juga kenal anak bernama Abiyan. Dia memberiku gelang. Kayaknya kalian bakal akrab.'],['Letter to Suri','I’ve learned a new sword technique. I’ll show you when I come home. Remember to take your medicine. Wait for us, okay?\n\n— Najwa','Aku belajar jurus pedang baru. Nanti kutunjukkan kalau sudah pulang. Jangan lupa minum obat. Tunggu kami, ya?\n\n— Najwa'],['Letter to Suri','P.S. Najwa can cut down trees now. Be careful.\n\n— Daffa','P.S. Sekarang Najwa bisa menebang pohon. Hati-hati.\n\n— Daffa'],...lines.postscript]
 }
 const additions={
- fatih:[['Fatih','The road to Arunika runs under the hill now, through the old caves. Read the carvings in there.','Jalan ke Arunika sekarang lewat bawah bukit, menembus gua tua. Baca ukiran-ukiran di dalamnya.'],['Fatih','The diggers left their directions in stone, but they never wrote a thing plainly. Pick the wrong door and the caves turn you around.','Para penggali meninggalkan petunjuk di batu, tapi tak pernah terang-terangan. Salah pilih pintu, gua akan memutarmu kembali.']],
+ fatih:[['Fatih','The road to Arunika runs under the hill now, through the old caves.','Jalan ke Arunika sekarang lewat bawah bukit, menembus gua tua.'],['Fatih','Three doors in every hall, and the carvings worn blank. Pick the wrong one and the caves turn you around. I’ve lost whole days in there.','Tiap ruangan ada tiga pintu, ukirannya sudah aus semua. Salah pilih, gua bakal memutarmu balik. Aku pernah tersesat berhari-hari di sana.']],
  nada:[['Nada','Royal workers installed measuring devices here. Months later our fingers started turning to ash. Medicine came at first, then the road closed. Now even the well is dry.','Petugas kerajaan memasang alat ukur di sini. Beberapa bulan kemudian, jari kami mulai jadi abu. Obat sempat datang, lalu jalan ditutup. Sekarang sumur pun kering.']],
  abiyan:[['Abiyan','Here. I braided it myself, by the well.','Ini buat Kakak. Aku sendiri yang menganyamnya di sumur.']],
  bayu:[['Bayu','Bring iron stock and fuel. While the new blade heats, I can show you what left those nicks in yours.','Ambil besi dan arang. Sambil menunggu bilah baru panas, akan kutunjukkan kenapa pedangmu penuh takik.']],
@@ -156,6 +156,8 @@ export class Forest{
  complete(o){
   const g=this.g,s=g.s,id=o.id.slice(3)
   if(s.flags[o.id])return
+  // Every object Najwa claims answers with the same small sound.
+  if(o.pickup||pickups[id]||components[id])g.fx('claim')
   if(pickups[id])s.inventory[pickups[id]]=1
   if(components[id])s.inventory[components[id]]=1
   if(/^gear[0-5]$/.test(id))s.inventory['Loose gate gear']=count(s,'Loose gate gear')+1
@@ -201,6 +203,10 @@ export class Forest{
  }
  motion(dt){
   if(!this.ride)return false
+  // Scripted walks move Daffa directly; his stride is timed by the distance he covers.
+  const d=this.g.d,from=d.x,moved=this.drive(dt);d.distance+=Math.abs(d.x-from);return moved
+ }
+ drive(dt){
   if(this.ride.kind==='wake'){const g=this.g,r=this.ride;r.wake.tick(dt);g.p.x=CAMP.najwa;g.d.x=CAMP.daffa;g.p.vx=g.d.vx=0;if(r.wake.done){this.ride=null;r.done()}return true}
   if(this.caves.motion(dt))return true
   if(this.ride.kind==='cross')return this.crossing(dt)

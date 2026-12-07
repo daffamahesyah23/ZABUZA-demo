@@ -3,6 +3,8 @@ const HUMAN = {
   idle: [8, 1.8], walk: [8, 9], run: [8, 13], jump: [4, 13], fall: [4, 10],
   land: [4, 22], sit: [8, 1.7], talk: [8, 5], hurt: [4, 14], light: [8, 22],
   heavy: [10, 16], guard: [6, 2.3], dodge: [8, 23], defeat: [8, 9],
+  // Only Fatih's atlas has this fifteenth row: cowering while creatures hold the road.
+  cower: [4, 7],
 };
 const CREATURE = { idle: [8, 4], walk: [8, 9], attack: [8, 12], hurt: [4, 15], defeat: [8, 9] };
 const PEOPLE = ['najwa', 'daffa', 'healer', 'edrin', 'girl', 'villager', 'mina', 'rani', 'suri', 'fatih', 'nada', 'bayu', 'abiyan'];

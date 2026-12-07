@@ -1,5 +1,5 @@
 // Runs only in the playtest page. All interactions go through the release controls.
-const g=window.observer,{pending,routeLink}=await import('/forest-story.js'),{solve,GATES}=await import('/cave-rules.js')
+const g=window.observer,{pending,routeLink}=await import('/forest-story.js'),{GATES}=await import('/cave-rules.js')
 const tick=n=>{for(let i=0;i<n;i++)g.update(1/60);g.render.frame(.1)}
 const key=(code,down)=>window.dispatchEvent(new KeyboardEvent(down?'keydown':'keyup',{code,bubbles:true,cancelable:true}))
 const tap=code=>{key(code,true);key(code,false)}
@@ -71,13 +71,10 @@ window.forestStep=async()=>{
  if(o.id==='ii_caves'){
   if(g.s.cave?.ambush){for(const e of g.enemies.filter(e=>e.hp>0))fight(e);tick(120);while(g.busy)await wait(60);return 'ambush'}
   if(g.forest.ride){tick(600);while(g.busy)await wait(60);return 'guided'}
-  const at0=['cave1','cave2','cave3'].indexOf(g.s.scene),truth=solve(g.s.cave)[at0]
-  if(truth!==g.s.cave.pattern[at0])throw Error('Cave clues disagree with the pattern')
-  // Take one wrong gate on the first visit to prove the streak breaks.
-  const choice=g.s.cave.mistakes===0&&at0===1?(truth+1)%3:truth
-  if(at0===0&&!g.s.flags.ii_caveTablet0){at(250);tap('KeyE');chat();g.s.flags.ii_caveTablet0=true;await captureForest('cave-tablet')}
-  at(GATES[g.s.scene][choice]);if(at0===0)await captureForest('cave-gates');tap('KeyE');tick(70);while(g.busy)await wait(60)
-  if(choice!==truth&&!['cave1'].includes(g.s.scene)&&!g.s.cave.ambush)throw Error('Wrong gate did not send back or ambush')
+  // No clues: take wrong gates (the true way is redrawn each time) until Daffa offers to lead.
+  const at0=['cave1','cave2','cave3'].indexOf(g.s.scene),choice=(g.s.cave.pattern[at0]+1)%3,before=g.s.cave.mistakes
+  at(GATES[g.s.scene][choice]);if(at0===0&&before===0)await captureForest('cave-gates');tap('KeyE');tick(70);while(g.busy)await wait(60)
+  if(g.s.cave.mistakes!==before+1||g.s.scene!=='cave1')throw Error('Wrong gate did not count and send back to Cave I')
   return 'gate '+choice}
  if(o.fight){at(510);await captureForest('14-king');king();chat();return o.id}
  const approach=o.id==='ii_hardened'?o.x-23:o.x;at(approach);if(g.cine.running)chat()
