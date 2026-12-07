@@ -129,3 +129,6 @@ Next three steps:
 1. Wire `GetekBoard` for `o.board==='ferry'` in `forest.js`, switch the notice board text in `forest-story.js` to `MANUAL`, add an exhaustive `getekCheck` solver test to `tests/forest-rules.mjs` (drop 'ferry' from the Workshop ids), and drive it with pointer events in `tests/forest-inputs.js` `board('ferry')`.
 2. Capture and review the board (desktop and touch), then cave gates, lamps and tablets, and the Supplies props (task list in the summary of this session).
 3. New Everwold monster atlases (wolf, insect, root creature) to replace the recolours and the sepia slime; then PROGRESS.md, CHANGELOG.md, ASSET_MANIFEST.md and CHAPTER_II_REVISION.md Part A.
+
+### Review page (user request, same day)
+`dist/review/river.html` is a review-only page the user asked for: Chapter II from Campfire Hill — Morning to the river crossing. It runs the released modules unchanged (main.js is fetched and imported with absolute specifiers), keeps its saves under the `zabuza.review.river:` localStorage prefix, seeds a finished Chapter I save, travels to `dawn` as Continue Journey does, and shows an end panel when the route reaches Everwold. It is not linked from the game and `tools/package_game.py` skips it. Remove it, or widen its end point, as the user decides.
