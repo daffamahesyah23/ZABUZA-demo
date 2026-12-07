@@ -29,9 +29,8 @@ PLAN = {
 }
 # Rectangles (source pixels) filled from the same rows `shift` pixels away: removes painted objects
 # that the game draws as separate assets.
-PATCHES = {
-    'ferrybank': [((1328, 412, 1466, 538), -140)],
-}
+# The user's second river painting (2026-12-07) has no raft, jetty or rope frame, so nothing is patched now.
+PATCHES = {}
 
 
 def patch(image, key):

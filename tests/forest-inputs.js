@@ -64,7 +64,7 @@ window.forestStep=async()=>{
  chat();while(g.busy||g.ui.screen==='forestTitle')await wait(80)
  if(g.s.chapter2Complete)return 'complete'
  if(g.s.scene==='night'){at(602);await captureForest('01-continue');tap('KeyE');return 'onward'}
- if(g.forest.ride){tick(250);chat()}
+ for(let n=0;g.forest.ride&&n<40;n++){tick(60);chat()}
  if(g.ui.screen)throw Error('unexpected '+g.ui.screen)
  const o=pending(g.s)[0]
  if(!o){const l=routeLink(g.s);if(!l)throw Error('No objective and no route in '+g.s.scene);at(l.x);tap('KeyE');tick(2);while(g.busy)await wait(60);return 'link '+l.to}
@@ -85,7 +85,7 @@ window.forestStep=async()=>{
  if(['ii_fatih','ii_bayu','ii_stock','ii_hardened','ii_capital'].includes(o.id))await captureForest(o.id)
  if(g.s.flags[o.id]||g.s.complete)return o.id
  if(o.root){if(g.p.face*(o.x-g.p.x)<-12)walk(o.x);tap('KeyL');tick(48);chat();if(!g.s.flags[o.id]){tick(400);tap('KeyL');tick(48);chat()}}
- else{tap('KeyE');chat();if(o.board){await captureForest('board-'+o.board);board(o.board)}if(o.training){await captureForest('08-training');train()}if(g.forest.ride){tick(45);await captureForest('ride-'+o.id);tick(250);chat()}}
+ else{tap('KeyE');chat();if(o.board){await captureForest('board-'+o.board);board(o.board)}if(o.training){await captureForest('08-training');train()}if(g.forest.ride){tick(45);await captureForest('ride-'+o.id);for(let n=0;g.forest.ride&&n<40;n++){tick(60);chat()}}}
  if(!o.to&&!g.s.flags[o.id])throw Error('Objective stalled: '+o.id+' at '+g.p.x+' near '+g.near?.id+' ui '+g.ui.screen)
  return o.id
 }

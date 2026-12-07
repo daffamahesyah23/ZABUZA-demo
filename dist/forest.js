@@ -6,7 +6,7 @@ import {tonic,count} from './progression.js'
 import {sound} from './audio.js'
 import {Caves} from './caves.js'
 import {Wake,drawCamp,CAMP} from './camp.js'
-import {RIVER,drawWater,drawRaft,drawRope,drawPosts,drawJetty,Crossing} from './getek.js'
+import {RIVER,drawWater,drawRaft,drawRope,drawPosts,drawJetty,drawLanding,Crossing} from './getek.js'
 import {terrain} from './movement.js'
 import {drawProp} from './props.js'
 const $=id=>document.getElementById(id)
@@ -249,7 +249,7 @@ export class Forest{
   for(const o of pending(g.s))if(o.root)drawRoots(c,o.x,gy,53,t)
   if(g.s.scene==='ferrybank'){
    const r=this.ride?.kind==='cross'?this.ride:null,x=r?r.crossing.x:g.s.flags.ii_cross?RAFT.landed:RAFT.moored,still=g.config.reduced
-   drawWater(c,g.render.cam,t,still);drawJetty(c);drawPosts(c);drawRope(c)
+   drawWater(c,g.render.cam,t,still);drawJetty(c);drawLanding(c);drawPosts(c);drawRope(c)
    r?.crossing.wake.draw(c)
    drawRaft(c,x,RIVER.water+(r?.phase==='cross'?r.crossing.bob(g.time):Math.round(Math.sin(t*1.6))),t,{moving:r?.phase==='cross'?1:0,wheel:(x-RAFT.moored)/4})
   }

@@ -2,7 +2,7 @@
 // The raft, jetty, landing, rope posts and every water effect are drawn here, apart from the painting.
 import {plateImage} from './scenery.js'
 // World layout of the crossing. `deck` is where feet stand on the raft at rest; `water` is its waterline.
-export const RIVER={board:452,land:846,deck:300,water:304,jetty:[330,470],near:458,far:868,ropeY:232,landY:272}
+export const RIVER={land:846,deck:300,water:304,jetty:[298,420],near:414,far:884,ropeY:230,landY:289,landing:[832,880]}
 const px=(c,color,x,y,w=1,h=1)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h)}
 const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2
 // A deterministic set of glints sampled from the painting's own water pixels, so they never sit on land.
@@ -90,6 +90,12 @@ export function drawPosts(c){
  px(c,'#2f2116',f-13,top-16,30,4);px(c,'#9a7448',f-12,top-16,28,1)
  for(let k=0;k<10;k++){px(c,'#5c4128',f-7+k,top-12+k,2,2);px(c,'#5c4128',f+13-k,top-12+k,2,2)}
  wheelAt(c,f+2,top-1,0)
+}
+// A low plank landing on the far shore where the raft ties up.
+export function drawLanding(c){
+ const [a,b]=RIVER.landing,y=RIVER.landY
+ for(let x=a+4;x<b;x+=20){px(c,'#3c2c1e',x,y,4,12);px(c,'#6a4d31',x,y,1,12);px(c,'#a9d3e6',x-1,y+9,6,1)}
+ px(c,'#3c2c1e',a,y,b-a,4);for(let x=a;x<b;x+=6){px(c,(x/6)%2?'#8f6c46':'#a17b51',x,y-1,5,4);px(c,'#c09668',x,y-1,5,1)}
 }
 // A short plank jetty on the near bank, standing on posts in the shallows.
 export function drawJetty(c){

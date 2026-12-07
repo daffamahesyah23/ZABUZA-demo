@@ -184,7 +184,8 @@ class Game{
  toMenu(persist=true){if(persist)this.persist();this.cine.cancel();this.keys.clear();this.encounter?.finish();this.mode='menu';this.ui.menu();sound.scene('menu')}
  input(){
   const press=(code,repeat=false)=>{
-   if(this.busy||this.forest.ride||this.ui.screen==='forestTitle')return true
+   // A ride locks movement, but dialogue spoken during it (the raft crossing) can still be advanced.
+   if(this.busy||this.forest.ride&&!(this.cine.running&&['Space','Enter','KeyE'].includes(code))||this.ui.screen==='forestTitle')return true
    if(!repeat&&this.ui.key(code))return true
    if(this.mode!=='play'||this.ui.screen)return false
    if(this.encounter?.stage&&this.encounter.stage!=='line'){

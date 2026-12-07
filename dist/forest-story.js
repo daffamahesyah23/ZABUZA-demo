@@ -26,10 +26,10 @@ export const sequence=[
   [talk('farewell',700,'Look toward Teluknaga with Daffa','Pandang Teluknaga bersama Daffa',null)]),
  ...on('ferrybank',
   [read('manual',222,'Read the notice board','Baca papan pengumuman',null,'The broad gear takes the load. The rope runs around the outside of both guides. Seat the pin under braking tension; turn toward the bank.','Roda besar menahan beban. Tali lewat sisi luar kedua pemandu. Pasang pasak saat rem menahan beban. Putar ke arah tepi sungai.')],
-  [take('drive',128,'Recover the drive gear','Ambil roda penggerak','mechanism'),take('transmit',292,'Recover the small gear','Ambil roda kecil','mechanism'),
-   take('rope',178,'Uncoil the spare rope','Ambil tali cadangan','basket'),take('pin',392,'Find the locking pin','Cari pasak pengunci','chest'),take('brake',345,'Recover the brake lever','Ambil tuas rem','sword')],
-  [board('ferry',424,'Repair the raft pulley','Perbaiki katrol perahu getek','mechanism')],
-  [obj('cross',458,'Board the raft','Naik perahu getek',null,{script:'cross'})]),
+  [take('drive',128,'Recover the drive gear','Ambil roda penggerak','mechanism'),take('transmit',262,'Recover the small gear','Ambil roda kecil','mechanism'),
+   take('rope',178,'Uncoil the spare rope','Ambil tali cadangan','basket'),take('pin',360,'Find the locking pin','Cari pasak pengunci','chest'),take('brake',312,'Recover the brake lever','Ambil tuas rem','sword')],
+  [board('ferry',386,'Repair the raft pulley','Perbaiki katrol perahu getek','mechanism')],
+  [obj('cross',410,'Board the raft','Naik perahu getek',null,{script:'cross'})]),
  ...on('everwold',
   [talk('fatih',520,'Rescue the stranded merchant','Tolong pedagang yang terjebak','fatih','fatih',{rest:['arunika',380]})]),
  // The three caves are one objective: three correct gates in a row (forest.js, `s.cave`).
@@ -95,7 +95,7 @@ export const forestMaps={
  // Widths and foot lines follow the user's paintings (tools/integrate_art.py), drawn 1:1 on the stage.
  dawn:map('Campfire Hill — Morning','Teluknaga',900,305,[link('ferrybank',872,'Leave the campsite','Tinggalkan perkemahan')],{start:300}),
  // The left bank path, the jetty deck and the stone landing across the river sit at different heights.
- ferrybank:map('Everwold Entrance','The river crossing',1080,312,[link('everwold',1052,'Enter Everwold Forest','Masuk Hutan Everwold')],{combat:true,start:40,enemies:[['wolf',236],['wisp',318]],profile:[[0,312],[316,312],[334,297],[470,297],[830,271],[1080,268]]}),
+ ferrybank:map('Everwold Entrance','The river crossing',1080,312,[link('everwold',1050,'Enter Everwold Forest','Masuk Hutan Everwold')],{combat:true,start:40,enemies:[['wolf',236],['wisp',318]],profile:[[0,312],[288,312],[300,300],[420,300],[836,289],[880,288],[940,282],[1000,268],[1080,256]]}),
  everwold:map('Everwold Forest','The old forest',1080,306,[link('cave1',896,'Enter the cave','Masuk ke gua')],{combat:true,start:40,enemies:[['wolf',330],['wisp',610],['bark',724]]}),
  cave1:map('Everwold Cave I','The outer cave',1080,297,[],{combat:true,start:80}),
  cave2:map('Everwold Cave II','The sunken ruins',1080,297,[],{combat:true,start:80}),

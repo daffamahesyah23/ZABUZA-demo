@@ -3,7 +3,7 @@ import {flow,gearTrain,evaluate,initial,sockets} from '../dist/forest-puzzles.js
 import {fresh,count,consume,tonic,restore} from '../dist/progression.js'
 import {pending,forestMaps,sequence,routeLink,targetMap,actorSpot} from '../dist/forest-story.js'
 import {makeCave,solve} from '../dist/cave-rules.js'
-globalThis.Image=class {}
+globalThis.Image=class {decode(){return Promise.resolve()}}
 const {guarantee}=await import('../dist/forest.js')
 for(const [start,total] of [[0,5],[1,5],[2,5],[4,7],[8,11]]){
  const s=fresh();s.chapter=2;s.scene='heartwood';s.inventory[tonic]=start
