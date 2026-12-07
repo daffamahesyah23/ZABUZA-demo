@@ -2,7 +2,9 @@
 // The raft, jetty, landing, rope posts and every water effect are drawn here, apart from the painting.
 import {plateImage} from './scenery.js'
 // World layout of the crossing. `deck` is where feet stand on the raft at rest; `water` is its waterline.
-export const RIVER={land:846,deck:300,water:304,jetty:[298,420],near:414,far:884,ropeY:230,landY:289,landing:[832,880]}
+// The far side (2026-12-07 painting): a plank stage runs from the water's edge up onto the flat right bank,
+// and the braced pulley frame stands back on the dirt clearing, clear of the shore rocks.
+export const RIVER={land:850,deck:300,water:304,jetty:[298,420],near:414,far:912,ropeY:230,landY:292,landing:[784,876],shore:818,dock:744}
 const px=(c,color,x,y,w=1,h=1)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h)}
 const ease=k=>k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2
 // A deterministic set of glints sampled from the painting's own water pixels, so they never sit on land.
@@ -94,7 +96,11 @@ export function drawPosts(c){
 // A low plank landing on the far shore where the raft ties up.
 export function drawLanding(c){
  const [a,b]=RIVER.landing,y=RIVER.landY
- for(let x=a+4;x<b;x+=20){px(c,'#3c2c1e',x,y,4,12);px(c,'#6a4d31',x,y,1,12);px(c,'#a9d3e6',x-1,y+9,6,1)}
+ // Piles stand only where the stage is over the water; on the bank it rests on two sleepers.
+ for(let x=a+4;x<RIVER.shore;x+=14){px(c,'#3c2c1e',x,y,4,14);px(c,'#6a4d31',x,y,1,14);px(c,'#a9d3e6',x-1,y+11,6,1)}
+ for(const x of [RIVER.shore+12,b-10]){px(c,'#4a3626',x-4,y+3,10,3);px(c,'#2c2118',x-4,y+5,10,1)}
+ // A mooring post with a rope loop at the water end.
+ px(c,'#3c2c1e',a+1,y-9,4,12);px(c,'#7d5a37',a+2,y-9,1,12);px(c,'#b69468',a,y-6,6,2)
  px(c,'#3c2c1e',a,y,b-a,4);for(let x=a;x<b;x+=6){px(c,(x/6)%2?'#8f6c46':'#a17b51',x,y-1,5,4);px(c,'#c09668',x,y-1,5,1)}
 }
 // A short plank jetty on the near bank, standing on posts in the shallows.

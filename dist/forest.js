@@ -39,7 +39,7 @@ const components={
  iron:'Iron stock',fuel:'Forge charcoal',seed:'Seed',waterJar:'Water',flame:'Flame',coin:'Coin',feather:'Feather',pebble:'Stone'
 }
 // Raft centre while moored at the jetty and after it reaches the far landing.
-const RAFT={moored:RIVER.jetty[1]+36,landed:RIVER.land-38}
+const RAFT={moored:RIVER.jetty[1]+36,landed:RIVER.dock}
 const dungeonGates=[['ii_offerings',2930],['ii_balance',3450],['ii_gears',5750]]
 const trainingText=[
  ['Strike the practice post three times · J','Tebas tiang latihan tiga kali · J'],
@@ -189,7 +189,7 @@ export class Forest{
    p.x=Math.min(p.x,wall);g.s.x=p.x
   }
   if(g.s.scene==='ferrybank'){
-   p.x=g.s.flags.ii_cross?Math.max(RIVER.land,p.x):Math.min(RIVER.jetty[1]-6,p.x);g.s.x=p.x
+   p.x=g.s.flags.ii_cross?Math.max(RIVER.landing[0]+10,p.x):Math.min(RIVER.jetty[1]-6,p.x);g.s.x=p.x
   }
   this.king?.tick(dt);this.caves.tick(dt)
   if(g.ui.screen||g.cine.running)return

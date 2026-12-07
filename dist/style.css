@@ -118,7 +118,8 @@
 .mechanic .socket{position:relative;text-align:center;margin:0;padding:0;aspect-ratio:1;min-height:0;font:normal clamp(18px,3.7vh,28px) monospace;color:#c0ad85;border:1px solid #5c5c4b;background:#31362f}.mechanic .socket:disabled{opacity:1}
 .mechanic .wet{color:#9de4de;background:#2e5451}.mechanic .broken{color:#705d4c;background:#20241e}.mechanic .engaged{color:#f3cf90}.socket.valved:after{content:attr(data-tag);position:absolute;right:1px;top:0;font:10px Pixel;color:#e8c988}
 .scaleBeam{width:fit-content;text-align:center;border-bottom:3px solid #a18154;font-size:26px;margin:14px auto;color:#dbc093}.recordRow{display:flex}.recordRow button:first-child{flex:1}.boardFeedback{color:#f3bf83}
+.mechanic.getek{width:min(720px,97%)}.getekCanvas{display:block;width:100%;max-width:640px;aspect-ratio:320/204;margin:8px auto;image-rendering:pixelated;border:2px solid #5a4330;outline:1px solid #1b1f1a;touch-action:none;cursor:grab}.getekCanvas:active{cursor:grabbing}.getekNote{color:#e8cf98;border-left:3px solid #8f7346;padding-left:8px}.getekHelp{font-size:14px;color:#c9bc9c}
 .forestTitleCard{text-align:center;max-width:90%;color:#e7dbba;font:20px Pixel;animation:forestFade .65s both}.forestTitleCard strong{font:normal clamp(29px,5vw,64px) Pixel;letter-spacing:.04em}.forestTitleCard p{margin:.6em 0}.forestTitle{background:#11150ff5!important}
 @keyframes forestFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.forestTitleCard{animation:none}}
-@media(max-height:500px){#center.forestBoard{padding:5px}.mechanic{max-height:95dvh;font-size:15px}.mechanic button{min-height:32px}}
+@media(max-height:500px){#center.forestBoard{padding:5px}.getekNote,.getekHelp{font-size:13px;margin:.2em 0}.getekCanvas{max-width:min(640px,calc((95dvh - 150px)*320/204))}.mechanic{max-height:95dvh;font-size:15px}.mechanic button{min-height:32px}}

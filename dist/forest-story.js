@@ -95,7 +95,7 @@ export const forestMaps={
  // Widths and foot lines follow the user's paintings (tools/integrate_art.py), drawn 1:1 on the stage.
  dawn:map('Campfire Hill — Morning','Teluknaga',900,305,[link('ferrybank',872,'Leave the campsite','Tinggalkan perkemahan')],{start:300}),
  // The left bank path, the jetty deck and the stone landing across the river sit at different heights.
- ferrybank:map('Everwold Entrance','The river crossing',1080,312,[link('everwold',1050,'Enter Everwold Forest','Masuk Hutan Everwold')],{combat:true,start:40,enemies:[['wolf',236],['wisp',318]],profile:[[0,312],[288,312],[300,300],[420,300],[836,289],[880,288],[940,282],[1000,268],[1080,256]]}),
+ ferrybank:map('Everwold Entrance','The river crossing',1080,312,[link('everwold',1050,'Enter Everwold Forest','Masuk Hutan Everwold')],{combat:true,start:40,enemies:[['wolf',236],['wisp',318]],profile:[[0,312],[288,312],[300,300],[420,300],[784,292],[1080,292]]}),
  everwold:map('Everwold Forest','The old forest',1080,306,[link('cave1',896,'Enter the cave','Masuk ke gua')],{combat:true,start:40,enemies:[['wolf',330],['wisp',610],['bark',724]]}),
  cave1:map('Everwold Cave I','The outer cave',1080,297,[],{combat:true,start:80}),
  cave2:map('Everwold Cave II','The sunken ruins',1080,297,[],{combat:true,start:80}),
