@@ -30,3 +30,11 @@
 - Introduced the tearful in-room sprite awakening, 0.35-second attacks, directional scene-edge arrows, Indonesian text and three independently selectable save slots. Updated the Guardian's respawn dialogue and supply rules and simplified Teluknaga Riverside, the Old Tree and the campfire.
 
 - Matched Riverside walking, shadows and shell pickup to the top face of the timber bridge, with short approaches on both banks.
+
+## 2026-12-07 — The Forest That Remembers
+
+- Continued the completed Chapter I campsite into Chapter II within existing saves.
+- Added seven environments, a return to Arunika, four villagers, eight mandatory puzzles, Bayu’s training and the permanent Crescent Break sword art.
+- Added the three-phase Rootbound King, a one-time supply chest and a retry checkpoint. The guardian can be freed and the first seal broken.
+- Added Najwa’s letter to Suri, the capital reveal, and saved free roam after Chapter II.
+- Added bilingual story and puzzle interfaces, original landscape and creature art, matching sprite atlases and new synthesized sounds.

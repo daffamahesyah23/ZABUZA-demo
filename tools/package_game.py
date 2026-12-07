@@ -25,6 +25,7 @@ def make_offline():
         source=source.replace("new URL('./assets/audio/' + cue + '.ogg', import.meta.url)","globalThis.zabuzaAsset('assets/audio/'+cue+'.ogg')")
         source=source.replace("new URL('./assets/backgrounds/' + key + '.webp', import.meta.url)","globalThis.zabuzaAsset('assets/backgrounds/'+key+'.webp')")
         source=source.replace("guardian.src='assets/bosses/guardian.png'","guardian.src=globalThis.zabuzaAsset('assets/bosses/guardian.png')")
+        source=re.sub(r"new URL\('(\./assets/[^']+)',import.meta.url\)",r"globalThis.zabuzaAsset('\1')",source)
         assert 'import.meta.url' not in source,path.name
         modules['zabuza/'+path.name]='data:text/javascript;base64,'+base64.b64encode(source.encode()).decode()
     css=(DIST/'style.css').read_text()
@@ -50,7 +51,7 @@ def package(dest):
 
 if __name__=='__main__':
     cli=argparse.ArgumentParser()
-    cli.add_argument('--output',type=Path,default=DIST/'downloads'/'ZABUZA-Chapter-I.zip')
+    cli.add_argument('--output',type=Path,default=DIST/'downloads'/'ZABUZA.zip')
     cli.add_argument('--offline',type=Path,help='Also write a standalone game for local verification')
     args=cli.parse_args()
     package(args.output.resolve())

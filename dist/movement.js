@@ -16,7 +16,12 @@ export class Player{
   if(code==='ShiftLeft'&&this.onGround&&this.dashCooldown<=0&&s.stamina>=18){this.dashCooldown=2;this.start('dodge',.32);s.stamina-=18;this.invincible=.34;fx('dodge')}
   if(combat&&code==='KeyJ'&&this.attackCooldown<=0&&s.stamina>=10){this.attackCooldown=basicAttackCooldown;this.start('light',basicAttackCooldown);s.stamina-=10;fx('light')}
  }
+ crescent(s,fx){
+  if(this.action||this.crescentCool>0||s.stamina<25)return false
+  this.start('heavy',.59);s.stamina-=25;this.crescentCool=6;fx('crescent');return true
+ }
  update(dt,keys,s,level,fx){
+  this.crescentCool=Math.max(0,(this.crescentCool||0)-dt)
   this.attackCooldown=this.attackCooldown<=dt+1e-9?0:this.attackCooldown-dt;this.dashCooldown=Math.max(0,this.dashCooldown-dt);this.actionTime+=dt;this.invincible=Math.max(0,this.invincible-dt);this.land-=dt
   if(this.actionTime+1e-9>=this.duration)this.action=''
   const axis=+(keys.has('KeyD')||keys.has('ArrowRight'))-+(keys.has('KeyA')||keys.has('ArrowLeft'))
@@ -42,7 +47,7 @@ export class Companion{
  constructor(x,y){
   Object.assign(this,{x,y,vx:0,distance:0,state:'idle',face:1,cool:0,timer:0,target:null,mode:'waiting'})
  }
- update(dt,p,level,enemies,fx,boss=null){
+ update(dt,p,level,enemies,fx,boss=null,dagger=false){
   this.cool=Math.max(0,this.cool-dt)
   if(this.timer>0){
    this.timer=Math.max(0,this.timer-dt)
@@ -60,7 +65,7 @@ export class Companion{
   }
   if(foe&&nearest<=38&&this.cool===0&&Math.abs(this.y-foe.y)<52){
    this.state='light';this.mode='assisting';this.face=Math.sign(foe.x-this.x)||this.face
-   this.target=foe;this.timer=.31;this.cool=.76;this.vx=0;fx('light');return
+   this.target=foe;this.timer=.31;this.cool=dagger?1.6:.76;this.vx=0;fx('light');return
   }
   const side=foe?(Math.sign(this.x-foe.x)||-p.face):0
   const goal=foe?foe.x+side*31:p.x-p.face*36,delta=goal-this.x

@@ -5,7 +5,7 @@ const HUMAN = {
   heavy: [10, 16], guard: [6, 2.3], dodge: [8, 23], defeat: [8, 9],
 };
 const CREATURE = { idle: [8, 4], walk: [8, 9], attack: [8, 12], hurt: [4, 15], defeat: [8, 9] };
-const PEOPLE = ['najwa', 'daffa', 'healer', 'edrin', 'girl', 'villager', 'mina', 'rani', 'suri'];
+const PEOPLE = ['najwa', 'daffa', 'healer', 'edrin', 'girl', 'villager', 'mina', 'rani', 'suri', 'fatih', 'nada', 'bayu', 'abiyan'];
 const MOTION = {
   idle: 'idle', breath: 'idle', waiting: 'idle', sitting: 'sit', resting: 'sit',
   walking: 'walk', running: 'run', jumping: 'jump', falling: 'fall', landing: 'land',

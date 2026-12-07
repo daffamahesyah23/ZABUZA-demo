@@ -55,3 +55,11 @@ The bedroom awakening uses the existing gameplay sprite. Renderer stages its tur
 
 ### Sanctuary and post-chapter walking
 Sanctuary initializes the four quarter-turn mirrors on entry and saves the starting layout in mirrorStart for reset. linkedTurn determines which neighbor moves using the selected mirror’s orientation before the turn. lightPath traces the polished face and copper backing of each mirror during animation. The optics and all starting configurations are covered in tests/mechanics.mjs. Game.finish saves the completed chapter, shows the completion title, and returns control to Najwa. Game.start loads completed slots into the overlook through the normal travel path.
+
+## Chapter II handoff
+
+Read CHAPTER_II.md and the Chapter II reference solutions in GAME_DESIGN.md. The game continues from the east edge of the nighttime hill after Chapter I. Run node tests/mechanics.mjs, node tests/forest-rules.mjs, python tests/chapter.py, python tests/forest.py and python tests/forest-retry.py. Browser tests require Python Playwright and Chromium. Only test fixtures expose an observer. No chapter selection or debug skip is shipped.
+
+Forest-story owns objectives and map data. Forest-lines stores the canonical bilingual conversations. Forest coordinates the shared inventory, milestones, workshop, training and ending. Forest-puzzles owns the deterministic boards and validators. Rootbound owns attack timing, regeneration and bindings. Production remains buildless in dist. Run python tools/package_game.py to refresh the downloadable offline edition after changes.
+
+The release was exercised through both endings, save reloads and touch retries. First-time duration and difficulty on real players remain unmeasured. See PROGRESS.md for the verification boundary.

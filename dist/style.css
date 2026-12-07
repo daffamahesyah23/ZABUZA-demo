@@ -101,3 +101,24 @@
  #abilities{bottom:12%;right:3%;gap:5px}
  #abilities button{width:58px;min-width:58px}
 }
+
+.workDiagram{display:block;width:min(100%,390px);margin:10px auto;image-rendering:pixelated;border-bottom:2px solid #796b4d}
+.gearWheel{display:inline-block;font:normal 1em serif}.engaged .gearWheel{animation:gear-spin 4s linear infinite}.socket:disabled .gearWheel{font-size:.7em}
+@keyframes gear-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.engaged .gearWheel{animation:none}}
+/* Engraved workshop boards share the game's local pixel face and ink palette. */
+.mechanic{width:min(550px,96%);max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:#252c27;color:#e4d7b8;border:2px solid #9b8660;outline:3px solid #20251f;box-shadow:inset 0 0 0 3px #383e32,0 8px 32px #10160dd9;padding:clamp(10px,2.7vh,24px);font:16px Pixel;text-align:left;touch-action:pan-y}
+.mechanic small{display:block;color:#c6b287;letter-spacing:.07em}
+.mechanic h2{font:normal clamp(22px,3vw,34px) Pixel;margin:.2em 0;color:#f1dbac}
+.mechanic p{line-height:1.32;margin:.4em 0 .8em}
+.mechanic button{font:inherit;color:#eee1be;border:1px solid #716c51;background:#343b31;min-height:36px;padding:4px 10px;margin:2px;touch-action:manipulation}
+.mechanic button:hover,.mechanic button:focus-visible{outline:1px solid #f1d193;color:#fff4d4;background:#494c38}
+.mechanic footer{border-top:1px solid #75694d;margin-top:10px;padding-top:6px}.mechanic .confirm{color:#ffdf98}
+.socketGrid{display:grid;grid-template-columns:repeat(5,1fr);max-width:min(270px,46vh);margin:8px auto;gap:2px}
+.mechanic .socket{position:relative;text-align:center;margin:0;padding:0;aspect-ratio:1;min-height:0;font:normal clamp(18px,3.7vh,28px) monospace;color:#c0ad85;border:1px solid #5c5c4b;background:#31362f}.mechanic .socket:disabled{opacity:1}
+.mechanic .wet{color:#9de4de;background:#2e5451}.mechanic .broken{color:#705d4c;background:#20241e}.mechanic .engaged{color:#f3cf90}.socket.valved:after{content:attr(data-tag);position:absolute;right:1px;top:0;font:10px Pixel;color:#e8c988}
+.scaleBeam{width:fit-content;text-align:center;border-bottom:3px solid #a18154;font-size:26px;margin:14px auto;color:#dbc093}.recordRow{display:flex}.recordRow button:first-child{flex:1}.boardFeedback{color:#f3bf83}
+.forestTitleCard{text-align:center;max-width:90%;color:#e7dbba;font:20px Pixel;animation:forestFade .65s both}.forestTitleCard strong{font:normal clamp(29px,5vw,64px) Pixel;letter-spacing:.04em}.forestTitleCard p{margin:.6em 0}.forestTitle{background:#11150ff5!important}
+@keyframes forestFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.forestTitleCard{animation:none}}
+@media(max-height:500px){#center.forestBoard{padding:5px}.mechanic{max-height:95dvh;font-size:15px}.mechanic button{min-height:32px}}

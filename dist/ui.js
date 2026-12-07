@@ -23,7 +23,7 @@ export class UI{
   document.addEventListener('fullscreenchange',()=>{$('fullscreen').setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen':'Enter fullscreen')})
   $('titleActions').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)this.act(b.dataset.act)}
   for(const b of $('titleActions').querySelectorAll('button'))b.onpointerenter=()=>{if(!b.disabled){this.select([...$('titleActions').children].indexOf(b));g.fx('menu')}}
-  $('center').onclick=e=>{const b=e.target.closest('button');if(b)this.act(b.dataset.act)}
+  $('center').onclick=e=>{const b=e.target.closest('button');if(b?.dataset.act)this.act(b.dataset.act)}
   $('center').oninput=e=>{const key=e.target.dataset.setting;if(!key)return;g.config[key]=e.target.type==='checkbox'?e.target.checked:Number(e.target.value)/100;this.applied();if(e.target.nextElementSibling?.tagName==='OUTPUT')e.target.nextElementSibling.value=Math.round(g.config[key]*100)+'%'}
   $('caption').onclick=()=>g.cine.advance();$('prompt').onclick=()=>g.interact()
  }
@@ -87,10 +87,11 @@ export class UI{
   if(screen==='settings'){title='Settings';body=['music','ambience','sfx','dialogue'].map((k,i)=>'<label>'+['Music','Ambience','Sound effects','Dialogue sounds'][i]+'<input aria-label="'+k+'" data-setting="'+k+'" type="range" min="0" max="100" value="'+Math.round(g.config[k]*100)+'"><output>'+Math.round(g.config[k]*100)+'%</output></label>').join('')+
    ['instant','reduced','mute'].map((k,i)=>'<label>'+['Instant dialogue text','Reduced motion','Mute all audio'][i]+'<input type="checkbox" data-setting="'+k+'" '+(g.config[k]?'checked':'')+'></label>').join('')+btn('language',g.config.language==='id'?'Bahasa · Indonesia':'Language · English')+btn('fullscreen','Toggle Fullscreen')}
   if(screen==='credits'){title='Credits';body='<p>An original journey through Elaris, created from the ZABUZA chapter brief and Najwa and Daffa’s character references.</p><h3>Art & music</h3><p>Title logo and Najwa–Daffa illustration supplied by the creator. Illustrated landscapes, animated pixel sprites and eight original scores. The closing piano theme is <i>A Promise Beneath the Stars</i>.</p><h3>Typography</h3><p>Pixelify Sans, used under the SIL Open Font License.</p>'}
-  if(screen==='credits'&&!globalThis.zabuzaAsset)body+='<p><a class="download" href="downloads/ZABUZA-Chapter-I.zip" download>Download game &amp; project files</a></p>'
+  if(screen==='credits'&&!globalThis.zabuzaAsset)body+='<p><a class="download" href="downloads/ZABUZA.zip" download>Download game &amp; project files</a></p>'
   if(screen==='replace'){title='Begin again?';body='<p>A new journey will replace the checkpoint in this slot.</p>'+btn('begin','Start New Journey');}
   if(screen==='pause'){title='Journey Paused';eyebrow=scenes[s.scene].name;body=[['resume','Resume Journey'],...(s.complete?[]:[['inventory','Inventory & Equipment'],['journal','Quest Journal'],['controls','Controls']]),['settings','Settings'],['menu','Save & Return to Menu']].map(([a,b])=>btn(a,b)).join('');back=false}
   if(screen==='controls'){title='Controls';body='<p>A / D or ← / → &nbsp; Move</p><p>Space &nbsp; Jump　 Shift &nbsp; Dodge</p><p>J &nbsp; Attack ('+basicAttackCooldown+' s)　 Shift &nbsp; Dash (2 s)</p><p>E &nbsp; Interact / advance dialogue</p><p>Q &nbsp; Drink potion　 I &nbsp; Inventory</p><p>Esc &nbsp; Pause　 R &nbsp; Quest journal</p>'}
+  if(screen==='controls'&&s?.chapter===2)body+='<p>L　Crescent Break</p>'
   if(screen==='inventory'){
    title='Inventory';eyebrow='Najwa’s satchel · '+s.exp+' EXP'
    body='<div class="bagList">'+Object.entries(s.inventory).map(([name,qty])=>{
@@ -98,10 +99,11 @@ export class UI{
     let action=''
     if(weapon)action=s.equipped===name?'<span class="tiny">Equipped</span>':btn('equip-'+name,'Equip')
     if(name===tonic)action=btn('heal','Drink',s.hp>=100?'disabled':'')
-    return '<div class="invRow"><div><strong>'+name+(name===tonic?' × '+qty:'')+'</strong><p>'+(descriptions[name]||'')+'</p></div>'+action+'</div>'
+    return '<div class="invRow"><div><strong>'+name+(name===tonic||qty>1?' × '+qty:'')+'</strong><p>'+(descriptions[name]||'')+'</p></div>'+action+'</div>'
    }).join('')+'</div>'
   }
-  if(screen==='journal'){title='Quest Journal';eyebrow='The legend of Zabuza';const idx=['I','II','III','IV','V','VI','VII'].indexOf(scenes[s.scene].n);body='<h3>'+chapters[idx]+'</h3><p>◆ '+objective(s)+'</p><h3>Journey so far</h3><p>'+chapters.slice(0,idx+1).join(' · ')+'</p><h3>Field notes</h3><p>'+Object.keys(s.flags).filter(k=>['books','bridge','dried','ledger','stone','flowers','shellgift','inscription','muralclue','cache','oldmap','carving'].includes(k)).map(k=>({books:'Mother’s pressed fern',bridge:'A blue river shell',dried:'Unanswered letters',ledger:'An empty ledger',stone:'The road home',flowers:'A pressed wildflower',shellgift:'A gift for Suri',inscription:'The law of giving',muralclue:'The empty hand',cache:'The old satchel',oldmap:'The drowned road',carving:'A boat in the bark'}[k])).join(' · ').replace(/^$/,'Examine objects along the road to collect memories.')+'</p>'}
+  if(screen==='journal'&&s.chapter===2){title='Quest Journal';eyebrow='The Forest That Remembers';body='<h3>'+g.level.name+'</h3><p>'+g.forest.goal()+'</p>'}
+  if(screen==='journal'&&s.chapter!==2){title='Quest Journal';eyebrow='The legend of Zabuza';const idx=['I','II','III','IV','V','VI','VII'].indexOf(scenes[s.scene].n);body='<h3>'+chapters[idx]+'</h3><p>◆ '+objective(s)+'</p><h3>Journey so far</h3><p>'+chapters.slice(0,idx+1).join(' · ')+'</p><h3>Field notes</h3><p>'+Object.keys(s.flags).filter(k=>['books','bridge','dried','ledger','stone','flowers','shellgift','inscription','muralclue','cache','oldmap','carving'].includes(k)).map(k=>({books:'Mother’s pressed fern',bridge:'A blue river shell',dried:'Unanswered letters',ledger:'An empty ledger',stone:'The road home',flowers:'A pressed wildflower',shellgift:'A gift for Suri',inscription:'The law of giving',muralclue:'The empty hand',cache:'The old satchel',oldmap:'The drowned road',carving:'A boat in the bark'}[k])).join(' · ').replace(/^$/,'Examine objects along the road to collect memories.')+'</p>'}
 
   if(screen==='defeat'){title='The Light Fades';eyebrow='Najwa has fallen';body='<p>Your journey resumes at the last checkpoint.</p>'+btn('retry','Retry Checkpoint')+btn('menu','Main Menu');back=false}
   if(screen==='reward'){title='Sanctuary Relics';eyebrow='The Hollow Guardian · Defeated';body='<p class="tiny">250 EXP gained</p><h3>Ancient Iron Sword</h3><p>An iron edge, still bright beneath centuries of dust.</p><h3>Ancient Map</h3><p>A path into the ancient forest, where the first of three seals waits.</p>'+btn('camp','Stow the relics');back=false}

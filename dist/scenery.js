@@ -18,6 +18,10 @@ const scenes = {
   night:    { floor: 300, air: 'night' }
 };
 
+scenes.dawn={floor:300,air:'field'}
+for(const key of ['ferrybank','everwold','arunika','heartwood','chamber','overlook'])scenes[key]={panorama:true,air:'field'}
+const ledge=new Image()
+ledge.src=new URL('./assets/props/overlook-ledge.png',import.meta.url)
 const plates = new Map();
 const loading = new Map();
 const paintedGround = new Map();
@@ -204,6 +208,24 @@ export function drawScenery(c,key,options={}) {
     if (scenes[key]) loadPlate(key);
     c.fillStyle='#171f20';c.fillRect(0,0,W,H);
     return;
+  }
+  if(scene.panorama){
+    // Authored adjoining panels have their painted ground registered to collision height.
+    const widthOnStage=key==='overlook'?Math.round(image.naturalWidth*H/image.naturalHeight):width
+    const scenicCamera=key==='overlook'?camera*(widthOnStage-W)/(width-W):camera
+    c.save();c.imageSmoothingEnabled=false
+    c.drawImage(image,-Math.round(scenicCamera),0,widthOnStage,H)
+    if(key==='overlook'&&ledge.naturalWidth){
+      // A separate foreground lip keeps the walkers on grass as the panorama reveals the capital.
+      const block=490,edge=width+25,lastStart=edge-block
+      for(let x=lastStart;x+block>camera-block;x-=block){
+        if(x-camera>W)continue
+        const last=x===lastStart
+        c.drawImage(ledge,last?0:36,last?0:2,last?351:190,last?39:35,Math.round(x-camera),ground-10,block+1,81)
+      }
+    }
+    if(!reducedMotion)dust(c,time,camera,'field')
+    c.restore();return
   }
   const worldWidth=Math.max(W,width);
   const plane=registeredGround(key,image,worldWidth,ground,scene.floor);

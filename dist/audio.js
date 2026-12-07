@@ -1,7 +1,7 @@
 // The score loops are pre-rendered stereo performances; ambience and short foley
 // are synthesized here so dialogue, weather, footsteps, and music can mix separately.
 const cues = {
-  menu: 'promise', title: 'promise', bedroom: 'morning', village: 'morning',
+  forge:'morning',dawn:'morning',ferrybank:'meadow',everwold:'lonely-minutes',arunika:'ash',heartwood:'sanctuary',chamber:'guardian',overlook:'promise',menu: 'promise', title: 'promise', bedroom: 'morning', village: 'morning',
   tree: 'lonely-minutes', healer: 'ash', shop: 'legend', meadow: 'meadow', ridge: 'meadow', trail: 'meadow',
   exterior: 'sanctuary', sequence: 'sanctuary', light: 'sanctuary', passage: 'sanctuary',
   arena: 'guardian', boss: 'guardian', night: 'promise', ending: 'promise', complete: 'promise'
@@ -204,7 +204,7 @@ async function playCurrentCue() {
 }
 
 function ambienceKind() {
-  if (['bedroom','village','tree','meadow','ridge','trail','healer','exterior','menu','title'].includes(location)) return 'outdoor';
+  if (['bedroom','village','tree','meadow','ridge','trail','healer','exterior','menu','title','dawn','ferrybank','arunika','everwold','overlook'].includes(location)) return 'outdoor';
   if (['night','ending','complete'].includes(location)) return 'night';
   if (location === 'shop') return 'shop';
   return 'cavern';
@@ -312,6 +312,14 @@ function fx(key = '') {
     return;
   }
   switch (k) {
+    case 'gear-click': tone(210,115,.065,.11,'triangle');noise(.055,.13,2300,750,.66);break;
+    case 'valve': noise(.22,.23,1500,490,.85);tone(340,175,.15,.065,'triangle');break;
+    case 'water-flow': noise(.92,.35,1950,460,.58);noise(.68,.23,2400,860,.5);break;
+    case 'lift-start': stoneKnock(0,.6);stoneKnock(.22,.38);tone(94,158,.76,.11,'triangle');break;
+    case 'root-split': noise(.17,.45,3200,410,.9);tone(120,55,.18,.13,'triangle');break;
+    case 'binding-break': noise(.15,.54,3400,600,.95);tone(940,570,.22,.14,'triangle');break;
+    case 'crescent': noise(.23,.48,620,3600,.8);tone(380,165,.24,.12,'triangle');break;
+    case 'stone': stoneKnock(0,.6);break;
     case 'blade-break':
       noise(.083,.57,4200,950,1.1);tone(2050,690,.16,.19,'triangle');
       tone(1310,1230,.4,.105,'sine','sfx',.046);tone(954,774,.21,.09,'triangle','sfx',.14);

@@ -41,3 +41,11 @@ The title, bedroom and shop plates are new original adaptations of the supplied 
 - guardian.png keeps its original four-cell layout. The exposed frame replaces the gold square glyph on the Guardian's arm with sampled stone armor texture so the interactive red circle is legible.
 - The opening uses the seated frames in najwa.png, animated against the bedroom plate, with a two-pixel tear drawn on her cheek. tree.webp and night.webp are simplified Old Tree and campfire plates. village.webp depicts the riverside and its timber bridge.
 - id-story.js and id-ui.js supply the bundled Indonesian dialogue and interface. Slot keys, item identifiers and story triggers retain their original values in either language.
+
+## Everwold and Heartwood
+
+Seven Chapter II world plates are in dist/assets/backgrounds. Dawn is a morning variation based on the Chapter I hill. Ferrybank, everwold, arunika and heartwood combine adjoining painted sections aligned to the walkable ground. Chamber and overlook provide the arena and capital reveal. The front ledge scrolls independently at the overlook. The ferry travels with both actors.
+
+Original generated landscape and Rootbound King artwork was prepared for this game. The three poses in dist/assets/bosses/rootbound.png show the active, attacking and peaceful guardian. Four character atlases in dist/assets/characters reuse the Chapter I sprite proportions and timing with distinct costumes and new portrait cells. The names are fatih, nada, bayu and abiyan. Forest machinery, pickups, training posts, roots, signs and diagrams use the logical pixel grid. Additional foreground plates are dist/assets/props/forest-ferry.png and overlook-ledge.png.
+
+Chapter II reuses the existing original score. New synthesized foley covers valve turns, flowing water, gears, lift starts, Crescent Break, splitting roots and breaking bindings. The friendship theme accompanies Kingdom Overlook.

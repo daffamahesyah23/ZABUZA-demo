@@ -1,3 +1,4 @@
+import {forestProps} from './forest-art.js'
 // Original indexed pixel illustrations. Origins sit at the centre of each object's base.
 const ink = '#222c2b', shade = '#35413d', stone = '#53645c', grey = '#778474', chalk = '#a1a78c'
 const umber = '#46332b', wood = '#76513a', ochre = '#b48450', straw = '#d8b078', ivory = '#e8d7ac'
@@ -526,8 +527,8 @@ function travelArrow({poly},variant){
  poly('#49392b',turn([[-7,-9],[0,-9],[0,-14],[9,-7],[0,0],[0,-5],[-7,-5]]))
  poly('#ffdd95',turn([[-6,-8],[2,-8],[2,-11],[7,-7],[2,-3],[2,-6],[-6,-6]]))
 }
-const drawings={travelArrow,resetArrow,shopBell,roadMap,friezeMark,milestone,binoculars,offeringSign,unknownSword,tablet,herb,chest,mechanism,mirror,mural,pedestal,lantern,fragment,map:mapArt,campfire,platform,sword,letter,letters,shell,basket,satchel,flower}
-const animated = new Set(['binoculars','unknownSword','herb','mechanism','lantern','fragment','campfire','flower'])
+const drawings={...forestProps,travelArrow,resetArrow,shopBell,roadMap,friezeMark,milestone,binoculars,offeringSign,unknownSword,tablet,herb,chest,mechanism,mirror,mural,pedestal,lantern,fragment,map:mapArt,campfire,platform,sword,letter,letters,shell,basket,satchel,flower}
+const animated = new Set(['winch','binoculars','unknownSword','herb','mechanism','lantern','fragment','campfire','flower'])
 
 export function drawProp(ctx,kind,x,y,{time=0,active=false,variant=0,open=active?1:0,failure=0}={}){
   const isGate=kind==='stoneGate'||kind==='sunDoor'

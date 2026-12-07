@@ -1,0 +1,746 @@
+export const lines = {
+ "morning": [
+  [
+   "Daffa",
+   "Good morning. I have good news and bad news.",
+   "Pagi. Aku punya kabar baik dan kabar buruk."
+  ],
+  [
+   "Najwa",
+   "Bad news first.",
+   "Yang buruk dulu."
+  ],
+  [
+   "Daffa",
+   "We've only got bread for breakfast.",
+   "Sarapan kita cuma roti."
+  ],
+  [
+   "Najwa",
+   "And the good news?",
+   "Terus kabar baiknya?"
+  ],
+  [
+   "Daffa",
+   "Your piece is bigger.",
+   "Potonganmu lebih besar."
+  ],
+  [
+   "Najwa",
+   "Because you already ate yours?",
+   "Karena punyamu sudah kamu makan?"
+  ],
+  [
+   "Daffa",
+   "...You don't need to know everything.",
+   "...Nggak semua hal perlu kamu tahu."
+  ]
+ ],
+ "broken": [
+  [
+   "Najwa",
+   "You're still bringing this?",
+   "Masih kamu bawa?"
+  ],
+  [
+   "Daffa",
+   "Yeah. I like the handle.",
+   "Iya. Aku suka gagangnya."
+  ],
+  [
+   "Najwa",
+   "Can it be repaired?",
+   "Masih bisa diperbaiki?"
+  ],
+  [
+   "Daffa",
+   "If we find a blacksmith.",
+   "Kalau kita ketemu pandai besi."
+  ],
+  [
+   "Najwa",
+   "What are you going to fight with until then?",
+   "Sambil nunggu, kamu mau bertarung pakai apa?"
+  ],
+  [
+   "Daffa",
+   "I've got a dagger. Besides, I've got you.",
+   "Aku punya belati. Lagian ada kamu."
+  ],
+  [
+   "Najwa",
+   "How convenient.",
+   "Enak banget, ya."
+  ]
+ ],
+ "farewell": [
+  [
+   "Najwa",
+   "I wonder how Suri's doing.",
+   "Kira-kira Suri gimana sekarang?"
+  ],
+  [
+   "Daffa",
+   "We'll bring something back for her.",
+   "Nanti kita bawakan sesuatu buat dia."
+  ],
+  [
+   "Najwa",
+   "Don't forget.",
+   "Jangan lupa."
+  ],
+  [
+   "Daffa",
+   "You either.",
+   "Kamu juga."
+  ]
+ ],
+ "bank": [
+  [
+   "Najwa",
+   "Wait. I think we're here.",
+   "Sebentar. Kayaknya kita sudah sampai."
+  ],
+  [
+   "Daffa",
+   "Does it match the map?",
+   "Cocok sama petanya?"
+  ],
+  [
+   "Najwa",
+   "Yeah. The river looks exactly like the one drawn on it. The first seal should be somewhere inside the forest.",
+   "Iya. Bentuk sungainya persis. Segel pertama mestinya ada di dalam hutan."
+  ],
+  [
+   "Daffa",
+   "So we just need to cross.",
+   "Berarti tinggal menyeberang."
+  ],
+  [
+   "Najwa",
+   "The bridge is broken.",
+   "Jembatannya putus."
+  ],
+  [
+   "Daffa",
+   "Of course it is.",
+   "Ya, tentu saja."
+  ]
+ ],
+ "cross": [
+  [
+   "Najwa",
+   "The water's really clear.",
+   "Airnya jernih banget."
+  ],
+  [
+   "Daffa",
+   "Don't jump.",
+   "Jangan nyebur."
+  ],
+  [
+   "Najwa",
+   "I'm just looking.",
+   "Aku cuma lihat."
+  ],
+  [
+   "Daffa",
+   "Yesterday we were just looking at ruins. My sword broke.",
+   "Kemarin kita juga cuma lihat reruntuhan. Pedangku patah."
+  ]
+ ],
+ "fatih": [
+  [
+   "Fatih",
+   "Where did you two come from?",
+   "Kalian datang dari mana?"
+  ],
+  [
+   "Najwa",
+   "Teluknaga.",
+   "Teluknaga."
+  ],
+  [
+   "Fatih",
+   "That's quite a journey. Where are you heading?",
+   "Jauh juga. Mau ke mana?"
+  ],
+  [
+   "Najwa",
+   "We're looking for something in this forest.",
+   "Kami lagi mencari sesuatu di hutan ini."
+  ],
+  [
+   "Fatih",
+   "Then you should visit Arunika. Find a woman named Nada. She knows Everwold better than anyone.",
+   "Mampirlah ke Arunika. Cari perempuan bernama Nada. Dia paling kenal Everwold."
+  ]
+ ],
+ "wagon": [
+  [
+   "Najwa",
+   "These medicines came from the kingdom.",
+   "Obat-obat ini dari kerajaan."
+  ],
+  [
+   "Daffa",
+   "Looks like they've been here for a long time.",
+   "Sepertinya sudah lama di sini."
+  ],
+  [
+   "Najwa",
+   "Our healer used to receive supplies like these.",
+   "Tabib di desa kita dulu menerima kiriman seperti ini."
+  ],
+  [
+   "Daffa",
+   "Maybe the people in Arunika know why they stopped coming.",
+   "Mungkin orang Arunika tahu kenapa kirimannya berhenti."
+  ]
+ ],
+ "nada": [
+  [
+   "Najwa",
+   "Your hand... is that Ashening?",
+   "Tangan Ibu... itu Ashening?"
+  ],
+  [
+   "Nada",
+   "You know about this illness?",
+   "Kamu kenal penyakit ini?"
+  ],
+  [
+   "Najwa",
+   "Our friend is suffering from it too. We're from Teluknaga.",
+   "Teman kami juga sakit. Kami dari Teluknaga."
+  ],
+  [
+   "Nada",
+   "Teluknaga...",
+   "Teluknaga..."
+  ],
+  [
+   "Najwa",
+   "Have you been there?",
+   "Ibu pernah ke sana?"
+  ],
+  [
+   "Nada",
+   "No. I simply didn't expect it to have spread that far.",
+   "Belum. Ibu cuma nggak menyangka penyakitnya sudah sampai sejauh itu."
+  ]
+ ],
+ "abiyan": [
+  [
+   "Abiyan",
+   "Are you a knight?",
+   "Kakak kesatria?"
+  ],
+  [
+   "Najwa",
+   "No.",
+   "Bukan."
+  ],
+  [
+   "Abiyan",
+   "But you have a sword.",
+   "Tapi Kakak bawa pedang."
+  ],
+  [
+   "Daffa",
+   "She's a knight who specializes in carrying water.",
+   "Dia kesatria khusus angkut air."
+  ],
+  [
+   "Najwa",
+   "Do you want me to pour this on you?",
+   "Mau aku siram?"
+  ]
+ ],
+ "bayu": [
+  [
+   "Bayu",
+   "The blade is beyond repair. The handle is still good.",
+   "Bilahnya harus diganti. Gagangnya masih bagus."
+  ],
+  [
+   "Daffa",
+   "Could you keep the handle?",
+   "Gagangnya bisa tetap dipakai?"
+  ],
+  [
+   "Bayu",
+   "Sentimental value?",
+   "Ada kenangannya?"
+  ],
+  [
+   "Daffa",
+   "I'm just used to it.",
+   "Sudah nyaman di tangan saja."
+  ],
+  [
+   "Najwa",
+   "Even though it looks terrible.",
+   "Padahal bentuknya jelek banget."
+  ],
+  [
+   "Daffa",
+   "Thank you for your valuable opinion.",
+   "Terima kasih atas pendapatmu yang berharga."
+  ]
+ ],
+ "lesson": [
+  [
+   "Bayu",
+   "Strength alone isn't enough. Watch for the moment your opponent exposes their defense.",
+   "Tenaga saja nggak cukup. Perhatikan kapan pertahanan lawan terbuka."
+  ],
+  [
+   "Najwa",
+   "What if they never expose it?",
+   "Kalau pertahanannya nggak pernah terbuka?"
+  ],
+  [
+   "Bayu",
+   "Then you have to open it yourself.",
+   "Ya kamu sendiri yang harus membukanya."
+  ]
+ ],
+ "repaired": [
+  [
+   "Daffa",
+   "Look at you. A real knight now.",
+   "Wah, sudah jadi kesatria sungguhan."
+  ],
+  [
+   "Najwa",
+   "Want to be my next training partner?",
+   "Mau jadi lawan latihanku berikutnya?"
+  ],
+  [
+   "Daffa",
+   "No thanks. My sword just got repaired.",
+   "Nggak dulu. Pedangku baru selesai diperbaiki."
+  ],
+  [
+   "Najwa",
+   "Afraid of losing?",
+   "Takut kalah?"
+  ],
+  [
+   "Daffa",
+   "I value my physical health.",
+   "Aku masih sayang badanku."
+  ]
+ ],
+ "classification": [
+  [
+   "Najwa",
+   "Daffa, look. Teluknaga is here too.",
+   "Daffa, lihat. Teluknaga juga ada di sini."
+  ],
+  [
+   "Daffa",
+   "The same classification.",
+   "Kode klasifikasinya sama."
+  ],
+  [
+   "Najwa",
+   "If they did the same thing in our village...",
+   "Kalau mereka juga melakukan hal yang sama di desa kita..."
+  ],
+  [
+   "Daffa",
+   "It doesn't necessarily mean they caused the illness.",
+   "Belum tentu mereka penyebab penyakitnya."
+  ],
+  [
+   "Najwa",
+   "But it can't just be a coincidence, right?",
+   "Tapi masa cuma kebetulan?"
+  ],
+  [
+   "Daffa",
+   "Keep the documents. We'll find out.",
+   "Simpan dokumennya. Kita cari tahu."
+  ]
+ ],
+ "legend": [
+  [
+   "Najwa",
+   "So Zabuza really could help the people suffering from Ashening?",
+   "Jadi Zabuza mungkin bisa menolong orang yang kena Ashening?"
+  ],
+  [
+   "Nada",
+   "I cannot promise that. But whoever carved this believed it could.",
+   "Ibu nggak bisa janji. Tapi orang yang mengukir ini percaya begitu."
+  ]
+ ],
+ "promise": [
+  [
+   "Abiyan",
+   "Are you leaving again?",
+   "Kakak mau pergi lagi?"
+  ],
+  [
+   "Najwa",
+   "There's something I still need to find.",
+   "Ada sesuatu yang masih harus kucari."
+  ],
+  [
+   "Abiyan",
+   "Will you come back?",
+   "Nanti balik lagi?"
+  ],
+  [
+   "Najwa",
+   "I'll visit again before I leave the forest.",
+   "Sebelum keluar hutan, aku pasti mampir."
+  ]
+ ],
+ "roots": [
+  [
+   "Daffa",
+   "Good thing you learned that technique.",
+   "Untung kamu belajar jurus itu."
+  ],
+  [
+   "Najwa",
+   "I thought I was a knight who carried water.",
+   "Katanya aku kesatria pembawa air."
+  ],
+  [
+   "Daffa",
+   "You've been promoted. You're a lumberjack now.",
+   "Sudah naik pangkat. Sekarang jadi penebang kayu."
+  ]
+ ],
+ "help": [
+  [
+   "Najwa",
+   "Help me with this one.",
+   "Bantu aku angkat yang ini."
+  ],
+  [
+   "Daffa",
+   "Heavy?",
+   "Berat?"
+  ],
+  [
+   "Najwa",
+   "If it wasn't, I wouldn't be calling you.",
+   "Kalau ringan, ngapain aku manggil kamu?"
+  ]
+ ],
+ "rest": [
+  [
+   "Najwa",
+   "You think it's another giant knight?",
+   "Menurutmu di sana ada kesatria raksasa lagi?"
+  ],
+  [
+   "Daffa",
+   "Hopefully something smaller.",
+   "Semoga kali ini lebih kecil."
+  ],
+  [
+   "Najwa",
+   "You're scared?",
+   "Takut?"
+  ],
+  [
+   "Daffa",
+   "I prefer the word prepared.",
+   "Aku lebih suka bilang siap-siap."
+  ],
+  [
+   "Najwa",
+   "When Suri gets better, I want to bring her here.",
+   "Kalau Suri sembuh, aku mau ajak dia ke sini."
+  ],
+  [
+   "Daffa",
+   "To the forest?",
+   "Ke hutan?"
+  ],
+  [
+   "Najwa",
+   "To Arunika. I want her to meet Abiyan.",
+   "Ke Arunika. Aku mau kenalkan dia sama Abiyan."
+  ],
+  [
+   "Daffa",
+   "Then we'll need to find a route without monsters.",
+   "Berarti kita perlu jalan yang bebas monster."
+  ],
+  [
+   "Najwa",
+   "You can clear the road first.",
+   "Kamu bisa bersihkan jalannya dulu."
+  ],
+  [
+   "Daffa",
+   "Why is it always me?",
+   "Kok selalu aku?"
+  ]
+ ],
+ "king": [
+  [
+   "Najwa",
+   "Is that the guardian?",
+   "Itu penjaganya?"
+  ],
+  [
+   "Daffa",
+   "I don't think we're getting past it quietly.",
+   "Kayaknya kita nggak bisa lewat diam-diam."
+  ],
+  [
+   "Najwa",
+   "Ready?",
+   "Siap?"
+  ],
+  [
+   "Daffa",
+   "Always.",
+   "Selalu."
+  ]
+ ],
+ "regrow": [
+  [
+   "Daffa",
+   "Najwa! Try cutting the roots!",
+   "Najwa! Coba potong akarnya!"
+  ],
+  [
+   "Najwa",
+   "Can you distract it?",
+   "Bisa alihkan perhatiannya?"
+  ],
+  [
+   "Daffa",
+   "I'll try!",
+   "Kucoba!"
+  ]
+ ],
+ "binding": [
+  [
+   "Najwa",
+   "Daffa! Look at its chest!",
+   "Daffa! Lihat dadanya!"
+  ],
+  [
+   "Daffa",
+   "That's the kingdom's insignia.",
+   "Itu lambang kerajaan."
+  ],
+  [
+   "Najwa",
+   "I think that thing is controlling it.",
+   "Kayaknya benda itu yang mengendalikannya."
+  ],
+  [
+   "Daffa",
+   "Can you break it?",
+   "Bisa kamu hancurkan?"
+  ],
+  [
+   "Najwa",
+   "I can try.",
+   "Bisa kucoba."
+  ]
+ ],
+ "peace": [
+  [
+   "Najwa",
+   "It's over.",
+   "Sudah selesai."
+  ],
+  [
+   "Daffa",
+   "You're not going to finish it?",
+   "Nggak kamu habisi?"
+  ],
+  [
+   "Najwa",
+   "It stopped attacking.",
+   "Dia sudah berhenti menyerang."
+  ],
+  [
+   "Daffa",
+   "...Alright. Let's go.",
+   "...Iya. Ayo."
+  ]
+ ],
+ "seal": [
+  [
+   "Najwa",
+   "Daffa. The second mark on the map has changed.",
+   "Daffa. Tanda kedua di peta berubah."
+  ],
+  [
+   "Daffa",
+   "Where does it lead?",
+   "Mengarah ke mana?"
+  ],
+  [
+   "Najwa",
+   "The capital. I think the second seal is somewhere beneath the city.",
+   "Ibu kota. Kayaknya segel kedua ada di bawah kota."
+  ],
+  [
+   "Daffa",
+   "Then maybe someone there can explain this device.",
+   "Mungkin di sana ada yang bisa jelaskan alat ini."
+  ],
+  [
+   "Najwa",
+   "What if they don't want to answer?",
+   "Kalau mereka nggak mau jawab?"
+  ],
+  [
+   "Daffa",
+   "We'll find the answers ourselves.",
+   "Kita cari sendiri jawabannya."
+  ]
+ ],
+ "returnNada": [
+  [
+   "Nada",
+   "For years, no one could approach Heartwood.",
+   "Sudah bertahun-tahun nggak ada yang bisa mendekati Heartwood."
+  ],
+  [
+   "Najwa",
+   "It wasn't trying to hurt us. Something was forcing it to attack.",
+   "Dia nggak mau menyakiti kami. Ada alat yang memaksanya menyerang."
+  ],
+  [
+   "Nada",
+   "Perhaps it had been waiting for someone to help it as well.",
+   "Mungkin selama ini dia juga menunggu seseorang datang menolongnya."
+  ]
+ ],
+ "postscript": [
+  [
+   "Najwa",
+   "This is a letter to someone who's sick, not a logging announcement.",
+   "Ini surat buat orang sakit, bukan pengumuman penebangan pohon."
+  ],
+  [
+   "Daffa",
+   "I just don't want her to get bored reading it.",
+   "Aku cuma nggak mau dia bosan bacanya."
+  ]
+ ],
+ "goodbye": [
+  [
+   "Abiyan",
+   "Are you leaving now?",
+   "Sekarang Kakak pergi?"
+  ],
+  [
+   "Najwa",
+   "Yeah. But I promised I'd visit again before leaving, remember?",
+   "Iya. Tapi aku sudah mampir sesuai janji, kan?"
+  ],
+  [
+   "Abiyan",
+   "Don't throw away the bracelet.",
+   "Gelangnya jangan dibuang."
+  ],
+  [
+   "Najwa",
+   "I won't.",
+   "Pasti kusimpan."
+  ]
+ ],
+ "capital": [
+  [
+   "Najwa",
+   "Is that the capital?",
+   "Itu ibu kota?"
+  ],
+  [
+   "Daffa",
+   "I think so.",
+   "Sepertinya iya."
+  ],
+  [
+   "Najwa",
+   "Teluknaga might be the size of one of its gardens.",
+   "Teluknaga mungkin cuma sebesar salah satu tamannya."
+  ],
+  [
+   "Najwa",
+   "They have all of this...",
+   "Mereka punya semua ini..."
+  ],
+  [
+   "Daffa",
+   "Yeah.",
+   "Iya."
+  ],
+  [
+   "Najwa",
+   "Then why couldn't they send us a single healer?",
+   "Terus kenapa mereka nggak bisa kirim satu tabib pun buat kita?"
+  ],
+  [
+   "Daffa",
+   "We'll ask them tomorrow.",
+   "Besok kita tanya mereka."
+  ],
+  [
+   "Najwa",
+   "One seal down.",
+   "Satu segel sudah pecah."
+  ],
+  [
+   "Daffa",
+   "Two more.",
+   "Masih dua lagi."
+  ],
+  [
+   "Najwa",
+   "It still feels so far away.",
+   "Rasanya masih jauh banget."
+  ],
+  [
+   "Daffa",
+   "Yesterday, we didn't even know if the sword actually existed.",
+   "Kemarin saja kita bahkan belum tahu pedangnya benar-benar ada atau nggak."
+  ],
+  [
+   "Najwa",
+   "Are you tired?",
+   "Kamu capek?"
+  ],
+  [
+   "Daffa",
+   "Very.",
+   "Banget."
+  ],
+  [
+   "Najwa",
+   "Do you want to go home?",
+   "Mau pulang?"
+  ],
+  [
+   "Daffa",
+   "Not yet. You don't want to go home either, do you?",
+   "Belum. Kamu juga belum mau pulang, kan?"
+  ],
+  [
+   "Najwa",
+   "Not yet.",
+   "Belum."
+  ],
+  [
+   "Daffa",
+   "Then let's rest. We'll keep going tomorrow.",
+   "Kalau begitu, ayo istirahat. Besok kita lanjut."
+  ]
+ ]
+}

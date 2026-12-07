@@ -1,6 +1,37 @@
 // Indonesian copy for interface text. Inventory keys and save identifiers stay in English.
 // Each row contains a source string and its translation, separated by a vertical bar.
 const copy = `
+Chapter II|Bab II
+CHAPTER II|BAB II
+The Forest That Remembers|Hutan yang Mengingat
+Campfire Hill — Morning|Bukit Api Unggun — Pagi
+Everwold Entrance|Gerbang Everwold
+Everwold Forest|Hutan Everwold
+Arunika Village|Desa Arunika
+Heartwood Chamber|Ruang Heartwood
+Kingdom Overlook|Bukit Pandang Kerajaan
+Guardian of the First Seal|Penjaga Segel Pertama
+The Rootbound King|Raja Akar
+Continue Journey|Lanjutkan perjalanan
+Inscription|Prasasti
+Travel bread|Roti perjalanan
+Broken sword|Pedang patah
+Grass bracelet|Gelang anyaman
+Royal shipment document|Dokumen kiriman kerajaan
+Heartwood key|Kunci Heartwood
+Letter to Suri|Surat untuk Suri
+Royal Binding Device|Alat pengikat kerajaan
+Daffa’s repaired sword|Pedang Daffa yang sudah diperbaiki
+Drive gear|Roda penggerak
+Transmission gear|Roda transmisi
+Spare rope|Tali cadangan
+Locking pin|Pasak pengunci
+Brake lever|Tuas rem
+Iron stock|Bahan besi
+Forge charcoal|Arang tempa
+Water bucket|Ember air
+Loose gate gear|Roda gerbang lepas
+Crescent|Sabit
 Stone Inscription|Prasasti Batu
 Read the inscription on the stone|Baca tulisan di batu
 Read the stone and deduce the order of the symbols|Baca tulisan di batu dan tebak urutan lambangnya

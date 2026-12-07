@@ -60,3 +60,12 @@ Run a timed, unassisted first playthrough and record scene-by-scene pacing, deat
 - [x] Solved 100 generated mirror layouts in the mechanics suite and completed the randomized chamber in Chromium.
 - [x] Completed the chapter, walked at the overlook without an objective, then reloaded and continued walking from the saved position.
 - [x] The Seed Gallery retains the wall mural and written clue. The stone gate slab uses a plain face. Verified reset, order-dependent gear turns, all 29 starting layouts, all 256 optical states and the full chapter route with the four-mirror puzzle.
+
+## Chapter II release verification
+
+- [x] Continue Journey from a completed Chapter I slot, equipment carry-forward, seven environments, eight mandatory puzzles, new villagers, companion repair and all five training stages.
+- [x] Rootbound King, both regenerative roots, three bindings, guardian liberation, device inspection, first seal, village return, Suri’s letter, ending and free roam after reload.
+- [x] Chest grant and retry rules for 0, 1, 2, 4 and 8 carried tonics. Three actual boss defeats on emulated mobile, including reload at the defeat screen. Every attempt started with the guaranteed supply and a fresh boss.
+- [x] Both water destinations, valve configurations, deterministic gate solver, failed puzzle feedback and reset. Touch rotation and reset exercised in landscape and portrait Chromium.
+- [x] Integration playthroughs of both chapters in Chromium. Screenshot evidence in qa/forest. Desktop controls, touch layout, letterboxing, scene registration and chapter overlays reviewed.
+- [~] Target first-time duration of 60–90 minutes. Accelerated automated runs verify progression. A blind, real-time human playtest is still needed to measure duration and perceived difficulty.

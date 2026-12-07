@@ -1170,3 +1170,28 @@ Settings offers English and conversational Indonesian. The main menu slot button
 The Seed Gallery keeps the written riddle and the wall mural. The moving slab of the stone gate has a plain face. The gate evaluates the sequence once all three stones have been pressed. In the Chamber of Light, four mirrors turn in quarter-turn steps. Depending on the selected mirror’s starting orientation, the linked mirror to its right turns forward or the linked mirror to its left turns backward. The row wraps at the ends. The beam reflects off the polished face and stops at the copper backing. The four reflections must reach the door. Each starting layout requires at least five turns. The reset interaction restores the layout saved on first entry.
 
 The completion title fades away automatically. Najwa can walk around the overlook while Daffa stays by the fire. Completed saves resume at the overlook without replaying the ending or offering any further objectives.
+
+## Chapter II — The Forest That Remembers
+
+[Complete canonical specification](CHAPTER_II.md)
+
+The east arrow at the completed night camp enters morning in the same slot. The journey continues through Everwold Entrance and Forest, Arunika, Heartwood, its chamber, back through Arunika, and to Kingdom Overlook. Fatih, Nada, Bayu and Abiyan each have mandatory story roles. The records establish a timeline that merits investigation. The guardian survives the removal of the royal device. Najwa breaks one of three seals, sends Suri a letter, and sees the capital with Daffa.
+
+The groups in forest-story.js define the mandatory objectives for each map. Members of a collection group can be found in any order. The UI shows one current objective. Dialogue, pickups, training and puzzle solutions commit progress through the shared save system. Keys beginning with ii_ hold decisions and completed interactions. Chapter 1 completion is retained in flags.chapter1Complete. The active chapter, checkpoint, last milestone position, permanent training and sword repairs, inventory, seal and Chapter II completion remain in the selected slot. Older Chapter I records use the existing migration path.
+
+### Workshop reference solutions for development
+
+| Puzzle | Verified reference configuration |
+| --- | --- |
+| Ferry | Large input gear drives the small gear. Use the two outside pulleys. Engage the brake, insert the pin, release the brake and haul toward the bank. |
+| Woodcutters’ trail | Upper, lower, lower, upper. Read the cuts and maintenance marks at each fork. The third sign is obscured by moss. Incorrect choices loop back and unlock hints. |
+| Logging lift | Engage the brake and install 2, 3 and 5. Release the platform lock, release the brake and activate. |
+| Waterworks | From the initial configuration, restore the ports at zero-based cells 3, 7, 8, 11, 12, 13, 18 and 19 to their base orientation where needed. Open valves 1, 2 and 3. Close valve 4. Water reaches the tank and well without open pipe ends. |
+| Missing records | Installation, shipment, first case, petition, closure in months 1, 2, 4, 5, 7. Select the conclusion that installation and medicine preceded the first recorded case. |
+| Offerings | Seed, water, flame, from the first guardian to the last. The complete arrangement is evaluated together. |
+| Counterweight | Left 2, 5, 11. Right 3, 7, 8. Each pan bears eighteen units and three stones. |
+| Mechanical gate | Source (1,1), (1,2), (2,2), relay (3,2), (3,3), (4,3), (4,4), (4,5), output (5,5). Exhaustive enumeration finds six valid arrangements among 12,376 placements. |
+
+Crescent Break uses L or its touch control, 25 stamina and six seconds of cooldown. The heavy animation carries a 2.2× base strike, guard break and longer reach. Bayu’s five exercises gate the permanent unlock. A phase-two root must be struck by Najwa. The final phase requires a Crescent Break during three separate recovery windows. Normal attacks cannot release the final binding.
+
+The healing consumable is the established Field tonic. The Heartwood chest awards three once. Opening it establishes a reserve of at least five. Entry and retry preserve the greater of that reserve and the current count. Death restarts the boss and restores the player near the chamber without resetting puzzle or skill flags.

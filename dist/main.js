@@ -11,12 +11,13 @@ import {UI,$} from './ui.js'
 import {Renderer} from './render.js'
 import {preloadScenery} from './scenery.js'
 import {drawActor,actorsReady} from './actors.js'
+import {Forest,guarantee} from './forest.js'
 const gates={bedroom:'letter',tree:'tree',healer:'give',shop:'shop',exterior:'inscription',sequence:'sequence',light:'light',passage:'passage',arena:'reward'}
 const timed=ms=>new Promise(resolve=>setTimeout(resolve,ms))
 class Game{
  constructor(){
   this.config=settings();this.keys=new Set();this.mode='menu';this.time=0;this.shake=0;this.freeze=0;this.busy=false;this.doorTime=0;this.noticeTime=0;this.s=null;this.level=null
-  this.language=new Language(this);this.cine=new Cinema(this);this.ui=new UI(this);this.render=new Renderer(this);this.ui.menu();this.fx=key=>sound.fx(key)
+  this.forest=new Forest(this);this.language=new Language(this);this.cine=new Cinema(this);this.ui=new UI(this);this.render=new Renderer(this);this.ui.menu();this.fx=key=>sound.fx(key)
   this.mix();sound.scene('menu');this.input();this.last=performance.now();requestAnimationFrame(t=>this.frame(t))
  }
  unlock(){sound.unlock();this.mix()}
@@ -30,7 +31,7 @@ class Game{
  async start(cont){
   if(this.busy)return;this.ui.close();this.s=cont?load():fresh();if(!this.s)this.s=fresh()
   this.mode='play';$('game').classList.add('play')
-  await this.travel(this.s.complete?'night':this.s.scene,cont)
+  await this.travel(this.s.complete&&this.s.chapter!==2?'night':this.s.scene,cont)
  }
  async travel(key,restore=false,fromRight=false){
   if(this.busy)return;this.busy=true;this.loadingProgress=0;$('loading').hidden=false;this.keys.clear();this.cine.cancel();this.doorTime=.8;$('prompt').hidden=true;$('curtain').style.transitionDuration=this.config.reduced?'.08s':'.42s';$('curtain').style.opacity=1
@@ -39,18 +40,22 @@ class Game{
   $('loading').hidden=true;$('curtain').style.opacity=0;this.busy=false;this.ui.showLocation();this.afterEnter(restore)
  }
  enter(key,restore=false,fromRight=false){
-  const s=this.s,oldX=s.x;this.level=scenes[key];s.scene=key;s.checkpoint=key;const x=restore?oldX:fromRight?this.level.width-90:this.level.start||43
+  const s=this.s,oldX=s.x;
+  if(key==='dawn'&&s.chapter!==2){s.flags.chapter1Complete=true;s.chapter=2;s.complete=false}
+  this.level=scenes[key];s.scene=key;s.checkpoint=key;const x=restore?oldX:fromRight?this.level.width-90:this.level.start||43
+  if(s.chapter===2&&!restore)s.forestStepX=x
   this.p=new Player(clamp(x,18,this.level.width-17),this.level.ground);s.x=this.p.x;this.d=new Companion(Math.max(16,this.p.x-36),this.p.y);this.enemies=spawnEnemies(this.level,s);this.boss=key==='arena'?spawnBoss():null
   if(this.boss&&!s.flags.guardian)receiveGuardianTonics(s)
   if(this.boss&&s.flags.guardian){this.boss.hp=0;this.boss.state='dead'}
-  this.sanctuary=new Sanctuary(this);this.encounter=new GuardianSequence(this);$('qte').hidden=true;this.near=null;this.freeze=0;this.shake=0;this.doorTime=0;this.render.cam=clamp(this.p.x-320,0,this.level.width-640);this.render.zoom=1;this.render.parts=[];this.stepSave=0
+  this.forest.enter();$('bossHud').querySelector('span').textContent='The Hollow Guardian';this.sanctuary=new Sanctuary(this);this.encounter=new GuardianSequence(this);$('qte').hidden=true;this.near=null;this.freeze=0;this.shake=0;this.doorTime=0;this.render.cam=clamp(this.p.x-320,0,this.level.width-640);this.render.zoom=1;this.render.parts=[];this.stepSave=0
   this.backtrack=route.indexOf(key)>0&&!['arena','night'].includes(key)?{id:'back',x:15,label:'Return to '+scenes[route[route.indexOf(key)-1]].name}:null
   if(key==='night'){if(!s.complete)this.p.x=273;this.d.x=292;this.p.face=1;this.d.face=-1;this.p.state='sit';this.d.state='sit'}
-  sound.scene(key==='arena'&&s.flags.guardian?'passage':this.level.art);$('hud').hidden=false;$('touch').hidden=!matchMedia('(pointer:coarse)').matches
+  sound.scene((key==='arena'&&s.flags.guardian||key==='chamber'&&s.flags.ii_liberated)?'passage':this.level.art);$('hud').hidden=false;$('touch').hidden=!matchMedia('(pointer:coarse)').matches
   $('sceneNum').textContent='Scene '+this.level.n+'  ·  '+this.level.place;$('location').textContent=this.level.name;this.sync();this.persist()
  }
  afterEnter(restore){
   const s=this.s
+  if(this.forest.active){this.forest.after();return}
   if(s.scene==='bedroom'&&!s.flags.wake)this.say('wake',()=>{this.flag('wake');this.notify('A / D or ← / →  Move   ·   E  Interact   ·   Esc  Pause')},{lead:4.56,mode:'opening',focus:110})
   if(s.scene==='exterior'&&!s.flags.exterior)this.say('exterior',()=>this.flag('exterior'),{focus:450,lead:.65})
   if(s.scene==='meadow'&&!restore)this.notify('J  Attack  ('+basicAttackCooldown+'s)   ·   Shift  Dodge   ·   Q  Potion')
@@ -70,12 +75,14 @@ class Game{
  flag(id){this.s.flags[id]=true;this.sync();this.persist()}
  say(name,done,options={}){this.cine.begin(scripts[name],done,{...options,script:name})}
  sync(){if(!this.s||!this.level)return
-  const s=this.s;const stage=this.encounter?.stage;const goal=this.language.text(['fatal','line','advance'].includes(stage)?'Reach the Guardian’s exposed core':stage==='evade'?'Dodge the Guardian’s sweep':stage==='core'?'Shatter the Guardian’s magic core':objective(s));if($('goal').textContent!==goal)$('goal').textContent=goal;$('pouch').hidden=this.mode!=='play'||!!stage||this.cine.running||this.busy;$('hp').style.width=s.hp+'%';$('stam').style.width=s.stamina+'%';$('gear').textContent=s.equipped+'  ·  '+count(s,tonic)+' tonics';$('vitals').hidden=!this.level.combat||s.scene==='arena'&&s.flags.guardian;$('bossHud').hidden=!this.boss||this.boss.hp<=0||this.cine.running||!!stage||this.ui.screen!==''
+  const s=this.s;const stage=this.encounter?.stage;const goal=this.forest.active?this.forest.goal():this.language.text(['fatal','line','advance'].includes(stage)?'Reach the Guardian’s exposed core':stage==='evade'?'Dodge the Guardian’s sweep':stage==='core'?'Shatter the Guardian’s magic core':objective(s));if($('goal').textContent!==goal)$('goal').textContent=goal;$('pouch').hidden=this.mode!=='play'||!!stage||this.cine.running||this.busy;$('hp').style.width=s.hp+'%';$('stam').style.width=s.stamina+'%';$('gear').textContent=s.equipped+'  ·  '+count(s,tonic)+' tonics';$('vitals').hidden=!this.level.combat||s.scene==='arena'&&s.flags.guardian;$('bossHud').hidden=!this.boss||this.boss.hp<=0||this.cine.running||!!stage||this.ui.screen!==''
   $('game').classList.toggle('chapter-complete',s.complete)
-  if(this.boss)$('bossHud').querySelector('i').style.width=100*this.boss.hp/this.boss.max+'%'
+  this.forest.updateHud();if(this.boss)$('bossHud').querySelector('i').style.width=100*this.boss.hp/this.boss.max+'%'
  }
  eligible(o){
   const s=this.s,f=s.flags
+  if(o.id==='onward')return s.chapter===1&&s.complete
+  if(this.forest.active)return this.forest.eligible(o)
   if(f.passage&&['hand','river','leaf'].includes(o.id)||f.light&&(o.id.startsWith('mirror')||o.id==='lightReset'))return false
   if(o.id==='tree'&&f.tree||o.id==='herb'&&!f.sick||o.once&&f[o.id])return false
   if(o.id==='reward'&&(!f.guardian||f.reward))return false
@@ -89,7 +96,7 @@ class Game{
    if(dx<dist&&dy<(o.id==='cache'?19:54)&&(o.id!=='back'||this.p.x<26)){best=o;dist=dx}
   }
   this.near=best
-  if(best){let label=best.label
+  if(best){let label=this.language.enabled&&best.indo?best.indo:best.id==='onward'&&this.language.enabled?'Lanjutkan perjalanan':best.label
    if(best.prop==='stoneGate'&&!this.s.flags[this.s.scene])label='Inspect the sealed stone gate'
    if(best.prop==='sunDoor'&&!this.s.flags.light)label='Inspect the sealed sun door'
    if(best.id==='sick'&&this.s.flags.herb&&!this.s.flags.give)label='Give the healer silverleaf'
@@ -102,6 +109,8 @@ class Game{
   const {s}=this,f=s.flags,id=o.id
   if(!['seed','rain','sun','mirror0','mirror1','mirror2','mirror3','lightReset'].includes(id))this.fx('interact')
   
+  if(id==='onward'){this.persist();this.travel('dawn');return}
+  if(this.forest.active){this.forest.interact(o);return}
   if(id==='back'){this.travel(route[route.indexOf(s.scene)-1],false,true);return}
   if(id==='exit'){
    if(gates[s.scene]&&!f[gates[s.scene]]){this.notify(objective(s));this.fx('locked');return}
@@ -134,7 +143,7 @@ class Game{
  }
  damage(amount,dir){const p=this.p;if(p.invincible>0||this.s.hp<=0)return
   this.s.hp=Math.max(0,this.s.hp-amount);this.fx('hurt');this.shake=.12;p.invincible=.82;p.start('hurt',.23);p.x=clamp(p.x+dir*8,18,this.level.width-16);this.render.burst(p.x,p.y-21,'#c78670',5)
-  if(!this.s.hp){if(this.s.scene==='arena'&&this.s.flags.guardianTonicsGiven)save(guardianRetryState(this.s));p.start('defeat',1);p.state='defeat';p.actionTime=.9;this.keys.clear();this.fx('defeat');this.ui.open('defeat')}this.sync()
+  if(!this.s.hp){if(this.s.scene==='chamber'&&!this.s.flags.ii_liberated)save(this.forestRetry());if(this.s.scene==='arena'&&this.s.flags.guardianTonicsGiven)save(guardianRetryState(this.s));p.start('defeat',1);p.state='defeat';p.actionTime=.9;this.keys.clear();this.fx('defeat');this.ui.open('defeat')}this.sync()
  }
  impact(x,y){this.freeze=.045;this.shake=.09;this.fx('hit');this.render.burst(x,y)}
  respond(code){if(!this.ui.screen&&!this.busy)return this.encounter?.respond(code)}
@@ -169,11 +178,12 @@ class Game{
   this.busy=false
   this.sync()
  }
- retry(){this.ui.close();if(this.s.scene==='arena'&&this.s.flags.guardianTonicsGiven)this.s=guardianRetryState(this.s);this.s.hp=100;this.s.stamina=100;this.travel(this.s.checkpoint)}
+ forestRetry(){const s={...this.s,scene:'heartwood',checkpoint:'heartwood',x:6350,hp:100,stamina:100,inventory:{...this.s.inventory}};guarantee(s);return s}
+ retry(){this.ui.close();if(this.s.scene==='chamber'&&!this.s.flags.ii_liberated){this.s=this.forestRetry();this.travel('heartwood',true);return}if(this.s.scene==='arena'&&this.s.flags.guardianTonicsGiven)this.s=guardianRetryState(this.s);this.s.hp=100;this.s.stamina=100;if(this.forest.active)this.s.x=this.s.forestStepX??this.level.start??43;this.travel(this.s.checkpoint,this.forest.active)}
  toMenu(persist=true){if(persist)this.persist();this.cine.cancel();this.keys.clear();this.encounter?.finish();this.mode='menu';this.ui.menu();sound.scene('menu')}
  input(){
   const press=(code,repeat=false)=>{
-   if(this.busy)return true
+   if(this.busy||this.forest.ride||this.ui.screen==='forestTitle')return true
    if(!repeat&&this.ui.key(code))return true
    if(this.mode!=='play'||this.ui.screen)return false
    if(this.encounter?.stage&&this.encounter.stage!=='line'){
@@ -182,10 +192,10 @@ class Game{
    if(this.cine.running){if(code==='Escape'&&!repeat){this.ui.open('pause');return true}if(!repeat&&['Space','Enter','KeyE'].includes(code))this.cine.advance();return ['Space','Enter','KeyE','ArrowDown','ArrowUp'].includes(code)}
    if(repeat)return ['Space','ArrowLeft','ArrowRight'].includes(code)
    if(code==='Escape'){this.ui.open('pause');this.persist();return true}
-   if(this.s.complete&&!['KeyA','KeyD','ArrowLeft','ArrowRight'].includes(code))return false
+   if(this.s.complete&&!(this.s.scene==='night'&&code==='KeyE')&&!['KeyA','KeyD','ArrowLeft','ArrowRight'].includes(code))return false
    if(code==='KeyI'||code==='KeyR'){this.ui.open(code==='KeyI'?'inventory':'journal');return true}
    if(code==='KeyE'){this.interact();return true}if(code==='KeyQ'){this.potion();return true}
-   this.keys.add(code);this.p.command(code==='ShiftRight'?'ShiftLeft':code,this.s,this.fx,this.level.combat);return ['Space','ArrowLeft','ArrowRight','ShiftLeft','KeyJ','KeyK'].includes(code)
+   this.keys.add(code);if(code==='KeyL'&&this.forest.active&&(this.s.flags.ii_training||this.forest.training)&&this.level.combat){this.p.crescent(this.s,this.fx);return true}this.p.command(code==='ShiftRight'?'ShiftLeft':code,this.s,this.fx,this.level.combat);return ['Space','ArrowLeft','ArrowRight','ShiftLeft','KeyJ','KeyK'].includes(code)
   }
   $('coreTarget').onclick=()=>{this.unlock();this.respond('target')}
   window.addEventListener('keydown',e=>{if(!e.repeat)this.unlock();if(press(e.code,e.repeat))e.preventDefault()});window.addEventListener('keyup',e=>this.keys.delete(e.code))
@@ -210,6 +220,7 @@ class Game{
   if(this.noticeTime>0){this.noticeTime-=dt;if(this.noticeTime<=0)$('notice').classList.remove('show')}
   if(this.mode!=='play'||this.busy||this.ui.screen||!this.p)return
   if(this.cine.mode==='relic'&&this.cine.running)this.relicOpen=Math.min(1,(this.relicOpen||0)+dt/.95);this.sanctuary.tick(dt);this.shake=Math.max(0,this.shake-dt);if(this.freeze>0){this.freeze-=dt;return}
+  if(this.forest.active&&this.forest.motion(dt))return
   if(this.encounter.stage){this.encounter.tick(dt);this.sync();return}
   if(this.cine.running){
    if(this.cine.mode==='opening'){
@@ -221,8 +232,8 @@ class Game{
    if(this.cine.mode==='guardian'&&this.cine.elapsed<2&&this.time>(this.nextDust||0)){this.render.burst(this.boss.x+Math.sin(this.time*15)*19,this.boss.y-68,'#a8a18a',3);this.nextDust=this.time+.27}
    if(this.cine.mode==='ending'&&this.cine.finishWait)this.p.x+=(this.d.x-12-this.p.x)*Math.min(1,dt*.9);this.cine.tick(dt);this.sync();return}
   this.p.update(dt,this.keys,this.s,this.level,this.fx);this.doorTime=Math.max(0,this.doorTime-dt)
-  if(this.s.flags.tree&&!this.s.complete)this.d.update(dt,this.p,this.level,this.enemies,this.fx,this.boss)
-  updateEnemies(dt,this);if(!this.ui.screen)updateBoss(dt,this)
+  if(this.s.flags.tree&&(!this.s.complete||this.forest.active))this.d.update(dt,this.p,this.level,this.enemies,this.fx,this.forest.king&&this.forest.king.mode!=='peace'&&this.forest.king.phase===1?this.forest.king:this.boss,this.forest.active&&!this.s.flags.ii_repaired)
+  updateEnemies(dt,this);if(!this.ui.screen){if(this.forest.active)this.forest.tick(dt);else updateBoss(dt,this)}
   if(this.ui.screen||this.cine.running||this.encounter.stage){$('prompt').hidden=true;return}
   if(this.s.scene==='meadow'&&this.s.kills.length&&!this.s.flags.banter){this.say('banter',()=>this.flag('banter'),{focus:this.d.x});return}
   this.nearby();this.sync();this.stepSave+=dt;if(this.stepSave>=4){this.stepSave=0;this.persist()}
