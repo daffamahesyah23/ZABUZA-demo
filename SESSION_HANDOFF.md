@@ -109,3 +109,8 @@ The user sent a major Chapter II revision brief, stored verbatim in `CHAPTER_II_
 1. Stage 2: build the procedural asset generator (`tools/paint_chapter2.py`) at native stage density, starting with the wide Campfire Hill morning plate. Inspect it in-game before moving on.
 2. Stage 3: the opening wake-up cutscene by the fire, then the drag-and-drop pulley board and the Perahu Getek crossing.
 3. Keep `node tests/mechanics.mjs` and `node tests/forest-rules.mjs` green after each change, and run the browser suites in a scratch copy.
+
+## 2026-12-07 (Claude Code) — art direction settled: user supplies GPT backgrounds
+- The pxl-skill remake of Campfire Hill was rejected by the user ("still ugly"). It was not committed. The user generates the Chapter II backgrounds and large elements with GPT from `ART_BRIEF_CHAPTER_II.md` (now marked ACTIVE) and uploads them to `art-inbox/`.
+- The layered parallax renderer (`dist/scenery.js` `layered`, `drawForeground`) is ready to receive the art. `dist/assets/backgrounds/ch2/dawn-*.png` are interim procedural plates and must not ship.
+- Next three steps: (1) engine work that doesn't depend on art: a global objective sequence across maps, map links, NPC persistence (the Nada fix), save migration; (2) caves, gates and the 10-mistake Daffa guide; (3) the 7×7 irrigation board and the drag-and-drop pulley board, plus their tests. When images arrive in `art-inbox/`, add `tools/integrate_art.py` and integrate kit A first.
