@@ -48,3 +48,9 @@
 
 ## 2026-12-07 — Chapter II NPC sprites redrawn
 - Replaced the fatih, nada, bayu and abiyan atlases and portrait columns 9–12 with sprites drawn by `tools/paint_chapter2_npcs.py` on the frozen 80×56 rig. Fatih has a caping and rattan pack, Nada a kebaya, shawl and cane, Bayu a leather apron, beard and hammer, and Abiyan is now a barefoot boy. The user approved the preview. Other portrait columns are unchanged byte for byte.
+
+## 2026-12-07 — Chapter II up to Abandoned Royal Supplies
+- Drag-and-drop Perahu Getek repair board with animation; redrawn camp and river objects; a jetty ramp to the bank.
+- Root-born Everwold monsters replace the reused Chapter I creatures in Chapter II.
+- Clueless caves; Daffa guides after ten mistakes in total; ambushes no longer reload the cave; Daffa walks while guiding.
+- Stone archway gates and hanging lamps in the caves; new evidence props at Abandoned Royal Supplies; a claim sound; Fatih cowers until the forest monsters are cleared.

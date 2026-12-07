@@ -132,3 +132,11 @@ Next three steps:
 
 ### Review page (user request, same day)
 `dist/review/river.html` is a review-only page the user asked for: Chapter II from Campfire Hill — Morning to the river crossing. It runs the released modules unchanged (main.js is fetched and imported with absolute specifiers), keeps its saves under the `zabuza.review.river:` localStorage prefix, seeds a finished Chapter I save, travels to `dawn` as Continue Journey does, and shows an end panel when the route reaches Everwold. It is not linked from the game and `tools/package_game.py` skips it. Remove it, or widen its end point, as the user decides.
+
+## 2026-12-07 — Claude Code: Chapter II finished up to Abandoned Royal Supplies
+All of the user's batch is done and tested (see `CHAPTER_II_REVISION.md` A.8). The work is committed on `claude/nice-babbage-5l0sq3` and pushed to that branch, **not** to `main`. Pages still shows `0dcb75e`. Push to `main` only when the user asks. The review page `dist/review/river.html` still ends at the river.
+
+Next three steps:
+1. If the user asks, push to `main`, and widen `dist/review/river.html` to end at Supplies (wrap `forest.go` at `arunika` instead of `everwold`).
+2. Arunika to the same standard: its GPT backgrounds, the 7×7 pipe-irrigation board (drag/rotate, flow animation, exhaustive validator), and props drawn in `forest-art.js` with the `R` ramps.
+3. Training and forge, the evidence board, then Heartwood, the Chamber and the Overlook (§19, §20), followed by a full regression and the docs.

@@ -179,8 +179,81 @@ export const objectArt={
  }
 }
 
+// The abandoned royal shipment (Abandoned Royal Supplies): every piece carries the same gold crest.
+const crest=(p,x,y,ink=R.ink)=>{p.box(ink,x-3,y-1,7,5);p.box(R.brass[3],x-2,y,5,3);p.box(R.brass[4],x-2,y,1,1);p.box(R.brass[4],x,y-1,1,1);p.box(R.brass[4],x+2,y,1,1);p.box(R.brass[1],x-1,y+2,3,1)}
+export const supplyArt={
+ // Three dispensary bottles, emptied; one lies on its side. Each wears a wax royal stamp.
+ medicineBottles(p){
+  contact(p,-12,12)
+  const bottle=(x,h)=>{
+   p.box(R.ink,x-3,-h-1,7,h+1);p.box(R.ink,x-2,-h-4,5,4)
+   p.box(R.glass[1],x-2,-h,5,h-1);p.box(R.glass[3],x-2,-h+1,1,h-3);p.box(R.glass[4],x-2,-h+2,1,2);p.box(R.glass[0],x+2,-h,1,h-1)
+   p.box(R.glass[2],x-1,-h-3,3,3);p.box(R.glass[4],x-1,-h-3,1,1)
+   p.box('#8f2f28',x-2,-h+4,5,3);p.box('#c4483a',x-2,-h+4,3,1);p.box(R.brass[3],x,-h+5,1,1)
+  }
+  bottle(-7,12);bottle(0,15)
+  // The fallen bottle, neck toward Najwa, empty and unstoppered.
+  p.box(R.ink,3,-6,11,6);p.box(R.ink,14,-5,3,4)
+  p.box(R.glass[1],4,-5,10,4);p.box(R.glass[3],4,-5,9,1);p.box(R.glass[4],5,-5,2,1);p.box(R.glass[0],4,-2,10,1)
+  p.box(R.glass[2],14,-4,2,2);p.box('#8f2f28',7,-5,3,4);p.box(R.brass[3],8,-4,1,1)
+  // Its cork rolled away.
+  p.box(R.ink,17,-3,4,3);p.box(R.cork[1],18,-2,2,1);p.box(R.cork[2],18,-2,1,1)
+ },
+ // A pried-open medicine crate: lid leaning on the side, straw nests with no doses, crest burnt into the slats.
+ medicineCrate(p){
+  contact(p,-15,16)
+  // Lid propped against the right side.
+  p.poly(R.ink,[[10,-21],[15,-22],[19,0],[13,0]]);p.poly(R.oak[2],[[11,-20],[14,-21],[18,-1],[14,-1]])
+  p.line(R.oak[4],12,-19,15,-3);p.box(R.oak[0],13,-12,4,1);p.box(R.iron[2],13,-18,1,1);p.box(R.iron[2],16,-5,1,1)
+  // Box.
+  p.box(R.ink,-14,-15,26,16);p.box(R.oak[2],-13,-14,24,14)
+  for(const y of [-14,-9,-4]){p.box(R.oak[3],-13,y,24,1);p.box(R.oak[1],-13,y+4,24,1)}
+  p.box(R.oak[4],-13,-14,6,1);p.box(R.oak[1],-13,-14,1,14);p.box(R.oak[0],10,-14,1,14)
+  p.box(R.iron[1],-13,-14,2,14);p.box(R.iron[3],-13,-14,1,1);p.box(R.iron[1],8,-14,2,14)
+  crest(p,-2,-8)
+  // Straw packing spilling over the rim, the slots between it empty and dark.
+  p.box(R.ink,-13,-17,24,2);p.box(R.hemp[3],-12,-17,22,2)
+  for(const x of [-9,-3,3])p.box(R.oak[0],x,-17,3,2)
+  for(const [x,y,c] of [[-14,-18,4],[-8,-19,3],[-1,-19,4],[5,-18,3],[9,-17,4]])p.line(R.hemp[c],x,y,x+3,y-1)
+  p.line(R.hemp[4],-12,-17,-15,-14);p.line(R.hemp[3],-15,-14,-16,-10);p.line(R.hemp[3],-4,0,-9,1);p.line(R.hemp[4],2,0,6,1)
+ },
+ // The shipping manifest: a ledger lying open on a small crate, a ribbon and the royal seal on its corner.
+ shipmentDoc(p){
+  contact(p,-11,11)
+  p.box(R.ink,-10,-11,20,11);p.box(R.oak[2],-9,-10,18,10);p.box(R.oak[3],-9,-10,18,1);p.box(R.oak[1],-9,-5,18,1);p.box(R.oak[0],-9,-1,18,1)
+  p.box(R.oak[1],-9,-10,1,10);p.box(R.oak[1],8,-10,1,10)
+  // Open pages, the right one turned up, writing in ruled lines.
+  p.poly(R.ink,[[-10,-12],[-1,-14],[0,-12],[1,-14],[11,-12],[10,-10],[-9,-10]])
+  p.poly(R.linen[2],[[-9,-12],[-1,-13],[-1,-11],[-8,-11]]);p.poly(R.linen[3],[[1,-13],[10,-12],[9,-11],[1,-11]])
+  for(const x of [-7,-4])p.box(R.linen[0],x,-12,2,1);for(const x of [3,6])p.box(R.linen[1],x,-12,2,1)
+  p.box(R.linen[0],-1,-13,1,3)
+  // Red ribbon and wax seal hanging from the right page.
+  p.line('#9a3329',8,-11,9,-7);p.box(R.ink,8,-8,4,4);p.box('#b5483a',9,-7,2,2);p.box(R.brass[3],9,-7,1,1)
+ },
+ // The torn royal banner on a snapped pole, crest in gold thread, frayed hem stirring in the wind.
+ oldBanner(p,v,on,f=0){
+  contact(p,-5,6)
+  // Pole: split near the top, a broken finial on the ground.
+  p.box(R.ink,-3,-38,4,38);p.box(R.oak[2],-2,-37,2,37);p.box(R.oak[4],-2,-37,1,20);p.box(R.oak[1],-1,-12,1,12)
+  p.box(R.ink,-4,-39,3,2);p.box(R.oak[3],-3,-39,1,1)
+  p.box(R.ink,3,-3,5,3);p.box(R.brass[2],4,-2,3,1);p.box(R.brass[4],4,-2,1,1)
+  // Cloth: hangs from a crossbar, its torn tail swinging one pixel per frame.
+  const w=[0,1,1,0][f%4]
+  p.box(R.ink,-3,-37,22,2);p.box(R.oak[3],-2,-37,20,1)
+  const hem=[[18,-35],[19+w,-24],[16+w,-19],[14+w,-22],[12+w,-15],[9,-19],[6,-14],[4,-18],[1,-16],[1,-35]]
+  p.poly(R.ink,hem.map(([x,y])=>[x+(x>2?1:0),y+(y>-30?1:0)]))
+  p.poly('#7a3b32',hem);p.poly('#9b4a3d',[[2,-35],[17,-35],[17,-31],[2,-28]]);p.box('#b85c48',2,-34,6,1)
+  p.box('#5c2a24',15,-33,2,9);p.box('#5c2a24',8,-20,3,2)
+  // Gold trim and the crest.
+  p.box(R.brass[3],2,-33,15,1);crest(p,9,-28)
+  // A rip through the middle with loose threads.
+  p.box('#3a1d18',12,-24,2,4);p.box(R.brass[3],13,-21,1,2);p.box(R.brass[2],7,-17,1,2)
+ }
+}
+
 export const forestProps={
  ...objectArt,
+ ...supplyArt,
  largeCog:p=>cog(p,0,-10,11),smallCog:p=>cog(p,0,-7,8),
  winch(p,v,on,f){p.box('#533e2d',-15,-3,34,4);p.box('#886343',-12,-21,4,19);p.box('#ad8256',9,-19,4,17);p.box('#574831',-13,-17,27,4);cog(p,-6,-13,9,on?f:0);cog(p,7,-13,6,on?3-f:0);p.line('#d9c092',11,-14,19,-19);p.box('#70533a',17,-21,5,4)},
  coil(p){for(let n=0;n<3;n++){const x=n*3-5;p.poly('#8d724c',[[x-6,-4],[x-4,-9],[x+3,-10],[x+7,-6],[x+4,-1],[x-4,-1]]);p.box('#504535',x-2,-7,5,4);p.line('#dcc499',x-5,-7,x+1,-9)}p.line('#b3976c',6,-3,14,-1)},
@@ -192,7 +265,6 @@ export const forestProps={
  buckets(p){for(const x of [-7,7]){p.poly('#584a38',[[x-7,-12],[x+7,-12],[x+5,0],[x-5,0]]);p.box('#aa875d',x-5,-11,10,9);p.box('#769e9b',x-5,-11,10,2);p.box('#615c4c',x-5,-4,10);p.line('#948c72',x-5,-12,x,-17);p.line('#948c72',x,-17,x+5,-12)}},
  rack(p){p.box('#624b36',-19,-5,38,4);p.box('#987451',-16,-5,3,6);p.box('#987451',14,-5,3,6);for(let i=0;i<4;i++)p.box(i%2?'#788080':'#9d9b89',-13+i*6,-9-i%2*2,14,3)},
  charcoal(p){for(const [x,y] of [[-10,0],[1,0],[-4,-5]]){p.poly('#403d39',[[x-4,y-2],[x-2,y-7],[x+3,y-9],[x+7,y-4],[x+5,y],[x,y]]);p.box('#777067',x-1,y-6,4)}},
- oldBanner(p){p.box('#74583e',-3,-35,3,36);p.poly('#884d41',[[0,-33],[18,-32],[16,-15],[12,-19],[8,-13],[5,-18],[1,-15]]);p.box('#c7a467',2,-31,13);p.line('#d9b477',5,-24,9,-28);p.line('#d9b477',9,-28,12,-24)},
  ashRing(p){for(const [x,y] of [[-10,-3],[-5,-5],[3,-6],[9,-4],[11,-1],[4,0],[-4,0]])p.box('#73746a',x,y,5,3);p.box('#48443d',-5,-3,12,2);p.line('#635943',-7,-5,6,-2)},
  coin(p){p.box('#836836',-5,-4,12,4);p.box('#e2bf74',-5,-5,11,2);p.box('#b99752',-4,-1,9)},
  seedPod(p){p.poly('#6c6642',[[-6,0],[-7,-4],[-3,-9],[4,-13],[5,-7],[3,-2]]);p.line('#ccb378',-5,-3,3,-10)},
@@ -202,7 +274,7 @@ export const forestProps={
  bindingDevice(p){cog(p,0,-10,11);p.box('#4c5250',-4,-14,9,8);p.line('#d9c68e',-3,-9,0,-13);p.line('#d9c68e',0,-13,3,-9)}
 }
 export const propFor={
- ii_bread:'breadBasket',ii_tonics:'tonicCrate',ii_broken:'brokenSword',ii_drive:'driveGear',ii_transmit:'smallGear',ii_rope:'ropeCoil',ii_pin:'lockPin',ii_brake:'brakeLever',ii_ferry:'jettyWinch',ii_bottles:'supplies',ii_banner:'oldBanner',ii_buckets:'buckets',ii_iron:'rack',ii_fuel:'charcoal',ii_lift:'winch',ii_offerings:'inscriptionBowls',ii_seed:'seedPod',ii_waterJar:'ampoule',ii_coin:'coin',ii_feather:'feather',ii_pebble:'markerStone',ii_device:'bindingDevice',ii_gear1:'smallCog',ii_gear4:'winch'
+ ii_bread:'breadBasket',ii_tonics:'tonicCrate',ii_broken:'brokenSword',ii_drive:'driveGear',ii_transmit:'smallGear',ii_rope:'ropeCoil',ii_pin:'lockPin',ii_brake:'brakeLever',ii_ferry:'jettyWinch',ii_bottles:'medicineBottles',ii_crates:'medicineCrate',ii_shipment:'shipmentDoc',ii_banner:'oldBanner',ii_buckets:'buckets',ii_iron:'rack',ii_fuel:'charcoal',ii_lift:'winch',ii_offerings:'inscriptionBowls',ii_seed:'seedPod',ii_waterJar:'ampoule',ii_coin:'coin',ii_feather:'feather',ii_pebble:'markerStone',ii_device:'bindingDevice',ii_gear1:'smallCog',ii_gear4:'winch'
 }
 export function dock(c,left,right,y,cam){
  const start=Math.max(left,Math.floor((cam-28)/18)*18),end=Math.min(right,cam+665)

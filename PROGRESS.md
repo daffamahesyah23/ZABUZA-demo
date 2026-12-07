@@ -93,3 +93,14 @@ Spec: `CHAPTER_II_REVISION.md` (verbatim brief in Part B; the detailed tracker i
 - [ ] Stage 5 — Arunika split, Nada fix, pipe irrigation, villager aid, forge, training, evidence board.
 - [ ] Stage 6 — remaining backgrounds, transitions, combat, ending.
 - [ ] Stage 7 — full regression and captures.
+
+## Chapter II revision — up to Abandoned Royal Supplies (2026-12-07, Claude Code)
+Details: `CHAPTER_II_REVISION.md` A.8.
+- [x] Redrawn Campfire Hill and River Crossing objects, the drag-and-drop Perahu Getek board with animation and an exhaustive validator, and a jetty ramp to the bank.
+- [x] Claim sound; Fatih cowers until Everwold's monsters are cleared.
+- [x] Clueless caves, a guide after ten mistakes in total, ambushes cleared in place without a reload, Daffa's walk during the guide.
+- [x] Root-born monster atlases (thornhound, sporemoth, rootling) for Chapter II.
+- [x] Cave archways and hanging lamps; Supplies evidence props.
+- [x] Regression in a scratch copy: all seven suites pass.
+- [ ] Arunika onward (split areas, irrigation board, forge, evidence board) to the same standard.
+- [~] Real-time human playtest of the new boards and caves.

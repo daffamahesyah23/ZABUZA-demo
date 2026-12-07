@@ -1104,3 +1104,17 @@ Sekarang mulai implementasikan seluruh revisi tersebut pada project ZABUZA yang 
 - [x] Abandoned Royal Supplies map: bottles, crates, shipment, banner, wagon.
 - [~] New maps use borrowed crops of existing plates (`scenery.js` `borrow`) until the user's GPT backgrounds arrive. The gates, lanterns and roots are code-drawn.
 - Tests: `tests/caves.py` (new), `tests/forest-rules.mjs` (routing, NPC persistence, cave validation), `tests/forest.py` (whole chapter incl. a wrong gate), `tests/forest-retry.py`, `tests/chapter.py`, `tests/feedback.py`: all PASS.
+
+### A.8 Session log 2026-12-07 (Claude Code, up to Abandoned Royal Supplies)
+The user's batch: pixelcore method for art, better Campfire Hill and River Crossing objects, root-themed monsters, a drag-and-drop Perahu Getek board with animation, a claim sound, Fatih cowering until the monsters are gone, clueless caves with the guide after ten mistakes in total, no reload after an ambush, Daffa walking while he guides, and work only as far as Abandoned Royal Supplies.
+- [x] Campfire Hill and river pickups redrawn (`forest-art.js` `objectArt`: bread basket, tonic crate, broken sword, drive gear, small gear, rope coil, lock pin, brake lever, jetty winch). Ramps lit from the upper left, an outside ink edge, contact shadows.
+- [x] Perahu Getek repair is a drag-and-drop board (`getek-board.js`, `GetekBoard`): parts snap to fittings, a brake tween, glow on valid fittings, a judder and sparks on a failed test, then the crank, gears, drum and raft move and the board closes. `getekCheck` is validated over all 2,496 rigs (one solution). The notice board shows `MANUAL`.
+- [x] The jetty's left end now ramps down to the bank (`getek.js` `drawJetty`, ferrybank profile).
+- [x] Claim sound (`audio.js` `claim`) on every pickup.
+- [x] Fatih's `cower` row (`tools/paint_chapter2_npcs.py`, `fatih.png` 800×840) while live enemies remain in Everwold.
+- [x] Caves are clueless: the carvings are decoration, and every mistake redraws the way (`cave-rules.js` `mistake`). Daffa's guide comes after ten mistakes in total (`HELP_AFTER`). Ambushes always wait in Cave I and are fought where they stand; clearing one doesn't reload, and the player still has to choose a gate. Daffa's walk cycle plays during the guide (`forest.motion` feeds his `distance`).
+- [x] Root-born monsters (`tools/paint_chapter2_creatures.py`): thornhound (`wolf` AI), sporemoth (`wisp` AI), rootling (`bark` and `slime` AI). In Chapter II, `render.js` `FOREST_LOOK` maps the AI kinds to these sheets. Chapter I is unchanged.
+- [x] Cave gates redrawn as stone archways with voussoirs, a carved keystone, a threshold, moss and roots, cached per carving. Iron lamps hang on chains from the vault, with a breathing flame and a warm halo.
+- [x] Supplies objects: dispensary bottles with wax stamps (one fallen), a pried-open medicine crate with straw and empty slots, the shipping ledger with its seal, and a torn royal banner whose hem moves. All carry the same gold crest. The wagon is in the painted plate and keeps its amber "!".
+- Tests (scratch copy): mechanics, forest-rules, forest.py, caves.py, forest-retry.py, chapter.py and feedback.py all PASS.
+- Not done (outside "up to Supplies"): Arunika and later maps, the 7×7 irrigation board, and the Arunika-onward art standard.

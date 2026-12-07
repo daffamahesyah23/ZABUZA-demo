@@ -2,7 +2,6 @@ import {makeCave,mistake,HELP_AFTER,SIGN_NAMES,SIDES,CAVES,GATES} from './cave-r
 import {spawnEnemies} from './combat.js'
 import {forestMaps,sequence} from './forest-story.js'
 const $=id=>document.getElementById(id)
-const LAMPS=[330,382,434]
 const help=[
  ['Daffa','Want to try my luck this time?','Kali ini mau coba keberuntunganku?'],
  ['Najwa','Do you even know the way out?','Emangnya kamu tahu jalan keluarnya?'],
@@ -86,7 +85,8 @@ export class Caves{
  draw(c,t){
   if(!this.inCave||!this.s.cave)return
   const g=this.g,gy=g.level.ground,cave=this.s.cave,at=this.index
-  GATES[this.s.scene].forEach((x,i)=>drawGate(c,x,gy,cave.signs[at][i],this.forest.ride?.kind==='gate'&&this.forest.ride.gate===i?this.forest.ride.t:0))
+  const xs=GATES[this.s.scene];for(const [i,x] of [xs[0]-150,(xs[0]+xs[1])/2,(xs[1]+xs[2])/2,xs[2]+140].entries())drawLamp(c,Math.round(x),gy,t,[118,104,112,96][i])
+  xs.forEach((x,i)=>drawGate(c,x,gy,cave.signs[at][i],this.forest.ride?.kind==='gate'&&this.forest.ride.gate===i?this.forest.ride.t:0))
  }
 }
 // 7×7 carvings above each gate's lintel.
@@ -99,26 +99,64 @@ const glyphs={
  stone:['.......','..###..','.#####.','######.','#######','.#####.','.......']
 }
 function px(c,color,x,y,w=1,h=1){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h)}
-// A carved stone doorway about 2.4 m tall (38 px), the same weight as the Chapter I sanctuary gates.
+// Weathered cave stone, a four-step ramp lit from the upper left, with ink mortar; moss and roots grow on it.
+const STONE=['#2a2e2d','#454b47','#5f665e','#7c8378','#9da394'],INK='#141716',MOSS=['#2f4a26','#4b6e33','#6f9447']
+const DEEP=['#07090a','#0b0e10','#10151a','#16202a']
+const gateArt=new Map()
+// A carved stone archway about 2.6 m tall (64 px): voussoirs around a round head, coursed jambs, a keystone
+// carrying the gate's carving, a worn threshold step. Painted once per carving, then stamped.
+function gateStamp(sign){
+ if(gateArt.has(sign))return gateArt.get(sign)
+ const W=52,H=68,cx=26,cy=24,cv=document.createElement('canvas');cv.width=W;cv.height=H
+ const c=cv.getContext('2d'),R0=11,R1=20,set=(col,x,y,w=1,h=1)=>{c.fillStyle=col;c.fillRect(x,y,w,h)}
+ // Which stone a pixel belongs to: -1 opening, -2 outside, else a stone id. Ring stones by angle; jamb courses by row.
+ const stone=(x,y)=>{
+  const dx=x+.5-cx,dy=y+.5-cy,d=Math.hypot(dx,dy)
+  if(y<cy){if(d<R0)return -1;if(d>R1)return -2;const a=Math.atan2(-dy,dx);return Math.min(8,Math.floor(a/Math.PI*9))}
+  if(y>=H-4)return -2
+  if(Math.abs(dx)<R0)return -1
+  if(Math.abs(dx)>R1)return -2
+  return 20+(dx<0?0:50)+Math.floor((y-cy+((dx<0)?0:4))/9)
+ }
+ // The opening: a dark throat that deepens upward, a cool breath of air near the floor.
+ for(let y=0;y<H-4;y++)for(let x=0;x<W;x++)if(stone(x,y)===-1){const k=(y-(cy-R0))/(H-4-(cy-R0));set(DEEP[Math.min(3,Math.floor(k*k*4.2))],x,y)}
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+  const id=stone(x,y);if(id<0)continue
+  const edge=[[1,0],[-1,0],[0,1],[0,-1]].some(([u,v])=>{const o=stone(x+u,y+v);return o!==id&&o!==-2})
+  const out=[[1,0],[-1,0],[0,1],[0,-1]].some(([u,v])=>stone(x+u,y+v)===-2||x+u<0||x+u>=W)
+  if(out||edge){set(INK,x,y);continue}
+  // Light from the upper left: a stone's lit top-left rim, its shaded lower-right rim, a mid face.
+  const lit=stone(x-1,y-1)!==id||stone(x-1,y)!==id,shade=stone(x+1,y+1)!==id||stone(x+1,y)!==id
+  const base=(id*7)%3===0?2:(id*5)%4===0?1:2
+  set(STONE[lit?base+2:shade?base-1:base],x,y)
+  if(((x*13+y*7+id*3)%23)===0)set(STONE[base-1],x,y)
+ }
+ // Keystone, proud of the ring, with the carving cut into it.
+ set(INK,cx-6,cy-R1-3,13,14);set(STONE[3],cx-5,cy-R1-2,11,12);set(STONE[4],cx-5,cy-R1-2,11,1);set(STONE[4],cx-5,cy-R1-2,1,12);set(STONE[1],cx+5,cy-R1-1,1,11);set(STONE[1],cx-4,cy-R1+9,10,1)
+ const rows=glyphs[sign];for(let r=0;r<7;r++)for(let k=0;k<7;k++)if(rows[r][k]==='#'){set('#262b28',cx-3+k,cy-R1+r);if(r<6&&rows[r+1][k]!=='#')set(STONE[4],cx-3+k,cy-R1+r+1)}
+ // Threshold step and sill.
+ set(INK,cx-24,H-5,48,5);set(STONE[2],cx-23,H-4,46,3);set(STONE[4],cx-23,H-4,46,1);set(STONE[1],cx-23,H-2,46,1)
+ // Moss on the shoulders and along the step; roots creeping over the right of the arch.
+ for(const [x,y,w] of [[cx-19,cy-9,6],[cx-17,cy-12,4],[cx+11,cy-15,5],[cx-24,H-5,7],[cx+15,H-5,9],[cx-20,cy+30,2]]){set(MOSS[1],x,y,w,2);set(MOSS[2],x+1,y,w-2,1)}
+ for(let i=0;i<14;i++){const x=cx+13+Math.round(Math.sin(i*.6)*1.5),y=cy-17+i*2;set('#3f2f22',x,y,2,2);if(i%3===0)set('#6b5440',x,y,1,1)}
+ set(MOSS[2],cx+13,cy+12,2,2)
+ gateArt.set(sign,cv);return cv
+}
+// Drawn with its threshold at the cave floor; `open` (0…1) lets lamplight spill from the passage as Najwa steps through.
 export function drawGate(c,x,gy,sign,open=0){
- const L=x-20,T=gy-58
- px(c,'#262a2a',L-2,gy-2,44,3)
- px(c,'#4c514b',L,T+6,8,52);px(c,'#4c514b',L+32,T+6,8,52)
- px(c,'#666b62',L+1,T+6,3,52);px(c,'#666b62',L+33,T+6,3,52);px(c,'#353a37',L+7,T+6,1,52);px(c,'#353a37',L+39,T+6,1,52)
- for(const y of [T+18,T+31,T+44]){px(c,'#3a3f3b',L,y,8,1);px(c,'#3a3f3b',L+32,y,8,1)}
- px(c,'#15181a',L+8,T+12,24,46);px(c,'#0d0f11',L+10,T+16,20,42)
- if(open>0){const a=Math.sin(Math.min(1,open)*Math.PI);c.fillStyle=`rgba(226,205,150,${(a*.35).toFixed(3)})`;c.fillRect(L+10,T+16,20,42)}
- px(c,'#5a5f57',L-3,T,46,8);px(c,'#757a6e',L-3,T,46,2);px(c,'#3a3f3b',L-3,T+7,46,1);px(c,'#4c514b',L+2,T-3,36,3)
- const rows=glyphs[sign];for(let r=0;r<7;r++)for(let k=0;k<7;k++)if(rows[r][k]==='#')px(c,'#2b302d',x-3+k,T+1+r*1,1,1)
- px(c,'#4d6a3e',L,T+5,5,2);px(c,'#5f7f45',L+34,T+56,6,2);px(c,'#4d6a3e',L+35,T+2,4,1)
+ const art=gateStamp(sign),L=Math.round(x-26),T=gy-64
+ c.fillStyle='#10151566';c.fillRect(L+2,gy,48,2)
+ c.drawImage(art,L,T)
+ if(open>0){const a=Math.sin(Math.min(1,open)*Math.PI);c.fillStyle=`rgba(226,205,150,${(a*.4).toFixed(3)})`;c.fillRect(L+15,T+15,22,45)}
 }
-function drawLamp(c,x,gy,lit,t){
- px(c,'#2f2c27',x,gy-128,1,44)
- px(c,'#3c362d',x-3,gy-84,7,2);px(c,lit?'#f6c76f':'#26231f',x-2,gy-82,5,6);px(c,'#3c362d',x-3,gy-76,7,2)
- if(lit){const f=.18+.04*Math.sin(t*7+x);c.fillStyle=`rgba(255,196,110,${f.toFixed(3)})`;c.beginPath();c.arc(x+.5,gy-79,11,0,Math.PI*2);c.fill();px(c,'#fff0c4',x-1,gy-81,2,3)}
-}
-// A root hanging from the vault above a gate; `lean` -1 or +1 bows it sideways, 0 hangs straight.
-function drawRoot(c,x,gy,lean){
- for(let y=0;y<62;y++){const k=y/62,dx=Math.round(lean*20*k*k),w=k<.7?3:2;px(c,'#4a3a2c',x+dx-1,gy-138+y,w,1);if(y%7===3)px(c,'#6b5440',x+dx,gy-138+y,1,1)}
- px(c,'#5f7f45',x-2,gy-140,5,2)
+// An iron lamp hung from the vault on a chain: a warm pool on the rock, a flame that breathes.
+function drawLamp(c,x,gy,t,len){
+ const y=gy-len,f=.5+.5*Math.sin(t*5.3+x*.7)
+ const halo=c.createRadialGradient(x+.5,y+6,1,x+.5,y+6,34);halo.addColorStop(0,`rgba(255,196,110,${(.2+.05*f).toFixed(3)})`);halo.addColorStop(1,'rgba(255,196,110,0)')
+ c.fillStyle=halo;c.fillRect(x-34,y-28,69,68)
+ for(let k=0;k<y-2;k+=3){px(c,'#2b2a27',x,k,1,2);px(c,'#4b4740',x,k,1,1)}
+ px(c,INK,x-4,y-1,9,2);px(c,'#4c463c',x-3,y-1,7,1)
+ px(c,INK,x-3,y+1,7,9);px(c,'#3a352e',x-3,y+1,1,9);px(c,'#3a352e',x+3,y+1,1,9);px(c,'#3a352e',x-1,y+1,1,9)
+ px(c,'#f6c76f',x-2,y+3,1,5);px(c,'#f6c76f',x+2,y+3,1,5);px(c,'#ffe7a6',x,y+3+(f>.6?0:1),1,5-(f>.6?0:1));px(c,'#fff6d8',x,y+5,1,2)
+ px(c,INK,x-4,y+10,9,2);px(c,'#4c463c',x-3,y+10,7,1);px(c,INK,x,y+12,1,2)
 }
