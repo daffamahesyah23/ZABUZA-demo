@@ -1,0 +1,315 @@
+"""Chapter II NPC atlases: Fatih, Nada, Bayu and Abiyan (CHAPTER_II_REVISION.md §4).
+
+Same frame format, anchor, outline ink, limb construction and shading steps as the Chapter I cast in
+tools/paint_actors.py (whose parts are imported, not copied), but each NPC has his or her own head, hair,
+garments, silhouette and accessory.
+
+  python3 tools/paint_chapter2_npcs.py --preview OUT.png    # contact sheet only, nothing written to dist
+  python3 tools/paint_chapter2_npcs.py --write              # atlases + their four portrait columns
+"""
+from PIL import Image
+from math import sin, cos, pi
+from pathlib import Path
+import sys
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+import paint_actors as pa
+from paint_actors import Painter, legs, blade, NAJWA, DAFFA, CW, CH, AX, AY, STATES
+ROOT=Path(__file__).resolve().parents[1]
+CHAR=ROOT/'dist'/'assets'/'characters'
+PEOPLE=['najwa','daffa','healer','edrin','girl','villager','mina','rani','suri','fatih','nada','bayu','abiyan']
+
+# Palettes keep the Chapter I key names so legs() and blade() read them unchanged.
+FATIH=DAFFA|dict(ink='#2a2422',dark='#241f21',hair='#332b2b',mid='#463a37',light='#5c4c45',glint='#76625a',
+ skinDark='#9c6447',skin='#c98a62',skinLight='#dfa679',
+ coat='#3f6e6a',coatDark='#2b4c4c',trim='#c4975a',ivory='#d9b45e',ivoryMid='#b48c3f',ivoryDark='#8a6a33',
+ lower='#5f5b40',lowDark='#45432f',lowLight='#7a7553',boot='#6b4a32',bootLight='#8e6a48')
+NADA=NAJWA|dict(ink='#2e2629',dark='#6f6a70',hair='#9b979b',mid='#bcb8b7',light='#dad5cf',glint='#efe9df',
+ skinDark='#a8735a',skin='#cf9b7c',skinLight='#e3b693',
+ coat='#8a6b7a',coatDark='#5e4856',trim='#c9b089',ivory='#e6d8bb',ivoryMid='#c9b899',ivoryDark='#a3927a',
+ lower='#6e4c35',lowDark='#4d3527',lowLight='#8d6745',boot='#5a4134',bootLight='#7a5c48')
+BAYU=DAFFA|dict(ink='#272224',dark='#3c393b',hair='#57534f',mid='#726c66',light='#8f8780',glint='#aca39a',
+ skinDark='#93593f',skin='#bf7f5a',skinLight='#d69a70',
+ coat='#46464a',coatDark='#313136',trim='#6b6a6c',ivory='#5a5a5e',ivoryMid='#4a4a4f',ivoryDark='#3a3a3e',
+ lower='#4b3a30',lowDark='#352922',lowLight='#65503f',boot='#2c2421',bootLight='#4b3c33')
+ABIYAN=NAJWA|dict(ink='#241f22',dark='#1c191d',hair='#2a262b',mid='#3b353b',light='#514850',glint='#6a5f66',
+ skinDark='#a86a4c',skin='#d39770',skinLight='#e8b48a',
+ coat='#cfc3a3',coatDark='#a19476',trim='#8f8266',ivory='#e2d8bc',ivoryMid='#c2b597',ivoryDark='#9b8f75',
+ lower='#6b5540',lowDark='#4b3b2d',lowLight='#856c52',boot='#b9805f',bootLight='#d39770')
+PALETTES=dict(fatih=FATIH,nada=NADA,bayu=BAYU,abiyan=ABIYAN)
+
+def sleeve_arm(p,c,shoulder,elbow,hand,far,upper,fore=None):
+    """An arm whose sleeve colour can stop at the elbow (rolled sleeves) or run to the wrist."""
+    sx,sy=shoulder;ex,ey=elbow;hx,hy=hand
+    p.line(c['ink'],(sx,sy),(ex,ey),(hx,hy),w=5)
+    up=upper[1] if far else upper[0]
+    p.line(up,(sx,sy),(ex,ey),w=4)
+    lo=fore if fore else upper
+    p.line(lo[1] if far else lo[0],(ex,ey),(hx,hy),w=3 if fore else 4)
+    p.ellipse(c['skinDark'],hx-1,hy-1,hx+1,hy+1)
+    p.line(c['skin'],(hx-1,hy-1),(hx,hy))
+
+def face(p,c,blink,speak,kind):
+    P,L,E,R,D=p.poly,p.line,p.ellipse,p.rect,p.pixel
+    P(c['skinDark'],(-7,-32),(-3,-35),(4,-35),(8,-31),(7,-28),(8,-25),(6,-24),(6,-22),(2,-20),(-2,-21),(-5,-24),(-7,-25))
+    P(c['skin'],(-6,-31),(-3,-34),(4,-34),(7,-31),(6,-28),(7,-25),(5,-25),(5,-23),(2,-22),(-2,-22),(-4,-24),(-4,-27),(-6,-27))
+    P(c['skinLight'],(1,-32),(5,-32),(6,-30),(6,-27),(4,-27),(4,-24),(1,-23),(-1,-24),(-1,-29))
+    D(c['skinLight'],7,-25);E(c['skin'],-7,-28,-4,-25);D(c['skinDark'],-5,-26)
+    ink=c['ink'];eyeX=2
+    if kind=='abiyan':
+        # A child's eyes sit a touch lower and rounder.
+        if blink:L(ink,(eyeX,-25),(eyeX+1,-25))
+        else:R(ink,eyeX,-27,eyeX+1,-25);D('#f7dbb0',eyeX,-27);D(c['mid'],eyeX+1,-25)
+        L(ink,(6,-27),(6,-26))
+    else:
+        if blink:L(ink,(eyeX,-26),(eyeX+1,-26))
+        else:R(ink,eyeX,-28,eyeX+1,-26);D(c['hair'] if kind!='nada' else '#4a3c3a',eyeX+1,-26);D('#f7dbb0',eyeX,-28)
+        L(ink,(6,-28),(6,-27))
+    D(c['skinDark'],4,-23)
+    if speak:R('#965c4b',3,-23,4,-22)
+
+def fatih_head(p,c):
+    P,L,D=p.poly,p.line,p.pixel
+    # Short black hair at the nape and temple under a wide woven caping.
+    P(c['dark'],(-8,-32),(-9,-29),(-8,-25),(-6,-24),(-5,-27),(-4,-31),(0,-32),(4,-32),(6,-30),(7,-31),(6,-33),(-6,-34))
+    P(c['hair'],(-7,-31),(-8,-28),(-6,-26),(-5,-29),(-3,-31))
+    L(c['skinDark'],(1,-22),(4,-21),(6,-22));D(c['skinDark'],5,-24);D(c['skinDark'],2,-23)  # stubble
+    L(c['ink'],(1,-29),(3,-29))  # brow
+    P('#4b3b26',(-16,-32),(-2,-43),(1,-43),(14,-33),(13,-31),(-15,-30))
+    P('#9a7c49',(-14,-32),(-2,-42),(0,-42),(12,-33),(-1,-34))
+    P('#c3a36a',(-1,-41),(1,-41),(11,-33),(4,-34),(0,-35))
+    L('#e0c88f',(0,-40),(3,-38),(6,-36))
+    L('#7d6238',(-11,-33),(-6,-37));L('#7d6238',(-7,-34),(-3,-38))
+    L('#7a3c2c',(-8,-33),(-2,-35),(5,-35),(9,-33));D('#b25a3f',-2,-35)
+    L('#5e4a2e',(-15,-31),(13,-32))
+
+def nada_head(p,c):
+    P,L,E,D=p.poly,p.line,p.ellipse,p.pixel
+    # Silver hair drawn back from an open forehead into a low bun; one loose strand.
+    P(c['dark'],(-9,-31),(-8,-36),(-5,-38),(0,-39),(4,-38),(7,-36),(8,-33),(5,-34),(1,-34),(-2,-33),(-4,-31),(-5,-28),(-7,-26),(-9,-27))
+    P(c['hair'],(-8,-31),(-7,-35),(-4,-37),(0,-38),(3,-37),(6,-35),(3,-35),(-1,-35),(-4,-33),(-6,-29),(-8,-28))
+    L(c['mid'],(-6,-35),(-3,-36),(1,-37),(4,-36));L(c['light'],(-4,-36),(0,-37))
+    E(c['ink'],-14,-34,-6,-27);E(c['dark'],-13,-33,-7,-28);E(c['hair'],-12,-33,-8,-29);L(c['mid'],(-11,-32),(-9,-32));D(c['light'],-10,-32)
+    L('#c79a52',(-8,-31),(-12,-35))  # a brass hairpin
+    L(c['skinDark'],(4,-30),(6,-30));D(c['skinDark'],7,-27);D(c['skinDark'],1,-24)  # age lines
+    D('#d9b46a',-5,-24)
+
+def bayu_head(p,c):
+    P,L,D=p.poly,p.line,p.pixel
+    # Close-cropped grey hair, heavy brow, full beard; an old scar through the brow.
+    P(c['dark'],(-8,-31),(-7,-35),(-4,-37),(1,-38),(5,-37),(7,-35),(7,-33),(4,-34),(0,-34),(-3,-33),(-5,-31),(-6,-28),(-8,-28))
+    P(c['hair'],(-7,-32),(-6,-35),(-3,-36),(1,-37),(4,-36),(5,-35),(1,-35),(-3,-34),(-5,-31))
+    L(c['mid'],(-5,-35),(-1,-36),(2,-36))
+    L(c['ink'],(1,-29),(4,-29),w=1);L(c['ink'],(6,-29),(7,-29))
+    P(c['dark'],(-5,-25),(-2,-24),(1,-25),(6,-25),(8,-24),(7,-21),(4,-18),(0,-17),(-3,-19),(-5,-22))
+    P(c['hair'],(-4,-24),(-1,-23),(2,-24),(6,-24),(6,-22),(4,-19),(0,-18),(-2,-20))
+    L(c['mid'],(0,-21),(3,-21),(5,-22));D(c['light'],2,-20)
+    L('#3a2a26',(3,-23),(5,-23))  # mouth line in the beard
+    L('#d9a184',(3,-31),(4,-28))   # scar
+
+def abiyan_head(p,c):
+    P,L,D=p.poly,p.line,p.pixel
+    # Thick black mop, a fringe cut straight across, and a cowlick that never lies flat.
+    P(c['dark'],(-10,-31),(-9,-36),(-6,-39),(-1,-40),(4,-40),(7,-38),(9,-35),(9,-31),(7,-30),(6,-32),(4,-30),(2,-31),(0,-29),(-2,-31),(-4,-29),(-5,-26),(-7,-25),(-9,-27))
+    P(c['hair'],(-9,-31),(-8,-35),(-5,-38),(-1,-39),(4,-39),(7,-36),(8,-33),(6,-33),(4,-32),(2,-33),(0,-31),(-3,-32),(-5,-29),(-7,-28))
+    L(c['mid'],(-7,-35),(-4,-37),(0,-38),(3,-37));L(c['light'],(-5,-36),(-2,-37))
+    P(c['dark'],(-2,-39),(-3,-43),(-1,-42),(0,-44),(1,-41),(2,-40))
+    D(c['mid'],-1,-42)
+    D('#e29a86',5,-24);D('#e29a86',6,-24)  # rosy cheek
+
+HEADS=dict(fatih=fatih_head,nada=nada_head,bayu=bayu_head,abiyan=abiyan_head)
+
+def npc(kind,state,f,n,portrait_scale=False):
+    p=Painter();c=PALETTES[kind]
+    phase=2*pi*f/n;walk=state in ['walk','run'];run=state=='run';sit=state=='sit';attack=state in ['light','heavy']
+    phaseSin=sin(phase);breath=1 if f in [4,5,6] and state in ['idle','talk','guard','sit'] else 0
+    bob=breath if not walk else int(abs(phaseSin)>.57)*(-1 if run else 1)
+    lean=1 if run else 0
+    if state=='land':bob=[0,3,2,0][f]
+    if state=='jump':bob=[2,0,-1,-1][f]
+    if state=='fall':bob=-1
+    if sit:bob=7+breath
+    if state=='hurt':lean=[-2,-3,-2,-1][f];bob=1
+    if attack:lean=([-1,-2,0,2,3,2,1,0] if state=='light' else [-2,-3,-3,-2,1,3,4,3,2,0])[f];bob=1 if abs(lean)>1 else 0
+    if state=='guard':bob=2+breath
+    if state=='dodge':bob=[1,2,3,4,4,3,2,1][f];lean=[1,2,3,4,4,3,2,1][f]
+    if state=='defeat':bob=[0,1,3,5,8,10,12,12][f];lean=[-1,-2,-2,-3,-4,-5,-6,-6][f]
+    stoop=1 if kind=='nada' else 0
+    if kind=='nada' and walk:bob=int(abs(phaseSin)>.7)  # a slower, shorter step
+    def gait(side):
+        base=-3 if side==1 else 3;v=phaseSin*side
+        if walk:
+            span=(6 if run else 4)*(.6 if kind=='nada' else 1)
+            ax=base+v*span;ay=-max(0,cos(phase)*side)*(4 if run else 2)
+            kx=base+v*span*.7+max(0,cos(phase)*side)*2;ky=-5+bob
+        elif sit:ax=base+6;ay=-.5;kx=base+6;ky=-4
+        elif state in ['jump','fall','dodge']:
+            ax=base+(4 if side==1 else -4);ay=(-3 if side==1 else -1) if state=='fall' else (-4 if side==1 else -2)
+            kx=base+(5 if side==1 else -2);ky=-6+bob*.3
+        else:
+            spread=2 if state in ['heavy','light','guard','hurt'] else 0
+            if kind=='bayu':spread+=1  # a wide, planted stance
+            ax=base-side*spread;ay=0;kx=(base+ax)/2+int(bob>1);ky=-5+bob*.6
+        return ((base,-11+bob),(kx,ky),(ax,ay))
+    for side in [-1,1]:
+        hip,knee,ankle=gait(side);legs(p,c,hip,ankle,knee,side==-1,kind=='abiyan')
+    p.shift=(lean+stoop,bob)
+    opp=-phaseSin*(4 if run else 2)*(.6 if kind=='nada' else 1) if walk else 0
+    # Fatih's rattan pack rides behind everything on the body.
+    if kind=='fatih':
+        p.poly(c['ink'],(-14,-27),(-5,-27),(-4,-10),(-13,-10),(-15,-14))
+        p.poly('#7a5a34',(-13,-26),(-6,-26),(-5,-11),(-12,-11),(-14,-15))
+        p.poly('#a47c49',(-12,-25),(-8,-25),(-7,-12),(-11,-12),(-13,-15))
+        for y in (-22,-18,-14):p.line('#5e4427',(-13,y),(-6,y))
+        p.line('#c39a5d',(-11,-24),(-11,-13))
+        p.poly(c['ink'],(-16,-31),(-3,-31),(-3,-26),(-16,-26))
+        p.poly('#4f6d5f',(-15,-30),(-4,-30),(-4,-27),(-15,-27));p.line('#7c9a83',(-15,-29),(-4,-29));p.line('#344b42',(-10,-30),(-10,-27))
+    # Back arm.
+    back=dict(fatih=((c['ivoryMid'],c['ivoryDark']),None),nada=((c['coat'],c['coatDark']),None),
+              bayu=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),abiyan=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])))[kind]
+    sleeve_arm(p,c,(4,-20),(6-opp,-16),(5-opp,-12),True,*back)
+    # Torso, by character.
+    if kind=='bayu':
+        p.poly(c['ink'],(-7,-23),(0,-24),(5,-23),(7,-21),(7,-16),(6,-12),(7,-10),(5,-9),(-6,-9),(-7,-11),(-7,-16),(-8,-20))
+        p.poly(c['coatDark'],(-6,-21),(-2,-23),(3,-23),(5,-21),(6,-17),(5,-10),(-5,-10),(-6,-13))
+        p.poly(c['coat'],(-4,-21),(-1,-23),(3,-22),(5,-19),(5,-13),(3,-10),(-4,-11))
+        # Leather apron with a neck strap and a pocket.
+        p.poly('#3d2a20',(-3,-19),(5,-19),(6,-12),(6,-3),(-4,-3),(-4,-12))
+        p.poly('#6e4a31',(-2,-18),(4,-18),(5,-12),(5,-4),(-3,-4),(-3,-12))
+        p.poly('#8e623f',(0,-18),(4,-18),(4,-12),(4,-5),(1,-5),(1,-12))
+        p.line('#a8784c',(1,-17),(1,-6))
+        p.line('#3d2a20',(-2,-19),(-1,-22));p.line('#3d2a20',(4,-19),(4,-22))
+        p.rect('#5a3c28',-1,-11,2,-8);p.line('#c4a06a',(-1,-11),(2,-11))
+        # Faded royal kerchief at the throat.
+        p.poly('#6e2c28',(-2,-23),(4,-23),(3,-21),(1,-19),(-1,-21));p.pixel('#a8473b',1,-22);p.pixel('#c9a45c',1,-21)
+    else:
+        p.poly(c['ink'],(-5,-22),(0,-23),(4,-22),(6,-20),(6,-16),(5,-12),(6,-10),(4,-9),(-5,-9),(-6,-11),(-5,-16),(-6,-19))
+        p.poly(c['coatDark'],(-5,-20),(-2,-22),(2,-22),(4,-20),(5,-17),(4,-10),(-4,-10),(-5,-12))
+        p.poly(c['coat'],(-3,-20),(-1,-22),(3,-21),(4,-18),(4,-12),(2,-10),(-3,-11))
+    if kind=='fatih':
+        # Mustard shirt under a teal sleeveless vest, knotted sash, pack strap.
+        p.poly(c['ivoryMid'],(-1,-21),(2,-22),(4,-20),(4,-12),(1,-12),(0,-17))
+        p.poly(c['ivory'],(1,-21),(3,-20),(3,-14),(2,-13),(1,-16))
+        p.line('#7a3f2e',(-5,-12),(5,-12),w=2);p.line('#a65a3d',(-4,-12),(4,-12));p.line('#7a3f2e',(3,-11),(4,-8))
+        p.line('#4a3420',(-4,-22),(-1,-17),(0,-13),w=2)
+    if kind=='nada':
+        # Kebaya with a cream front, a long batik sarong and a teal shawl over the shoulder.
+        p.poly(c['ivoryMid'],(0,-21),(2,-22),(4,-20),(3,-13),(1,-13))
+        p.poly(c['ivory'],(1,-21),(3,-20),(2,-15),(1,-16))
+        p.pixel('#c79a52',1,-18);p.pixel('#c79a52',1,-15)
+        p.poly(c['ink'],(-6,-13),(5,-13),(6,-6),(6,0),(-6,0),(-7,-6))
+        p.poly(c['lowDark'],(-5,-12),(4,-12),(5,-6),(5,-1),(-5,-1),(-6,-6))
+        p.poly(c['lower'],(-3,-12),(4,-12),(4,-6),(4,-2),(-2,-2),(-3,-6))
+        for x,y in ((-4,-9),(-1,-7),(2,-10),(3,-4),(-3,-4),(0,-3)):p.pixel('#c9a45c',x,y)
+        p.line(c['lowLight'],(1,-12),(2,-2))
+        p.poly('#2f4f4f',(-6,-21),(-3,-22),(-1,-20),(-5,-13),(-7,-14),(-7,-18))
+        p.poly('#4f7a74',(-5,-21),(-3,-21),(-2,-20),(-5,-15),(-6,-16))
+        p.line('#7da59b',(-4,-20),(-5,-17))
+    if kind=='abiyan':
+        # An oversized cream shirt with a patched elbow and knee-length shorts.
+        p.poly(c['ink'],(-6,-14),(6,-14),(7,-8),(6,-6),(-6,-6),(-7,-8))
+        p.poly(c['coatDark'],(-5,-14),(5,-14),(6,-8),(5,-7),(-5,-7),(-6,-8))
+        p.poly(c['coat'],(-3,-14),(4,-14),(5,-9),(3,-8),(-3,-8))
+        p.poly(c['lowDark'],(-5,-8),(5,-8),(5,-5),(-5,-5));p.line(c['lower'],(-3,-7),(4,-7))
+        p.poly('#8d6f52',(-3,-19),(-1,-19),(-1,-17),(-3,-17))
+        p.line(c['ivory'],(-1,-21),(2,-21))
+    # Front hand pose.
+    hx,hy=-3-opp,-12;ex,ey=-5-opp*.65,-16
+    if state in ['idle','talk']:
+        if kind=='fatih':hx,hy=-1,-21;ex,ey=-6,-17      # holds his pack strap
+        if kind=='nada':hx,hy=4,-12;ex,ey=-1,-15        # rests on the cane
+        if kind=='bayu':hx,hy=-4,-11;ex,ey=-6,-16
+        if kind=='abiyan':hx,hy=-2,-12;ex,ey=-5,-16
+    if kind=='nada' and walk:hx,hy=4-opp*.3,-12;ex,ey=-1-opp*.3,-15
+    if sit:hx,hy=3,-10;ex,ey=-4,-12
+    if attack and kind=='bayu':
+        # Bayu demonstrates with a forge hammer, never a sword.
+        k=f/(n-1);hx,hy=-3+10*k,-22+10*k;ex,ey=hx-4,hy+4
+        p.line(c['ink'],(hx,hy),(hx+3,hy-7),w=3);p.line('#8a6a48',(hx,hy),(hx+3,hy-7))
+        p.rect('#4a4a4e',hx+1,hy-10,hx+6,hy-7);p.line('#7c7c80',(hx+1,hy-10),(hx+6,hy-10))
+    if kind=='nada' and not attack and state not in ['jump','fall','dodge','defeat','hurt']:
+        # Walking cane from the front hand to the ground.
+        p.line(c['ink'],(hx+2,hy-1),(hx+4,0-bob),w=3);p.line('#7a5638',(hx+2,hy-1),(hx+4,-1-bob));p.line('#9c7450',(hx+1,hy-1),(hx+3,hy-1))
+    hp=p.shift
+    p.shift=(lean+stoop,bob+stoop)
+    face(p,c,state in ['idle','talk','sit','guard'] and f==7,state=='talk' and f%4 in (1,2),kind)
+    HEADS[kind](p,c)
+    p.shift=hp
+    front=dict(fatih=((c['ivory'],c['ivoryMid']),None),nada=((c['coat'],c['coatDark']),None),
+               bayu=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),abiyan=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])))[kind]
+    sleeve_arm(p,c,(-4,-20),(ex,ey),(hx,hy),False,*front)
+    if kind=='nada':
+        # Two fingers lost to the Ashening: ash-grey, flaking.
+        p.pixel('#8c8a88',hx+1,hy);p.pixel('#b3b0aa',hx+1,hy-1);p.pixel('#6f6d6c',hx+2,hy)
+    if kind=='abiyan':
+        p.pixel('#5f8a3e',ex+(hx-ex)*.8,ey+(hy-ey)*.8);p.pixel('#86b052',ex+(hx-ex)*.8+1,ey+(hy-ey)*.8)  # grass bracelet
+    if kind=='bayu' and state in ['idle','talk']:
+        # A hammer hangs from the apron belt.
+        p.line(c['ink'],(-6,-12),(-8,-4),w=3);p.line('#8a6a48',(-6,-12),(-8,-5));p.rect('#4a4a4e',-10,-4,-6,-2)
+    if state=='dodge' and 1<=f<=6:
+        angle=[0,-10,-29,-51,-57,-40,-17,0][f]
+        im=p.im.rotate(angle,resample=Image.Resampling.NEAREST,center=(AX,AY-13),expand=False)
+        bb=im.getbbox();out=Image.new('RGBA',im.size);out.alpha_composite(im,(0,AY-bb[3]+1));p.im=out
+    if state=='defeat' and f>=4:
+        angle=[0,0,0,0,18,40,65,83][f]
+        im=p.im.rotate(angle,resample=Image.Resampling.NEAREST,center=(AX,AY-8),expand=False)
+        bb=im.getbbox();out=Image.new('RGBA',im.size);out.alpha_composite(im,(0,AY-bb[3]+1));p.im=out
+    if kind=='abiyan' and not portrait_scale:
+        # Same child scale as Suri in Chapter I.
+        bb=p.im.getbbox();part=p.im.crop(bb)
+        part=part.resize((round(part.width*.78),round(part.height*.78)),Image.Resampling.NEAREST)
+        out=Image.new('RGBA',p.im.size);out.alpha_composite(part,(AX-part.width//2,AY-part.height+1));p.im=out
+    if kind=='bayu' and not portrait_scale:
+        # A head taller than Daffa: a big man who used to wear armour.
+        bb=p.im.getbbox();part=p.im.crop(bb)
+        part=part.resize((round(part.width*1.06),round(part.height*1.08)),Image.Resampling.NEAREST)
+        out=Image.new('RGBA',p.im.size);out.alpha_composite(part,(AX-part.width//2+1,AY-part.height+1));p.im=out
+    return p.im
+
+def portrait(kind,blinking=False):
+    sprite=npc(kind,'talk',7 if blinking else 0,8,portrait_scale=True)
+    top={'fatih':-45,'abiyan':-44}.get(kind,-42);left=-14 if kind=='fatih' else -13
+    return sprite.crop((AX+left,AY+top,AX+left+25,AY+top+25))
+
+def atlas(kind):
+    sheet=Image.new('RGBA',(CW*max(STATES.values()),CH*len(STATES)))
+    for row,(name,n) in enumerate(STATES.items()):
+        for f in range(n):sheet.alpha_composite(npc(kind,name,f,n),(f*CW,row*CH))
+    return sheet
+
+def preview(path):
+    kinds=['fatih','nada','bayu','abiyan']
+    old={k:Image.open(CHAR/(k+'.png')) for k in [*kinds,'najwa','daffa']}
+    cell=lambda im,row,f:im.crop((f*CW,row*CH,(f+1)*CW,(row+1)*CH))
+    W,H=6*64,3*58+40
+    out=Image.new('RGBA',(W+20,H),'#3a4240')
+    # Row 1: the leads as the reference, then the new NPCs (idle); row 2: walk; row 3: the old NPCs.
+    cols=['najwa','daffa',*kinds]
+    for i,k in enumerate(cols):
+        x=10+i*64-8
+        if k in PALETTES:
+            a=npc(k,'idle',0,8);b=npc(k,'walk',2,8);t=npc(k,'talk',1,8)
+        else:
+            a=cell(old[k],0,0);b=cell(old[k],1,2);t=cell(old[k],7,1)
+        out.alpha_composite(a,(x,0));out.alpha_composite(b,(x,58))
+        if k in PALETTES:out.alpha_composite(cell(old[k],0,0),(x,116))
+    out=out.resize((out.width*4,out.height*4),Image.Resampling.NEAREST)
+    # Portraits strip below, at 4x.
+    strip=Image.new('RGBA',(out.width,25*4+16),'#2a302f')
+    for i,k in enumerate(kinds):
+        im=portrait(k).resize((100,100),Image.Resampling.NEAREST);strip.alpha_composite(im,(16+(i+2)*256,8))
+    full=Image.new('RGBA',(out.width,out.height+strip.height));full.alpha_composite(out,(0,0));full.alpha_composite(strip,(0,out.height))
+    full.save(path)
+
+def write():
+    for k in PALETTES:atlas(k).save(CHAR/(k+'.png'),optimize=True)
+    sheet=Image.open(CHAR/'portraits.png').convert('RGBA')
+    for k in PALETTES:
+        col=PEOPLE.index(k)*25
+        for row,blink in ((0,False),(25,True)):
+            sheet.paste((0,0,0,0),(col,row,col+25,row+25));sheet.alpha_composite(portrait(k,blink),(col,row))
+    sheet.save(CHAR/'portraits.png',optimize=True)
+
+if __name__=='__main__':
+    if '--preview' in sys.argv:preview(sys.argv[sys.argv.index('--preview')+1])
+    elif '--write' in sys.argv:write()
+    else:print(__doc__)
