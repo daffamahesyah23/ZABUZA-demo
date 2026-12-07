@@ -17,6 +17,7 @@ Audited 2026-12-07 at commit `88579ff`.
    - this file
    - `GAME_DESIGN.md` (the Chapter II section and the appended revisions especially)
    - `CHAPTER_II.md`
+   - `CHAPTER_II_REVISION.md` (latest; overrides the two above where they conflict)
    - `PROGRESS.md`
    - `SESSION_HANDOFF.md` (its newest section is at the bottom)
    - `ASSET_MANIFEST.md`
@@ -29,9 +30,10 @@ Audited 2026-12-07 at commit `88579ff`.
 
 ### Precedence when documents disagree
 1. The user's latest instruction in the session.
-2. The latest appended revision sections. `GAME_DESIGN.md` is layered: the original master brief comes first, followed by "Approved revisions…", "Second approved player revision", "Main menu and encounter revision" and so on. The same layering applies to the top-to-bottom sections of `SESSION_HANDOFF.md` and `PROGRESS.md`.
-3. The actual implementation, if a document is stale. Fix the document.
-4. The original brief.
+2. **`CHAPTER_II_REVISION.md`** (2026-12-07 major Chapter II revision). It overrides `CHAPTER_II.md` and `GAME_DESIGN.md` wherever they conflict: no seven-map limit, the trail and lift puzzles are removed, caves with three gates, Perahu Getek, 7×7+ pipe irrigation, split Arunika. Its Part A tracks the revision's status.
+3. The latest appended revision sections. `GAME_DESIGN.md` is layered: the original master brief comes first, followed by "Approved revisions…", "Second approved player revision", "Main menu and encounter revision" and so on. The same layering applies to the top-to-bottom sections of `SESSION_HANDOFF.md` and `PROGRESS.md`.
+4. The actual implementation, if a document is stale. Fix the document.
+5. The original brief.
 
 Superseded and **not to be reintroduced**:
 - Phaser/TypeScript/Vite

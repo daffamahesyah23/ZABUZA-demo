@@ -42,3 +42,6 @@
 ## 2026-12-07 — Cross-agent documentation
 - Audited the full project at `88579ff` without changing gameplay, code or assets. Re-ran every suite. Seven pass; the scenery registration suite fails on two Chapter II panoramas.
 - Added CLAUDE.md as the shared durable context for Claude Code and Codex, and pointed AGENTS.md to it. Appended the audit's verified state, findings and next actions to SESSION_HANDOFF.md and PROGRESS.md. Earlier sections are preserved unchanged.
+
+## 2026-12-07 — Chapter II major revision begins
+- Stored the user's revision brief verbatim in CHAPTER_II_REVISION.md, with a status tracker. Pointed CLAUDE.md, AGENTS.md, PROGRESS.md and SESSION_HANDOFF.md to it.

@@ -8,3 +8,6 @@ Chapter II continues the completed campsite through the same Game instance and s
 
 ## Shared agent context
 This repository is developed with both Codex and Claude Code. Claude Code loads CLAUDE.md automatically. Codex, read CLAUDE.md after this file on every resume. CLAUDE.md holds the durable project understanding: canon, revision precedence, architecture, conventions, commands, hazards and the latest audit findings. Status stays in PROGRESS.md and SESSION_HANDOFF.md, whose newest sections are at the bottom. Whichever agent works next appends to the same files. Earlier sections stay as the record of previous sessions.
+
+## Chapter II major revision (2026-12-07)
+The user's latest Chapter II brief is stored verbatim in CHAPTER_II_REVISION.md. It overrides CHAPTER_II.md and GAME_DESIGN.md where they conflict. Read it before touching Chapter II, and keep its Part A status table current.

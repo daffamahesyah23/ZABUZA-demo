@@ -101,3 +101,11 @@ Tooling hazards, detailed in CLAUDE.md §9:
 1. Receive the user's Chapter II revision brief. Map each instruction to the files in CLAUDE.md §5 and to the open findings in §10, and record the plan in PROGRESS.md before implementing.
 2. Implement in small, checkpointed units. Rerun the Node suites after each change, and the relevant browser suite in a scratch copy. Inspect fresh captures before marking anything `[x]`.
 3. Before release, run every suite including scenery registration (fix or explicitly scope the panorama exemption), check both chapters' retry and saved free roam, update all handoff files, then regenerate the release ZIP.
+
+## Chapter II major revision — 2026-12-07 (Claude Code)
+The user sent a major Chapter II revision brief, stored verbatim in `CHAPTER_II_REVISION.md`. It overrides older specs where they conflict. An audit confirmed that none of it existed yet; the user asked Claude Code to implement it from the start. The live tracker is Part A of that file. Update it after every unit.
+
+### Next three actions
+1. Stage 2: build the procedural asset generator (`tools/paint_chapter2.py`) at native stage density, starting with the wide Campfire Hill morning plate. Inspect it in-game before moving on.
+2. Stage 3: the opening wake-up cutscene by the fire, then the drag-and-drop pulley board and the Perahu Getek crossing.
+3. Keep `node tests/mechanics.mjs` and `node tests/forest-rules.mjs` green after each change, and run the browser suites in a scratch copy.

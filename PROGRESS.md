@@ -82,3 +82,14 @@ Run a timed, unassisted first playthrough and record scene-by-scene pacing, deat
 - [~] Still open from earlier sessions: real-time human pacing for both chapters, physical device and browser testing, and an audio mix review.
 ## Next action
 Wait for the user's Chapter II revision instructions, then plan them against the open items above.
+
+## Chapter II major revision — started 2026-12-07
+Spec: `CHAPTER_II_REVISION.md` (verbatim brief in Part B; the detailed tracker in Part A is authoritative for this revision).
+- [x] Confirmed that no revision work existed in the repository or on any remote branch before this session.
+- [x] Stored the brief and the work breakdown. Added precedence pointers to CLAUDE.md and AGENTS.md.
+- [ ] Stage 2 — visual foundations (Campfire Hill plate, NPC atlases, enemies, objects).
+- [ ] Stage 3 — opening wake-up cutscene, drag-and-drop pulley, Perahu Getek and river.
+- [ ] Stage 4 — Everwold, caves with three gates, Daffa's guidance, Abandoned Royal Supplies, removal of trail and lift.
+- [ ] Stage 5 — Arunika split, Nada fix, pipe irrigation, villager aid, forge, training, evidence board.
+- [ ] Stage 6 — remaining backgrounds, transitions, combat, ending.
+- [ ] Stage 7 — full regression and captures.
