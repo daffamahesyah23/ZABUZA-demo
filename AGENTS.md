@@ -5,3 +5,6 @@ Use a 640 by 360 Canvas 2D renderer, authored ES modules and local assets. Keep 
 On resume read this file, GAME_DESIGN.md, PROGRESS.md, SESSION_HANDOFF.md, ASSET_MANIFEST.md and recent CHANGELOG.md entries. Inspect Git status and history and run existing tests before editing. Track verified and pending work separately. Preserve working assets and unrelated edits. Never publish a debug control or reveal later chapters during gameplay.
 
 Chapter II continues the completed campsite through the same Game instance and save slots. Read CHAPTER_II.md and the Chapter II section in GAME_DESIGN.md before changing Everwold. Forest modules extend the shared character controller, render loop, dialogue UI and inventory. Check both chapters, including retry and saved free roam, before a release.
+
+## Shared agent context
+This repository is developed with both Codex and Claude Code. Claude Code loads CLAUDE.md automatically. Codex, read CLAUDE.md after this file on every resume. CLAUDE.md holds the durable project understanding: canon, revision precedence, architecture, conventions, commands, hazards and the latest audit findings. Status stays in PROGRESS.md and SESSION_HANDOFF.md, whose newest sections are at the bottom. Whichever agent works next appends to the same files. Earlier sections stay as the record of previous sessions.

@@ -69,3 +69,16 @@ Run a timed, unassisted first playthrough and record scene-by-scene pacing, deat
 - [x] Both water destinations, valve configurations, deterministic gate solver, failed puzzle feedback and reset. Touch rotation and reset exercised in landscape and portrait Chromium.
 - [x] Integration playthroughs of both chapters in Chromium. Screenshot evidence in qa/forest. Desktop controls, touch layout, letterboxing, scene registration and chapter overlays reviewed.
 - [~] Target first-time duration of 60–90 minutes. Accelerated automated runs verify progression. A blind, real-time human playtest is still needed to measure duration and perceived difficulty.
+
+## Cross-agent audit — 2026-12-07
+- [x] Read-only audit of documentation, source, assets, captures, tests and history at `88579ff`. The shared context is recorded in CLAUDE.md, and AGENTS.md points Codex to it.
+- [x] Re-verified: mechanics, forest rules, the Chapter I journey, feedback, the Chapter II journey, Chapter II boss retry, and the standalone display suites all pass.
+- [!] `tests/scenery_registration.py` fails on ferrybank (3.9 %) and heartwood (4.1 %) because of scroll shimmer. The overlook needs a parallax exemption.
+- [!] Chapter II plates are below the stage resolution (259 px tall, and 166–168 px for chamber and overlook), stretched with nearest-neighbour scaling. The chamber aspect is distorted.
+- [!] Oversized foreground architecture and roots in Arunika, Everwold and Heartwood, relative to the characters.
+- [!] Bark-armored enemies reuse a tinted slime sprite. The spec calls for forest-specific creatures.
+- [!] Daffa's progressive hints: the trail has 2 tiers and offerings 1. Ferry, lift, waterworks, records, counterweight and gears have none.
+- [!] Minor: the Chapter II completion overlay uses two lines instead of three; four untranslated place subtitles; "Scene II" labels; no Chapter II music cues.
+- [~] Still open from earlier sessions: real-time human pacing for both chapters, physical device and browser testing, and an audio mix review.
+## Next action
+Wait for the user's Chapter II revision instructions, then plan them against the open items above.

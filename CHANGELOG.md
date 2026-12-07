@@ -38,3 +38,7 @@
 - Added the three-phase Rootbound King, a one-time supply chest and a retry checkpoint. The guardian can be freed and the first seal broken.
 - Added Najwa’s letter to Suri, the capital reveal, and saved free roam after Chapter II.
 - Added bilingual story and puzzle interfaces, original landscape and creature art, matching sprite atlases and new synthesized sounds.
+
+## 2026-12-07 — Cross-agent documentation
+- Audited the full project at `88579ff` without changing gameplay, code or assets. Re-ran every suite. Seven pass; the scenery registration suite fails on two Chapter II panoramas.
+- Added CLAUDE.md as the shared durable context for Claude Code and Codex, and pointed AGENTS.md to it. Appended the audit's verified state, findings and next actions to SESSION_HANDOFF.md and PROGRESS.md. Earlier sections are preserved unchanged.

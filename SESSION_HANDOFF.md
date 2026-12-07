@@ -63,3 +63,41 @@ Read CHAPTER_II.md and the Chapter II reference solutions in GAME_DESIGN.md. The
 Forest-story owns objectives and map data. Forest-lines stores the canonical bilingual conversations. Forest coordinates the shared inventory, milestones, workshop, training and ending. Forest-puzzles owns the deterministic boards and validators. Rootbound owns attack timing, regeneration and bindings. Production remains buildless in dist. Run python tools/package_game.py to refresh the downloadable offline edition after changes.
 
 The release was exercised through both endings, save reloads and touch retries. First-time duration and difficulty on real players remain unmeasured. See PROGRESS.md for the verification boundary.
+
+## Cross-agent handoff — 2026-12-07 audit (Claude Code)
+
+Last completed task: a read-only audit of the whole project at commit `88579ff`, with no gameplay, code or asset changes. Added CLAUDE.md as the shared durable context for Claude Code and Codex. AGENTS.md now points Codex to it. Read CLAUDE.md §1 for the session-start order and the precedence rules between layered documents.
+
+Current unfinished task: none in progress. The user is about to provide a new set of Chapter II revision instructions. Wait for them before changing gameplay or assets.
+
+### Verified state
+- `main`, `origin/main` and the working branch all pointed to `88579ff` at the time of the audit. `dist/downloads/ZABUZA.zip` matched the working tree byte for byte (167 entries).
+- `node tests/mechanics.mjs`: PASS.
+- `node tests/forest-rules.mjs`: PASS. Covers tonic counts 0/1/2/4/8 and 6 gate solutions out of 12,376 placements.
+- `python tests/chapter.py`: PASS (78 s).
+- `python tests/feedback.py`: PASS.
+- `python tests/forest.py`: PASS (93 Chapter II objectives in order, then reload and free roam).
+- `python tests/forest-retry.py`: PASS.
+- `tests/display.py` on a freshly packaged standalone HTML: PASS.
+- `python tests/scenery_registration.py`: **FAIL**. ferrybank 3.9 % and heartwood 4.1 % pixel mismatch while scrolling. The overlook failure (85 %) comes from intentional parallax the test doesn't exempt. All Chapter I scenes are 0 %. This suite was missing from the earlier Chapter II command list.
+- The browser suites overwrite the tracked captures in `qa/`. The audit ran them in a scratch copy, so `qa/` is unchanged. In the cloud container, install Python Playwright and set `CHROMIUM=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
+
+### Findings awaiting the user's direction
+Full detail is in CLAUDE.md §10.
+- Chapter II panorama plates are 259 or 166–168 px tall and stretched to the 360 px stage, so they look upscaled.
+- The chamber plate is drawn with a non-uniform aspect.
+- Foreground elements in Arunika, Everwold and Heartwood are oversized next to the characters.
+- Bark enemies are a tinted slime.
+- Daffa's progressive hints are missing from six puzzles.
+- The Chapter II completion overlay shows two lines, not three.
+- Four place subtitles are untranslated, and every Chapter II map shows "Scene II".
+- Chapter II has no new music cues.
+
+Tooling hazards, detailed in CLAUDE.md §9:
+- `tools/paint_actors.py` would drop the Chapter II portraits.
+- `tools/package_game.py` always rewrites the release ZIP.
+
+### Next three actions
+1. Receive the user's Chapter II revision brief. Map each instruction to the files in CLAUDE.md §5 and to the open findings in §10, and record the plan in PROGRESS.md before implementing.
+2. Implement in small, checkpointed units. Rerun the Node suites after each change, and the relevant browser suite in a scratch copy. Inspect fresh captures before marking anything `[x]`.
+3. Before release, run every suite including scenery registration (fix or explicitly scope the panorama exemption), check both chapters' retry and saved free roam, update all handoff files, then regenerate the release ZIP.
