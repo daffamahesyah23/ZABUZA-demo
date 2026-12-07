@@ -20,8 +20,6 @@ export class Wake{
   // The sheathed blade lies beside the sleeper; it is not drawn rotated into the ground.
   drawActor(c,kind,0,0,{state:'sit',face,weapon:k<.6?undefined:weapon,progress:asleep?.93:undefined,time})
   c.restore()
-  // The blanket stays over the legs until the sleeper sits up.
-  if(k<.35){const a=1-k/.35;c.globalAlpha=a;blanket(c,x,y,face,kind==='najwa'?['#5e6f63','#7f907f','#3f4b44']:['#76583f','#9b7a56','#4f3b2b']);c.globalAlpha=1}
  }
  draw(c,g,time){
   const gy=g.level.ground,weapon=g.s.equipped
@@ -30,12 +28,6 @@ export class Wake{
  }
 }
 const px=(c,color,x,y,w=1,h=1)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h)}
-function blanket(c,x,y,face,[base,light,dark]){
- // Covers the feet and legs of a sleeper whose head points away from `face`.
- const left=face>0?x-15:x-2
- px(c,dark,left,y-6,18,6);px(c,base,left+1,y-7,16,6);px(c,light,left+2,y-7,14,1)
- for(let i=0;i<3;i++)px(c,dark,left+4+i*5,y-5,1,4)
-}
 // Bedding laid beside the cold fire until the camp is packed.
 export function drawCamp(c,g,time){
  const gy=g.level.ground,s=g.s
