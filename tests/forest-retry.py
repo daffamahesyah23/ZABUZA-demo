@@ -43,8 +43,8 @@ def run(page):
     # Test both orientations with touch while an unsolved board is open.
     for width,height in [(390,844),(844,390)]:
         page.evaluate('observer.toMenu(false)')
-        page.evaluate("""async()=>{const {fresh,save}=await import('/progression.js');const s=fresh();Object.assign(s,{chapter:2,scene:'arunika',checkpoint:'arunika',x:1420});for(const id of ['nada','diagram','reservoir','channel1','channel2','drain'])s.flags['ii_'+id]=true;save(s)}""")
-        page.set_viewport_size({'width':width,'height':height});start();walk(1420);touch()
+        page.evaluate("""async()=>{const {fresh,save}=await import('/progression.js');const s=fresh();Object.assign(s,{chapter:2,scene:'arunikaWater',checkpoint:'arunikaWater',x:1020});for(const id of ['nada','diagram','reservoir','channel1','channel2'])s.flags['ii_'+id]=true;save(s)}""")
+        page.set_viewport_size({'width':width,'height':height});start();walk(1020);touch()
         pane=page.locator('.mechanic');assert pane.is_visible()
         assert pane.evaluate('(el)=>el.scrollWidth<=el.clientWidth+1')
         cell=pane.locator('.socket:not([disabled])').first

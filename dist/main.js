@@ -42,7 +42,7 @@ class Game{
  enter(key,restore=false,fromRight=false){
   const s=this.s,oldX=s.x;
   if(key==='dawn'&&s.chapter!==2){s.flags.chapter1Complete=true;s.chapter=2;s.complete=false}
-  this.level=scenes[key];s.scene=key;s.checkpoint=key;const x=restore?oldX:fromRight?this.level.width-90:this.level.start||43
+  this.level=scenes[key];s.scene=key;s.checkpoint=key;const x=restore?oldX:this.arriveX??(fromRight?this.level.width-90:this.level.start||43);this.arriveX=undefined
   if(s.chapter===2&&!restore)s.forestStepX=x
   this.p=new Player(clamp(x,18,this.level.width-17),this.level.ground);s.x=this.p.x;this.d=new Companion(Math.max(16,this.p.x-36),this.p.y);this.enemies=spawnEnemies(this.level,s);this.boss=key==='arena'?spawnBoss():null
   if(this.boss&&!s.flags.guardian)receiveGuardianTonics(s)
@@ -97,6 +97,7 @@ class Game{
   }
   this.near=best
   if(best){let label=this.language.enabled&&best.indo?best.indo:best.id==='onward'&&this.language.enabled?'Lanjutkan perjalanan':best.label
+   if(this.forest.active)label=this.forest.label(best)??label
    if(best.prop==='stoneGate'&&!this.s.flags[this.s.scene])label='Inspect the sealed stone gate'
    if(best.prop==='sunDoor'&&!this.s.flags.light)label='Inspect the sealed sun door'
    if(best.id==='sick'&&this.s.flags.herb&&!this.s.flags.give)label='Give the healer silverleaf'

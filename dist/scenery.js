@@ -25,6 +25,10 @@ export const layered={
 }
 for(const [key,scene] of Object.entries(layered))scenes[key]=scene
 for(const key of ['ferrybank','everwold','arunika','heartwood','chamber','overlook'])scenes[key]={panorama:true,air:'field'}
+// Interim crops for the revision's new maps (CHAPTER_II_REVISION.md). Replaced when the art kits arrive.
+const borrow=(plate,plateWidth,offset)=>({panorama:true,air:'field',plate,plateWidth,offset})
+Object.assign(scenes,{cave1:borrow('heartwood',6500,0),cave2:borrow('heartwood',6500,2400),cave3:borrow('heartwood',6500,4800),supplies:borrow('everwold',5890,3900),
+ arunikaHomes:borrow('arunika',5240,1500),arunikaWater:borrow('arunika',5240,700),arunikaForge:borrow('arunika',5240,2300),arunikaDistrict:borrow('arunika',5240,3600)})
 const ledge=new Image()
 ledge.src=new URL('./assets/props/overlook-ledge.png',import.meta.url)
 const plates = new Map();
@@ -54,7 +58,7 @@ function loadPlate(key) {
 }
 
 export function preloadScenery(keys = Object.keys(scenes)) {
-  return Promise.all((typeof keys === 'string' ? [keys] : keys).map(loadPlate));
+  return Promise.all((typeof keys === 'string' ? [keys] : keys).map(key=>loadPlate(scenes[key]?.plate||key)));
 }
 
 // The pixel arrangements are fixed. Wind, wingbeats and gusts vary over time.
@@ -213,6 +217,8 @@ function registeredGround(key,image,width,ground,floor) {
 export function drawScenery(c,key,options={}) {
   const { time=0, camera=0, width=W, ground=294, reducedMotion=false } = options;
   const scene=scenes[key] || scenes.bedroom;
+  // Development maps borrow a crop of another plate until their own art exists.
+  if(scene.plate)key=scene.plate
   const image=plates.get(key);
   if (!image) {
     if (scenes[key]) loadPlate(key);
@@ -227,8 +233,8 @@ export function drawScenery(c,key,options={}) {
   }
   if(scene.panorama){
     // Authored adjoining panels have their painted ground registered to collision height.
-    const widthOnStage=key==='overlook'?Math.round(image.naturalWidth*H/image.naturalHeight):width
-    const scenicCamera=key==='overlook'?camera*(widthOnStage-W)/(width-W):camera
+    const widthOnStage=key==='overlook'?Math.round(image.naturalWidth*H/image.naturalHeight):scene.plateWidth||width
+    const scenicCamera=key==='overlook'?camera*(widthOnStage-W)/(width-W):camera+(scene.offset||0)
     c.save();c.imageSmoothingEnabled=false
     c.drawImage(image,-Math.round(scenicCamera),0,widthOnStage,H)
     if(key==='overlook'&&ledge.naturalWidth){

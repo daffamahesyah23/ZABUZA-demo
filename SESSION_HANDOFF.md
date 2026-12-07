@@ -114,3 +114,7 @@ The user sent a major Chapter II revision brief, stored verbatim in `CHAPTER_II_
 - The pxl-skill remake of Campfire Hill was rejected by the user ("still ugly"). It was not committed. The user generates the Chapter II backgrounds and large elements with GPT from `ART_BRIEF_CHAPTER_II.md` (now marked ACTIVE) and uploads them to `art-inbox/`.
 - The layered parallax renderer (`dist/scenery.js` `layered`, `drawForeground`) is ready to receive the art. `dist/assets/backgrounds/ch2/dawn-*.png` are interim procedural plates and must not ship.
 - Next three steps: (1) engine work that doesn't depend on art: a global objective sequence across maps, map links, NPC persistence (the Nada fix), save migration; (2) caves, gates and the 10-mistake Daffa guide; (3) the 7×7 irrigation board and the drag-and-drop pulley board, plus their tests. When images arrive in `art-inbox/`, add `tools/integrate_art.py` and integrate kit A first.
+
+## 2026-12-07 (Claude Code) — engine pass: global sequence, Arunika areas, caves
+- Done and tested: see `CHAPTER_II_REVISION.md` A.7. Art scope: the user sends only backgrounds (`*-backdrop`, `*-ground`); the agent draws every element, NPC and monster in code.
+- Next three steps: (1) new NPC atlases for Fatih, Nada, Bayu and Abiyan (80×56 cells, 10×14 rows, about 25 px, Najwa/Daffa proportions), plus portraits; (2) the drag-and-drop raft pulley board and the 7×7 irrigation board with their validators; (3) the wake-up cutscene and the raft crossing with water, once the hill and river backgrounds arrive.

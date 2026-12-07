@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import {flow,gearTrain,evaluate,initial,sockets} from '../dist/forest-puzzles.js'
 import {fresh,count,consume,tonic,restore} from '../dist/progression.js'
-import {pending,forestMaps} from '../dist/forest-story.js'
+import {pending,forestMaps,sequence,routeLink,targetMap,actorSpot} from '../dist/forest-story.js'
+import {makeCave,solve} from '../dist/cave-rules.js'
 globalThis.Image=class {}
 const {guarantee}=await import('../dist/forest.js')
 for(const [start,total] of [[0,5],[1,5],[2,5],[4,7],[8,11]]){
@@ -33,4 +34,23 @@ assert.equal(evaluate('records',{cards:[0,1,2,3,4],months:[1,2,4,5,7],deduction:
 assert.equal(evaluate('balance',{side:[1,2,1,2,2,1]}),null)
 assert(evaluate('balance',{side:[2,1,2,1,1,2]}))
 assert.equal(evaluate('offerings',{bowls:[0,1,2]}),null)
-console.log('PASS seven-map objective gates, relic counts 0/1/2/4/8, repeated deaths, chest revisits, save reload, all valve configurations and '+checked+' gear configurations ('+solutions+' solutions)')
+// Caves: every one of the 27 gate patterns occurs, and each cave's clues alone point to exactly its true gate.
+{let seed=7;const rand=()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648},patterns=new Set()
+ for(let i=0;i<30000;i++){const c=makeCave(rand);patterns.add(c.pattern.join(''));assert.deepEqual(solve(c),c.pattern);for(const signs of c.signs)assert.equal(new Set(signs).size,3)
+  const restored=restore(JSON.parse(JSON.stringify({...fresh(),cave:c})));assert.deepEqual(restored.cave,c)}
+ assert.equal(patterns.size,27)}
+// The whole chapter routes map to map in story order, and NPCs never stand in two places or vanish between their scenes.
+{const s={...fresh(),chapter:2,scene:'dawn',flags:{}},order=[]
+ for(let n=0;n<200&&targetMap(s);n++){const goal=targetMap(s)
+  if(goal==='supplies'&&s.scene.startsWith('cave'))s.scene='cave3'
+  for(let hop=0;s.scene!==goal&&!(goal==='cave1'&&s.scene.startsWith('cave'));hop++){const l=routeLink(s);assert(l,'no route from '+s.scene+' to '+goal);assert(hop<8);s.scene=l.to}
+  const p=pending(s);assert(p.length,'empty objective in '+s.scene);order.push(...p.map(o=>o.id))
+  for(const actor of ['fatih','nada','bayu','abiyan'])assert(actorSpot(s,actor),actor+' has no place')
+  for(const o of p)s.flags[o.id]=true}
+ assert.equal(order.length,sequence.flat().length);assert.equal(order.at(-1),'ii_capital')
+ assert(!order.some(id=>/trail|lift/.test(id)),'removed puzzles must not return')
+ assert(order.indexOf('ii_caves')<order.indexOf('ii_wagon')&&order.indexOf('ii_water')<order.indexOf('ii_abiyan')&&order.indexOf('ii_training')<order.indexOf('ii_records'))}
+// Nada stays where she last spoke until her next scene, through a reload.
+{const s={...fresh(),chapter:2,scene:'arunikaHomes',flags:{}};for(const o of sequence.flat()){s.flags[o.id]=true;if(o.id==='ii_nada')break}
+ for(const id of ['ii_water','ii_abiyan','ii_repaired']){s.flags[id]=true;const spot=actorSpot(restore(JSON.parse(JSON.stringify(s))),'nada');assert.equal(spot.id,'ii_nada')}}
+console.log('PASS global objective sequence and routing, NPC persistence, 27 cave patterns with unique clue solutions and saved state, objective gates, relic counts 0/1/2/4/8, repeated deaths, chest revisits, save reload, all valve configurations and '+checked+' gear configurations ('+solutions+' solutions)')

@@ -31,7 +31,7 @@ def run(browser):
         page.evaluate('async()=>{'+(ROOT/'tests/forest-inputs.js').read_text()+'}')
     load()
     seen=set()
-    for step in range(145):
+    for step in range(240):
         page.evaluate("()=>{window.result=null;forestStep().then(x=>window.result=x).catch(e=>window.result='ERROR '+e.stack)}")
         while not page.evaluate("window.result"):
             page.wait_for_function('window.captureRequest || window.result',timeout=30000)

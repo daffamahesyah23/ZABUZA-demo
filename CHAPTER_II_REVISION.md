@@ -1094,3 +1094,13 @@ Simpan perkembangan secara berkala agar project dapat dilanjutkan kapan saja ole
 Sekarang mulai implementasikan seluruh revisi tersebut pada project ZABUZA yang sudah ada.
 
 (Added by the user after the request: "sebagian progress revisi ini sudah dilakukan tapi saya tidak tau progressnya sampai mana tolong konfirmasi dulu". The audit found nothing in the repository; the user replied "oh yaudah kalau gitu lu aja yang buat", meaning: implement it from the start.)
+
+### A.7 Session log 2026-12-07 (Claude Code, engine pass)
+- [x] Global objective sequence across maps (`forest-story.js` `sequence`, `progress`, `routeLink`, `actorSpot`). Older saves resume after their last finished group.
+- [x] Map links: linear links open when the story needs them; the five Arunika areas (`arunika` = Entrance, `arunikaHomes`, `arunikaWater`, `arunikaForge`, `arunikaDistrict`) link both ways.
+- [x] Nada fix: every NPC stands at their current objective, else where they last finished one (Fatih rests at the Arunika Entrance after the rescue), else where they first appear. Idle NPCs can be spoken to (short bilingual ambient lines).
+- [x] Trail and lift puzzles removed (code, drawing, test driver).
+- [x] Caves I–III with three gates each (`cave-rules.js`, `caves.js`): pattern drawn once and saved in `s.cave`; clues are lantern count plus carved row (I), roots (II), and the sign twice refused (III), validated over all 27 patterns. A wrong gate is either an ambush in a random cave, then back to Cave I, or straight back to Cave I. Ten cumulative mistakes trigger Daffa's one-time guide with the exact lines, which resumes after a reload. Normal and helped exit dialogues are in Supplies.
+- [x] Abandoned Royal Supplies map: bottles, crates, shipment, banner, wagon.
+- [~] New maps use borrowed crops of existing plates (`scenery.js` `borrow`) until the user's GPT backgrounds arrive. The gates, lanterns and roots are code-drawn.
+- Tests: `tests/caves.py` (new), `tests/forest-rules.mjs` (routing, NPC persistence, cave validation), `tests/forest.py` (whole chapter incl. a wrong gate), `tests/forest-retry.py`, `tests/chapter.py`, `tests/feedback.py`: all PASS.

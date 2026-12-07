@@ -2,6 +2,8 @@
 
 > **ACTIVE (2026-12-07, final).** The pxl-skill remake was tried and rejected by the user ("still ugly, gw generate dari gpt aja deh"). The user now generates the background images with GPT from this brief and uploads them to `art-inbox/`. The coding agent integrates them. Do not remake the backgrounds in code. The pxl experiment was not committed.
 
+> **Scope (2026-12-07, by the user):** "ini gw kirim utk latar belakang aja ya, kalo assetnya lu bisa lah ya." **The user sends only the backgrounds:** every `*-backdrop.png` and `*-ground.png` (plus `cave1/2/3-backdrop`). **The coding agent makes every element (`hill-campTree`, `river-raft`, `cave-gate`, houses, wagon, …) in code**, matched to the delivered backgrounds. The element rows below remain as a description of what the agent must draw.
+
 **Decision (2026-12-07, by the user):** the Chapter I backgrounds were made with an image-generation tool in the Codex sessions. Claude Code has no image generator here, and procedurally coded backgrounds did not match the Chapter I style (the user rejected the procedural preview). So **the user generates the background images from the prompts below. The coding agent integrates them:** cutting, scaling to the native 360 px stage density, registering the ground line, assembling the parallax layers, and checking them in the running game.
 
 Character sprites, monsters, small props, the water animation and puzzle UI art are still made in code. In Chapter I these were also code-made (`tools/paint_actors.py`, `props.js`).

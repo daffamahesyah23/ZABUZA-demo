@@ -20,6 +20,7 @@ def make_offline():
     modules={}
     for path in sorted(DIST.glob('*.js')):
         source=path.read_text()
+        source=source.replace("new URL('./assets/backgrounds/ch2/'+key+'-'+name+'.png',import.meta.url)","globalThis.zabuzaAsset('assets/backgrounds/ch2/'+key+'-'+name+'.png')")
         source=re.sub(r"from (['\"])\./([^'\"]+)\1",r"from 'zabuza/\2'",source)
         source=source.replace("new URL(path, import.meta.url).href","globalThis.zabuzaAsset(path)")
         source=source.replace("new URL('./assets/audio/' + cue + '.ogg', import.meta.url)","globalThis.zabuzaAsset('assets/audio/'+cue+'.ogg')")

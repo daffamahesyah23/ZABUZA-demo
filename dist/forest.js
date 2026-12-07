@@ -1,13 +1,15 @@
-import {forestGroups,pending} from './forest-story.js'
+import {pending,routeLink,actorSpot,forestMaps} from './forest-story.js'
 import {lines} from './forest-lines.js'
 import {Workshop} from './forest-puzzles.js'
 import {Rootbound,drawRoots} from './rootbound.js'
 import {tonic,count} from './progression.js'
 import {sound} from './audio.js'
 import {dock} from './forest-art.js'
+import {Caves} from './caves.js'
 import {drawProp} from './props.js'
 const $=id=>document.getElementById(id)
 const extra={
+ arrive:[['Fatih','This is Arunika. Fewer lamps than there used to be.','Ini Arunika. Lampunya tak sebanyak dulu.'],['Najwa','Where can we find Nada?','Di mana kami bisa ketemu Nada?'],['Fatih','Past the gate, among the houses. Tell her I sent you.','Lewat gerbang, di antara rumah-rumah. Bilang saja aku yang menyuruh.']],
  pack:[['Daffa','You take the food. I’ll roll up the blankets. Leave the coals cold.','Kamu kemasi makanan, ya. Biar aku gulung selimut. Baranya harus padam dulu.']],
  returnBayu:[['Bayu','Three cuts in the binding and not one in the guardian. That’s how I know you learned the lesson.','Tiga tebasan ke pengikat, tak satu pun ke penjaganya. Kamu sudah paham pelajarannya.']],
  letterRoad:[['Fatih','I’m taking the medicine road toward Teluknaga. Anything I can carry?','Aku mau lewat jalur obat ke Teluknaga. Ada yang mau dititipkan?']],
@@ -15,12 +17,20 @@ const extra={
  write:[['Letter to Suri','Suri,\n\nI haven’t found Zabuza yet, but we’ve managed to break the first seal.','Suri,\n\nAku belum menemukan Zabuza, tapi kami berhasil memecahkan segel pertama.'],['Letter to Suri','There’s a tree here bigger than all the houses in Teluknaga. I also met a child named Abiyan, who gave me a bracelet. I think you two would get along.','Di sini ada pohon yang lebih besar dari semua rumah di Teluknaga. Aku juga kenal anak bernama Abiyan. Dia memberiku gelang. Kayaknya kalian bakal akrab.'],['Letter to Suri','I’ve learned a new sword technique. I’ll show you when I come home. Remember to take your medicine. Wait for us, okay?\n\n— Najwa','Aku belajar jurus pedang baru. Nanti kutunjukkan kalau sudah pulang. Jangan lupa minum obat. Tunggu kami, ya?\n\n— Najwa'],['Letter to Suri','P.S. Najwa can cut down trees now. Be careful.\n\n— Daffa','P.S. Sekarang Najwa bisa menebang pohon. Hati-hati.\n\n— Daffa'],...lines.postscript]
 }
 const additions={
- fatih:[['Fatih','Two vertical cuts lead home. Three lead to Arunika. A circle means danger. Check the arrow beneath each mark.','Dua guratan tegak menuju pulang. Tiga menuju Arunika. Lingkaran berarti bahaya. Periksa juga panah di bawahnya.']],
+ fatih:[['Fatih','The road to Arunika runs under the hill now, through the old caves. Read the carvings in there.','Jalan ke Arunika sekarang lewat bawah bukit, menembus gua tua. Baca ukiran-ukiran di dalamnya.'],['Fatih','The diggers left their directions in stone, but they never wrote a thing plainly. Pick the wrong door and the caves turn you around.','Para penggali meninggalkan petunjuk di batu, tapi tak pernah terang-terangan. Salah pilih pintu, gua akan memutarmu kembali.']],
  nada:[['Nada','Royal workers installed measuring devices here. Months later our fingers started turning to ash. Medicine came at first, then the road closed. Now even the well is dry.','Petugas kerajaan memasang alat ukur di sini. Beberapa bulan kemudian, jari kami mulai jadi abu. Obat sempat datang, lalu jalan ditutup. Sekarang sumur pun kering.']],
  abiyan:[['Abiyan','Here. I braided it myself, by the well.','Ini buat Kakak. Aku sendiri yang menganyamnya di sumur.']],
  bayu:[['Bayu','Bring iron stock and fuel. While the new blade heats, I can show you what left those nicks in yours.','Ambil besi dan arang. Sambil menunggu bilah baru panas, akan kutunjukkan kenapa pedangmu penuh takik.']],
  legend:[['Nada','The first seal rests inside Heartwood. Take this key.','Segel pertama ada di dalam Heartwood. Bawa kunci ini.']]
 }
+// Short lines for an NPC who has nothing new to say yet.
+const ambient={
+ fatih:['Fatih','Arunika has been kind to me. Kinder than the road, anyway.','Arunika selalu baik padaku. Lebih baik daripada jalanan, setidaknya.'],
+ nada:['Nada','Rest when you need to. The forest will still be there.','Istirahatlah kalau perlu. Hutannya tidak akan ke mana-mana.'],
+ bayu:['Bayu','Mind your edge. A blade remembers how it is used.','Jaga mata pedangmu. Bilah selalu ingat cara ia dipakai.'],
+ abiyan:['Abiyan','Kak Najwa! Are you going on an adventure again?','Kak Najwa! Mau bertualang lagi, ya?']
+}
+const names={fatih:'Fatih',nada:'Nada',bayu:'Bayu',abiyan:'Abiyan'}
 const ferrySprite=new Image()
 ferrySprite.src=new URL('./assets/props/forest-ferry.png',import.meta.url)
 const pickups={bread:'Travel bread',broken:'Broken sword',abiyan:'Grass bracelet',shipment:'Royal shipment document',legend:'Heartwood key',write:'Letter to Suri',device:'Royal Binding Device'}
@@ -41,21 +51,36 @@ export function guarantee(s,chest=false){
  if(s.flags.ii_stock)s.inventory[tonic]=Math.max(5,s.forestReserve||0,count(s,tonic))
 }
 export class Forest{
- constructor(g){this.g=g;this.king=null;this.training=null;this.ride=null}
+ constructor(g){this.g=g;this.king=null;this.training=null;this.ride=null;this.caves=new Caves(this)}
  tr(en,id){return this.g.language.enabled?id:en}
  get active(){return this.g.s?.chapter===2}
  goal(){const g=this.g,s=g.s,o=pending(s)[0]
   if(this.training)return trainingText[this.training.stage][+g.language.enabled]
   if(this.king&&this.king.mode!=='peace'&&this.king.phase>1)return this.king.phase===2?this.tr('Cut both living roots with Crescent Break','Potong kedua akar hidup dengan tebas sabit'):this.tr('Break three bindings during recovery','Patahkan tiga pengikat saat penjaga lengah')
-  return o?(g.language.enabled?o.indo:o.label):''
+  const cave=this.caves.goal();if(cave)return cave
+  if(o)return g.language.enabled?o.indo:o.label
+  const l=routeLink(s);if(!l)return ''
+  return l.always?this.tr('Head to ','Pergi ke ')+forestMaps[l.to].name:g.language.enabled?l.indo:l.label
  }
- eligible(o){return !this.training&&!this.ride&&pending(this.g.s).includes(o)&&!o.fight}
- visible(o){const s=this.g.s;if(o.actor){
-   const actors=forestGroups(s).flat().filter(n=>n.actor===o.actor)
-   const current=actors.find(n=>!s.flags[n.id])||actors.at(-1)
-   return current===o
-  }
-  if(o.root||o.to||o.fight||o.pickup)return this.eligible(o);return !o.id.startsWith('ii_return')&&(!s.flags.ii_seal||s.scene!=='arunika'||this.eligible(o))}
+ // NPCs who have finished their part stay where they are and can still be spoken to.
+ idle(o){return !!o.actor&&!pending(this.g.s).includes(o)&&this.visible(o)}
+ eligible(o){
+  if(this.training||this.ride||o.virtual||o.fight)return false
+  if(o.gate!==undefined||o.caveTablet)return this.caves.eligible(o)
+  if(o.link)return o.always||routeLink(this.g.s)===o
+  if(this.idle(o))return true
+  return pending(this.g.s).includes(o)
+ }
+ visible(o){const s=this.g.s
+  if(o.virtual)return false
+  if(o.actor)return actorSpot(s,o.actor)===o
+  if(o.link||o.root||o.fight||o.pickup||o.transient)return this.eligible(o)
+  return true}
+ label(o){if(o.gate!==undefined||o.caveTablet)return this.caves.label(o);return this.idle(o)?this.tr('Talk to ','Bicara dengan ')+names[o.actor]:null}
+ go(to,arrive){
+  const g=this.g,back=forestMaps[to].links.find(l=>l.to===g.s.scene),w=forestMaps[to].width
+  g.arriveX=arrive??(back?(back.x<w/2?back.x+60:back.x-60):undefined);g.travel(to)
+ }
  say(key,done,opts={}){
   const src=extra[key]||lines[key]||[]
   const pre=key==='legend'?[['Inscription','He forged a blade not to take human lives, but to return the lives that had been taken from them.','Ia menempa bilah untuk mengembalikan hidup yang direnggut dari manusia.'],['Nada','The kingdom forbade people from telling this version of the legend.','Kerajaan melarang orang menceritakan versi legenda ini.']]:[]
@@ -66,9 +91,11 @@ export class Forest{
   const g=this.g,s=g.s;this.training=null;this.ride=null;this.king=null;this.gateMotion=null
   if(s.scene==='chamber'){if(!s.flags.ii_liberated)guarantee(s);this.king=new Rootbound(g);if(s.flags.ii_liberated){this.king.x=s.forestKingX||820;sound.scene('passage')}}
   if(s.scene==='heartwood'&&s.flags.ii_stock&&!s.flags.ii_liberated&&s.x>=5900)guarantee(s)
+  this.caves.enter()
  }
  after(){
   const g=this.g,s=g.s
+  if(this.caves.after())return
   if(s.scene==='dawn'&&!s.flags.ii_open)this.say('morning',()=>g.flag('ii_open'),{focus:g.d.x,lead:.6})
   if(s.scene==='ferrybank'&&!s.flags.ii_bank)this.banner('CHAPTER II',this.tr('The Forest That Remembers','Hutan yang Mengingat'),()=>this.say('bank',()=>g.flag('ii_bank'),{focus:220}))
   if(s.scene==='chamber'&&!s.flags.ii_liberated){g.shake=.2;this.say('king',()=>this.banner('THE ROOTBOUND KING',this.tr('Guardian of the First Seal','Penjaga Segel Pertama')),{lead:.65,focus:this.king.x})}
@@ -86,16 +113,17 @@ export class Forest{
  interact(o){
   const g=this.g,s=g.s,done=()=>this.complete(o)
   if(this.training){g.notify(this.goal());return}
-  if(o.to){
-   if(g.enemies.some(e=>e.hp>0)){g.notify(this.tr('Make the trail safe before leaving.','Amankan jalurnya sebelum pergi.'));return}
+  if(o.link){
+   if(!o.always&&g.enemies.some(e=>e.hp>0)){g.notify(this.tr('Make the trail safe before leaving.','Amankan jalurnya sebelum pergi.'));return}
    if(o.to==='chamber'){guarantee(s);g.persist()}
-   if(o.to==='return'){g.travel('arunika');return}
    if(o.to==='heartwood')delete s.inventory['Heartwood key']
-   g.travel(o.to);return
+   this.go(o.to,s.scene==='chamber'?forestMaps[o.to].width-80:undefined);return
   }
+  if(o.gate!==undefined||o.caveTablet){this.caves.interact(o);return}
+  if(this.idle(o)){const [who,en,id]=ambient[o.actor];this.speak([[who,en,id]],null,{focus:o.x});return}
   if(g.enemies.some(e=>e.hp>0&&Math.abs(e.x-o.x)<200)){g.notify(this.tr('Drive the creatures away first.','Usir monster di sekitar sini dulu.'));return}
   if(o.root){g.notify(this.tr('Face the roots and use Crescent Break · L','Hadap ke akar dan gunakan tebas sabit · L'));return}
-  if(o.board){const open=()=>new Workshop(g,o,()=>{if(o.board==='lift')this.startRide(o,'lift',done);else{if(o.board.startsWith('trail')){this.startRide(o,'trail'+o.board.slice(-1),done);return}done()}})
+  if(o.board){const open=()=>new Workshop(g,o,done)
    if(o.board==='balance'&&!s.flags.ii_help)this.say('help',()=>{g.flag('ii_help');open()},{focus:o.x});else open();return}
   if(o.training){sound.scene('forge');$('prompt').hidden=true;this.training={stage:0,hits:0,guard:false,dodged:false,t:0,x:o.x+23,o};g.notify(this.goal());return}
   if(o.id==='ii_stock'){g.fx('pickup');this.speak([['','Three field tonics, wrapped in dry moss.','Tiga tonik tersimpan dalam lumut kering.']],done,{focus:o.x,lead:.36});return}
@@ -104,7 +132,7 @@ export class Forest{
   if(o.script){this.say(o.script,done,{focus:o.x,lead:o.script==='capital'?.8:0,mode:o.script==='capital'?'overlook':'dialogue'});return}
   done()
  }
- startRide(o,kind,done){this.ride={kind,t:0,x:this.g.p.x,y:this.g.p.y,done};this.g.keys.clear();$('prompt').hidden=true;this.g.fx(kind==='lift'?'lift-start':'door')}
+ startRide(o,kind,done){this.ride={kind,t:0,x:this.g.p.x,y:this.g.p.y,done};this.g.keys.clear();$('prompt').hidden=true;this.g.fx('door')}
  complete(o){
   const g=this.g,s=g.s,id=o.id.slice(3)
   if(s.flags[o.id])return
@@ -142,7 +170,7 @@ export class Forest{
   if(g.s.scene==='ferrybank'){
    p.x=g.s.flags.ii_cross?Math.max(3176,p.x):Math.min(2868,p.x);g.s.x=p.x
   }
-  this.king?.tick(dt)
+  this.king?.tick(dt);this.caves.tick(dt)
   if(g.ui.screen||g.cine.running)return
   if(p.striking&&p.action==='heavy'){
    for(const o of pending(g.s))if(o.root&&Math.abs(o.x-p.x)<75&&(o.x-p.x)*p.face>-14){g.impact(o.x,g.level.ground-19);g.fx('root-split');this.complete(o);if(o.id==='ii_hardened')this.say('roots');break}
@@ -152,10 +180,9 @@ export class Forest{
  }
  motion(dt){
   if(!this.ride)return false
-  const g=this.g,r=this.ride;r.t=Math.min(1,r.t+dt/(r.kind==='cross'?3.8:r.kind==='loop'?1.25:1.6));const k=r.t*r.t*(3-2*r.t)
-  const raised=['trail0','trail3','loop'].includes(r.kind)
-  g.p.x=r.x+(r.kind==='loop'?Math.sin(k*Math.PI)*78:k*(r.kind==='cross'?335:r.kind==='lift'?80:130))
-  g.p.y=r.y-(r.kind==='lift'?42*k:raised?Math.sin(Math.PI*k)*20:0);g.d.x=g.p.x-24;g.d.y=g.p.y;g.p.state=g.d.state=r.kind.startsWith('trail')||r.kind==='loop'?'walk':'idle';g.s.x=g.p.x
+  if(this.caves.motion(dt))return true
+  const g=this.g,r=this.ride;r.t=Math.min(1,r.t+dt/3.8);const k=r.t*r.t*(3-2*r.t)
+  g.p.x=r.x+k*335;g.p.y=r.y;g.d.x=g.p.x-24;g.d.y=g.p.y;g.p.state=g.d.state='idle';g.s.x=g.p.x
   if(r.t===1){this.ride=null;r.done()}return true
  }
  train(dt){
@@ -188,28 +215,17 @@ export class Forest{
     drawProp(c,'stoneGate',x,gy,{active:!!g.s.flags[key],open})
    }
   }
-  if(g.s.scene==='dawn')drawProp(c,'ashRing',335,gy,{})
+  if(g.s.scene==='dawn')drawProp(c,'ashRing',500,gy,{})
   if(g.s.scene==='ferrybank'){dock(c,1530,2875,gy,g.render.cam);dock(c,3170,3450,gy,g.render.cam)}
   for(const o of pending(g.s))if(o.root)drawRoots(c,o.x,gy,53,t)
   if(g.s.scene==='ferrybank'&&ferrySprite.naturalWidth){
    const x=this.ride?.kind==='cross'?g.p.x:g.s.flags.ii_cross?3190:g.s.flags.ii_ferry?2860:3190
    c.drawImage(ferrySprite,Math.round(x-62),gy-42,130,50)
   }
-  if(g.s.scene==='everwold'){
-   for(const [i,takeUpper] of [true,false,false,true].entries()){
-    const x=1430+i*685
-    if(Math.abs(g.render.cam+320-x)>480)continue
-    for(let j=0;j<=10;j++){const rise=4+Math.round(Math.sin(j*Math.PI/10)*19)
-     c.fillStyle=takeUpper?'#917553':'#6a5c45';c.fillRect(x+j*12,gy-rise,14,4)
-     if(j%3===0){c.fillStyle='#5f4b33';c.fillRect(x+j*12+2,gy-rise+4,3,rise-2)}
-    }
-   }
-  }
-  if(this.ride?.kind==='lift'){const y=g.p.y+2,x=g.p.x;c.fillStyle='#3e3026';c.beginPath();c.moveTo(x-51,y-4);c.lineTo(x+31,y-4);c.lineTo(x+23,y+6);c.lineTo(x-43,y+6);c.fill();c.fillStyle='#c5a576';c.fillRect(x-48,y-3,76,3)}
   if(g.s.scene==='chamber'&&g.s.firstSeal){c.strokeStyle='#e8d799';c.beginPath();c.moveTo(1066,gy-30);c.lineTo(1071,gy-23);c.lineTo(1067,gy-15);c.stroke()}
   const a=this.training;if(a){for(const x of a.stage===4?[a.x,a.x+22]:[a.x]){c.fillStyle='#59402d';c.fillRect(x-3,gy-33,6,33);c.fillStyle='#a17a4e';c.fillRect(x-13,gy-28,26,5);c.fillStyle=a.stage===1&&a.t%2.4>1.05&&a.t%2.4<1.75?'#ffbf78':'#d0a66e';c.fillRect(x-5,gy-37,10,9);if(a.stage===2||a.stage===3&&!a.guard){c.fillStyle='#7e8370';c.fillRect(x-8,gy-27,16,17)}}}
   if(a?.stage===1){const phase=a.t%2.4,swing=phase>1.35&&phase<1.9?Math.sin((phase-1.35)*Math.PI/.55):0;c.save();c.translate(a.x,gy-23);c.rotate(swing*.95-.4);c.fillStyle='#5b4a37';c.fillRect(-35,-3,40,5);c.fillStyle=phase>1.05&&phase<1.55?'#efb77b':'#bea270';c.fillRect(-35,-4,9,7);c.restore()}
-  this.king?.draw(c,t)
+  this.caves.draw(c,t);this.king?.draw(c,t)
   const p=g.p;if(p.action==='heavy'){const k=p.actionTime/p.duration;if(k>.23&&k<.8){c.save();c.translate(p.x,p.y-20);c.scale(p.face,1);c.strokeStyle='#eddba7';c.lineWidth=3;c.beginPath();c.ellipse(10,-4,54,26,0,-1.35+k,.9+k);c.stroke();c.restore()}}
  }
 }
