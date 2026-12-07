@@ -24,7 +24,8 @@ function load(path) {
   return image;
 }
 for (const kind of PEOPLE) sheets[kind] = load('./assets/characters/' + kind + '.png');
-for (const kind of ['slime', 'wolf', 'wisp']) sheets[kind] = load('./assets/enemies/' + kind + '.png');
+// Chapter I creatures, then the root-born monsters of Everwold (tools/paint_chapter2_creatures.py).
+for (const kind of ['slime', 'wolf', 'wisp', 'thornhound', 'sporemoth', 'rootling']) sheets[kind] = load('./assets/enemies/' + kind + '.png');
 sheets.ancient = load('./assets/characters/najwa-ancient.png');
 const portraits = load('./assets/characters/portraits.png');
 export const actorsReady = Promise.all([...Object.values(sheets), portraits].map(image => image.decode()));

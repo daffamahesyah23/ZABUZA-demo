@@ -7,6 +7,8 @@ import {lightPath} from './sanctuary.js'
 import {attacks} from './combat.js'
 import {$} from './ui.js'
 const guardian=new Image();guardian.src='assets/bosses/guardian.png'
+// Chapter II dresses the shared enemy AIs as Everwold's root-born monsters.
+const FOREST_LOOK={wolf:'thornhound',wisp:'sporemoth',bark:'rootling',slime:'rootling'}
 // The planted sole and swinging boot move in opposition to the hips.
 function walkingGuardian(c,frame,distance){
  const phase=distance*2*Math.PI/52,weight=Math.round(Math.abs(Math.cos(phase))*1.8)
@@ -45,7 +47,7 @@ export class Renderer{
  burst(x,y,color='#e7c988',count=8){for(let i=0;i<count;i++){const a=Math.PI*2*i/count;this.parts.push({x,y,vx:Math.cos(a)*(30+i*4),vy:-40+Math.sin(a)*35,life:.3+i%4*.1,color})}}
  actor(kind,x,y,state='idle',face=1,extra={}){
   const c=this.ctx,g=this.g
-  c.fillStyle='#1018135e';c.beginPath();c.ellipse(Math.round(x),terrain(g.level,x)+1,kind==='wolf'?16:10,2,0,0,7);c.fill()
+  c.fillStyle='#1018135e';c.beginPath();c.ellipse(Math.round(x),terrain(g.level,x)+1,kind==='wolf'||kind==='thornhound'?16:kind==='sporemoth'?6:kind==='rootling'?11:10,2,0,0,7);c.fill()
   drawActor(c,kind,x,y,{state,face,time:g.time,...extra})
  }
  boss(b){const c=this.ctx,g=this.g,sleep=b.state==='sleep',dead=b.hp<=0
@@ -153,7 +155,7 @@ export class Renderer{
   if(g.forest.active)g.forest.draw(c,t)
   if(s.scene==='light')this.beam()
   if(s.scene==='night')drawProp(c,'campfire',335,gy+3,{time:t,active:true})
-  for(const e of g.enemies){if(e.hp<=0)continue;const state=e.flash>0?'hurt':e.state==='strike'||e.state==='charge'?'attack':['run','backhop','glide'].includes(e.state)?'run':'idle';if(e.kind==='bark')c.filter='sepia(.9) saturate(.85) brightness(.75)';this.actor(e.kind==='bark'?'slime':e.kind,e.x,e.y,state,e.face,e.state==='strike'?{progress:1-Math.max(0,e.timer)/.19}:{})
+  for(const e of g.enemies){if(e.hp<=0)continue;const state=e.flash>0?'hurt':e.state==='strike'||e.state==='charge'?'attack':['run','backhop','glide'].includes(e.state)?'run':'idle';this.actor(g.forest.active?FOREST_LOOK[e.kind]||e.kind:e.kind==='bark'?'slime':e.kind,e.x,e.y,state,e.face,e.state==='strike'?{progress:1-Math.max(0,e.timer)/.19}:{})
    c.filter='none';if(e.hp<e.max){c.fillStyle='#17201d';c.fillRect(e.x-11,e.y-35,22,3);c.fillStyle='#bd815c';c.fillRect(e.x-10,e.y-34,20*e.hp/e.max,1)}
   }
   if(g.boss)this.boss(g.boss)
