@@ -2,6 +2,8 @@ export const clamp=(value,min,max)=>Math.max(min,Math.min(max,value))
 export const basicAttackCooldown=.35
 const approach=(value,target,speed)=>value+Math.sign(target-value)*Math.min(Math.abs(target-value),speed)
 export function terrain(level,x){
+ // Chapter II paintings with banks at different heights carry a piecewise-linear foot line.
+ if(level.profile){const q=level.profile;if(x<=q[0][0])return q[0][1];for(let i=1;i<q.length;i++)if(x<=q[i][0]){const [x0,y0]=q[i-1],[x1,y1]=q[i];return Math.round(y0+(y1-y0)*(x-x0)/(x1-x0))}return q[q.length-1][1]}
  if(level.art!=='village')return level.ground
  // The planks run from x=1120 to 1376. The sandy banks meet them at either end.
  const rise=clamp(Math.min((x-1092)/28,(1404-x)/28),0,1)

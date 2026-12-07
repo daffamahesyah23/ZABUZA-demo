@@ -1,0 +1,87 @@
+"""Fit the user's Chapter II background paintings to the 640×360 stage.
+
+The user paints each background with an image generator from ART_BRIEF_CHAPTER_II.md and
+sends it as one picture per map. This tool keeps the picture whole and resamples it once,
+offline, to stage density, so the game draws it 1:1 and scrolling cannot shimmer.
+
+  python3 tools/integrate_art.py SOURCE_DIR          # writes dist/assets/backgrounds/ch2/*.webp
+  python3 tools/integrate_art.py SOURCE_DIR --check  # prints the plan, writes nothing
+
+Separate interactive objects (the raft, gates, crates) are drawn in code, so a copy of one that
+the painting already contains is painted out here (`patches`).
+"""
+import sys
+from pathlib import Path
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'dist/assets/backgrounds/ch2'
+H = 360
+# Source file name (as sent) → map key, stage width, and the source rows to keep (top, bottom) as fractions.
+PLAN = {
+    'Campfire Hill(Morning).png': ('dawn', 900, None),
+    'Everwold Entrance #U2014 the river crossing.png': ('ferrybank', 1080, None),
+    'Everwold Forest and the cave mouth.png': ('everwold', 1080, None),
+    'Everwold Caves I.png': ('cave1', 1080, None),
+    'Everwold Caves 2.png': ('cave2', 1080, None),
+    'Everwold Caves 3.png': ('cave3', 1080, None),
+    'Abandoned Royal Supplies.png': ('supplies', 1080, None),
+}
+# Rectangles (source pixels) filled from the same rows `shift` pixels away: removes painted objects
+# that the game draws as separate assets.
+PATCHES = {
+    'ferrybank': [((1328, 412, 1466, 538), -140)],
+}
+
+
+def patch(image, key):
+    for (left, top, right, bottom), shift in PATCHES.get(key, []):
+        piece = image.crop((left + shift, top, right + shift, bottom))
+        # Feather the seam over a few columns so the borrowed rows blend into their neighbours.
+        mask = Image.new('L', piece.size, 255)
+        edge = 6
+        for x in range(edge):
+            for y in range(piece.height):
+                mask.putpixel((x, y), int(255 * (x + 1) / (edge + 1)))
+                mask.putpixel((piece.width - 1 - x, y), int(255 * (x + 1) / (edge + 1)))
+        image.paste(piece, (left, top), mask)
+    return image
+
+
+def fit(path, key, width):
+    image = Image.open(path).convert('RGB')
+    image = patch(image, key)
+    scale = width / image.width
+    height = round(image.height * scale)
+    image = image.resize((width, height), Image.LANCZOS)
+    if height > H:
+        # Keep the ground: the walk line sits in the lower part of every painting.
+        top = CROP_TOP.get(key, height - H)
+        image = image.crop((0, top, width, top + H))
+    elif height < H:
+        raise SystemExit(f'{path.name}: {width}×{height} is shorter than the stage')
+    return image
+
+
+CROP_TOP = {'dawn': 122}
+
+
+def main():
+    if len(sys.argv) < 2:
+        raise SystemExit(__doc__)
+    source = Path(sys.argv[1])
+    check = '--check' in sys.argv
+    OUT.mkdir(parents=True, exist_ok=True)
+    for name, (key, width, _) in PLAN.items():
+        path = source / name
+        if not path.is_file():
+            print('missing', name)
+            continue
+        image = fit(path, key, width)
+        print(key, image.size, 'from', Image.open(path).size)
+        if not check:
+            image.save(OUT / f'{key}.webp', quality=92, method=6)
+
+
+if __name__ == '__main__':
+    main()

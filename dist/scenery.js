@@ -18,16 +18,18 @@ const scenes = {
   night:    { floor: 300, air: 'night' }
 };
 
-// Chapter II revision: native-density parallax plates painted by tools/paint_chapter2.py.
-// Each layer is 640 + (world - 640) * rate pixels wide; `front` passes over the actors.
-export const layered={
- dawn:{layers:[['sky',0],['far',.08],['valley',.22],['hills',.5],['ground',1]],front:1.2,air:'field'}
-}
+// Parallax plates: each layer is 640 + (world - 640) * rate pixels wide; `front` passes over the actors.
+// No map uses them at present; the procedural Campfire Hill set was replaced by the user's painting.
+export const layered={}
 for(const [key,scene] of Object.entries(layered))scenes[key]=scene
-for(const key of ['ferrybank','everwold','arunika','heartwood','chamber','overlook'])scenes[key]={panorama:true,air:'field'}
-// Interim crops for the revision's new maps (CHAPTER_II_REVISION.md). Replaced when the art kits arrive.
+for(const key of ['arunika','heartwood','chamber','overlook'])scenes[key]={panorama:true,air:'field'}
+// The user's Chapter II paintings, fitted to stage density by tools/integrate_art.py (dist/assets/backgrounds/ch2).
+const painted=(air='field')=>({panorama:true,air})
+Object.assign(scenes,{dawn:{...painted(),plate:'ch2/dawn'},ferrybank:{...painted(),plate:'ch2/ferrybank'},everwold:{...painted('ruin'),plate:'ch2/everwold'},
+ cave1:{...painted('cave'),plate:'ch2/cave1'},cave2:{...painted('cave'),plate:'ch2/cave2'},cave3:{...painted('cave'),plate:'ch2/cave3'},supplies:{...painted('ruin'),plate:'ch2/supplies'}})
+// Interim crops for the Arunika areas until their paintings arrive.
 const borrow=(plate,plateWidth,offset)=>({panorama:true,air:'field',plate,plateWidth,offset})
-Object.assign(scenes,{cave1:borrow('heartwood',6500,0),cave2:borrow('heartwood',6500,2400),cave3:borrow('heartwood',6500,4800),supplies:borrow('everwold',5890,3900),
+Object.assign(scenes,{
  arunikaHomes:borrow('arunika',5240,1500),arunikaWater:borrow('arunika',5240,700),arunikaForge:borrow('arunika',5240,2300),arunikaDistrict:borrow('arunika',5240,3600)})
 const ledge=new Image()
 ledge.src=new URL('./assets/props/overlook-ledge.png',import.meta.url)
@@ -38,8 +40,8 @@ const wrap = (n, period) => (n % period + period) % period;
 
 function loadPlate(key) {
   if (loading.has(key)) return loading.get(key);
-  if (!scenes[key]) return Promise.resolve(false);
-  if(scenes[key].layers){
+  if (!scenes[key] && !key.includes('/')) return Promise.resolve(false);
+  if(scenes[key]?.layers){
     const names=[...scenes[key].layers.map(([name])=>name),...scenes[key].front?['front']:[]]
     const promise=Promise.all(names.map(name=>new Promise(resolve=>{const image=new Image();image.onload=()=>resolve([name,image]);image.onerror=()=>resolve(null);image.src=new URL('./assets/backgrounds/ch2/'+key+'-'+name+'.png',import.meta.url)}))).then(list=>{if(list.some(x=>!x))return false;plates.set(key,Object.fromEntries(list));return true})
     loading.set(key,promise);return promise
@@ -221,7 +223,7 @@ export function drawScenery(c,key,options={}) {
   if(scene.plate)key=scene.plate
   const image=plates.get(key);
   if (!image) {
-    if (scenes[key]) loadPlate(key);
+    loadPlate(key);
     c.fillStyle='#171f20';c.fillRect(0,0,W,H);
     return;
   }
@@ -246,7 +248,7 @@ export function drawScenery(c,key,options={}) {
         c.drawImage(ledge,last?0:36,last?0:2,last?351:190,last?39:35,Math.round(x-camera),ground-10,block+1,81)
       }
     }
-    if(!reducedMotion)dust(c,time,camera,'field')
+    if(!reducedMotion){if(scene.air==='cave'||scene.air==='ruin')dust(c,time,camera,scene.air==='cave'?'stone':'ruin');else dust(c,time,camera,'field')}
     c.restore();return
   }
   const worldWidth=Math.max(W,width);

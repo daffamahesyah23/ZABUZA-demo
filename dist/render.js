@@ -126,7 +126,7 @@ export class Renderer{
   c.translate(-Math.round(this.cam),0)
   if(g.near&&!cine.running&&!g.encounter.stage&&!g.ui.screen){
    const o=g.near,height=o.promptHeight??(unmarked(o)?62:o.actor?52:o.prop==='stoneGate'?87:o.prop==='sunDoor'?101:o.prop==='mechanism'||o.prop==='mirror'?49:33)
-   this.anchorPrompt(o,pivot+(o.x-Math.round(this.cam)-pivot)*z+shakeX,py+(gy+(o.artY??o.dy??0)-height-py)*z)
+   this.anchorPrompt(o,pivot+(o.x-Math.round(this.cam)-pivot)*z+shakeX,py+((level.profile?terrain(level,o.x):gy)+(o.artY??o.dy??0)-height-py)*z)
   }
 
   for(const [x,dy] of level.platforms||[])drawProp(c,'platform',x,gy+dy+10,{time:t})
@@ -135,7 +135,7 @@ export class Renderer{
   for(const o of objects){
    if(o.id==='onward'&&!s.complete||g.forest.active&&!g.forest.visible(o))continue
    if(o.x<this.cam-90||o.x>this.cam+740||o.id==='tree'&&s.flags.tree||o.once&&s.flags[o.id]||o.id==='reward'&&(!s.flags.guardian||s.flags.reward))continue
-   const y=gy+(o.artY??o.dy??0)
+   const y=(level.profile?terrain(level,o.x):gy)+(o.artY??o.dy??0)
    if((unmarked(o)||o.marker)&&!cine.running&&!g.encounter.stage&&g.eligible(o)&&!(o.id==='exit'&&g.boss&&!s.flags.reward))drawProp(c,o.marker??(['exit','back'].includes(o.id)?'travelArrow':'friezeMark'),o.x,y-43,{time:g.config.reduced?0:t,variant:o.id==='back'||o.link&&o.x<level.width/2?1:0})
    if(o.actor)this.actor(o.actor,o.x,y,cine.running&&cine.who===({fatih:'Fatih',bayu:'Bayu',abiyan:'Abiyan',nada:'Nada',edrin:'Raihan',healer:'Healer',daffa:'Daffa',suri:'Suri',mina:'Tsuraya',rani:'Rani'}[o.actor])?'talk':o.actor==='suri'?'sit':'idle',direction(o.x,p.x))
    if(o.prop&&o.prop!=='rootWall'){

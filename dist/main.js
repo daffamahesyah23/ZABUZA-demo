@@ -1,7 +1,7 @@
 import {Language} from './language.js'
 import {scenes,scripts,route,objective} from './story.js'
 import {sound} from './audio.js'
-import {Player,Companion,clamp,basicAttackCooldown} from './movement.js'
+import {Player,Companion,clamp,basicAttackCooldown,terrain} from './movement.js'
 import {spawnEnemies,updateEnemies,spawnBoss,updateBoss} from './combat.js'
 import {settings,load,fresh,save,item,consume,count,tonic,receiveGuardianTonics,guardianRetryState} from './progression.js'
 import {GuardianSequence} from './encounter.js'
@@ -92,7 +92,7 @@ class Game{
  nearby(){
   let best=null,dist=55
   for(const o of [...this.level.things,...this.backtrack?[this.backtrack]:[]]){if(!this.eligible(o))continue
-   const dx=Math.abs(this.p.x-o.x),dy=Math.abs(this.p.y-(this.level.ground+(o.dy||0)))
+   const dx=Math.abs(this.p.x-o.x),dy=Math.abs(this.p.y-((this.level.profile?terrain(this.level,o.x):this.level.ground)+(o.dy||0)))
    if(dx<dist&&dy<(o.id==='cache'?19:54)&&(o.id!=='back'||this.p.x<26)){best=o;dist=dx}
   }
   this.near=best

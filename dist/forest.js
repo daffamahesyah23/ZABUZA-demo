@@ -4,7 +4,6 @@ import {Workshop} from './forest-puzzles.js'
 import {Rootbound,drawRoots} from './rootbound.js'
 import {tonic,count} from './progression.js'
 import {sound} from './audio.js'
-import {dock} from './forest-art.js'
 import {Caves} from './caves.js'
 import {drawProp} from './props.js'
 const $=id=>document.getElementById(id)
@@ -168,7 +167,7 @@ export class Forest{
    p.x=Math.min(p.x,wall);g.s.x=p.x
   }
   if(g.s.scene==='ferrybank'){
-   p.x=g.s.flags.ii_cross?Math.max(3176,p.x):Math.min(2868,p.x);g.s.x=p.x
+   p.x=g.s.flags.ii_cross?Math.max(846,p.x):Math.min(462,p.x);g.s.x=p.x
   }
   this.king?.tick(dt);this.caves.tick(dt)
   if(g.ui.screen||g.cine.running)return
@@ -182,7 +181,7 @@ export class Forest{
   if(!this.ride)return false
   if(this.caves.motion(dt))return true
   const g=this.g,r=this.ride;r.t=Math.min(1,r.t+dt/3.8);const k=r.t*r.t*(3-2*r.t)
-  g.p.x=r.x+k*335;g.p.y=r.y;g.d.x=g.p.x-24;g.d.y=g.p.y;g.p.state=g.d.state='idle';g.s.x=g.p.x
+  g.p.x=r.x+k*(846-r.x);g.p.y=r.y;g.d.x=g.p.x-24;g.d.y=g.p.y;g.p.state=g.d.state='idle';g.s.x=g.p.x
   if(r.t===1){this.ride=null;r.done()}return true
  }
  train(dt){
@@ -215,11 +214,10 @@ export class Forest{
     drawProp(c,'stoneGate',x,gy,{active:!!g.s.flags[key],open})
    }
   }
-  if(g.s.scene==='dawn')drawProp(c,'ashRing',500,gy,{})
-  if(g.s.scene==='ferrybank'){dock(c,1530,2875,gy,g.render.cam);dock(c,3170,3450,gy,g.render.cam)}
+  if(g.s.scene==='dawn')drawProp(c,'ashRing',330,gy,{})
   for(const o of pending(g.s))if(o.root)drawRoots(c,o.x,gy,53,t)
   if(g.s.scene==='ferrybank'&&ferrySprite.naturalWidth){
-   const x=this.ride?.kind==='cross'?g.p.x:g.s.flags.ii_cross?3190:g.s.flags.ii_ferry?2860:3190
+   const x=this.ride?.kind==='cross'?g.p.x:g.s.flags.ii_cross?800:500
    c.drawImage(ferrySprite,Math.round(x-62),gy-42,130,50)
   }
   if(g.s.scene==='chamber'&&g.s.firstSeal){c.strokeStyle='#e8d799';c.beginPath();c.moveTo(1066,gy-30);c.lineTo(1071,gy-23);c.lineTo(1067,gy-15);c.stroke()}
