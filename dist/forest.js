@@ -1,4 +1,4 @@
-import {pending,routeLink,actorSpot,forestMaps} from './forest-story.js'
+import {pending,routeLink,actorSpot,forestMaps,currentGroup,placeId} from './forest-story.js'
 import {lines} from './forest-lines.js'
 import {Workshop} from './forest-puzzles.js'
 import {IrrigationBoard} from './irrigation-board.js'
@@ -11,9 +11,13 @@ import {Wake,drawCamp,CAMP} from './camp.js'
 import {RIVER,drawWater,drawRaft,drawRope,drawPosts,drawJetty,drawLanding,Crossing} from './getek.js'
 import {terrain} from './movement.js'
 import {drawProp} from './props.js'
+import {Training,SEAT} from './training.js'
+import {drawSprite} from './arunika-art.js'
 const $=id=>document.getElementById(id)
 const extra={
  arrive:[['Fatih','Hold on. Strangers? Nobody comes to Arunika anymore. How did you two get here?','Eh, tunggu. Orang asing? Udah lama nggak ada yang datang ke Arunika. Kalian sampai sini lewat mana?'],['Najwa','We crossed the river from Campfire Hill, went through Everwold, then through the caves.','Kami nyebrang sungai dari Campfire Hill, lewat Hutan Everwold, terus tembus gua.'],['Daffa','With a little luck.','Modal sedikit untung.'],['Fatih','Through the caves? Even we only know the way because our parents taught us.','Lewat gua? Kami aja hafal jalannya karena diajari orang tua.'],['Fatih','Well, welcome to Arunika. I’m Fatih.','Ya udah, selamat datang di Arunika. Aku Fatih.'],['Fatih','It’s a small village. Farmers and woodcutters, mostly. The spring under the hill used to keep every field green.','Desanya kecil. Kebanyakan petani sama penebang kayu. Dulu mata air di bawah bukit bikin semua ladang hijau.'],['Fatih','Now the water barely runs, and more of us fall sick every season. There are fewer lamps than there used to be.','Sekarang airnya hampir nggak ngalir, dan tiap musim makin banyak yang sakit. Lampunya nggak sebanyak dulu.'],['Najwa','We’re looking for someone who knows Everwold well.','Kami lagi cari orang yang paham betul soal Everwold.'],['Fatih','Then you want Nada. Past the gate, among the houses. Tell her Fatih sent you.','Berarti kalian cari Nada. Lewat gerbang, di antara rumah-rumah. Bilang aja Fatih yang nyuruh.']],
+ sitOut:[['Najwa','You’re not training?','Kamu nggak latihan?'],['Daffa','I’m already good at it.','Aku sudah jago.']],
+ standUp:[['Daffa','Not bad. Now you’re almost as good as me.','Lumayan. Sekarang kamu hampir sejago aku.']],
  pack:[['Daffa','You take the food. I’ll roll up the blankets. Leave the coals cold.','Kamu kemasi makanan, ya. Biar aku gulung selimut. Baranya harus padam dulu.']],
  returnBayu:[['Bayu','Three cuts in the binding and not one in the guardian. That’s how I know you learned the lesson.','Tiga tebasan ke pengikat, tak satu pun ke penjaganya. Kamu sudah paham pelajarannya.']],
  letterRoad:[['Fatih','I’m taking the medicine road toward Teluknaga. Anything I can carry?','Aku mau lewat jalur obat ke Teluknaga. Ada yang mau dititipkan?']],
@@ -43,13 +47,6 @@ const components={
 // Raft centre while moored at the jetty and after it reaches the far landing.
 const RAFT={moored:RIVER.jetty[1]+36,landed:RIVER.dock}
 const dungeonGates=[['ii_offerings',2930],['ii_balance',3450],['ii_gears',5750]]
-const trainingText=[
- ['Strike the practice post three times · J','Tebas tiang latihan tiga kali · J'],
- ['Dodge the swinging arm on its flash, then counter · Shift, J','Hindari lengan saat berkilat, lalu balas · Shift, J'],
- ['Break the reinforced shield · L','Hancurkan perisai keras · L'],
- ['Break the guard, then land two light strikes · L, J, J','Patahkan pertahanan, lalu tebas dua kali · L, J, J'],
- ['Catch both marked posts in one crescent · L','Kenai dua tiang dengan satu tebas sabit · L']
-]
 // A soft pulse under the item and a four-point twinkle that crosses it every few seconds.
 function glint(c,x,y,t,still){
  const phase=(t*.42+x*.013)%1,pulse=still?.5:.5+.5*Math.sin(t*2.4+x)
@@ -66,13 +63,18 @@ export class Forest{
  constructor(g){this.g=g;this.king=null;this.training=null;this.ride=null;this.caves=new Caves(this)}
  tr(en,id){return this.g.language.enabled?id:en}
  get active(){return this.g.s?.chapter===2}
- goal(){const g=this.g,s=g.s,o=pending(s)[0]
-  if(this.training)return trainingText[this.training.stage][+g.language.enabled]
+ goal(){const g=this.g,s=g.s,o=pending(s)[0]||currentGroup(s).find(o=>!s.flags[o.id])
+  if(this.training)return this.training.stage<0?this.tr('Begin the Crescent Lesson','Mulai latihan tebas sabit'):this.training.goal
   if(this.king&&this.king.mode!=='peace'&&this.king.phase>1)return this.king.phase===2?this.tr('Cut both living roots with Crescent Break','Potong kedua akar hidup dengan tebas sabit'):this.tr('Break three bindings during recovery','Patahkan tiga pengikat saat penjaga lengah')
   const cave=this.caves.goal();if(cave)return cave
   if(o)return g.language.enabled?o.indo:o.label
   const l=routeLink(s);if(!l)return ''
   return l.always?this.tr('Head to ','Pergi ke ')+forestMaps[l.to].name:g.language.enabled?l.indo:l.label
+ }
+ // The map where the current objective is done, named under the instruction in the hint.
+ goalPlace(){const g=this.g,s=g.s;if(this.training||this.king)return ''
+  const o=pending(s)[0]||currentGroup(s).find(o=>!s.flags[o.id]);const key=o?o.maps?(o.maps.includes(s.scene)?s.scene:o.maps[0]):o.map:routeLink(s)?.to
+  return key&&forestMaps[key]?(g.language.enabled?placeId[key]:forestMaps[key].name):''
  }
  // NPCs who have finished their part stay where they are and can still be spoken to.
  idle(o){return !!o.actor&&!pending(this.g.s).includes(o)&&this.visible(o)}
@@ -81,11 +83,13 @@ export class Forest{
   if(o.gate!==undefined||o.caveTablet)return this.caves.eligible(o)
   if(o.link)return o.always||routeLink(this.g.s)===o
   if(this.idle(o))return true
+  if(o.runIn)return false
   return pending(this.g.s).includes(o)
  }
  visible(o){const s=this.g.s
   if(o.virtual)return false
-  if(o.actor)return actorSpot(s,o.actor)===o
+  if(o.runIn&&!s.flags[o.id])return this.ride?.o===o||o.id in (this.spot||{})
+ if(o.actor)return actorSpot(s,o.actor)===o
   if(o.link||o.root||o.fight||o.pickup||o.transient)return this.eligible(o)
   return true}
  label(o){if(o.gate!==undefined||o.caveTablet)return this.caves.label(o);const n=names[o.actor];return this.idle(o)?this.tr('Talk to ','Bicara dengan ')+(Array.isArray(n)?this.tr(...n):n):null}
@@ -100,7 +104,7 @@ export class Forest{
  }
  speak(rows,done,opts={}){const g=this.g;g.cine.begin(rows.map(([speaker,en,id])=>[g.language.enabled&&speaker==='Letter to Suri'?'Surat untuk Suri':speaker,this.tr(en,id)]),done,opts)}
  enter(){
-  const g=this.g,s=g.s;this.training=null;this.ride=null;this.king=null;this.gateMotion=null
+  const g=this.g,s=g.s;this.training=null;this.yard=null;this.ride=null;this.king=null;this.gateMotion=null;this.spot={}
   if(s.scene==='chamber'){if(!s.flags.ii_liberated)guarantee(s);this.king=new Rootbound(g);if(s.flags.ii_liberated){this.king.x=s.forestKingX||820;sound.scene('passage')}}
   if(s.scene==='heartwood'&&s.flags.ii_stock&&!s.flags.ii_liberated&&s.x>=5900)guarantee(s)
   this.caves.enter()
@@ -146,7 +150,7 @@ export class Forest{
   if(o.root){g.notify(this.tr('Face the roots and use Crescent Break · L','Hadap ke akar dan gunakan tebas sabit · L'));return}
   if(o.board){const open=()=>o.board==='ferry'?new GetekBoard(g,o,done):o.board==='water'?new IrrigationBoard(g,o,done):new Workshop(g,o,done)
    if(o.board==='balance'&&!s.flags.ii_help)this.say('help',()=>{g.flag('ii_help');open()},{focus:o.x});else open();return}
-  if(o.training){sound.scene('forge');$('prompt').hidden=true;this.training={stage:0,hits:0,guard:false,dodged:false,t:0,x:o.x+23,o};g.notify(this.goal());return}
+  if(o.training){$('prompt').hidden=true;g.keys.clear();this.training=new Training(this,o);this.training.intro=true;return}
   if(o.id==='ii_stock'){g.fx('pickup');this.speak([['','Three field tonics, wrapped in dry moss.','Tiga tonik tersimpan dalam lumut kering.']],done,{focus:o.x,lead:.36});return}
   if(o.id==='ii_cross'){this.startCrossing(o);return}
   if(o.note){this.speak([['',...o.note]],done,{focus:o.x});return}
@@ -159,6 +163,14 @@ export class Forest{
   this.ride={kind:'cross',phase:'board',t:0,o,from:g.p.x,dfrom:g.d.x,crossing:new Crossing(RAFT.moored,RAFT.landed),talking:true}
   this.say('cross',()=>{if(this.ride)this.ride.talking=false},{lead:.9})
  }
+ // Where an actor stands this moment: scripted entrances move them off their objective spot.
+ actorX(o){return this.ride?.kind==='runin'&&this.ride.o===o?this.ride.x:this.spot?.[o.id]??o.x}
+ // Abiyan runs in from the left edge as Najwa nears the Heartwood gate, then says goodbye.
+ startRunIn(o){const g=this.g;g.keys.clear();$('prompt').hidden=true;g.p.vx=0;this.ride={kind:'runin',o,x:Math.max(g.render.cam,g.p.x-340)-18,t:0}}
+ runIn(dt){const g=this.g,r=this.ride,p=g.p,to=p.x-30;r.t+=dt;p.vx=0;p.state='idle';g.d.vx=0;g.d.state='idle'
+  r.x=Math.min(to,r.x+118*dt);if(r.t>.5)p.face=g.d.face=-1
+  if(r.x>=to){this.ride=null;this.spot[r.o.id]=r.x;this.say('promise',()=>this.complete(r.o),{focus:r.x,lead:.15})}
+  return true}
  startRide(o,kind,done){this.ride={kind,t:0,x:this.g.p.x,y:this.g.p.y,done};this.g.keys.clear();$('prompt').hidden=true;this.g.fx('door')}
  complete(o){
   const g=this.g,s=g.s,id=o.id.slice(3)
@@ -205,7 +217,9 @@ export class Forest{
   if(p.striking&&p.action==='heavy'){
    for(const o of pending(g.s))if(o.root&&Math.abs(o.x-p.x)<75&&(o.x-p.x)*p.face>-14){g.impact(o.x,g.level.ground-19);g.fx('root-split');this.complete(o);if(o.id==='ii_hardened')this.say('roots');break}
   }
-  if(this.training)this.train(dt)
+  if(this.training)this.lesson(dt);else if(this.yard)this.yard.tick(dt)
+  if(this.standUp>0){this.standUp-=dt;if(this.standUp<=0&&g.s.scene==='arunikaForge')this.say('standUp',null,{focus:g.d.x})}
+  const run=pending(g.s).find(o=>o.runIn);if(run&&!this.ride&&p.x>=run.x-30)return this.startRunIn(run)
   const end=pending(g.s)[0];if(end?.id==='ii_capital'&&p.x>=end.x-20)this.interact(end)
  }
  motion(dt){
@@ -215,6 +229,7 @@ export class Forest{
  }
  drive(dt){
   if(this.ride.kind==='wake'){const g=this.g,r=this.ride;r.wake.tick(dt);g.p.x=CAMP.najwa;g.d.x=CAMP.daffa;g.p.vx=g.d.vx=0;if(r.wake.done){this.ride=null;r.done()}return true}
+  if(this.ride.kind==='runin')return this.runIn(dt)
   if(this.caves.motion(dt))return true
   if(this.ride.kind==='cross')return this.crossing(dt)
   return false
@@ -228,27 +243,14 @@ export class Forest{
   else if(r.phase==='land'){const k=Math.min(1,r.t/1.1);p.x=r.px+(RIVER.land+24-r.px)*k;d.x=r.dx+(RIVER.land-6-r.dx)*k;const hop=Math.sin(Math.min(1,k*1.6)*Math.PI)*9,dk=Math.max(0,k*1.6-.6),dhop=Math.sin(Math.min(1,dk)*Math.PI)*9;p.y=terrain(g.level,p.x)*Math.min(1,k*1.6)+(RIVER.deck+bob)*(1-Math.min(1,k*1.6))-hop;d.y=terrain(g.level,d.x)*Math.min(1,dk)+(RIVER.deck+bob)*(1-Math.min(1,dk))-dhop;p.state=k*1.6<1?'jump':k<1?'walk':'idle';d.state=dk>0&&dk<1?'jump':k<1?'walk':'idle';if(k===1&&!r.talking){this.ride=null;p.y=terrain(g.level,p.x);d.y=terrain(g.level,d.x);p.vx=d.vx=0;this.complete(r.o)}}
   g.s.x=p.x;return true
  }
- train(dt){
-  const g=this.g,p=g.p,a=this.training;a.t+=dt
-  const dx=a.x-p.x,front=dx*p.face>-12&&Math.abs(dx)<(p.action==='heavy'?72:47)
-  if(a.stage===1){
-   const phase=a.t%2.4
-   if(phase<.4)a.contact=false
-   if(phase>1.35&&phase<1.75&&Math.abs(dx)<72&&p.action==='dodge')a.dodged=true
-   if(phase>1.58&&phase<1.77&&!a.dodged&&!a.contact&&Math.abs(dx)<38&&p.onGround){a.contact=true;p.x+=Math.sign(p.x-a.x||-1)*12;p.start('hurt',.19);g.fx('step-wood')}
-  }
-  if(!front||!p.striking||p.hit.has('dummy'))return
-  p.hit.add('dummy');const heavy=p.action==='heavy';let pass=false
-  if(a.stage===0&&!heavy)pass=++a.hits>=3
-  if(a.stage===1&&!heavy&&a.dodged)pass=true
-  if(a.stage===2&&heavy)pass=true
-  if(a.stage===3){if(heavy)a.guard=true;else if(a.guard)pass=++a.hits>=2}
-  if(a.stage===4&&heavy&&Math.abs(a.x+22-p.x)<74&&(a.x+22-p.x)*p.face>=-12)pass=true
-  g.impact(a.x,p.y-22)
-  if(pass){a.stage++;a.hits=0;a.t=0
-   if(a.stage===5){this.training=null;sound.scene('arunika');this.complete(a.o);this.banner(this.tr('NEW SWORD ART ACQUIRED','JURUS PEDANG BARU'),'Crescent Break · '+this.tr('Precision breaks what strength cannot.','Ketepatan menembus yang tak bisa dihancurkan tenaga.'))}
-   else g.notify(this.goal())
-  }
+ // Daffa walks to the grass by the forge and sits the lesson out; once he is down, Najwa asks him why.
+ lesson(dt){const g=this.g,a=this.training,d=g.d
+  if(a.daffaX===undefined)a.daffaX=d.x
+  const gap=SEAT-a.daffaX;a.daffaX+=Math.sign(gap)*Math.min(Math.abs(gap),78*dt);d.x=a.daffaX;d.vx=0;d.y=g.level.ground
+  a.seated=Math.abs(gap)<1;d.state=a.seated?'sit':'walk';d.face=a.seated?1:Math.sign(gap)||1;if(!a.seated)d.distance+=78*dt
+  if(a.seated&&a.intro){a.intro=false;this.say('sitOut',()=>this.training?.begin(),{focus:d.x})}
+  a.tick(dt)
+  if(a.done){this.training=null;sound.scene('arunikaForge');this.complete(a.o);this.banner(this.tr('NEW SWORD ART ACQUIRED','JURUS PEDANG BARU'),'Crescent Break · '+this.tr('Precision breaks what strength cannot.','Ketepatan menembus yang tak bisa dihancurkan tenaga.'));this.yard=a;this.standUp=1.4}
  }
  draw(c,t){
   const g=this.g,gy=g.level.ground
@@ -267,11 +269,9 @@ export class Forest{
    drawRaft(c,x,RIVER.water+(r?.phase==='cross'?r.crossing.bob(g.time):Math.round(Math.sin(t*1.6))),t,{moving:r?.phase==='cross'?1:0,wheel:(x-RAFT.moored)/4})
   }
   if(g.s.scene==='chamber'&&g.s.firstSeal){c.strokeStyle='#e8d799';c.beginPath();c.moveTo(1066,gy-30);c.lineTo(1071,gy-23);c.lineTo(1067,gy-15);c.stroke()}
-  const a=this.training;if(a){for(const x of a.stage===4?[a.x,a.x+22]:[a.x]){c.fillStyle='#59402d';c.fillRect(x-3,gy-33,6,33);c.fillStyle='#a17a4e';c.fillRect(x-13,gy-28,26,5);c.fillStyle=a.stage===1&&a.t%2.4>1.05&&a.t%2.4<1.75?'#ffbf78':'#d0a66e';c.fillRect(x-5,gy-37,10,9);if(a.stage===2||a.stage===3&&!a.guard){c.fillStyle='#7e8370';c.fillRect(x-8,gy-27,16,17)}}}
-  if(a?.stage===1){const phase=a.t%2.4,swing=phase>1.35&&phase<1.9?Math.sin((phase-1.35)*Math.PI/.55):0;c.save();c.translate(a.x,gy-23);c.rotate(swing*.95-.4);c.fillStyle='#5b4a37';c.fillRect(-35,-3,40,5);c.fillStyle=phase>1.05&&phase<1.55?'#efb77b':'#bea270';c.fillRect(-35,-4,9,7);c.restore()}
+  if(g.s.scene==='arunikaForge'){const o=g.level.things.find(o=>o.training);if(this.training)this.training.draw(c,t);else if(this.yard&&g.s.flags.ii_training)this.yard.draw(c,t);else if(o)drawSprite(c,'dummyR0',o.x,gy)}
   // Quest items catch the light now and then, so they read apart from the painting (§7).
   if(!g.cine.running)for(const o of pending(g.s))if(o.pickup&&Math.abs(o.x-g.render.cam-320)<360)glint(c,o.x,(g.level.profile?terrain(g.level,o.x):gy)+(o.dy||0),t,g.config.reduced)
   this.caves.draw(c,t);this.king?.draw(c,t)
-  const p=g.p;if(p.action==='heavy'){const k=p.actionTime/p.duration;if(k>.23&&k<.8){c.save();c.translate(p.x,p.y-20);c.scale(p.face,1);c.strokeStyle='#eddba7';c.lineWidth=3;c.beginPath();c.ellipse(10,-4,54,26,0,-1.35+k,.9+k);c.stroke();c.restore()}}
  }
 }

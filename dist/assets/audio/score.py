@@ -1,4 +1,4 @@
-"""Render the eight original Elaris loops. Requires numpy, scipy, and ffmpeg.
+"""Render the original Elaris loops (pass cue names to render only those). Requires numpy, scipy, and ffmpeg.
 Run from this directory. Score data uses sounding pitches and durations in beats.
 """
 from pathlib import Path
@@ -58,6 +58,18 @@ SCORES = {
          "G2/G3 Bb3 D4 F4", "F3/A3 C4 D4 F4", "Bb2/F3 A3 C4 F4", "C3/G3 Bb3 C4 E4"],
         ["r:.5 A4:.5 C5:1.5 G4:.5", "E4:2 r:1", "F4:.5 A4:.5 D5:1.5 C5:.5", "A4:2 r:1",
          "D5:1 F5:1.5 D5:.5", "C5:1 A4:2", "F4:1 C5:1 Bb4:1", "G4:2 r:1"]),
+    # Arunika: a bamboo-flute tune over marimba in G pentatonic, a village that still sings to itself.
+    "arunika": (92, 4, "flute", "marimba",
+        ["G2/D4 G4 A4 B4", "E3/G3 B3 D4 E4", "C3/G3 C4 D4 E4", "D3/A3 D4 E4 F#4",
+         "G2/B3 D4 E4 G4", "A2/G3 A3 C4 E4", "C3/G3 B3 D4 E4", "D3/A3 C4 D4 E4"],
+        ["D5:1 E5:.5 G5:.5 E5:1 D5:1", "B4:1.5 D5:.5 E5:2", "G5:1 E5:.5 D5:.5 B4:1 A4:1", "A4:2 r:1 D5:1",
+         "E5:.5 G5:.5 A5:1 G5:1 E5:1", "D5:1.5 B4:.5 A4:2", "B4:1 D5:1 E5:.5 D5:.5 B4:1", "A4:1 G4:2 r:1"]),
+    # The Abandoned District: D minor leaning on E flat, a harp ostinato and a slow pulse under a sparse reed.
+    "abandoned": (70, 4, "reed", "harp",
+        ["D2/A3 C4 D4 F4", "Eb2/G3 Bb3 D4 F4", "D2/A3 C4 F4 G4", "C2/G3 Bb3 Eb4 F4",
+         "Bb1/F3 A3 D4 F4", "Eb2/G3 Bb3 C4 Eb4", "G1/G3 Bb3 D4 Eb4", "A1/G3 A3 C#4 E4"],
+        ["r:1 A4:2 Bb4:1", "A4:3 r:1", "r:2 F4:1 G4:1", "Eb4:3 r:1",
+         "r:1 D5:1.5 C5:.5 A4:1", "Bb4:3 r:1", "G4:1 A4:1 Bb4:1 D5:1", "C#5:3 r:1"]),
 }
 
 
@@ -123,7 +135,7 @@ def render(key, spec, folder):
         bass, chord = chords[n].split('/')
         harmony = chord.split()
         dynamics = .87+.13*np.sin(np.pi*(i+.5)/bars)
-        play(base, 'cello' if key in {'ash','legend','sanctuary','guardian','meadow'} else 'piano',bass, meter*.86,.135*dynamics,-.15)
+        play(base, 'cello' if key in {'ash','legend','sanctuary','guardian','meadow','abandoned','arunika'} else 'piano',bass, meter*.86,.135*dynamics,-.15)
         if key == 'guardian':
             for off in (0,.75,1.5,2,2.5,3.5):
                 play(base+off,"strings",note_number(bass)+12,.34,.15,-.45)
@@ -134,9 +146,16 @@ def render(key, spec, folder):
                 drum *= 1-np.exp(-t*520)
                 idx = round((base+off)*beat*RATE)
                 mix[idx:idx+len(t)] += drum[:,None]*velocity
-        if key in {'ash','sanctuary','legend','meadow','guardian'}:
+        if key in {'ash','sanctuary','legend','meadow','guardian','abandoned','arunika'}:
             for j,p in enumerate(harmony[:3]):
-                play(base+.05+j*.023, 'strings', p, meter*.96, .025 if key=='sanctuary' else .047, -.65+j*.61)
+                play(base+.05+j*.023, 'strings', p, meter*.96, .025 if key in ('sanctuary','arunika') else .047, -.65+j*.61)
+        if key == 'abandoned':
+            # a muffled heartbeat on one and the and of one, quieter on the half bar
+            for off,velocity in ((0,.16),(.42,.1),(2,.08),(2.42,.05)):
+                t = np.arange(int(RATE*.5))/RATE
+                drum = np.sin(TAU*(46*t+1.2*(1-np.exp(-t*14))))*np.exp(-t*10)*(1-np.exp(-t*400))
+                idx = round((base+off)*beat*RATE)
+                mix[idx:idx+len(t)] += drum[:,None]*velocity
 
         figures = {
             'morning':[(0,0),(.75,2),(1.5,1),(2.5,3),(3,2)],
@@ -146,7 +165,9 @@ def render(key, spec, folder):
             'meadow':[(0,0),(.5,1),(1,2),(1.5,3),(2.5,1),(3,3),(3.5,2)],
             'sanctuary':[(1.5,1),(3,3)] if n%2==0 else [(2,2)],
             'guardian':[(0,1),(.75,0),(1.5,2),(2,0),(3,2),(3.5,1)],
-            'promise':[(0,0),(.75,1),(1.5,3),(2.25,2)] if n%2==0 else [(0,0),(1,1),(2,2)]
+            'promise':[(0,0),(.75,1),(1.5,3),(2.25,2)] if n%2==0 else [(0,0),(1,1),(2,2)],
+            'arunika':[(0,0),(.5,2),(1,1),(1.5,3),(2.5,2),(3,1),(3.5,3)],
+            'abandoned':[(0,0),(.75,1),(1.5,0),(2.25,1),(3,0),(3.5,3)]
         }[key]
         for off,j in figures:
             play(base+off,comp,harmony[j],.67 if comp!='bell' else 1.2, .10 if key=='guardian' else .083, -.38+j*.20)
@@ -161,7 +182,7 @@ def render(key, spec, folder):
                     play(base+pos+.035,'flute',note_number(pitch)+12,span*.8,.049,.32)
             pos += span
         assert abs(pos-meter) < .01, (key, n, pos)
-        if i>=len(chords) and key in ('morning','lonely-minutes','promise','ash'):
+        if i>=len(chords) and key in ('morning','lonely-minutes','promise','ash','arunika'):
             play(base+meter-.5,'harp',harmony[(n+1)%4],.4,.065,.66)
 
     # Circular early reflections preserve the tail over the exact loop boundary.
@@ -181,5 +202,7 @@ def render(key, spec, folder):
 
 
 if __name__=='__main__':
+    import sys
     for cue, score in SCORES.items():
-        render(cue, score, Path(__file__).parent)
+        if len(sys.argv) < 2 or cue in sys.argv[1:]:
+            render(cue, score, Path(__file__).parent)

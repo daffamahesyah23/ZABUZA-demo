@@ -1,4 +1,5 @@
 import {forestProps} from './forest-art.js'
+import {drawArunika} from './arunika-art.js'
 // Original indexed pixel illustrations. Origins sit at the centre of each object's base.
 const ink = '#222c2b', shade = '#35413d', stone = '#53645c', grey = '#778474', chalk = '#a1a78c'
 const umber = '#46332b', wood = '#76513a', ochre = '#b48450', straw = '#d8b078', ivory = '#e8d7ac'
@@ -531,6 +532,7 @@ const drawings={...forestProps,travelArrow,resetArrow,shopBell,roadMap,friezeMar
 const animated = new Set(['winch','jettyWinch','oldBanner','springCistern','pipeManifold','binoculars','unknownSword','herb','mechanism','lantern','fragment','campfire','flower'])
 
 export function drawProp(ctx,kind,x,y,{time=0,active=false,variant=0,open=active?1:0,failure=0}={}){
+  if(typeof kind==='string'&&kind.startsWith('ar:'))return drawArunika(ctx,kind.slice(3),x,y,{active,time})
   const isGate=kind==='stoneGate'||kind==='sunDoor'
   const isCover=kind==='slidingStone'||kind==='throneCover'
   const draw=drawings[kind]

@@ -1,4 +1,5 @@
 import {drawActor} from './actors.js'
+import {drawCrescent,crescentGhosts} from './crescent-fx.js'
 import {terrain} from './movement.js'
 import {drawScenery,drawTitleAir,drawForeground} from './scenery.js'
 import {drawProp} from './props.js'
@@ -128,7 +129,7 @@ export class Renderer{
   c.translate(-Math.round(this.cam),0)
   if(g.near&&!cine.running&&!g.encounter.stage&&!g.ui.screen){
    const o=g.near,height=o.promptHeight??(unmarked(o)?62:o.actor?52:o.prop==='stoneGate'?87:o.prop==='sunDoor'?101:o.prop==='mechanism'||o.prop==='mirror'?49:33)
-   this.anchorPrompt(o,pivot+(o.x-Math.round(this.cam)-pivot)*z+shakeX,py+((level.profile?terrain(level,o.x):gy)+(o.artY??o.dy??0)-height-py)*z)
+   this.anchorPrompt(o,pivot+((g.forest.active?g.forest.actorX(o):o.x)-Math.round(this.cam)-pivot)*z+shakeX,py+((level.profile?terrain(level,o.x):gy)+(o.artY??o.dy??0)-height-py)*z)
   }
 
   for(const [x,dy] of level.platforms||[])drawProp(c,'platform',x,gy+dy+10,{time:t})
@@ -139,7 +140,8 @@ export class Renderer{
    if(o.x<this.cam-90||o.x>this.cam+740||o.id==='tree'&&s.flags.tree||o.once&&s.flags[o.id]||o.id==='reward'&&(!s.flags.guardian||s.flags.reward))continue
    const y=(level.profile?terrain(level,o.x):gy)+(o.artY??o.dy??0)
    if((unmarked(o)||o.marker)&&!cine.running&&!g.encounter.stage&&g.eligible(o)&&!(o.id==='exit'&&g.boss&&!s.flags.reward))drawProp(c,o.marker??(['exit','back'].includes(o.id)?'travelArrow':'friezeMark'),o.x,y-43,{time:g.config.reduced?0:t,variant:o.id==='back'||o.link&&o.x<level.width/2?1:0})
-   if(o.actor)this.actor(o.actor,o.x,y,cine.running&&cine.who===({trader:'Merchant',fatih:'Fatih',bayu:'Bayu',abiyan:'Abiyan',nada:'Nada',edrin:'Raihan',healer:'Healer',daffa:'Daffa',suri:'Suri',mina:'Tsuraya',rani:'Rani'}[o.actor])?'talk':o.actor==='suri'?'sit':o.actor==='trader'&&s.scene==='everwold'&&g.enemies.some(e=>e.hp>0)?'cower':'idle',direction(o.x,p.x))
+   const ax=g.forest.active?g.forest.actorX(o):o.x,dash=g.forest.ride?.kind==='runin'&&g.forest.ride.o===o
+   if(o.actor)this.actor(o.actor,ax,y,dash?'run':cine.running&&cine.who===({trader:'Merchant',fatih:'Fatih',bayu:'Bayu',abiyan:'Abiyan',nada:'Nada',edrin:'Raihan',healer:'Healer',daffa:'Daffa',suri:'Suri',mina:'Tsuraya',rani:'Rani'}[o.actor])?'talk':o.actor==='suri'?'sit':o.actor==='trader'&&s.scene==='everwold'&&g.enemies.some(e=>e.hp>0)?'cower':'idle',dash?1:direction(ax,p.x))
    if(o.prop&&o.prop!=='rootWall'){
     const effects=g.sanctuary,trial=effects.failure?effects.failedTrial:s.seedTrial
     let variant=o.variant||0,active=!!s.flags[o.id],failure=0
@@ -150,7 +152,7 @@ export class Renderer{
     if(o.id==='reward')drawProp(c,'tablet',o.x+19,y,{time:t})
    }
    if(o.id==='exit'&&g.doorTime>0){c.fillStyle='rgba(19,24,22,'+(.3*g.doorTime)+')';c.fillRect(o.x-13,gy-58,26,58)}
-   if(g.near===o&&!unmarked(o)&&o.promptHeight===undefined&&!cine.running&&!g.ui.screen){let by=y-(o.actor?52:35)+Math.sin(t*3)*2;c.fillStyle='#2a3023';c.fillRect(o.x-2,by-2,5,5);c.fillStyle='#e2bf77';c.fillRect(o.x,by-2,1,5);c.fillRect(o.x-2,by,5,1)}
+   if(g.near===o&&!unmarked(o)&&o.promptHeight===undefined&&!cine.running&&!g.ui.screen){let by=y-(o.actor?52:35)+Math.sin(t*3)*2;c.fillStyle='#2a3023';c.fillRect(ax-2,by-2,5,5);c.fillStyle='#e2bf77';c.fillRect(ax,by-2,1,5);c.fillRect(ax-2,by,5,1)}
   }
   if(g.forest.active)g.forest.draw(c,t)
   if(s.scene==='light')this.beam()
@@ -162,7 +164,7 @@ export class Renderer{
   const sleeping=g.forest.ride?.kind==='wake',riding=['cross','gate','guide'].includes(g.forest.ride?.kind)
   if((s.flags.tree||s.scene==='night')&&!sleeping){
    // During a scripted walk (boarding the raft, a cave gate, Daffa's lead) the steps win over the talking pose.
-   const companion=g.d,stepping=riding&&['walk','jump'].includes(companion.state);const state=s.complete&&!g.forest.active?'sit':g.encounter.stage||stepping?companion.state:cine.running?(cine.mode==='ending'?'sit':cine.mode==='block'?(cine.elapsed<.72?'run':'guard'):cine.who==='Daffa'?'talk':'idle'):companion.state
+   const companion=g.d,stepping=riding&&['walk','jump'].includes(companion.state);const state=s.complete&&!g.forest.active||g.forest.training?.seated?'sit':g.encounter.stage||stepping?companion.state:cine.running?(cine.mode==='ending'?'sit':cine.mode==='block'?(cine.elapsed<.72?'run':'guard'):cine.who==='Daffa'?'talk':'idle'):companion.state
    const stride=['walk','run'].includes(state)&&(!cine.running||stepping)&&!g.encounter.stage
    const poseProgress=stride?(companion.distance/47)%1:state==='light'&&!g.encounter.stage?1-companion.timer/.31:undefined
    this.actor('daffa',companion.x,companion.y,state,cine.running&&!g.encounter.stage?direction(companion.x,p.x):companion.face,{progress:poseProgress})
@@ -171,7 +173,9 @@ export class Renderer{
   if(cine.running&&!g.encounter.stage&&!(riding&&['walk','jump'].includes(p.state))){pose=cine.mode==='opening'&&cine.elapsed<4.44?'walk':cine.mode==='ending'?'sit':cine.mode==='block'?'guard':cine.who==='Najwa'?'talk':'idle';if(cine.mode==='ending'||cine.mode==='opening')face=1;else if(cine.focus)face=direction(p.x,cine.focus)}
   if(p.invincible>.25&&p.action!=='dodge'&&!cine.running)c.globalAlpha=.72
   if(cine.running&&cine.mode==='opening'&&cine.elapsed<3.35)wakingSprite(c,cine.elapsed,p.x,p.y,s.equipped)
-  else if(!sleeping)this.actor('najwa',p.x,p.y,pose,face,{weapon:s.equipped,progress:g.encounter.stage==='core'&&g.encounter.pulse>0?1-g.encounter.pulse/.27:!g.encounter.stage&&!cine.running&&p.action?Math.min(1,p.actionTime/p.duration):undefined});c.globalAlpha=1
+  else if(!sleeping){if(!cine.running&&!g.config.reduced)for(const gh of crescentGhosts(p)){c.globalAlpha=gh.alpha;this.actor('najwa',p.x+gh.dx,p.y,'heavy',face,{weapon:s.equipped,progress:gh.progress})}c.globalAlpha=p.invincible>.25&&p.action!=='dodge'&&!cine.running?.72:1}
+  if(!sleeping&&!(cine.running&&cine.mode==='opening'&&cine.elapsed<3.35))this.actor('najwa',p.x,p.y,pose,face,{weapon:s.equipped,progress:g.encounter.stage==='core'&&g.encounter.pulse>0?1-g.encounter.pulse/.27:!g.encounter.stage&&!cine.running&&p.action?Math.min(1,p.actionTime/p.duration):undefined});c.globalAlpha=1
+  if(!cine.running)drawCrescent(c,p)
   if(cine.mode==='tablet'&&cine.running&&cine.index>=2&&cine.index<=5){c.save();c.translate(350,204);c.scale(1.8,1.8);drawProp(c,'unknownSword',0,0,{time:t,active:true});c.restore()}
   if(cine.running&&cine.mode==='throne'&&cine.index>=2&&cine.index<=5){
    c.save();c.translate(403,gy-26);c.scale(1.85,1.85)

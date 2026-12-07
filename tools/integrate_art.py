@@ -26,6 +26,11 @@ PLAN = {
     'Everwold Caves 2.png': ('cave2', 1080, None),
     'Everwold Caves 3.png': ('cave3', 1080, None),
     'Abandoned Royal Supplies.png': ('supplies', 1080, None),
+    # The user's Arunika village paintings (2026-12-07). The residential one is letterboxed in white.
+    'residental.png': ('arunikaHomes', 1688, (131, 594)),
+    'waterwork.png': ('arunikaWater', 1080, None),
+    "bayu's workshop.png": ('arunikaForge', 1080, None),
+    'Abandoned District.png': ('arunikaDistrict', 1080, None),
 }
 # Rectangles (source pixels) filled from the same rows `shift` pixels away: removes painted objects
 # that the game draws as separate assets.
@@ -47,8 +52,10 @@ def patch(image, key):
     return image
 
 
-def fit(path, key, width):
+def fit(path, key, width, rows=None):
     image = Image.open(path).convert('RGB')
+    if rows:
+        image = image.crop((0, rows[0], image.width, rows[1]))  # source rows kept (top, bottom)
     image = patch(image, key)
     scale = width / image.width
     height = round(image.height * scale)
@@ -71,12 +78,12 @@ def main():
     source = Path(sys.argv[1])
     check = '--check' in sys.argv
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, (key, width, _) in PLAN.items():
+    for name, (key, width, rows) in PLAN.items():
         path = source / name
         if not path.is_file():
             print('missing', name)
             continue
-        image = fit(path, key, width)
+        image = fit(path, key, width, rows)
         print(key, image.size, 'from', Image.open(path).size)
         if not check:
             image.save(OUT / f'{key}.webp', quality=92, method=6)

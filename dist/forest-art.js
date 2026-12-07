@@ -333,7 +333,8 @@ export const forestProps={
  bindingDevice(p){cog(p,0,-10,11);p.box('#4c5250',-4,-14,9,8);p.line('#d9c68e',-3,-9,0,-13);p.line('#d9c68e',0,-13,3,-9)}
 }
 export const propFor={
- ii_bread:'breadBasket',ii_tonics:'tonicCrate',ii_broken:'brokenSword',ii_drive:'driveGear',ii_transmit:'smallGear',ii_rope:'ropeCoil',ii_pin:'lockPin',ii_brake:'brakeLever',ii_ferry:'jettyWinch',ii_bottles:'medicineBottles',ii_crates:'medicineCrate',ii_shipment:'shipmentDoc',ii_banner:'oldBanner',ii_buckets:'waterBuckets',ii_diagram:'pipeDiagram',ii_reservoir:'springCistern',ii_water:'pipeManifold',ii_house1:'waterJar',ii_house2:'waterJar',ii_iron:'rack',ii_fuel:'charcoal',ii_lift:'winch',ii_offerings:'inscriptionBowls',ii_seed:'seedPod',ii_waterJar:'ampoule',ii_coin:'coin',ii_feather:'feather',ii_pebble:'markerStone',ii_device:'bindingDevice',ii_gear1:'smallCog',ii_gear4:'winch'
+ ii_doc0:'ar:docs0',ii_doc1:'ar:docs1',ii_doc2:'ar:docs0',ii_doc3:'ar:docs1',ii_doc4:'ar:docs0',ii_records:'ar:records',ii_legend:'ar:stele',
+ ii_bread:'breadBasket',ii_tonics:'tonicCrate',ii_broken:'brokenSword',ii_drive:'driveGear',ii_transmit:'smallGear',ii_rope:'ropeCoil',ii_pin:'lockPin',ii_brake:'brakeLever',ii_ferry:'jettyWinch',ii_bottles:'medicineBottles',ii_crates:'medicineCrate',ii_shipment:'shipmentDoc',ii_banner:'oldBanner',ii_buckets:'ar:buckets',ii_diagram:'ar:diagram',ii_reservoir:'ar:reservoir',ii_water:'ar:manifold',ii_house1:'ar:jar',ii_house2:'ar:jar',ii_iron:'ar:iron',ii_fuel:'ar:charcoal',ii_lift:'winch',ii_offerings:'inscriptionBowls',ii_seed:'seedPod',ii_waterJar:'ampoule',ii_coin:'coin',ii_feather:'feather',ii_pebble:'markerStone',ii_device:'bindingDevice',ii_gear1:'smallCog',ii_gear4:'winch'
 }
 export function dock(c,left,right,y,cam){
  const start=Math.max(left,Math.floor((cam-28)/18)*18),end=Math.min(right,cam+665)

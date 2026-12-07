@@ -75,7 +75,7 @@ class Game{
  flag(id){this.s.flags[id]=true;this.sync();this.persist()}
  say(name,done,options={}){this.cine.begin(scripts[name],done,{...options,script:name})}
  sync(){if(!this.s||!this.level)return
-  const s=this.s;const stage=this.encounter?.stage;const goal=this.forest.active?this.forest.goal():this.language.text(['fatal','line','advance'].includes(stage)?'Reach the Guardian’s exposed core':stage==='evade'?'Dodge the Guardian’s sweep':stage==='core'?'Shatter the Guardian’s magic core':objective(s));if($('goal').textContent!==goal)$('goal').textContent=goal;$('pouch').hidden=this.mode!=='play'||!!stage||this.cine.running||this.busy;$('hp').style.width=s.hp+'%';$('stam').style.width=s.stamina+'%';$('gear').textContent=s.equipped+'  ·  '+count(s,tonic)+' tonics';$('vitals').hidden=!this.level.combat||s.scene==='arena'&&s.flags.guardian;$('bossHud').hidden=!this.boss||this.boss.hp<=0||this.cine.running||!!stage||this.ui.screen!==''
+  const s=this.s;const stage=this.encounter?.stage;const goal=this.forest.active?this.forest.goal():this.language.text(['fatal','line','advance'].includes(stage)?'Reach the Guardian’s exposed core':stage==='evade'?'Dodge the Guardian’s sweep':stage==='core'?'Shatter the Guardian’s magic core':objective(s));if($('goal').textContent!==goal)$('goal').textContent=goal;const where=this.forest.active&&!stage?this.forest.goalPlace():'';if($('goalWhere').textContent!==where)$('goalWhere').textContent=where;$('goalWhere').hidden=!where;$('pouch').hidden=this.mode!=='play'||!!stage||this.cine.running||this.busy;$('hp').style.width=s.hp+'%';$('stam').style.width=s.stamina+'%';$('gear').textContent=s.equipped+'  ·  '+count(s,tonic)+' tonics';$('vitals').hidden=!this.level.combat||s.scene==='arena'&&s.flags.guardian;$('bossHud').hidden=!this.boss||this.boss.hp<=0||this.cine.running||!!stage||this.ui.screen!==''
   $('game').classList.toggle('chapter-complete',s.complete)
   this.forest.updateHud();if(this.boss)$('bossHud').querySelector('i').style.width=100*this.boss.hp/this.boss.max+'%'
  }
@@ -92,7 +92,7 @@ class Game{
  nearby(){
   let best=null,dist=55
   for(const o of [...this.level.things,...this.backtrack?[this.backtrack]:[]]){if(!this.eligible(o))continue
-   const dx=Math.abs(this.p.x-o.x),dy=Math.abs(this.p.y-((this.level.profile?terrain(this.level,o.x):this.level.ground)+(o.dy||0)))
+   const dx=Math.abs(this.p.x-(this.forest.active?this.forest.actorX(o):o.x)),dy=Math.abs(this.p.y-((this.level.profile?terrain(this.level,o.x):this.level.ground)+(o.dy||0)))
    if(dx<dist&&dy<(o.id==='cache'?19:54)&&(o.id!=='back'||this.p.x<26)){best=o;dist=dx}
   }
   this.near=best

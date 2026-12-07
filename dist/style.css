@@ -125,3 +125,4 @@
 @media(max-height:500px){#center.forestBoard{padding:5px}.getekNote,.getekHelp{font-size:13px;margin:.2em 0}.getekCanvas{max-width:min(640px,calc((95dvh - 150px)*320/204))}.mechanic{max-height:95dvh;font-size:15px}.mechanic button{min-height:32px}}
 .mechanic.irrigation{width:min(860px,97%)}.irrigation .getekCanvas{max-width:min(800px,calc((90dvh - 250px)*320/204));cursor:pointer}
 @media(max-height:500px){.irrigation .getekCanvas{max-width:min(800px,calc((95dvh - 130px)*320/204))}}
+#goalWhere{color:var(--pale);font-size:clamp(11px,.95vw,15px);letter-spacing:.06em}#goalWhere::before{content:'◆ ';color:var(--gold);font-size:.8em}
