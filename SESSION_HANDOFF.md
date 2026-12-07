@@ -118,3 +118,14 @@ The user sent a major Chapter II revision brief, stored verbatim in `CHAPTER_II_
 ## 2026-12-07 (Claude Code) — engine pass: global sequence, Arunika areas, caves
 - Done and tested: see `CHAPTER_II_REVISION.md` A.7. Art scope: the user sends only backgrounds (`*-backdrop`, `*-ground`); the agent draws every element, NPC and monster in code.
 - Next three steps: (1) new NPC atlases for Fatih, Nada, Bayu and Abiyan (80×56 cells, 10×14 rows, about 25 px, Najwa/Daffa proportions), plus portraits; (2) the drag-and-drop raft pulley board and the 7×7 irrigation board with their validators; (3) the wake-up cutscene and the raft crossing with water, once the hill and river backgrounds arrive.
+
+## 2026-12-07 — Claude Code: river painting 4, pause before the raft pulley board
+
+Pushed to `main` (Pages) at the user's request, commit `0dcb75e`: Chapter II backgrounds through Abandoned Royal Supplies (temporary GPT art, `tools/integrate_art.py`), the four redrawn NPCs, the Campfire Hill wake-up (`dist/camp.js`), the Perahu Getek crossing (`dist/getek.js`) re-laid to the user's fourth river painting (landing stage and pulley frame on the flat right bank). `node tests/mechanics.mjs`, `node tests/forest-rules.mjs` and `python3 tests/forest.py` pass.
+
+Not finished: `dist/getek-board.js` (drag-and-drop raft pulley board, §7) is committed but not wired; the ferry still opens the old `Workshop` board. Its clue text is `MANUAL` in that file.
+
+Next three steps:
+1. Wire `GetekBoard` for `o.board==='ferry'` in `forest.js`, switch the notice board text in `forest-story.js` to `MANUAL`, add an exhaustive `getekCheck` solver test to `tests/forest-rules.mjs` (drop 'ferry' from the Workshop ids), and drive it with pointer events in `tests/forest-inputs.js` `board('ferry')`.
+2. Capture and review the board (desktop and touch), then cave gates, lamps and tablets, and the Supplies props (task list in the summary of this session).
+3. New Everwold monster atlases (wolf, insect, root creature) to replace the recolours and the sepia slime; then PROGRESS.md, CHANGELOG.md, ASSET_MANIFEST.md and CHAPTER_II_REVISION.md Part A.
