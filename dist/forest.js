@@ -6,6 +6,8 @@ import {tonic,count} from './progression.js'
 import {sound} from './audio.js'
 import {Caves} from './caves.js'
 import {Wake,drawCamp,CAMP} from './camp.js'
+import {RIVER,drawWater,drawRaft,drawRope,drawPosts,drawJetty,Crossing} from './getek.js'
+import {terrain} from './movement.js'
 import {drawProp} from './props.js'
 const $=id=>document.getElementById(id)
 const extra={
@@ -31,13 +33,13 @@ const ambient={
  abiyan:['Abiyan','Kak Najwa! Are you going on an adventure again?','Kak Najwa! Mau bertualang lagi, ya?']
 }
 const names={fatih:'Fatih',nada:'Nada',bayu:'Bayu',abiyan:'Abiyan'}
-const ferrySprite=new Image()
-ferrySprite.src=new URL('./assets/props/forest-ferry.png',import.meta.url)
 const pickups={bread:'Travel bread',broken:'Broken sword',abiyan:'Grass bracelet',shipment:'Royal shipment document',legend:'Heartwood key',write:'Letter to Suri',device:'Royal Binding Device'}
 const components={
  drive:'Drive gear',transmit:'Transmission gear',rope:'Spare rope',pin:'Locking pin',brake:'Brake lever',
  iron:'Iron stock',fuel:'Forge charcoal',seed:'Seed',waterJar:'Water',flame:'Flame',coin:'Coin',feather:'Feather',pebble:'Stone'
 }
+// Raft centre while moored at the jetty and after it reaches the far landing.
+const RAFT={moored:RIVER.jetty[1]+36,landed:RIVER.land-38}
 const dungeonGates=[['ii_offerings',2930],['ii_balance',3450],['ii_gears',5750]]
 const trainingText=[
  ['Strike the practice post three times · J','Tebas tiang latihan tiga kali · J'],
@@ -46,6 +48,14 @@ const trainingText=[
  ['Break the guard, then land two light strikes · L, J, J','Patahkan pertahanan, lalu tebas dua kali · L, J, J'],
  ['Catch both marked posts in one crescent · L','Kenai dua tiang dengan satu tebas sabit · L']
 ]
+// A soft pulse under the item and a four-point twinkle that crosses it every few seconds.
+function glint(c,x,y,t,still){
+ const phase=(t*.42+x*.013)%1,pulse=still?.5:.5+.5*Math.sin(t*2.4+x)
+ c.globalAlpha=.1+.1*pulse;c.fillStyle='#ffe7a6';c.beginPath();c.ellipse(Math.round(x),y-1,13,3,0,0,7);c.fill()
+ if(!still&&phase<.22){const k=phase/.22,size=Math.round(Math.sin(k*Math.PI)*3),sx=Math.round(x-6+k*12),sy=y-16+Math.round(k*4)
+  c.globalAlpha=.95;c.fillStyle='#fff6d6';c.fillRect(sx,sy-size,1,size*2+1);c.fillRect(sx-size,sy,size*2+1,1);c.fillStyle='#ffd98a';c.fillRect(sx,sy,1,1)}
+ c.globalAlpha=1
+}
 export function guarantee(s,chest=false){
  if(chest&&!s.flags.ii_stock){s.inventory[tonic]=count(s,tonic)+3;s.flags.ii_stock=true;s.forestReserve=Math.max(5,count(s,tonic))}
  if(s.flags.ii_stock)s.inventory[tonic]=Math.max(5,s.forestReserve||0,count(s,tonic))
@@ -131,10 +141,16 @@ export class Forest{
    if(o.board==='balance'&&!s.flags.ii_help)this.say('help',()=>{g.flag('ii_help');open()},{focus:o.x});else open();return}
   if(o.training){sound.scene('forge');$('prompt').hidden=true;this.training={stage:0,hits:0,guard:false,dodged:false,t:0,x:o.x+23,o};g.notify(this.goal());return}
   if(o.id==='ii_stock'){g.fx('pickup');this.speak([['','Three field tonics, wrapped in dry moss.','Tiga tonik tersimpan dalam lumut kering.']],done,{focus:o.x,lead:.36});return}
-  if(o.id==='ii_cross'){this.startRide(o,'cross',()=>this.say('cross',done));return}
+  if(o.id==='ii_cross'){this.startCrossing(o);return}
   if(o.note){this.speak([['',...o.note]],done,{focus:o.x});return}
   if(o.script){this.say(o.script,done,{focus:o.x,lead:o.script==='capital'?.8:0,mode:o.script==='capital'?'overlook':'dialogue'});return}
   done()
+ }
+ // Najwa and Daffa step onto the raft, cross while they talk, and step off on the far landing.
+ startCrossing(o){
+  const g=this.g;g.keys.clear();$('prompt').hidden=true;g.fx('step-wood')
+  this.ride={kind:'cross',phase:'board',t:0,o,from:g.p.x,dfrom:g.d.x,crossing:new Crossing(RAFT.moored,RAFT.landed),talking:true}
+  this.say('cross',()=>{if(this.ride)this.ride.talking=false},{lead:.9})
  }
  startRide(o,kind,done){this.ride={kind,t:0,x:this.g.p.x,y:this.g.p.y,done};this.g.keys.clear();$('prompt').hidden=true;this.g.fx('door')}
  complete(o){
@@ -158,6 +174,7 @@ export class Forest{
   if(id==='cross'){delete s.inventory['Travel bread'];s.hp=Math.min(100,s.hp+20)}
   if(id==='seal'){s.firstSeal=true;this.banner(this.tr('FIRST SEAL BROKEN','SEGEL PERTAMA PECAH'),this.tr('1 / 3 SEALS','1 / 3 SEGEL'));g.fx('stone-gate')}
   if(id==='capital'){s.complete=true;s.chapter2Complete=true;s.x=g.p.x;this.banner(this.tr('CHAPTER 2 COMPLETED','BAB 2 SELESAI'),this.tr('The Forest That Remembers · “The road was long, but neither walked alone.”','Hutan yang Mengingat · “Jalannya panjang, tapi mereka tak pernah berjalan sendirian.”'))}
+  const got=components[id]||pickups[id];if(got&&o.pickup)g.notify('Acquired · '+got)
   s.forestStepX=Math.round(g.p.x);g.flag(o.id);g.fx(o.pickup||pickups[id]?'pickup':'puzzle')
  }
  freeKing(){
@@ -172,7 +189,7 @@ export class Forest{
    p.x=Math.min(p.x,wall);g.s.x=p.x
   }
   if(g.s.scene==='ferrybank'){
-   p.x=g.s.flags.ii_cross?Math.max(846,p.x):Math.min(462,p.x);g.s.x=p.x
+   p.x=g.s.flags.ii_cross?Math.max(RIVER.land,p.x):Math.min(RIVER.jetty[1]-6,p.x);g.s.x=p.x
   }
   this.king?.tick(dt);this.caves.tick(dt)
   if(g.ui.screen||g.cine.running)return
@@ -186,9 +203,17 @@ export class Forest{
   if(!this.ride)return false
   if(this.ride.kind==='wake'){const g=this.g,r=this.ride;r.wake.tick(dt);g.p.x=CAMP.najwa;g.d.x=CAMP.daffa;g.p.vx=g.d.vx=0;if(r.wake.done){this.ride=null;r.done()}return true}
   if(this.caves.motion(dt))return true
-  const g=this.g,r=this.ride;r.t=Math.min(1,r.t+dt/3.8);const k=r.t*r.t*(3-2*r.t)
-  g.p.x=r.x+k*(846-r.x);g.p.y=r.y;g.d.x=g.p.x-24;g.d.y=g.p.y;g.p.state=g.d.state='idle';g.s.x=g.p.x
-  if(r.t===1){this.ride=null;r.done()}return true
+  if(this.ride.kind==='cross')return this.crossing(dt)
+  return false
+ }
+ crossing(dt){
+  const g=this.g,r=this.ride,p=g.p,d=g.d,c=r.crossing,bob=c.bob(g.time);r.t+=dt
+  if(g.cine.running)g.cine.tick(dt)
+  const walk=(x0,x1,y0,y1,k)=>[x0+(x1-x0)*k,y0+(y1-y0)*k]
+  if(r.phase==='board'){const k=Math.min(1,r.t/.85);[p.x,p.y]=walk(r.from,c.x+9,p.y,RIVER.deck+bob,k);[d.x,d.y]=walk(r.dfrom,c.x-17,d.y,RIVER.deck+bob,k);p.state=d.state=k<1?'walk':'idle';p.face=d.face=1;if(k===1){r.phase='cross';r.t=0}}
+  else if(r.phase==='cross'){c.tick(dt);p.x=c.x+9;d.x=c.x-17;p.y=d.y=RIVER.deck+bob;p.state=d.state='idle';if(c.done){r.phase='land';r.t=0;r.px=p.x;r.dx=d.x;g.fx('step-wood')}}
+  else if(r.phase==='land'){const k=Math.min(1,r.t/1.1);p.x=r.px+(RIVER.land+24-r.px)*k;d.x=r.dx+(RIVER.land-6-r.dx)*k;const hop=Math.sin(Math.min(1,k*1.6)*Math.PI)*9,dk=Math.max(0,k*1.6-.6),dhop=Math.sin(Math.min(1,dk)*Math.PI)*9;p.y=terrain(g.level,p.x)*Math.min(1,k*1.6)+(RIVER.deck+bob)*(1-Math.min(1,k*1.6))-hop;d.y=terrain(g.level,d.x)*Math.min(1,dk)+(RIVER.deck+bob)*(1-Math.min(1,dk))-dhop;p.state=k*1.6<1?'jump':k<1?'walk':'idle';d.state=dk>0&&dk<1?'jump':k<1?'walk':'idle';if(k===1&&!r.talking){this.ride=null;p.y=terrain(g.level,p.x);d.y=terrain(g.level,d.x);p.vx=d.vx=0;this.complete(r.o)}}
+  g.s.x=p.x;return true
  }
  train(dt){
   const g=this.g,p=g.p,a=this.training;a.t+=dt
@@ -222,13 +247,17 @@ export class Forest{
   }
   if(g.s.scene==='dawn'){drawCamp(c,g,t);if(this.ride?.kind==='wake')this.ride.wake.draw(c,g,t)}
   for(const o of pending(g.s))if(o.root)drawRoots(c,o.x,gy,53,t)
-  if(g.s.scene==='ferrybank'&&ferrySprite.naturalWidth){
-   const x=this.ride?.kind==='cross'?g.p.x:g.s.flags.ii_cross?800:500
-   c.drawImage(ferrySprite,Math.round(x-62),gy-42,130,50)
+  if(g.s.scene==='ferrybank'){
+   const r=this.ride?.kind==='cross'?this.ride:null,x=r?r.crossing.x:g.s.flags.ii_cross?RAFT.landed:RAFT.moored,still=g.config.reduced
+   drawWater(c,g.render.cam,t,still);drawJetty(c);drawPosts(c);drawRope(c)
+   r?.crossing.wake.draw(c)
+   drawRaft(c,x,RIVER.water+(r?.phase==='cross'?r.crossing.bob(g.time):Math.round(Math.sin(t*1.6))),t,{moving:r?.phase==='cross'?1:0,wheel:(x-RAFT.moored)/4})
   }
   if(g.s.scene==='chamber'&&g.s.firstSeal){c.strokeStyle='#e8d799';c.beginPath();c.moveTo(1066,gy-30);c.lineTo(1071,gy-23);c.lineTo(1067,gy-15);c.stroke()}
   const a=this.training;if(a){for(const x of a.stage===4?[a.x,a.x+22]:[a.x]){c.fillStyle='#59402d';c.fillRect(x-3,gy-33,6,33);c.fillStyle='#a17a4e';c.fillRect(x-13,gy-28,26,5);c.fillStyle=a.stage===1&&a.t%2.4>1.05&&a.t%2.4<1.75?'#ffbf78':'#d0a66e';c.fillRect(x-5,gy-37,10,9);if(a.stage===2||a.stage===3&&!a.guard){c.fillStyle='#7e8370';c.fillRect(x-8,gy-27,16,17)}}}
   if(a?.stage===1){const phase=a.t%2.4,swing=phase>1.35&&phase<1.9?Math.sin((phase-1.35)*Math.PI/.55):0;c.save();c.translate(a.x,gy-23);c.rotate(swing*.95-.4);c.fillStyle='#5b4a37';c.fillRect(-35,-3,40,5);c.fillStyle=phase>1.05&&phase<1.55?'#efb77b':'#bea270';c.fillRect(-35,-4,9,7);c.restore()}
+  // Quest items catch the light now and then, so they read apart from the painting (§7).
+  if(!g.cine.running)for(const o of pending(g.s))if(o.pickup&&Math.abs(o.x-g.render.cam-320)<360)glint(c,o.x,(g.level.profile?terrain(g.level,o.x):gy)+(o.dy||0),t,g.config.reduced)
   this.caves.draw(c,t);this.king?.draw(c,t)
   const p=g.p;if(p.action==='heavy'){const k=p.actionTime/p.duration;if(k>.23&&k<.8){c.save();c.translate(p.x,p.y-20);c.scale(p.face,1);c.strokeStyle='#eddba7';c.lineWidth=3;c.beginPath();c.ellipse(10,-4,54,26,0,-1.35+k,.9+k);c.stroke();c.restore()}}
  }

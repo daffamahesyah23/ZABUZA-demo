@@ -26,10 +26,10 @@ export const sequence=[
   [talk('farewell',700,'Look toward Teluknaga with Daffa','Pandang Teluknaga bersama Daffa',null)]),
  ...on('ferrybank',
   [read('manual',222,'Read the notice board','Baca papan pengumuman',null,'The broad gear takes the load. The rope runs around the outside of both guides. Seat the pin under braking tension; turn toward the bank.','Roda besar menahan beban. Tali lewat sisi luar kedua pemandu. Pasang pasak saat rem menahan beban. Putar ke arah tepi sungai.')],
-  [take('drive',72,'Recover the drive gear','Ambil roda penggerak','mechanism'),take('transmit',292,'Recover the small gear','Ambil roda kecil','mechanism'),
-   take('rope',148,'Uncoil the spare rope','Ambil tali cadangan','basket'),take('pin',392,'Find the locking pin','Cari pasak pengunci','chest'),take('brake',345,'Recover the brake lever','Ambil tuas rem','sword')],
+  [take('drive',128,'Recover the drive gear','Ambil roda penggerak','mechanism'),take('transmit',292,'Recover the small gear','Ambil roda kecil','mechanism'),
+   take('rope',178,'Uncoil the spare rope','Ambil tali cadangan','basket'),take('pin',392,'Find the locking pin','Cari pasak pengunci','chest'),take('brake',345,'Recover the brake lever','Ambil tuas rem','sword')],
   [board('ferry',424,'Repair the raft pulley','Perbaiki katrol perahu getek','mechanism')],
-  [obj('cross',458,'Board the raft','Naik perahu getek','platform',{script:'cross'})]),
+  [obj('cross',458,'Board the raft','Naik perahu getek',null,{script:'cross'})]),
  ...on('everwold',
   [talk('fatih',520,'Rescue the stranded merchant','Tolong pedagang yang terjebak','fatih','fatih',{rest:['arunika',380]})]),
  // The three caves are one objective: three correct gates in a row (forest.js, `s.cave`).

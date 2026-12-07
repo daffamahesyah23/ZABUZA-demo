@@ -303,3 +303,5 @@ export function drawTitleAir(c,time=0,reducedMotion=false) {
   c.fillStyle=light;c.fillRect(-1,-1,2,2);
   c.restore();
 }
+// The loaded painting for a map, for effects that follow its contents (the river's water mask).
+export function plateImage(key){const scene=scenes[key];const image=plates.get(scene?.plate||key);return image instanceof HTMLImageElement?image:null}
