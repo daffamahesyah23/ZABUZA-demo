@@ -141,3 +141,6 @@ Next three steps:
 2. Arunika to the same standard: its GPT backgrounds, the 7×7 pipe-irrigation board (drag/rotate, flow animation, exhaustive validator), and props drawn in `forest-art.js` with the `R` ramps.
 3. Training and forge, the evidence board, then Heartwood, the Chamber and the Overlook (§19, §20), followed by a full regression and the docs.
 - Update, same day: at the user's request (they'll review the whole game and send revisions), `bf970a2` was fast-forwarded to `main` and deployed to Pages. The push run hit a transient GitHub artifact error, and its re-run found two artifacts. A fresh `workflow_dispatch` run (47899348581) succeeded. Wait for the user's revision list before starting on Arunika.
+
+### Chapter II page (user request, same day)
+`dist/chapter2/index.html` (Pages: `/chapter2/`) is a copy of the river review page without its end point. It starts at Campfire Hill — Morning from a seeded, finished Chapter I and plays to the end of Chapter II, with saves under the `zabuza.chapter2:` localStorage prefix, apart from the main game's slots. It isn't linked from the game, and `tools/package_game.py` skips it.

@@ -46,7 +46,7 @@ def package(dest):
         z.writestr('ZABUZA/Play ZABUZA.html',html)
         for p in sorted(ROOT.rglob('*')):
             rel=p.relative_to(ROOT)
-            if not p.is_file() or any(part in {'.git','.openai','work','downloads','review','__pycache__'} for part in rel.parts):continue
+            if not p.is_file() or any(part in {'.git','.openai','work','downloads','review','chapter2','__pycache__'} for part in rel.parts):continue
             z.write(p,'ZABUZA/'+str(rel))
     archive.replace(dest)
 

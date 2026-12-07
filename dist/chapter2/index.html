@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Chapter II build for the user's review: starts at Campfire Hill — Morning after a finished Chapter I and plays to the end.
+     It runs the released game code unchanged, with its own saves, apart from the main game's slots. -->
+<base href="../"><title>ZABUZA · Bab II</title><meta name="robots" content="noindex">
+<style>
+#review{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#111410ee;font:16px Pixel,monospace;color:#eee2c6;text-align:center}
+#review[hidden]{display:none}
+#review div{border:2px solid #9b8660;outline:3px solid #20251f;background:#252c27;padding:22px 26px;max-width:min(520px,92vw)}
+#review h1{font:normal 28px Pixel,monospace;color:#f1dbac;margin:.1em 0 .4em}#review p{line-height:1.35;margin:.4em 0 1em;color:#d8ccad}
+#review button{font:inherit;color:#ffdf98;border:1px solid #716c51;background:#343b31;min-height:38px;padding:4px 14px;margin:4px;cursor:pointer}
+#review button:hover{outline:1px solid #f1d193;background:#494c38}
+#review small{display:block;color:#9f9479;margin-top:10px}
+#titleActions [data-act=new]{display:none}
+</style></head>
+<body><section id="review"><div><h1>ZABUZA · Bab II</h1>
+<p>Langsung main Bab II dari Campfire Hill pagi sampai tamat. Save di sini terpisah dari save game utama.</p>
+<button id="play">Main</button><button id="restart">Ulang dari awal</button>
+<small>Kontrol: A/D jalan · Space lompat · Shift dash · J serang · E interaksi · Esc pause</small></div></section>
+<script type="module">
+const base=new URL('../',location.href).href
+// Keep this page's saves and settings apart from the real game on the same site.
+const ns='zabuza.chapter2:',S=Storage.prototype,get=S.getItem,set=S.setItem,del=S.removeItem
+const key=k=>String(k).startsWith('zabuza.')?ns+k:k
+S.getItem=function(k){return get.call(this,key(k))};S.setItem=function(k,v){return set.call(this,key(k),v)};S.removeItem=function(k){return del.call(this,key(k))}
+localStorage.setItem('zabuza.selectedSlot','1')
+const progression=await import(base+'progression.js')
+// A finished Chapter I, exactly as Najwa ends it at the night camp.
+function seed(){const s=progression.fresh();Object.assign(s,{scene:'night',checkpoint:'night',x:400,complete:true,exp:310,equipped:'Ancient Iron Sword'});Object.assign(s.flags,{tree:true,reward:true,guardian:true,night:true,chapter1Complete:true});Object.assign(s.inventory,{'Ancient Map':1,'Ancient Iron Sword':1,'Three-Seal Inscription':1,'Field tonic':5});progression.save(s)}
+if(!progression.load())seed()
+// The game's own document and entry module, loaded from the released files.
+const doc=new DOMParser().parseFromString(await (await fetch(base+'index.html')).text(),'text/html')
+for(const n of doc.head.querySelectorAll('link,style'))document.head.append(n)
+const game=doc.querySelector('#game');document.body.prepend(game)
+let source=await (await fetch(base+'main.js')).text()
+source=source.replace(/from '\.\//g,"from '"+base).replace(/import\.meta\.url/g,JSON.stringify(base+'main.js')).replace(/\nnew Game\(\)/,'\nwindow.reviewGame=new Game()')
+await import(URL.createObjectURL(new Blob([source],{type:'text/javascript'})))
+const g=window.reviewGame,panel=document.getElementById('review'),wait=()=>new Promise(r=>{const t=()=>g.busy?setTimeout(t,80):r();t()})
+async function play(){
+ panel.hidden=true;const cont=document.querySelector('[data-act=continue]');cont.disabled=false;cont.click();await wait()
+ if(g.s?.scene==='night'){g.persist();g.travel('dawn')}
+}
+document.getElementById('play').onclick=play
+document.getElementById('restart').onclick=()=>{del.call(localStorage,ns+'zabuza.chapter1.v1');seed();location.reload()}
+</script></body></html>
