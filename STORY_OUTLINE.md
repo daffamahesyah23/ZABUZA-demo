@@ -542,3 +542,20 @@ Memberi vs mengambil.
 
 ### Penegasan user (2026-12-08)
 - Yang digagalkan Najwa adalah **rencana Daffa mengayunkan Zabuza ke jantung Engine**, yaitu ayunan besar yang memotong ikatan perasaan semua orang yang terdaftar. Ayunan itu tidak pernah mendarat.
+
+---
+
+## 2026-12-08 (lanjutan 9): final fight dan nasib Daffa
+
+### Disepakati
+- Penggagalan rencana Daffa adalah **final fight: Daffa vs Najwa** di jantung Engine (boss terakhir Bab 4, sesuai kanon).
+- **Daffa mati.** Akhirnya harus tragis.
+
+### Usulan: cara Daffa mati (belum dikonfirmasi)
+- **A (usulan utama): mati oleh pukulan penentu Najwa.** Pukulan itu sekaligus potongan Zabuza yang mengembalikan perasaannya ke Najwa. Daffa sadar kembali sebagai sahabatnya tepat di saat-saat terakhirnya. Kalimat terakhirnya hangat, bukan dendam. Najwa yang harus menanggung bahwa tangannya sendiri yang mengakhiri.
+- **B: cermin Bab 1 sampai akhir.** Setelah kalah dan perasaannya kembali, Daffa menahan serangan terakhir (runtuhnya Engine atau ayunan sang raja) untuk Najwa, seperti dulu menahan pukulan Hollow Guardian. Kali ini dia tidak selamat. Najwa tetap yang memenangkan pertarungan dan memotong Engine. Kematian Daffa adalah perlindungan, bukan kemenangan.
+- Opsi lain yang masih terbuka: Daffa tidak bisa lepas dari ikatan Engine yang ia pasang di dirinya sendiri, jadi ia ikut hancur bersama Engine.
+
+### Masih terbuka
+- Nasib Zabuza.
+- Nama ibu Daffa.
