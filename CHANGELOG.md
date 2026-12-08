@@ -137,3 +137,11 @@
 - Kingdom Overlook background replaced by the user's dusk painting ("Benteng Fantasi di Atas Awan Senja"), fitted to 1247×360, sliding at .25 of the camera. The terrain is repainted in dusk colours sampled from it.
 - Overlook air `breeze`: a few rust and gold leaves drift on a westerly breeze behind the walkers, three larger leaves pass in front of them (`drawForeground`), faint gust streaks cross the sky, and the outdoor ambience adds a soft wind gust. Reduced motion turns the visuals off.
 - Release: the offline packer rewrites the Heartwood board images (`heartwood-boards.js`), which had stopped the build; `dist/downloads/ZABUZA.zip` regenerated; `tests/display.py` PASS on the standalone build. Pushed to `main` (Pages).
+
+## 2026-12-08 — Pixelcore terrain over every painted map (branch)
+- The walkable ground of every painted Chapter I map (14) and Chapter II map (13) is repainted with the pixelcore engine and drawn 1:1 over the painting (`dist/assets/backgrounds/terrain/<key>.png`, RGBA, transparent above the ground and wherever the painting holds an object). The paintings themselves are unchanged. The Heartwood halls and chamber were already pixelcore and are not touched.
+- The terrain keeps the painting's shapes and colours: each map's ground is sorted into grass, dirt, stone, wood and moss by colour, every ramp is sampled from the painting, and the light and shade zones follow it. On top of that: crisp two-px grass blades, dirt patches and pebbles, sharp stone edges, and planked wooden floors.
+- Left as painted: water, bridges, rocks, plants, posts, stairs and every other object on the ground, including all painted interactive objects (books, carving, ledger, arch, shelter, light clues, pack, noticeboard, wagon, training ground, district gate).
+- Kingdom Overlook: its terrain layer `overlook-ground.png` is regenerated the same way (the stones and flowers on the meadow kept).
+- `scenery.js` loads the overlay with the plate (optional: a missing file draws the painting alone). `package_game.py` inlines it in the offline build.
+- Tools: `tools/pixelcore/terrain/` (`dump.py` → `prep.py` → `render_all.sh` with `main.js` → `compose.py`).

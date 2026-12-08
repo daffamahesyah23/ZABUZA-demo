@@ -27,6 +27,7 @@ def make_offline():
         source=source.replace("new URL('./assets/backgrounds/' + key + '.webp', import.meta.url)","globalThis.zabuzaAsset('assets/backgrounds/'+key+'.webp')")
         source=source.replace("guardian.src='assets/bosses/guardian.png'","guardian.src=globalThis.zabuzaAsset('assets/bosses/guardian.png')")
         source=source.replace("new URL('./assets/props/'+name+'-board.png',import.meta.url)","globalThis.zabuzaAsset('assets/props/'+name+'-board.png')")
+        source=source.replace("new URL('./assets/backgrounds/terrain/'+key+'.png',import.meta.url)","globalThis.zabuzaAsset('assets/backgrounds/terrain/'+key+'.png')")
         source=re.sub(r"new URL\('(\./assets/[^']+)',import.meta.url\)",r"globalThis.zabuzaAsset('\1')",source)
         assert 'import.meta.url' not in source,path.name
         modules['zabuza/'+path.name]='data:text/javascript;base64,'+base64.b64encode(source.encode()).decode()

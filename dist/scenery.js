@@ -61,8 +61,22 @@ function loadPlate(key) {
   return promise;
 }
 
+// The walkable terrain of every painted map, repainted with pixelcore (tools/pixelcore/terrain): an RGBA strip as wide
+// as the map, transparent above the ground and wherever the painting holds an object, drawn 1:1 over the painting.
+// The Kingdom Overlook's terrain is its own `ground` layer.
+const TERRAIN=new Set(['bedroom','village','tree','healer','shop','meadow','ridge','trail','exterior','sequence','light','passage','arena','night',
+ 'dawn','ferrybank','everwold','cave1','cave2','cave3','supplies','arunika','arunikaHomes','arunikaWater','arunikaForge','arunikaDistrict','heartwoodPath'])
+const terrains=new Map()
+function loadTerrain(key){
+  if(!TERRAIN.has(key))return Promise.resolve(true)
+  if(terrains.has(key))return terrains.get(key)
+  const promise=new Promise(resolve=>{const image=new Image();image.onload=()=>{terrains.set(key,image);resolve(true)};image.onerror=()=>{terrains.set(key,false);resolve(true)};image.src=new URL('./assets/backgrounds/terrain/'+key+'.png',import.meta.url)})
+  terrains.set(key,promise);return promise
+}
+const terrainOf=key=>{const t=terrains.get(key);return t instanceof HTMLImageElement?t:null}
+
 export function preloadScenery(keys = Object.keys(scenes)) {
-  return Promise.all((typeof keys === 'string' ? [keys] : keys).map(key=>loadPlate(scenes[key]?.plate||key)));
+  return Promise.all((typeof keys === 'string' ? [keys] : keys).map(key=>Promise.all([loadPlate(scenes[key]?.plate||key),loadTerrain(key)]).then(([plate])=>plate)));
 }
 
 // The pixel arrangements are fixed. Wind, wingbeats and gusts vary over time.
@@ -226,9 +240,9 @@ function nightLights(c,t,cam) {
 
 // Rasterize the entire registered near plane once. Each camera frame then copies
 // integer texels; GPU clipping cannot independently re-round two adjacent crops.
-function registeredGround(key,image,width,ground,floor) {
+function registeredGround(key,image,width,ground,floor,terrain=null) {
   const prior=paintedGround.get(key);
-  if(prior && prior.width===width && prior.ground===ground) return prior;
+  if(prior && prior.width===width && prior.ground===ground && prior.terrain===terrain) return prior;
   const sourceWidth=H*image.naturalWidth/image.naturalHeight;
   const scale=Math.max(width/sourceWidth,ground/floor,(H-ground)/(H-floor));
   const left=Math.round((width-sourceWidth*scale)/2), top=Math.round(ground-floor*scale);
@@ -243,7 +257,9 @@ function registeredGround(key,image,width,ground,floor) {
   const brush=plate.getContext('2d');brush.imageSmoothingQuality='high';
   brush.drawImage(image,0,0,plate.width,plate.height);
   paint.drawImage(plate,left,top,sourceWidth*scale,H*scale);
-  const result={layer,width,ground,scale,left,top};
+  // The pixelcore terrain is authored on this registered layer, world px for world px.
+  if(terrain)paint.drawImage(terrain,0,0);
+  const result={layer,width,ground,scale,left,top,terrain};
   if(paintedGround.size>=3) paintedGround.delete(paintedGround.keys().next().value);
   paintedGround.set(key,result);
   return result;
@@ -254,7 +270,8 @@ function registeredGround(key,image,width,ground,floor) {
 // floor throughout the scene. The renderer applies cinematic zoom to the whole stage.
 export function drawScenery(c,key,options={}) {
   const { time=0, camera=0, width=W, ground=294, reducedMotion=false } = options;
-  const scene=scenes[key] || scenes.bedroom;
+  const scene=scenes[key] || scenes.bedroom, terrain=terrainOf(key);
+  if(!terrain)loadTerrain(key)
   // Development maps borrow a crop of another plate until their own art exists.
   if(scene.plate)key=scene.plate
   const image=plates.get(key);
@@ -276,11 +293,12 @@ export function drawScenery(c,key,options={}) {
     const scenicCamera=camera+(scene.offset||0)
     c.save();c.imageSmoothingEnabled=false
     c.drawImage(image,-Math.round(scenicCamera),0,widthOnStage,H)
+    if(terrain)c.drawImage(terrain,-Math.round(scenicCamera),0)
     if(!reducedMotion){if(scene.air==='cave'||scene.air==='ruin')dust(c,time,camera,scene.air==='cave'?'stone':'ruin');else dust(c,time,camera,'field')}
     c.restore();return
   }
   const worldWidth=Math.max(W,width);
-  const plane=registeredGround(key,image,worldWidth,ground,scene.floor);
+  const plane=registeredGround(key,image,worldWidth,ground,scene.floor,terrain);
   const offset=Math.round(camera), left=plane.left-offset;
   const {top,scale}=plane;
   c.save();
