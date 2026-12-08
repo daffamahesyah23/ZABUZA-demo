@@ -35,6 +35,9 @@ Object.assign(scenes,{dawn:{...painted(),plate:'ch2/dawn'},ferrybank:{...painted
  heartwoodPath:{...painted(),plate:'ch2/heartwoodPath'},
  // The four Heartwood halls, built with pixelcore (tools/pixelcore/heartwood).
  heartwood:{...painted('cave'),plate:'ch2/heartwood'},heartwoodShrine:{...painted('cave'),plate:'ch2/heartwoodShrine'},heartwoodScales:{...painted('cave'),plate:'ch2/heartwoodScales'},heartwoodWorks:{...painted('cave'),plate:'ch2/heartwoodWorks'},chamber:{...painted('cave'),plate:'ch2/chamber'}})
+// The user's Chapter III paintings (dist/assets/backgrounds/ch3), used as they are: no terrain overlay (user, 2026-12-08).
+for(const [key,air] of Object.entries({royalroad:'field',sendang:'field',sendangSpring:'field',capitalGate:'field',capitalSquare:'field',capitalHealing:'ruin',
+ capitalArchive:'ruin',engineChannels:'cave',engineThreads:'cave',engineSeal:'cave',palaceThrone:'ruin',palacePrison:'cave',capitalNight:'field'}))scenes[key]={...painted(air),plate:'ch3/'+key}
 const plates = new Map();
 const loading = new Map();
 const paintedGround = new Map();

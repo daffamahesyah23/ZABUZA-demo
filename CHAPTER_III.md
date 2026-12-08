@@ -1,0 +1,119 @@
+# CHAPTER_III.md — *The Unwilting Crown* / *Mahkota yang Tak Layu*
+
+The Chapter III build spec, written 2026-12-08 from the agreed story (`STORY_OUTLINE.md` lanjutan 12–15). That file is the design secret. This file is the implementation plan, and Part A tracks its status.
+
+**User decisions that bind this chapter:**
+- First-play length is about **1 hour**.
+- The user's 13 paintings are used **as they are**: no pixelcore terrain overlays.
+- **Dawn Rush** goes on a single **K** press. Its short wind-up is part of the attack animation.
+- No Chapter I–II NPC appears in person. Suri and Harun appear only through letters.
+- Ch I–II text never hints at this chapter. Ch III text never hints at Daffa's betrayal (Chapter IV).
+- **Every asset is new** (user, 2026-12-08): NPCs, objects, enemies, the boss, props and boards are all drawn fresh for this chapter, with no Chapter I–II reskins.
+  - Animations and cutscenes are made as well as possible.
+  - The dialogue explains the lore clearly and well. Every reveal lands through the characters, not through narration dumps.
+
+## 1. How it plugs in
+
+- **Story data.** Chapter III is a continuation of the Chapter II objective sequence.
+  - `capital-story.js` exports `capitalMaps` and `capitalSequence`. `forest-story.js` appends both: `sequence=[...chapter2,...capitalSequence]`, and `forestMaps` gains the 13 maps.
+  - Flags use the `iii_` prefix. Map `n` is `'III'`.
+- **Runtime.** `Forest` (forest.js) stays the coordinator for chapter ≥ 2. Chapter III's own rides, boards and boss live in `capital.js` (`Capital`), and `Forest` calls into it.
+- **Start.** After "CHAPTER 2 COMPLETED", a **Continue Journey** arrow appears at the east end of the Overlook, the same pattern as Chapter I → II.
+  - Pressing E there sets `chapter=3` and `complete=false`, then travels to `royalroad`.
+  - The title card reads *CHAPTER III — The Unwilting Crown* / *BAB III — Mahkota yang Tak Layu*.
+- **End.** Completion happens at `capitalNight`: "CHAPTER 3 COMPLETED", then free roam there. The save keeps `chapter3Complete`.
+- **Saves.** The save shape is unchanged; only new flags are added. `restore()` gets `chapter3Complete`.
+- **Tonics.** `guarantee()` is reused. The king's fight applies `count=max(5,reserve,count)` on entry and on retry.
+
+## 2. Maps (all 1080 px wide, from `dist/assets/backgrounds/ch3/`)
+
+| Key | Name (EN / ID) | Ground | Links |
+|---|---|---|---|
+| `royalroad` | The Old Royal Road / Jalan Kerajaan Lama | 296 | → sendang |
+| `sendang` | Sendang Village / Desa Sendang | 298 | ↔ sendangSpring (always), → capitalGate |
+| `sendangSpring` | Sendang Spring / Mata Air Sendang | 312 | ↔ sendang |
+| `capitalGate` | Puspakencana Gate / Gerbang Puspakencana | 312 | → capitalSquare |
+| `capitalSquare` | The Upper City / Kota Atas | 312 | ↔ capitalHealing, ↔ capitalArchive (always) |
+| `capitalHealing` | Hall of Healing / Balai Waras | 310 | ↔ capitalSquare |
+| `capitalArchive` | The Royal Archive / Arsip Kerajaan | 310 | ↔ capitalSquare, → engineChannels |
+| `engineChannels` | The Engine: Waterworks / Engine: Saluran Air | 312 | → engineThreads |
+| `engineThreads` | The Engine: Hall of Threads / Engine: Aula Benang | 312 | → engineSeal |
+| `engineSeal` | The Engine: Second Seal / Engine: Segel Kedua | 312 | → palaceThrone |
+| `palaceThrone` | The Throne Hall / Ruang Takhta | 312 | → palacePrison (story) |
+| `palacePrison` | The Givers’ Prison / Penjara Para Pemberi | 312 | → capitalNight |
+| `capitalNight` | Outside the Walls / Di Luar Tembok | 308 | — |
+
+The ground values are first estimates. They get measured in game.
+
+## 3. Objective sequence (budget about 60 minutes)
+
+1. **royalroad** (≈5 min)
+   - Morning talk.
+   - A creature fight on the road.
+   - Daffa offers a sparring bout: the Dawn Rush lesson, three stages.
+2. **sendang** (≈10 min)
+   - Waystation: Suri's reply letter. She has stopped getting worse, but the Ashening is still there.
+   - Meet Mbok Sekar and Gendis. Read the 7-C plate and the royal medicine crate.
+   - **sendangSpring:** the **Spring Pools** board. The 7-C device is found at the bottom of the spring.
+   - Daffa's line: "We saved Arunika... and now they’re the ones paying."
+3. **capitalGate** (≈6 min)
+   - The guards turn back "anyone from 7-B".
+   - **Grain Yard** board (sliding carts). They ride the empty cart through the inner gate.
+4. **capitalSquare + capitalHealing** (≈7 min)
+   - Portraits of the king that never age.
+   - Proud townsfolk.
+   - The healing hall's dispatch dial: "7-B: SEVERED → rerouted 7-C".
+5. **capitalArchive** (≈10 min)
+   - Meet Archivist Pranata.
+   - **Register Catalogue** board: the expedition file (Darma), the 7-C designation, and the forbidden-givers register (Daffa's mother, unnamed). Daffa admits he knew since the cave.
+   - **Erased Ink** board: lenses and a lamp reveal *Empu Sangga* on the Engine blueprint, plus the service stair to the Engine.
+6. **engine*** (≈13 min)
+   - Lily Wardens and Ash Shades.
+   - **Threads of the Flow** board: Inheritance revealed in full.
+   - **Second Seal** board: evidence against four questions. **Second Seal broken, 2/3.**
+7. **palaceThrone** (≈8 min)
+   - Boss **The Crown**:
+     - phase 1: wounds drain to 7-C;
+     - phase 2: cut the lily conduits;
+     - phase 3: wounds stay, and Najwa lands the decisive blow.
+   - The king is chained.
+8. **palacePrison + capitalNight** (≈4 min)
+   - The king is locked in the givers' prison.
+   - Letter to Harun about Darma.
+   - The living map points to the ash lands.
+   - "CHAPTER 3 COMPLETED". Free roam.
+
+## 4. Dawn Rush / Terjang Fajar
+
+- **Input.** One **K** press (touch: its own ability button). It unlocks with `iii_rush`.
+- **Timing.** A 0.25 s wind-up (sword drawn back, a glint), then a dash of about 48 px with i-frames.
+  - The hitbox covers the dash path plus a small arc at its end.
+- **Cost and power.** 20 stamina, 5 s cooldown, 1.8× damage. It does not break guards; Crescent Break still does.
+- **Atlas.** Reuses the `dodge` row (dash) and the `light` row (cut). Sprite proportions are unchanged.
+
+## 5. Puzzles (each needs a validator in `tests/`)
+
+| # | Board | Map | Mechanic |
+|---|---|---|---|
+| 1 | Spring Pools | sendangSpring | Pour between three pools until the source pool reaches its mark (BFS) |
+| 2 | Grain Yard | capitalGate | Slide carts until the empty cart reaches the gate (BFS, minimum moves) |
+| 3 | Register Catalogue | capitalArchive | Deduce shelf codes from the catalogue rules (enumerate) |
+| 4 | Erased Ink | capitalArchive | Turn lenses until the lamp's light reads the scraped name (optics) |
+| 5 | Threads of the Flow | engineThreads | Join each city node to its receiving region along the water (unique solution) |
+| 6 | Second Seal | engineSeal | Place four pieces of evidence under four questions (one mapping) |
+
+---
+
+## Part A — Status
+
+| Step | Work | Status |
+|---|---|---|
+| A1 | Backgrounds fitted (`integrate_art.py` `PLAN3`) | [x] |
+| A2 | Plumbing: maps, links, the Overlook arrow, chapter 3 state, title card, completion and free roam | [x] (2026-12-08, `tests/capital.py`) |
+| A3 | Dawn Rush and the sparring lesson | [ ] |
+| A4 | Sendang: letter, NPCs, Spring Pools | [ ] |
+| A5 | Gate: Grain Yard; upper city; healing hall | [ ] |
+| A6 | Archive: Pranata, Register Catalogue, Erased Ink, Daffa's admission | [ ] |
+| A7 | Engine: enemies, Threads, Second Seal | [ ] |
+| A8 | The Crown boss, prison, night ending | [ ] |
+| A9 | Indonesian, music cues, tests, docs, release | [ ] |

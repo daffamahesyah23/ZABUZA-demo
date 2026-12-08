@@ -65,7 +65,7 @@ Object.assign(scenes,forestMaps)
 scenes.night.things.push({id:'onward',x:602,label:'Continue Journey',marker:'travelArrow'})
 export const chapters=['A Morning in Teluknaga','The Boy Beneath the Tree','Something Is Wrong',"The Merchant’s Tale",'Beyond the Village','The Forgotten Sanctuary','A Promise Beneath the Stars']
 export function objective(s){
- if(s.chapter===2)return pending(s)[0]?.label||''
+ if(s.chapter>=2)return pending(s)[0]?.label||''
  const f=s.flags
  switch(s.scene){
  case 'bedroom':return f.letter?'Meet Daffa near the old tree':'Read the letter by the window'

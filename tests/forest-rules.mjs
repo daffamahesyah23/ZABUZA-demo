@@ -57,11 +57,13 @@ let rigs=0,hauls=[]
   if(goal==='supplies'&&s.scene.startsWith('cave'))s.scene='cave3'
   // The broken seal's rift carries them from the chamber to the path beyond the gate (portal.js `HomeRift`).
   if(s.scene==='chamber'&&s.flags.ii_back)s.scene='heartwoodPath'
-  for(let hop=0;s.scene!==goal&&!(goal==='cave1'&&s.scene.startsWith('cave'));hop++){const l=routeLink(s);assert(l,'no route from '+s.scene+' to '+goal);assert(hop<8);s.scene=l.to}
+  // Chapter III starts from the Overlook's Continue Journey arrow (main.js `onward`), not from a map link.
+  if(s.scene==='overlook'&&s.flags.ii_capital)s.scene='royalroad'
+  for(let hop=0;s.scene!==goal&&!(goal==='cave1'&&s.scene.startsWith('cave'));hop++){const l=routeLink(s);assert(l,'no route from '+s.scene+' to '+goal);assert(hop<14);s.scene=l.to}
   const p=pending(s);assert(p.length,'empty objective in '+s.scene);order.push(...p.map(o=>o.id))
   for(const actor of ['trader','fatih','nada','bayu','abiyan','ilham'])assert(actorSpot(s,actor),actor+' has no place')
   for(const o of p)s.flags[o.id]=true}
- assert.equal(order.length,sequence.flat().length);assert.equal(order.at(-1),'ii_capital')
+ assert.equal(order.length,sequence.flat().length);assert(order.includes('ii_capital'));assert.equal(order.at(-1),'iii_end')
  assert(!order.some(id=>/trail|lift/.test(id)),'removed puzzles must not return')
  assert(order.indexOf('ii_caves')<order.indexOf('ii_wagon')&&order.indexOf('ii_water')<order.indexOf('ii_abiyan')&&order.indexOf('ii_training')<order.indexOf('ii_records'))}
 // Saves from the old walk back through Arunika rejoin at the gathering; one already at the Overlook keeps its place.

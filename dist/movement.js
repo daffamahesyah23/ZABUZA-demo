@@ -18,7 +18,7 @@ export class Player{
   if(code==='ShiftLeft'&&this.onGround&&this.dashCooldown<=0&&s.stamina>=18){this.dashCooldown=2;this.start('dodge',.32);s.stamina-=18;this.invincible=.34;fx('dodge')}
   if(combat&&code==='KeyJ'&&this.attackCooldown<=0&&s.stamina>=10){this.attackCooldown=basicAttackCooldown;this.start('light',basicAttackCooldown);s.stamina-=10;fx('light')
    // After Bayu's lesson the plain attack looks like a three-cut string (crescent-fx.js `comboPose`); damage, reach and timing are unchanged.
-   this.combo=s.chapter===2&&s.flags?.ii_training&&this.sinceLight<1.1?((this.combo||0)+1)%3:0;this.sinceLight=0}
+   this.combo=s.chapter>=2&&s.flags?.ii_training&&this.sinceLight<1.1?((this.combo||0)+1)%3:0;this.sinceLight=0}
  }
  crescent(s,fx){
   if(this.action||this.crescentCool>0||s.stamina<25)return false

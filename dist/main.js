@@ -31,7 +31,7 @@ class Game{
  async start(cont){
   if(this.busy)return;this.ui.close();this.s=cont?load():fresh();if(!this.s)this.s=fresh()
   this.mode='play';$('game').classList.add('play')
-  await this.travel(this.s.complete&&this.s.chapter!==2?'night':this.s.scene,cont)
+  await this.travel(this.s.complete&&this.s.chapter===1?'night':this.s.scene,cont)
  }
  async travel(key,restore=false,fromRight=false){
   if(this.busy)return;this.busy=true;this.loadingProgress=0;$('loading').hidden=false;this.keys.clear();this.cine.cancel();this.doorTime=.8;$('prompt').hidden=true;$('curtain').style.transitionDuration=this.config.reduced?'.08s':'.42s';$('curtain').style.opacity=1
@@ -41,9 +41,11 @@ class Game{
  }
  enter(key,restore=false,fromRight=false){
   const s=this.s,oldX=s.x;
-  if(key==='dawn'&&s.chapter!==2){s.flags.chapter1Complete=true;s.chapter=2;s.complete=false}
+  if(key==='dawn'&&s.chapter===1){s.flags.chapter1Complete=true;s.chapter=2;s.complete=false}
+  // Chapter III begins on the royal road, from the Overlook's way on once Chapter II is complete.
+  if(key==='royalroad'&&s.chapter===2){s.chapter2Complete=true;s.chapter=3;s.complete=false}
   this.level=scenes[key];s.scene=key;s.checkpoint=key;const x=restore?oldX:this.arriveX??(fromRight?this.level.width-90:this.level.start||43);this.arriveX=undefined
-  if(s.chapter===2&&!restore)s.forestStepX=x
+  if(s.chapter>=2&&!restore)s.forestStepX=x
   this.p=new Player(clamp(x,18,this.level.width-17),this.level.ground);s.x=this.p.x;this.d=new Companion(Math.max(16,this.p.x-36),this.p.y);this.enemies=spawnEnemies(this.level,s);this.boss=key==='arena'?spawnBoss():null
   if(this.boss&&!s.flags.guardian)receiveGuardianTonics(s)
   if(this.boss&&s.flags.guardian){this.boss.hp=0;this.boss.state='dead'}
@@ -81,7 +83,7 @@ class Game{
  }
  eligible(o){
   const s=this.s,f=s.flags
-  if(o.id==='onward')return s.chapter===1&&s.complete
+  if(o.id==='onward')return s.complete&&s.chapter===(o.chapter||1)
   if(this.forest.active)return this.forest.eligible(o)
   if(f.passage&&['hand','river','leaf'].includes(o.id)||f.light&&(o.id.startsWith('mirror')||o.id==='lightReset'))return false
   if(o.id==='tree'&&f.tree||o.id==='herb'&&!f.sick||o.once&&f[o.id])return false
@@ -110,7 +112,7 @@ class Game{
   const {s}=this,f=s.flags,id=o.id
   if(!['seed','rain','sun','mirror0','mirror1','mirror2','mirror3','lightReset'].includes(id))this.fx('interact')
   
-  if(id==='onward'){this.persist();this.travel('dawn');return}
+  if(id==='onward'){this.persist();this.travel(s.chapter===2?'royalroad':'dawn');return}
   if(this.forest.active){this.forest.interact(o);return}
   if(id==='back'){this.travel(route[route.indexOf(s.scene)-1],false,true);return}
   if(id==='exit'){
@@ -194,7 +196,7 @@ class Game{
    if(this.cine.running){if(code==='Escape'&&!repeat){this.ui.open('pause');return true}if(!repeat&&['Space','Enter','KeyE'].includes(code))this.cine.advance();return ['Space','Enter','KeyE','ArrowDown','ArrowUp'].includes(code)}
    if(repeat)return ['Space','ArrowLeft','ArrowRight'].includes(code)
    if(code==='Escape'){this.ui.open('pause');this.persist();return true}
-   if(this.s.complete&&!(this.s.scene==='night'&&code==='KeyE')&&!['KeyA','KeyD','ArrowLeft','ArrowRight'].includes(code))return false
+   if(this.s.complete&&!(['night','overlook'].includes(this.s.scene)&&code==='KeyE')&&!['KeyA','KeyD','ArrowLeft','ArrowRight'].includes(code))return false
    if(code==='KeyI'||code==='KeyR'){this.ui.open(code==='KeyI'?'inventory':'journal');return true}
    if(code==='KeyE'){this.interact();return true}if(code==='KeyQ'){this.potion();return true}
    this.keys.add(code);if(code==='KeyL'&&this.forest.active&&(this.s.flags.ii_training||this.forest.training)&&this.level.combat){this.p.crescent(this.s,this.fx);return true}this.p.command(code==='ShiftRight'?'ShiftLeft':code,this.s,this.fx,this.level.combat);return ['Space','ArrowLeft','ArrowRight','ShiftLeft','KeyJ','KeyK'].includes(code)

@@ -8,6 +8,26 @@ Old Harun|Pak Harun
 Sari|Bu Sari
 Danu|Pak Danu
 The Forest That Remembers|Hutan yang Mengingat
+The Unwilting Crown|Mahkota yang Tak Layu
+Chapter III|Bab III
+CHAPTER III|BAB III
+The Old Royal Road|Jalan Kerajaan Lama
+Toward Puspakencana|Menuju Puspakencana
+Sendang Village|Desa Sendang
+Sendang Spring|Mata Air Sendang
+Puspakencana Gate|Gerbang Puspakencana
+The Upper City|Kota Atas
+Hall of Healing|Balai Waras
+The Royal Archive|Arsip Kerajaan
+The Engine: Waterworks|Engine: Saluran Air
+The Engine: Hall of Threads|Engine: Aula Benang
+The Engine: Second Seal|Engine: Segel Kedua
+Beneath Puspakencana|Di Bawah Puspakencana
+The Throne Hall|Ruang Takhta
+The Palace|Istana
+The Givers’ Prison|Penjara Para Pemberi
+Outside the Walls|Di Luar Tembok
+Night|Malam
 Campfire Hill — Morning|Bukit Api Unggun — Pagi
 Everwold Entrance|Gerbang Everwold
 Everwold Forest|Hutan Everwold

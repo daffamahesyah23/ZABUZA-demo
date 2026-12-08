@@ -1,6 +1,7 @@
 import {propFor} from './forest-art.js'
 import {MANUAL} from './getek-board.js'
 import {GATES} from './cave-rules.js'
+import {capitalSequence,capitalMaps,capitalPlaces,ONWARD} from './capital-story.js'
 // Chapter II runs as one ordered sequence of objective groups across all its maps (CHAPTER_II_REVISION.md §21).
 // Objects within a group may be done in any order. Each object belongs to one map (`map`), or to several (`maps`).
 const obj=(id,x,label,indo,prop,extra={})=>({id:'ii_'+id,x,label,indo,prop,...extra})
@@ -98,12 +99,14 @@ export const sequence=[
   [obj('gather',792,'Talk with the villagers','Bicara dengan warga',null,{script:'gather',promptHeight:52})],
   [obj('write',806,'Write to Suri','Tulis surat untuk Suri','letter',{script:'write',transient:true})],
   [talk('deliverLetter',CROWD.ilham,'Give Ilham the letter','Titipkan surat ke Ilham','ilham',undefined,{crowd:true})]),
- ...on('overlook',[obj('capital',1690,'Look toward the capital','Pandang ibu kota',null,{script:'capital',virtual:true})])
+ ...on('overlook',[obj('capital',1690,'Look toward the capital','Pandang ibu kota',null,{script:'capital',virtual:true})]),
+ // Chapter III continues the same sequence (capital-story.js).
+ ...capitalSequence
 ]
 // Map names as the objective hint gives them (English names are the maps' own).
 export const placeId={dawn:'Bukit Api Unggun — Pagi',ferrybank:'Gerbang Everwold',everwold:'Hutan Everwold',cave1:'Gua Everwold I',cave2:'Gua Everwold II',cave3:'Gua Everwold III',
  supplies:'Gudang Kerajaan Terbengkalai',arunika:'Gerbang Arunika',arunikaHomes:'Permukiman Arunika',arunikaWater:'Saluran Air Arunika',arunikaForge:'Bengkel Bayu',
- arunikaDistrict:'Kawasan Terbengkalai Arunika',heartwoodPath:'Di Balik Gerbang Heartwood',heartwood:'Rongga Heartwood',heartwoodShrine:'Balai Persembahan',heartwoodScales:'Balai Timbangan',heartwoodWorks:'Ruang Mesin Heartwood',chamber:'Ruang Heartwood',overlook:'Puncak Pandang Kerajaan'}
+ arunikaDistrict:'Kawasan Terbengkalai Arunika',heartwoodPath:'Di Balik Gerbang Heartwood',heartwood:'Rongga Heartwood',heartwoodShrine:'Balai Persembahan',heartwoodScales:'Balai Timbangan',heartwoodWorks:'Ruang Mesin Heartwood',chamber:'Ruang Heartwood',overlook:'Puncak Pandang Kerajaan',...capitalPlaces}
 const map=(name,place,width,ground,links,extra={})=>({n:'II',name,place,width,ground,links,...extra})
 export const forestMaps={
  // Widths and foot lines follow the user's paintings (tools/integrate_art.py), drawn 1:1 on the stage.
@@ -129,7 +132,8 @@ export const forestMaps={
  heartwoodScales:map('Hall of Scales','Heartwood',1080,300,[link('heartwoodShrine',30,'Hall of Offerings','Balai Persembahan',true),link('heartwoodWorks',1000,'The Gearworks','Ruang Mesin',true)],{combat:true,enemies:[['wolf',860]]}),
  heartwoodWorks:map('The Gearworks','Heartwood',1440,300,[link('heartwoodScales',30,'Hall of Scales','Balai Timbangan',true),link('chamber',1384,'Enter the Heartwood Chamber','Masuk ke Ruang Heartwood')],{combat:true,enemies:[['wolf',380],['bark',620]]}),
  chamber:map('Heartwood Chamber','Guardian of the First Seal',1350,300,[],{combat:true}),
- overlook:map('Kingdom Overlook','The capital road',2120,300,[],{start:1480})
+ overlook:map('Kingdom Overlook','The capital road',2120,300,[],{start:1480}),
+ ...capitalMaps
 }
 // The rest of the crowd at the gate (Ilham stands at his own objective).
 const crowd=Object.entries(CROWD).filter(([actor])=>actor!=='ilham').map(([actor,x])=>({id:'ii_crowd_'+actor,x,actor,map:'arunikaDistrict',crowd:true,label:'',indo:''}))
@@ -141,7 +145,7 @@ for(const [key,xs] of Object.entries(GATES))forestMaps[key].fixtures=[...xs.map(
 for(const [key,level] of Object.entries(forestMaps)){
  level.art=key
  level.groups=sequence.map(group=>group.filter(o=>o.map===key)).filter(group=>group.length)
- level.things=[...level.groups.flat(),...presence.filter(o=>o.map===key),...level.links,...level.fixtures||[],...key==='arunikaDistrict'?crowd:[]]
+ level.things=[...level.groups.flat(),...presence.filter(o=>o.map===key),...level.links,...level.fixtures||[],...key==='arunikaDistrict'?crowd:[],...key==='overlook'?[ONWARD]:[]]
  for(const o of level.things)if(propFor[o.id])o.prop=propFor[o.id]
 }
 export const onMap=(o,key)=>o.maps?o.maps.includes(key):o.map===key

@@ -20,6 +20,8 @@ import {PathRift,Drop,DROP,BACK} from './portal.js'
 import {HALL_GATES,gateOpen,drawHallGate} from './hall-gate.js'
 import {SealBreak,drawBrokenSeal,DISC} from './seal-break.js'
 import {drawCore} from './heart-core.js'
+import {Capital} from './capital.js'
+import {capitalLines} from './capital-lines.js'
 const $=id=>document.getElementById(id)
 const extra={
  arrive:[['Fatih','Hold on. Strangers? Nobody comes to Arunika anymore. How did you two get here?','Eh, tunggu. Orang asing? Udah lama nggak ada yang datang ke Arunika. Kalian sampai sini lewat mana?'],['Najwa','We crossed the river from Campfire Hill, went through Everwold, then through the caves.','Kami nyebrang sungai dari Campfire Hill, lewat Hutan Everwold, terus tembus gua.'],['Daffa','With a little luck.','Modal sedikit untung.'],['Fatih','Through the caves? Without anyone showing you the way? That cave doesn’t let just anyone through.','Lewat gua? Tanpa ada yang nunjukin jalan? Gua itu nggak sembarangan ngebiarin orang lewat.'],['Fatih','Well, welcome to Arunika. I’m Fatih.','Ya udah, selamat datang di Arunika. Aku Fatih.'],['Fatih','It’s a small village. Farmers and woodcutters, mostly. The spring under the hill used to keep every field green.','Desanya kecil. Kebanyakan petani sama penebang kayu. Dulu mata air di bawah bukit bikin semua ladang hijau.'],['Fatih','Now the water barely runs, and more of us fall sick every season. There are fewer lamps than there used to be.','Sekarang airnya hampir nggak ngalir, dan tiap musim makin banyak yang sakit. Lampunya nggak sebanyak dulu.'],['Najwa','We’re looking for a seal hidden in this forest. And a friend of ours in Teluknaga is sick with the Ashening.','Kami lagi nyari segel yang tersembunyi di hutan ini. Teman kami di Teluknaga juga lagi sakit Ashening.'],['Fatih','The Ashening...? Then go and see Nek Nada. She’s the oldest one here, and she has it too. Past the gate, among the houses.','Ashening...? Temui Nek Nada. Dia yang paling tua di sini, dan dia juga kena penyakit itu. Lewat gerbang, di antara rumah-rumah.']],
@@ -99,10 +101,11 @@ export function guarantee(s,chest=false){
  if(s.flags.ii_stock)s.inventory[tonic]=Math.max(5,s.forestReserve||0,count(s,tonic))
 }
 export class Forest{
- constructor(g){this.g=g;this.king=null;this.training=null;this.ride=null;this.caves=new Caves(this)}
+ constructor(g){this.g=g;this.king=null;this.training=null;this.ride=null;this.caves=new Caves(this);this.capital=new Capital(this)}
  tr(en,id){return this.g.language.enabled?id:en}
- get active(){return this.g.s?.chapter===2}
- goal(){const g=this.g,s=g.s,o=pending(s)[0]||currentGroup(s).find(o=>!s.flags[o.id])
+ get active(){return this.g.s?.chapter>=2}
+ goal(){const g=this.g,s=g.s;if(s.complete)return ''
+  const o=pending(s)[0]||currentGroup(s).find(o=>!s.flags[o.id])
   if(this.training)return this.training.stage<0?this.tr('Begin the Crescent Lesson','Mulai latihan tebas sabit'):this.training.goal
   if(this.king&&this.king.mode!=='peace'&&this.king.phase>1)return this.king.phase===2?this.tr('Cut both living roots with Crescent Break','Potong kedua akar hidup dengan tebas sabit'):this.tr('Break three bindings during recovery','Patahkan tiga pengikat saat penjaga lengah')
   const cave=this.caves.goal();if(cave)return cave
@@ -111,7 +114,7 @@ export class Forest{
   return l.always?this.tr('Head to ','Pergi ke ')+forestMaps[l.to].name:g.language.enabled?l.indo:l.label
  }
  // The map where the current objective is done, named under the instruction in the hint.
- goalPlace(){const g=this.g,s=g.s;if(this.training||this.king)return ''
+ goalPlace(){const g=this.g,s=g.s;if(this.training||this.king||s.complete)return ''
   const o=pending(s)[0]||currentGroup(s).find(o=>!s.flags[o.id]);const key=o?o.maps?(o.maps.includes(s.scene)?s.scene:o.maps[0]):o.map:routeLink(s)?.to
   return key&&forestMaps[key]?(g.language.enabled?placeId[key]:forestMaps[key].name):''
  }
@@ -148,7 +151,7 @@ export class Forest{
   g.arriveX=arrive??(back?(back.x<w/2?back.x+60:back.x-60):undefined);g.travel(to)
  }
  say(key,done,opts={}){
-  const src=extra[key]||lines[key]||[]
+  const src=extra[key]||lines[key]||capitalLines[key]||[]
   const pre=key==='legend'?[['Inscription','He forged a blade not to take human lives, but to return the lives that had been taken from them.','Ia menempa bilah untuk mengembalikan hidup yang direnggut dari manusia.'],['Old Harun','The kingdom forbade people from telling this version of the legend.','Kerajaan melarang orang menceritakan versi legenda ini.']]:[]
   this.speak([...pre,...src,...(additions[key]||[])],done,opts)
  }
@@ -162,6 +165,7 @@ export class Forest{
  after(){
   const g=this.g,s=g.s
   if(this.caves.after())return
+  if(this.capital.after())return
   // Beyond the gate the path walks itself: the rift takes them to Heartwood. Their first arrival there falls out of it.
   // On the way home the rift on the path throws them back out, facing the gate.
   if(s.scene==='heartwoodPath'&&s.flags.ii_seal){if(!s.flags.ii_back){g.keys.clear();this.ride=Object.assign(new Drop(this,()=>{this.ride=null;g.flag('ii_back')},BACK),{kind:'drop'})}return}
@@ -255,6 +259,7 @@ export class Forest{
  complete(o){
   const g=this.g,s=g.s,id=o.id.slice(3)
   if(s.flags[o.id])return
+  if(o.id.startsWith('iii_')){this.capital.complete(o);s.forestStepX=Math.round(g.p.x);g.flag(o.id);g.fx(o.pickup?'pickup':'puzzle');return}
   // Every object Najwa claims answers with the same small sound.
   if(o.pickup||pickups[id]||components[id])g.fx('claim')
   if(pickups[id])s.inventory[pickups[id]]=1
