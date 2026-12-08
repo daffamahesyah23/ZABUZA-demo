@@ -54,7 +54,7 @@ Superseded and **not to be reintroduced**:
 - **Playable character.** Najwa only. She must personally achieve every major victory and objective.
 - **Daffa.** An autonomous companion, never player-controlled. He helps, jokes and protects, but never completes an essential objective and never lands a boss's decisive blow.
   - **Secret, long-term:** Daffa betrays Najwa after Zabuza is found and becomes the final boss (Chapter IV).
-  - Never foreshadow this: no sinister music, expressions, lines or "secret" scenes. The friendship is genuine.
+  - Never foreshadow this openly: no sinister music, expressions, lines or "secret" scenes. The friendship is genuine. `GAME_DESIGN.md` §7 forbids only *excessively obvious* foreshadowing; small, deniable clues are allowed **only where the user approved them** (2026-12-08: the cave guidance in `caves.js`, where Daffa "lucks" into three right gates). Don't add new ones on your own; they are listed in `STORY_OUTLINE.md`.
 - **Lore.**
   - *Inheritance* magic moves suffering from one person to another. The kingdom secretly pushes it onto remote villages.
   - *The Ashening* slowly turns bodies to ash.

@@ -330,3 +330,13 @@ User ingin Daffa punya hubungan dengan gua itu. Usulan:
 - **Terungkap di Bab 3**: di arsip kerajaan (yang sama dengan catatan Darma) ada register pemberi terlarang: "Arunika. Pemberi melarikan diri ke Teluknaga bersama bayi laki-lakinya." Daffa baru tahu asal-usul ibunya di sana.
 - **Ironi:** segel menolak Daffa karena niatnya mengambil, tapi gua meloloskannya karena pemberian ibunya. Satu-satunya "memberi" yang Daffa bawa adalah milik ibunya, dan justru pemberian itulah yang dia benci. Penemuan di arsip menguatkan kesimpulannya: ibunya memberi, dan dunia mengambil segalanya darinya.
 - Terbuka: nama ibu Daffa.
+
+### 8h. Petunjuk kecil pengkhianatan [S]
+User (2026-12-08): adegan gua memang **petunjuk kecil yang disengaja**. Ini menyesuaikan 8g:
+- Ibu Daffa sempat bercerita sebelum meninggal: dia orang Arunika, seorang pemberi, dan gua itu "mengenali darah kami". Daffa **tahu**, atau setidaknya curiga kuat, bahwa gua akan membuka jalan untuknya.
+- Dia sengaja membiarkan Najwa berjalan di depan, karena berjalan duluan berarti membuka asal-usul ibunya, Inheritance sukarela, dan masa lalunya. Baru setelah mereka benar-benar buntu dia maju.
+- "Nggak" dan "Hari ini aku lagi hoki" adalah **setengah kebohongan**: petunjuk kecil yang masih bisa disangkal. Pemain yang jeli akan bertanya-tanya kenapa dia bisa memilih tiga gerbang benar berturut-turut.
+- Motifnya duka dan rahasia, bukan niat jahat terhadap Najwa. Persahabatannya tetap tulus.
+- Terbuka di Bab 3 (arsip pemberi terlarang): Najwa tahu soal ibu Daffa, dan Daffa mengaku dia sudah tahu sejak di gua.
+
+**Aturan petunjuk:** cuma petunjuk yang disetujui user yang boleh ada di Bab 1–2. Sejauh ini cuma ini: adegan gua (`dist/caves.js`, `help` dan `outHelped`). Tetap tanpa musik, ekspresi, atau adegan rahasia yang mencurigakan (`GAME_DESIGN.md` §7, `CLAUDE.md` §2).
