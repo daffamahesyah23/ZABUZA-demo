@@ -250,7 +250,7 @@ Release checklist:
 - **Screenshots get overwritten.** `chapter.py`, `feedback.py` and `forest.py` overwrite tracked screenshots under `qa/`. For verification-only runs, copy the repository to a scratch directory (excluding `.git` and `dist/downloads`) and run them there.
 - **The ZIP gets rewritten.** `tools/package_game.py` **always** rewrites `dist/downloads/ZABUZA.zip`, even with only `--offline`. Treat that as a deliberate release step.
 - **Sprite generator.** `tools/paint_actors.py` predates Chapter II. Running it rebuilds `portraits.png` **without** the Fatih, Nada, Bayu and Abiyan columns, and doesn't produce their atlases. Don't run it until its Chapter II coverage is restored.
-- **Unreproducible assets.** The Chapter II backgrounds, the four Chapter II NPC atlases, `rootbound.png`, `forest-ferry.png` and `overlook-ledge.png` have no generator in the repository. Treat them as source assets.
+- **Unreproducible assets.** The Chapter II backgrounds, the four Chapter II NPC atlases, `forest-ferry.png` and `overlook-ledge.png` have no generator in the repository. Treat them as source assets.
 - **Code ids vs display names.** `edrin`/`mina` are code ids for Raihan and Tsuraya. Don't rename the ids, because saves and story triggers depend on them.
 - **Legacy cleanup candidates.** `keepsakes.js`, the unused `block` script in `story.js`, `KeyK` in the preventDefault list, and the orphaned `dist/downloads/ZABUZA-Chapter-I.zip` (19 MB, published to Pages). Remove them only with the user's approval.
 - **Free-roam input.** Once a chapter is complete, its free-roam mode accepts only movement keys, plus E at the night camp for Continue Journey. This is intentional.
