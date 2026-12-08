@@ -28,7 +28,7 @@ export const lines = {
   [
    "Najwa",
    "Because you already ate yours?",
-   "Karena punyamu sudah kamu makan?"
+   "Karena punyamu udah kamu makan?"
   ],
   [
    "Daffa",
@@ -114,7 +114,7 @@ export const lines = {
   [
    "Najwa",
    "Wait. I think we're here.",
-   "Sebentar. Kayaknya kita sudah sampai."
+   "Sebentar. Kayaknya kita udah sampai."
   ],
   [
    "Daffa",
@@ -124,7 +124,7 @@ export const lines = {
   [
    "Najwa",
    "Yeah. The river looks exactly like the one drawn on it. The first seal should be somewhere inside the forest.",
-   "Iya. Bentuk sungainya persis. Segel pertama mestinya ada di dalam hutan."
+   "Iya. Bentuk sungainya persis. Segel pertama harusnya ada di dalam hutan."
   ],
   [
    "Daffa",
@@ -139,7 +139,7 @@ export const lines = {
   [
    "Daffa",
    "Of course there isn’t.",
-   "Ya, tentu saja nggak ada."
+   "Ya iyalah, nggak ada."
   ]
  ],
  "cross": [
@@ -173,12 +173,12 @@ export const lines = {
   [
    "Daffa",
    "Looks like they've been here for a long time.",
-   "Sepertinya sudah lama di sini."
+   "Kayaknya udah lama banget di sini."
   ],
   [
    "Najwa",
    "Our healer used to receive supplies like these.",
-   "Tabib di desa kita dulu menerima kiriman seperti ini."
+   "Tabib di desa kita dulu juga dapet kiriman kayak gini."
   ],
   [
    "Daffa",
@@ -220,7 +220,7 @@ export const lines = {
   [
    "Najwa",
    "Why is Arunika so hard to reach? We had to come through the caves.",
-   "Kenapa Arunika susah sekali didatangi? Kami sampai harus lewat gua."
+   "Kenapa Arunika susah banget didatengin? Kami sampai harus lewat gua."
   ],
   [
    "Nada",
@@ -230,7 +230,7 @@ export const lines = {
   [
    "Najwa",
    "The merchant at the cave mouth wouldn’t tell us. He said we had to show our resolve.",
-   "Pedagang di mulut gua nggak mau kasih tahu. Katanya kami harus menunjukkan tekad."
+   "Pedagang di mulut gua nggak mau ngasih tahu. Katanya kami harus nunjukin tekad."
   ],
   [
    "Nada",
@@ -267,7 +267,7 @@ export const lines = {
   [
    "Najwa",
    "It’s lovely. I’ll keep it.",
-   "Bagus banget. Aku simpan, ya."
+   "Bagus banget. Kakak simpan, ya."
   ],
   [
    "Daffa",
@@ -319,7 +319,7 @@ export const lines = {
   [
    "Najwa",
    "We’re looking for a seal. According to this map, the first one is somewhere in Everwold.",
-   "Kami mencari segel. Menurut peta ini, segel pertama ada di suatu tempat di Everwold."
+   "Kami lagi nyari segel. Kata peta ini, segel pertama ada di suatu tempat di Everwold."
   ],
   [
    "Bayu",
@@ -349,12 +349,12 @@ export const lines = {
   [
    "Daffa",
    "Encouraging.",
-   "Menyemangati sekali."
+   "Wah, makasih semangatnya."
   ],
   [
    "Daffa",
    "Before we go and get ourselves killed... could you look at this?",
-   "Sebelum kami mati konyol di sana... bisa tolong lihat ini?"
+   "Sebelum kami mati konyol di sana... bisa tolong lihatin ini?"
   ],
   [
    "Bayu",
@@ -374,7 +374,7 @@ export const lines = {
   [
    "Daffa",
    "I'm just used to it.",
-   "Sudah nyaman di tangan saja."
+   "Udah pas aja di tangan."
   ],
   [
    "Najwa",
@@ -384,7 +384,7 @@ export const lines = {
   [
    "Daffa",
    "Thank you for your valuable opinion.",
-   "Terima kasih atas pendapatmu yang berharga."
+   "Makasih lho, masukannya berharga banget."
   ]
  ],
  "lesson": [
@@ -438,7 +438,7 @@ export const lines = {
   [
    "Daffa",
    "Look at you. A real knight now.",
-   "Wah, sudah jadi kesatria sungguhan."
+   "Wih, udah jadi kesatria beneran nih."
   ],
   [
    "Najwa",
@@ -488,7 +488,7 @@ export const lines = {
   [
    "Najwa",
    "The devices Nek Nada told us about?",
-   "Alat ukur yang diceritakan Nek Nada?"
+   "Alat ukur yang diceritain Nek Nada?"
   ],
   [
    "Bayu",
@@ -513,7 +513,7 @@ export const lines = {
   [
    "Najwa",
    "Thank you, Pak Bayu.",
-   "Terima kasih, Pak Bayu."
+   "Makasih banyak, Pak Bayu."
   ],
   [
    "Bayu",
@@ -523,7 +523,7 @@ export const lines = {
   [
    "Daffa",
    "Deal. We’ll come back to thank you, with interest.",
-   "Siap. Nanti kami kembali buat berterima kasih, plus bunganya."
+   "Siap. Nanti kami balik lagi buat bilang makasih, plus bawa bunganya."
   ]
  ],
  "classification": [
@@ -550,12 +550,12 @@ export const lines = {
   [
    "Najwa",
    "If they did the same thing in our village...",
-   "Kalau mereka juga melakukan hal yang sama di desa kita..."
+   "Kalau mereka ngelakuin hal yang sama di desa kita..."
   ],
   [
    "Daffa",
    "It doesn't necessarily mean they caused the illness.",
-   "Belum tentu mereka penyebab penyakitnya."
+   "Belum tentu mereka yang bikin penyakitnya."
   ],
   [
    "Najwa",
@@ -565,7 +565,7 @@ export const lines = {
   [
    "Daffa",
    "Keep the documents. We'll find out.",
-   "Simpan dokumennya. Kita cari tahu."
+   "Simpen dokumennya. Kita cari tahu."
   ]
  ],
  "legend": [
@@ -589,7 +589,7 @@ export const lines = {
   [
    "Najwa",
    "There's something I still need to find.",
-   "Ada sesuatu yang masih harus kucari."
+   "Ada yang masih harus Kakak cari."
   ],
   [
    "Abiyan",
@@ -599,7 +599,7 @@ export const lines = {
   [
    "Najwa",
    "I'll visit again before I leave the forest.",
-   "Sebelum keluar hutan, aku pasti mampir."
+   "Sebelum keluar hutan, Kakak pasti mampir dulu."
   ]
  ],
  "roots": [
@@ -616,7 +616,7 @@ export const lines = {
   [
    "Daffa",
    "You've been promoted. You're a lumberjack now.",
-   "Sudah naik pangkat. Sekarang jadi penebang kayu."
+   "Naik pangkat, nih. Sekarang jadi tukang tebang kayu."
   ]
  ],
  "help": [
@@ -655,7 +655,7 @@ export const lines = {
   [
    "Daffa",
    "I prefer the word prepared.",
-   "Aku lebih suka bilang siap-siap."
+   "Aku lebih suka nyebutnya siaga."
   ],
   [
    "Najwa",
@@ -670,17 +670,17 @@ export const lines = {
   [
    "Najwa",
    "To Arunika. I want her to meet Abiyan.",
-   "Ke Arunika. Aku mau kenalkan dia sama Abiyan."
+   "Ke Arunika. Aku mau kenalin dia sama Abiyan."
   ],
   [
    "Daffa",
    "Then we'll need to find a route without monsters.",
-   "Berarti kita perlu jalan yang bebas monster."
+   "Berarti jalannya harus bebas monster dulu."
   ],
   [
    "Najwa",
    "You can clear the road first.",
-   "Kamu bisa bersihkan jalannya dulu."
+   "Ya kamu yang beresin duluan."
   ],
   [
    "Daffa",
@@ -741,7 +741,7 @@ export const lines = {
   [
    "Najwa",
    "I think that thing is controlling it.",
-   "Kayaknya benda itu yang mengendalikannya."
+   "Kayaknya benda itu yang ngendaliin dia."
   ],
   [
    "Daffa",
@@ -758,7 +758,7 @@ export const lines = {
   [
    "Najwa",
    "It's over.",
-   "Sudah selesai."
+   "Udah selesai."
   ],
   [
    "Daffa",
@@ -795,7 +795,7 @@ export const lines = {
   [
    "Daffa",
    "Then maybe someone there can explain this device.",
-   "Mungkin di sana ada yang bisa jelaskan alat ini."
+   "Mungkin di sana ada yang bisa jelasin alat ini."
   ],
   [
    "Najwa",
@@ -829,7 +829,7 @@ export const lines = {
   [
    "Daffa",
    "I think so.",
-   "Sepertinya iya."
+   "Kayaknya iya."
   ],
   [
    "Najwa",
@@ -859,7 +859,7 @@ export const lines = {
   [
    "Najwa",
    "One seal down.",
-   "Satu segel sudah pecah."
+   "Satu segel udah pecah."
   ],
   [
    "Daffa",
@@ -874,7 +874,7 @@ export const lines = {
   [
    "Daffa",
    "Yesterday, we didn't even know if the sword actually existed.",
-   "Kemarin saja kita bahkan belum tahu pedangnya benar-benar ada atau nggak."
+   "Kemarin aja kita belum tahu pedangnya beneran ada atau nggak."
   ],
   [
    "Najwa",
@@ -904,7 +904,7 @@ export const lines = {
   [
    "Daffa",
    "Then let's rest. We'll keep going tomorrow.",
-   "Kalau begitu, ayo istirahat. Besok kita lanjut."
+   "Ya udah, istirahat dulu. Besok lanjut lagi."
   ]
  ],
  "trader": [
@@ -926,7 +926,7 @@ export const lines = {
   [
    "Najwa",
    "We’re looking for something hidden in this forest. Something that might help everyone in Elaris who’s sick with the Ashening.",
-   "Kami mencari sesuatu yang tersembunyi di hutan ini. Sesuatu yang mungkin bisa menolong orang-orang di seluruh Elaris yang kena Ashening."
+   "Kami lagi nyari sesuatu yang tersembunyi di hutan ini. Sesuatu yang mungkin bisa nolong semua orang di Elaris yang kena Ashening."
   ],
   [
    "Merchant",
@@ -986,7 +986,7 @@ export const lines = {
   [
    "Najwa",
    "Then we’ll show it.",
-   "Kalau begitu akan kami tunjukkan."
+   "Ya udah, kami tunjukin."
   ],
   [
    "Daffa",
@@ -1112,7 +1112,7 @@ export const lines = {
   [
    "Najwa",
    "We kept choosing, again and again, until the cave let us through.",
-   "Kami terus memilih, berkali-kali, sampai gua itu membiarkan kami lewat."
+   "Kami milih terus, berkali-kali, sampai guanya ngebiarin kami lewat."
   ],
   [
    "Old Harun",
@@ -1159,12 +1159,12 @@ export const lines = {
   [
    "Najwa",
    "The medicine was sent two months before the first case. Why prepare medicine for an illness nobody had yet?",
-   "Obatnya sudah dikirim dua bulan sebelum kasus pertama. Kenapa mereka menyiapkan obat untuk penyakit yang belum ada?"
+   "Obatnya udah dikirim dua bulan sebelum kasus pertama. Ngapain mereka nyiapin obat buat penyakit yang belum ada?"
   ],
   [
    "Daffa",
    "Good question. Maybe the answer is somewhere here.",
-   "Pertanyaan bagus. Mungkin jawabannya ada di sini."
+   "Pertanyaan bagus. Siapa tahu jawabannya ada di sini."
   ]
  ],
  "pathQuiet": [
@@ -1240,7 +1240,7 @@ export const lines = {
   [
    "Najwa",
    "Then we go forward. If the seal is anywhere, it’s down here.",
-   "Kalau begitu kita maju. Kalau segelnya ada, pasti di bawah sini."
+   "Ya udah, kita maju. Kalau segelnya ada, pasti di bawah sini."
   ]
  ],
  "device": [
@@ -1267,7 +1267,7 @@ export const lines = {
   [
    "Najwa",
    "Why would something of the kingdom's be chained to a forest guardian?",
-   "Kenapa barang kerajaan bisa terpasang di dada penjaga hutan?"
+   "Kok barang kerajaan bisa nempel di dada penjaga hutan?"
   ],
   [
    "Daffa",
@@ -1277,7 +1277,7 @@ export const lines = {
   [
    "Najwa",
    "Either way, I'm keeping it. Somebody owes us an explanation.",
-   "Yang jelas, ini kusimpan. Ada yang berutang penjelasan ke kita."
+   "Pokoknya ini aku simpen. Ada yang utang penjelasan ke kita."
   ]
  ],
  "riftHome": [
@@ -1311,12 +1311,12 @@ export const lines = {
   [
    "Najwa",
    "It's the path behind the Heartwood gate. We're back.",
-   "Ini jalan di balik gerbang Heartwood. Kita sudah kembali."
+   "Ini jalan di balik gerbang Heartwood. Kita udah balik."
   ],
   [
    "Daffa",
    "The guardian sent us home. Polite of it.",
-   "Penjaganya memulangkan kita. Sopan juga dia."
+   "Penjaganya ngepulangin kita. Sopan juga dia."
   ],
   [
    "Najwa",
@@ -1383,7 +1383,7 @@ export const lines = {
   [
    "Najwa",
    "Then we broke the first seal. I think that's what you felt.",
-   "Terus kami pecahkan segel pertama. Kayaknya itu getaran yang kalian rasakan."
+   "Terus kami pecahin segel pertama. Kayaknya itu getaran yang kalian rasain."
   ],
   [
    "Old Harun",
@@ -1443,7 +1443,7 @@ export const lines = {
   [
    "Najwa",
    "Mm. It's free now.",
-   "Hmm. Sekarang dia sudah bebas."
+   "Hmm. Sekarang dia udah bebas."
   ],
   [
    "Abiyan",
@@ -1463,12 +1463,12 @@ export const lines = {
   [
    "Najwa",
    "We have to keep going. The map points somewhere new now.",
-   "Kami harus lanjut. Petanya sekarang menunjuk ke tempat baru."
+   "Kami harus lanjut. Petanya sekarang nunjuk ke tempat baru."
   ],
   [
    "Fatih",
    "Already? You only just got back!",
-   "Sudah mau pergi? Baru juga balik!"
+   "Udah mau pergi? Baru juga balik!"
   ],
   [
    "Daffa",
@@ -1518,7 +1518,7 @@ export const lines = {
   [
    "Najwa",
    "I told you I would.",
-   "Kan sudah kubilang."
+   "Kan Kakak udah bilang."
   ],
   [
    "Abiyan",
@@ -1558,7 +1558,7 @@ export const lines = {
   [
    "Najwa",
    "Teluknaga? Then... could you carry a letter for us? To a girl named Suri.",
-   "Teluknaga? Kalau begitu... boleh titip surat? Buat anak perempuan namanya Suri."
+   "Teluknaga? Kalau gitu... boleh titip surat? Buat anak perempuan namanya Suri."
   ],
   [
    "Ilham",
@@ -1573,7 +1573,7 @@ export const lines = {
   [
    "Najwa",
    "Of course you are.",
-   "Sudah kuduga."
+   "Udah kuduga."
   ]
  ],
  "deliverLetter": [
@@ -1610,7 +1610,7 @@ export const lines = {
   [
    "Daffa",
    "Isn't that the road they closed?",
-   "Bukannya jalan itu sudah ditutup?"
+   "Bukannya jalan itu udah ditutup?"
   ],
   [
    "Old Harun",

@@ -259,3 +259,5 @@ Next three steps:
 1. Tell the user the Chapter I lore findings and wait for their decisions before editing.
 2. Casual ("gaul") Indonesian pass across Chapters I–II for young speakers; elders stay warm. Then regression.
 3. Ask before deleting the now-unused `backgrounds/overlook.webp` and `props/overlook-ledge.png`. Push to `main` only when asked.
+
+Update (same day): casual Indonesian pass done for young speakers (id-story.js, forest-lines.js, forest.js). Chapter I lore findings were reported to the user, no edits; wait for their decisions.

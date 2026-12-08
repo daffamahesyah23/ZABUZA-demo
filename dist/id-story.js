@@ -4,71 +4,71 @@ export const idLines = {
   wake: ['Kok aku nangis?', 'Tadi aku mimpi buruk. Aku yakin. Tapi mimpi apa, ya?', 'Udah lupa. Yang masih kerasa cuma takutnya.'],
   letter: [
     'Temui aku di dekat pohon tua.\n\nKali ini jangan lama-lama, ya.\n\n— Daffa',
-    'Aku lari pun pasti dibilangnya terlambat.'
+    'Aku lari pun pasti tetep dibilang telat.'
   ],
   books: [
-    'Ibu pernah menyelipkan daun pakis di antara halaman ini. Warna hijaunya sudah pudar, tapi urat daunnya masih kelihatan semua.'
+    'Ibu dulu nyelipin daun pakis di halaman ini. Hijaunya udah pudar, tapi urat daunnya masih kelihatan semua.'
   ],
   memento: [
-    'Dua guratan di tiang pintu, bekas kami mengukur tinggi badan. Waktu diukur terakhir, dia berjinjit.'
+    'Dua guratan di tiang pintu, bekas kami ngukur tinggi badan. Yang terakhir, dia jinjit.'
   ],
   market: [
     'Pagi, Najwa! Lonceng pasar belum berbunyi, kamu sudah keluar.',
-    'Pagi, Tsuraya. Daffa menunggu di dekat pohon tua.',
+    'Pagi, Tsuraya. Daffa lagi nungguin aku di pohon tua.',
     'Kalau begitu, susuri sungai, lalu seberangi jembatan kayu. Dia tadi lewat. Pertanyaannya saja cukup buat tiga orang.',
-    'Dia tanya-tanya soal reruntuhan lagi?',
+    'Dia nanya-nanya soal reruntuhan lagi?',
     'Kemarin Raihan membawa pulang sebuah prasasti. Menurut dia, tanda-tandanya berasal dari kuil tua di sebelah timur padang rumput.',
-    'Pantas semua orang membicarakannya.',
+    'Pantes semua orang ngomongin itu.',
     'Orang-orang butuh harapan. Ibu Suri tadi pagi datang membeli beras. Tabib semalaman menemani Suri.',
-    'Penyakit Abunya makin parah?',
+    'Penyakit Abunya makin parah, ya?',
     'Dulu kerajaan mengirim tabib lewat jalan ini. Sekarang surat kami terus berangkat, tapi tak satu pun dapat balasan.',
-    'Setelah bertemu Daffa, aku mampir ke rumah tabib.',
+    'Abis ketemu Daffa, aku mampir ke rumah tabib.',
     'Jaga satu sama lain, ya. Kalau berpapasan dengan serigala di luar desa, perhatikan gerak bahunya. Sebelum sampai kuil, singgahlah di pondok penggembala.'
   ],
   washer: [
-    'Rani selalu menjemur baju biru kecil itu di ujung sini. Dari jendelanya, Suri bisa melihatnya.'
+    'Rani selalu jemur baju biru kecil itu di ujung sini. Biar Suri bisa lihat dari jendelanya.'
   ],
   bridge: [
-    'Ada cangkang biru berkilau di bawah jembatan. Masih ada sedikit pasir sungai di dalamnya.'
+    'Ada cangkang biru kinclong di bawah jembatan. Di dalamnya masih ada sedikit pasir sungai.'
   ],
   tree: [
-    'Kamu terlambat.',
+    'Kamu telat.',
     'Cuma lima menit.',
-    'Lima menit yang sepi sekali.',
-    'Dramatis sekali.',
+    'Lima menit yang sepi banget.',
+    'Lebay.',
     'Tapi kamu suka, kan?',
-    'Raihan menemukan sesuatu di dekat reruntuhan. Dia sampai menutupinya pakai taplak kesayangannya. Entah benda kuno, entah makan siang.',
-    'Kalau begitu, ayo ke sana sebelum keburu dia makan.'
+    'Raihan nemu sesuatu di dekat reruntuhan. Sampai ditutupin pakai taplak kesayangannya. Antara barang kuno, atau makan siang.',
+    'Ya udah, ke sana sebelum keburu dia makan.'
   ],
   carving: [
-    'Kita mengukir perahu di sini waktu kemarau sampai mengeringkan kolam.',
-    'Kamu yang mengukir perahu. Kalau ukiranku, kita sepakat menyebutnya perahu.'
+    'Kita pernah ngukir perahu di sini, pas kemarau bikin kolamnya kering.',
+    'Kamu yang ngukir perahu. Ukiranku cuma kita sepakati aja namanya perahu.'
   ],
   sick: [
     'Sudah kucoba segala cara. Penyakitnya terus menjalar.',
-    'Suri akan sembuh?',
+    'Suri bakal sembuh, kan?',
     'Seandainya aku bisa menjawabnya.',
-    'Apa kerajaan sudah mengirim orang?',
+    'Kerajaan udah ngirim orang belum?',
     'Surat-surat kami sudah tak pernah dibalas.',
-    'Aku masih bisa dengar, lho.',
-    'Apa yang bisa membantunya sekarang?',
+    'Aku masih bisa denger, lho.',
+    'Terus, apa yang bisa bantu dia sekarang?',
     'Daun perak. Batangnya yang sejuk meredakan rasa terbakar. Ada serumpun di balik batu tempat orang mencuci.'
   ],
   herb: [
-    'Bagian bawah daunnya keperakan. Ini yang kita cari.'
+    'Bawah daunnya keperakan. Ini dia yang kita cari.'
   ],
   give: [
     'Pegang tangkai daunnya, Suri. Seperti memegang gagang payung kecil.',
     'Dingin.',
     'Setidaknya sakitnya sedikit reda. Seandainya kita juga bisa memberinya lebih banyak waktu.',
-    'Kalau begitu, kami akan cari caranya.',
+    'Kalau gitu, kami yang bakal cari caranya.',
     'Bawa tonik ini. Minum kalau perjalanan kalian terasa berat.'
   ],
   shellgift: [
-    'Coba dengarkan. Ada pesan dari sungai untukmu.',
-    'Itu cuma suara telingaku sendiri.',
-    'Berarti telingamu tahu seperti apa suara sungai.',
-    'Boleh kusimpan?'
+    'Coba dengerin. Sungai nitip pesan buat kamu.',
+    'Itu mah suara telingaku sendiri.',
+    'Berarti telingamu tahu suara sungai kayak gimana.',
+    'Boleh buat aku?'
   ],
   dried: [
     'Dulu setiap surat kami kirim rangkap dua. Satu lewat darat, satu lagi naik perahu. Tanda terimanya masih kusimpan.'
@@ -80,10 +80,10 @@ export const idLines = {
     'Kutukan juga?',
     'Kalau legenda itu benar, bahkan maut sekalipun.',
     'Lihat garis di bawah gagangnya? Garis itu terputus di tepi batu. Ada kepingan lain di kuil tua.',
-    'Kalau ada benang yang mengikat penyakit ini pada Teluknaga… mungkin pedang itu bisa memutuskannya.',
-    'Nah, apa lagi yang kita tunggu?',
-    'Kedengarannya gampang kalau kamu yang bilang.',
-    'Apa-apa memang lebih gampang kalau berdua.'
+    'Kalau memang ada benang yang ngikat penyakit ini ke Teluknaga… mungkin pedang itu bisa motongnya.',
+    'Nah, terus nunggu apa lagi?',
+    'Kamu ngomongnya kayak gampang aja.',
+    'Apa-apa emang lebih gampang kalau berdua.'
   ],
   ledger: [
     'Buku catatan bea yang lama. Dua puluh pedati gandum berangkat ke ibu kota. Di halaman kepulangan, dua puluh kolom kosong.',
@@ -95,63 +95,63 @@ export const idLines = {
     'Pemukulnya ada di laci. Aku memang menjual barang antik, tapi aku juga suka ketenangan.'
   ],
   hill: [
-    'Itu atap rumahmu. Coba lihat di antara dua pohon kelapa itu.',
-    'Dari sini, satu ibu jariku bisa menutupi seluruh desa.',
-    'Tahan sebentar. Kasih desanya kesempatan berteduh.'
+    'Itu atap rumahmu. Lihat deh, di antara dua pohon kelapa itu.',
+    'Dari sini, satu jempolku bisa nutupin seluruh desa.',
+    'Tahan bentar. Biar desanya ngadem dulu.'
   ],
   banter: [
     'Lumayan.',
     'Aku tahu.',
-    'Sebenarnya aku mau bilang hebat.',
-    'Terlambat.'
+    'Sebenernya aku mau bilang keren.',
+    'Telat.'
   ],
   stone: [
-    'Patok jalan. Ada yang mencoret angka jarak ke ibu kota, lalu mengukir jarak pulang.'
+    'Patok jalan. Ada yang nyoret jarak ke ibu kota, terus ngukir jarak ke rumah.'
   ],
   flowers: [
-    'Dulu Raihan membayarku untuk memetik bunga ini. Ternyata dia cuma ingin tokonya bebas dariku seharian itu.',
+    'Raihan pernah bayar aku buat metik bunga ini. Ternyata dia cuma pengin tokonya bebas dari aku seharian.',
     'Bayarannya lumayan?',
-    'Aku pulang membawa bunga sampai kedua tanganku penuh.'
+    'Aku pulang bawa bunga sampai dua tanganku penuh.'
   ],
   shelter: [
-    'Dulu para penggembala menambatkan kuda kecil mereka di sini. Di bawah batu itu masih ada tempat buat beristirahat.',
-    'Pemandangannya juga bagus sekali buat yang kebagian tugas mengawasi orang beristirahat.'
+    'Dulu para penggembala nambatin kuda kecil mereka di sini. Di bawah batu itu masih ada tempat buat istirahat.',
+    'Pemandangannya juga mantap buat yang kebagian tugas ngawasin orang istirahat.'
   ],
   exterior: [
-    'Jalannya menembus sela-sela akar.',
-    'Sepertinya pohon-pohon ini sudah menemukan tempat ini jauh sebelum Raihan.'
+    'Jalannya nembus sela-sela akar.',
+    'Kayaknya pohon-pohon ini udah nemuin tempat ini jauh sebelum Raihan.'
   ],
   inscription: [
     'Apa yang diberikan kepada seseorang mesti diambil dari orang lain.',
-    'Tak ada nama di bawah tulisannya.',
-    'Mungkin mereka mengira semua orang sudah tahu siapa penulisnya.'
+    'Nggak ada nama di bawah tulisannya.',
+    'Mungkin mereka kira semua orang udah tahu siapa yang nulis.'
   ],
   seedclue: [
     'Aku tidur di bawah tanah, menyimpan hari esok di dalam diriku. Yang jatuh dari atas membangunkanku. Baru setelah itu aku meraih hangat yang dulu tak bisa kulihat.'
   ],
   lucky: [
-    'Coba tekan takik di bawah tepinya. Nah.',
+    'Coba pencet takik di bawah pinggirannya. Nah.',
     'Kok kamu tahu?',
-    'Cuma kebetulan tebakanku benar.'
+    'Tebakan doang. Untung bener.'
   ],
   lightclue: [
-    'Ikuti berkas cahaya dari celah di atas. Sisi yang mengilap memantulkan cahaya. Bagian belakang yang berlapis tembaga menahannya.',
-    'Setiap kali diputar, cermin bergerak seperempat putaran. Roda giginya bergantian memutar cermin kanan maju dan cermin kiri mundur. Cermin pertama dan terakhir juga saling terhubung.'
+    'Ikutin berkas cahaya dari celah di atas. Sisi yang mengilap mantulin cahaya. Bagian belakang yang tembaga nahan cahayanya.',
+    'Tiap diputar, cermin geser seperempat putaran. Roda giginya gantian muter cermin kanan maju dan cermin kiri mundur. Cermin pertama dan terakhir juga nyambung.'
   ],
   muralclue: [
-    'Ukiran pertama mengulurkan daun. Yang kedua menuangkan air. Cuma tangan kosong itu yang bisa menerima.',
-    'Lihat tempat bayangannya jatuh. Ada celah di dinding.'
+    'Ukiran pertama ngasih daun. Yang kedua nuangin air. Cuma tangan kosong itu yang bisa nerima.',
+    'Lihat bayangannya jatuh di mana. Ada celah di dinding.'
   ],
   tabletclue: [
-    'Batunya licin di tempat orang dulu menempelkan tangan. Tak ada yang tumbuh di dalam bekas telapak itu.'
+    'Batunya licin di bagian orang-orang dulu nempelin tangan. Nggak ada yang tumbuh di dalam bekas telapak itu.'
   ],
   gate: [
-    'Apa pun yang ada di balik pintu itu, kita masuk berdua.'
+    'Apa pun yang ada di balik pintu itu, kita masuk bareng.'
   ],
   guardianGift: [
-    'Najwa, ulurkan tanganmu. Ini tiga botol tonik. Sengaja kubungkus supaya botol kacanya tak saling beradu.',
+    'Najwa, sini tanganmu. Tiga botol tonik. Sengaja kubungkus biar botolnya nggak saling bentur.',
     'Tiga? Kukira isi tasmu cuma batu.',
-    'Yang itu di kantong sebelah. Simpan ini bersama tonikmu. Aku akan tetap di dekatmu.'
+    'Batunya di kantong sebelah. Simpen ini bareng tonikmu. Aku nggak bakal jauh-jauh.'
   ],
   guardian: [
     'Perhatikan tanda merah di lantai. Tekan Shift untuk mengelak saat pedangnya menerjang. Tekan Spasi untuk melompati sapuan rendah atau gelombang yang mendekat.',
@@ -160,56 +160,56 @@ export const idLines = {
   ],
   block: ['Najwa! Sekarang!'],
   rewards: [
-    'Bantu aku periksa bagian belakang singgasana. Ada rongga di batunya.',
+    'Bantu aku cek belakang singgasana. Ada rongga di batunya.',
     'Peta. Di balik lipatannya, tintanya masih biru.',
-    'Ada tulisan di bawahnya. Tolong arahkan cahayanya ke sini.',
+    'Ada tulisan di bawahnya. Arahin cahayanya ke sini, dong.',
     'Tiga segel yang tersebar di penjuru Elaris mengikat tempat Zabuza bersemayam. Hanya jika ketiganya telah dipatahkan, jalan menuju ke sana akan terungkap.',
-    'Ada tiga tanda di pinggir peta. Jalan yang digambar cuma menuju tanda pertama.',
+    'Ada tiga tanda di pinggir peta. Jalannya cuma digambar ke tanda pertama.',
     'Lewat hutan purba. Lihat ukiran di samping akar itu? Tandanya sama.',
     'Iya, aku lihat.',
-    'Kita jiplak dulu prasasti ini. Malam ini kita istirahat. Besok kita ikuti jalan ini.'
+    'Kita jiplak dulu prasastinya. Malam ini istirahat. Besok kita ikutin jalan ini.'
   ],
   night: [
     'Tanganmu masih gemetar.',
-    'Kukira kalau aku sibuk melipat peta, kamu tak akan melihatnya.',
-    'Sini, satu sudutnya buat aku. Kalau lipatannya miring, kita tanggung berdua.',
-    'Waktu pedang itu mengayun turun, yang terpikir olehku malah jendela kamarku. Aku lupa menutupnya.',
-    'Yang suka macet itu? Sudah kuperiksa sebelum kita pergi.',
-    'Kamu jalan balik sejauh itu?',
+    'Kukira kalau aku sibuk ngelipat peta, kamu nggak bakal sadar.',
+    'Sini, satu ujungnya buat aku. Kalau lipatannya miring, kita tanggung bareng.',
+    'Pas pedang itu ngayun turun, yang kepikiran sama aku malah jendela kamar. Aku lupa nutup.',
+    'Yang suka macet itu? Udah kucek sebelum kita berangkat.',
+    'Kamu balik lagi jauh-jauh cuma buat itu?',
     'Kalau hujan, kamu pasti kepikiran buku-bukumu.',
-    'Aku takut hari ini, Daffa. Bahkan sejak kita masih di rumah Suri.',
-    'Aku juga. Aku terus bicara karena setiap kali aku diam, baru terasa betapa terengah-engahnya napasku.',
-    'Aku senang dengar suaramu. Tanpa menoleh pun aku tahu kamu ada di mana.',
-    'Kalau begitu, besok kuceritakan dari awal sampai akhir tentang angsa yang mencuri makan siang Raihan.',
-    'Separuh saja. Sisakan sedikit buat perjalanan pulang.',
-    'Bagaimana kalau kita benar-benar menemukannya?',
+    'Aku takut banget hari ini, Daffa. Dari kita masih di rumah Suri.',
+    'Aku juga. Aku ngoceh terus soalnya tiap diam, kerasa napasku ngos-ngosan.',
+    'Aku seneng denger suaramu. Nggak usah nengok pun aku tahu kamu di mana.',
+    'Kalau gitu, besok kuceritain lengkap soal angsa yang nyolong makan siang Raihan.',
+    'Setengah aja. Sisain buat perjalanan pulang.',
+    'Gimana kalau kita beneran nemu?',
     'Pedang itu?',
-    'Kita bisa menyelamatkan semua orang.',
-    'Mungkin kita bisa mengubah segalanya.',
-    'Nanti kalau kita pulang, mau menungguku lagi di pohon itu? Biarpun aku lama sekali?',
-    'Kali ini kubawakan sarapan. Dua porsi.',
-    'Janji kita akan pulang bersama?',
+    'Kita bisa nyelamatin semua orang.',
+    'Mungkin kita bisa ngubah semuanya.',
+    'Nanti pas kita pulang, kamu mau nungguin aku lagi di pohon itu? Walaupun aku lama banget?',
+    'Kali ini aku bawain sarapan. Dua porsi.',
+    'Janji kita pulang bareng?',
     'Aku janji.'
   ],
   well: [
     'Beberapa tahun lalu tali sumurnya dua kali lebih panjang. Pasti airnya makin dekat ke permukaan.',
-    'Atau justru dasarnya yang naik mendekati kita.',
+    'Atau malah dasarnya yang naik nyamperin kita.',
     'Kalau kupikirkan terus, nanti malam aku susah tidur.'
   ],
   offering: [
-    'Semangkuk kecil nasi. Sepertinya baru ditaruh, burung-burung pun belum menemukannya.',
-    'Aku senang masih ada yang mau berjalan sejauh ini.'
+    'Semangkuk kecil nasi. Kayaknya baru ditaruh, burung-burung aja belum nemu.',
+    'Aku seneng masih ada yang mau jalan sejauh ini.'
   ],
   loom: [
     'Sehelai benang melintas, lalu sehelai lagi kembali. Kata ibuku, setiap lembar kain menyimpan dua perjalanan.'
   ],
   arch: [
-    'Tak ada batu pengunci di puncak lengkungan ini.',
-    'Lalu apa yang menahannya?',
-    'Bagaimana kalau kita lanjut mengamatinya dari seberang saja?'
+    'Nggak ada batu kunci di puncak lengkungannya.',
+    'Terus yang nahan apa, dong?',
+    'Mending kita lanjut lihat dari seberang aja, yuk.'
   ],
   oldmap: [
-    'Di bawah tinta Raihan yang masih baru ada peta lama. Jalannya melintas tepat di tengah waduk.',
+    'Di bawah tinta baru Raihan ada peta lama. Jalannya lewat persis di tengah waduk.',
     'Waktu kecil, kakekku pernah melewati jalan itu. Waduknya tak setua kelihatannya.'
   ]
 };

@@ -173,3 +173,5 @@ Details: `CHAPTER_II_REVISION.md` A.15.
 - [~] Kingdom Overlook: user's painting + generated terrain, slow parallax, entry cutscene. Captured; mechanics, forest-rules, forest.py, forest-retry.py PASS.
 - [ ] Human playtest of the overlook walk-in and the new dialogue.
 - [ ] Chapter I dialogue lore review reported to the user (no edits yet); casual Indonesian pass pending.
+
+- [~] Casual Indonesian pass for young speakers in both chapters (EN unchanged). Read-through by a native speaker pending.
