@@ -559,3 +559,22 @@ Memberi vs mengambil.
 ### Masih terbuka
 - Nasib Zabuza.
 - Nama ibu Daffa.
+
+---
+
+## 2026-12-08 (lanjutan 10): akhir cerita versi user
+
+Menggantikan usulan A/B di lanjutan 9 dan usulan nasib Zabuza sebelumnya.
+
+### Disepakati
+- **Fight melawan raja dipisah dan terjadi lebih awal**, sebelum final fight melawan Daffa.
+- **Empu Sangga belum mati.** Ia menyegel dirinya sendiri sebagai segel ketiga. Ia menunggu **seorang pemberi yang bertekad, yang berhasil menyelamatkan Elaris dari kerajaan**.
+- **Final fight Daffa vs Najwa:** mereka beradu pedang dan saling mendorong. Najwa menang. Zabuza terlempar ke arah Daffa, dan tebasannya menyentuh Daffa sehingga **perasaannya (kepada Najwa) kembali**. Saat itu Daffa sudah sekarat. Ia mati.
+- **Ending:** pedang Zabuza **dilenyapkan oleh penempanya sendiri**, Empu Sangga.
+- **Ibu Daffa tidak diberi nama.** Cukup disebut "ibu".
+
+### Yang perlu disambungkan (belum dikonfirmasi)
+- Kapan dan di mana fight raja: Bab 3 (ibu kota, setelah segel 2) atau awal Bab 4 (sebelum Tanah Abu).
+- Kenapa Daffa sekarat: luka dari pertarungan dengan Najwa (usulan), bukan dari Zabuza. Zabuza hanya memotong hal tak berwujud.
+- Siapa yang memotong benang palsu Engine dan kapan: Najwa, setelah mengambil Zabuza dari sisi Daffa (usulan).
+- Ke mana Empu Sangga setelah segel ketiga dibuka di Tanah Abu, dan bagaimana ia muncul lagi di ending.
