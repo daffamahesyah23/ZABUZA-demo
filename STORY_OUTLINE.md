@@ -340,3 +340,101 @@ User (2026-12-08): adegan gua memang **petunjuk kecil yang disengaja**. Ini meny
 - Terbuka di Bab 3 (arsip pemberi terlarang): Najwa tahu soal ibu Daffa, dan Daffa mengaku dia sudah tahu sejak di gua.
 
 **Aturan petunjuk:** cuma petunjuk yang disetujui user yang boleh ada di Bab 1–2. Sejauh ini cuma ini: adegan gua (`dist/caves.js`, `help` dan `outHelped`). Tetap tanpa musik, ekspresi, atau adegan rahasia yang mencurigakan (`GAME_DESIGN.md` §7, `CLAUDE.md` §2).
+
+---
+
+## 2026-12-08 (lanjutan 5): RANGKUMAN LORE LENGKAP v2 dan analisis plot hole
+
+Bagian ini **menggantikan** rangkuman v1 dan menyatukan 8a–8h beserta koreksinya. Kalau ada yang bertentangan dengan bagian sebelumnya, ikuti bagian ini. Status: draf terpadu yang menunggu persetujuan akhir user. Penanda **[K]** = perbaikan hasil analisis di bawah.
+
+### A. Inheritance
+1. Inheritance memindahkan penderitaan antara dua orang. Penderitaan tidak bisa lenyap, cuma pindah.
+2. Aslinya ia **pemberian sukarela** antara orang yang saling terikat, misalnya ibu dan anak, atau tabib dan pasien. Hall of the Givers (Bab 1) adalah kuilnya. "Apa yang diberikan dengan tulus harus diterima dengan tangan terbuka."
+3. [K] **Ashening adalah kematian yang bukan milikmu.** Sakit kecil yang dibagi masih bisa ditanggung. Tubuh yang menanggung **kematian** orang lain terbakar pelan-pelan tanpa api menjadi abu. Karena itu pemberi sejati jarang ada, dan mereka sangat dihormati.
+4. Praktik sukarela itu masih hidup diam-diam di desa terpencil, **dilarang kerajaan** karena mengganggu jalur Engine dan bisa membuka rahasia Inheritance.
+
+### B. Empu Sangga dan Zabuza
+1. Perajin kerajaan, ratusan tahun lalu. Dia membangun **Inheritance Engine** supaya pemberian bisa dibagi luas. Mahkota membelokkannya menjadi perampasan.
+2. Dia menempa **Zabuza**, pedang yang memotong ikatan dan **mengembalikan**: korban pulih, dan penderitaan pulang ke pemiliknya dalam ukuran wajar.
+3. [K] Waktu masih bekerja untuk kerajaan, dia diam-diam **menanam segel kedua di dalam Engine sendiri**. Kerajaan tidak bisa mencabutnya tanpa merusak Engine mereka.
+4. Dia ketahuan dan menjadi **buronan**. Zabuza harus menyentuh yang dipotongnya, dan jantung Engine dijaga pasukan; satu orang tidak bisa menembusnya. Kerajaan menimpakan kematian ke tubuhnya, menjadikannya **penderita Ashening pertama**.
+5. Dia lari ke **Tanah Abu** dan mengikat dirinya bersama Zabuza sebagai **segel ketiga**. Kehendaknya menggerakkan para guardian. Hollow Guardian adalah zirahnya sendiri.
+6. [K] **Namanya tidak ada di inskripsi** karena pemberi tidak menandatangani pemberiannya. Kerajaan menghapus namanya dari catatan mereka sendiri. (Kanon Bab 1: "There's no name beneath it." Daffa: "Maybe they expected everyone to know who wrote it.")
+
+### C. Kerajaan
+1. Raja dan lingkaran intinya hidup ratusan tahun karena **kematian mereka dipindahkan** ke desa-desa. Rakyat menganggapnya berkah; lili = bunga yang tidak pernah layu.
+2. Ibu kota juga membuang penyakit dan dampak sihir (gambaran Bab 3 dari user).
+3. **Kejahatan yang dikelola**: register, klasifikasi (7-B, 7-C), alat pengukur, obat dikirim lebih dulu, jalan ditutup, gerobak gandum yang kembali kosong (buku kas Raihan, Bab 1), waduk yang menenggelamkan jalan lama (peta Raihan, Bab 1). Rakyat ibu kota tidak tahu; mereka penerima manfaat, bukan penjahat.
+4. Kerajaan memerintah dengan ikatan: sumpah ksatria, Binding Device, kontrak provinsi, Engine.
+5. Mereka **takut pada Zabuza** karena ia mengembalikan kematian raja, memotong semua ikatan kekuasaan, dan korban yang sembuh membuktikan kemakmuran itu curian. Legendanya dihapus.
+6. [K] **Kenapa kerajaan tidak mengambil Zabuza saja:** mereka tidak butuh pedang itu, mereka butuh pedang itu **tidak pernah ditemukan**. Segel menolak siapa pun yang datang untuk mengambil, termasuk utusan kerajaan. Pemberi yang dipaksa tidak memberi dengan tulus. Jadi strategi mereka adalah merusak ujian dan menutup jalan. Yang tidak pernah terpikir oleh kerajaan adalah cara Daffa: berteman sungguh-sungguh dengan seorang pemberi.
+
+### D. Jalur penerima
+1. Engine terhubung ke **semua warga yang terdaftar** sejak lahir: ibu kota sebagai pembuang, wilayah lain sebagai calon penerima.
+2. Alirannya **mengikuti air dan akar**: sungai, waduk, saluran kuno kerajaan. Fallen Aqueduct berdiri tanpa batu kunci karena disangga sebuah ikatan.
+3. **Tanah Abu**: penerima pertama selama ratusan tahun, sekarang habis.
+4. **Jalur 7-B** (Arunika dan Teluknaga): disiapkan lebih dari 40 tahun lalu, dinyalakan beberapa tahun lalu waktu Tanah Abu habis. Simpulnya guardian Heartwood: makhluk purba yang akarnya menjalar ke air, dijadikan waduk penderitaan dengan Binding Device. Kerajaan tahu lokasi segel dari catatan Empu Sangga sendiri, jadi memasang alat di sana sekaligus merusak ujian belas kasih.
+5. Pemasangan dilakukan lewat "ekspedisi survei" yang diizinkan tetua. Pemandunya **Darma**. Dia kembali sendirian untuk melepas alat itu dan tewas. Tetua mengunci gerbang; Harun memegang kuncinya 40 tahun.
+6. [K] Di Bab 2 Najwa **mematahkan alatnya dengan pedang biasa**, bukan Zabuza. Akibatnya beban baru berhenti mengalir (Suri berhenti memburuk, bahkan sedikit membaik), tetapi Ashening yang sudah ada **tidak sembuh**. Cuma Zabuza yang bisa mengembalikan. Ini alasan kuat untuk terus mencari Zabuza.
+7. Kerajaan mengalihkan beban ke **Sendang (7-C)**, desa mata air di jalan kerajaan lama. Seperti 7-B, Sendang sudah diklasifikasikan lama sebelumnya dan tinggal dinyalakan dari ibu kota.
+
+### E. Segel
+| Segel | Tempat | Ujian | Guardian |
+|---|---|---|---|
+| Pintu | Hall of the Givers dekat Teluknaga (Bab 1) | Memberi | Hollow Guardian (zirah Empu Sangga): masih murni |
+| Segel 1 | Heartwood (Bab 2) | Belas kasih: potong pengikatnya, bukan yang diikat | Diikat kerajaan, dibebaskan Najwa |
+| Segel 2 | Tertanam di dalam Engine, di bawah ibu kota (Bab 3) | Kebenaran | Ditelan Engine |
+| Segel 3 | Tanah Abu (Bab 4) | Melepaskan | Empu Sangga sendiri |
+
+- Segel menguji **orang yang memecahkannya**. Teman seperjalanan boleh ikut lewat.
+- Peta warisan Hollow Guardian: tintanya hidup, cuma menunjukkan langkah berikutnya, dan cuma bicara ke pemecah segel.
+- [K] **Kenapa kerajaan tidak bisa masuk Tanah Abu:** tanah itu terbuat dari kematian-kematian yang mereka buang. Orang yang pernah membuang penderitaannya ke sana akan disambut kembali oleh penderitaan itu. Cuma orang yang tidak pernah membuang, yaitu penerima dan pemberi, yang bisa berjalan di sana. Itu sebabnya Empu Sangga memilih tempat itu.
+
+### F. Daffa
+1. Lahir di Arunika dari keluarga pemberi. Ibunya lari bersama bayinya **lewat gua**, jalur rahasia para pemberi, ke Teluknaga.
+2. Waktu Daffa kecil, dia sakit sampai hampir mati. Ibunya menanggung kematian itu diam-diam dan menjadi abu. Teluknaga mengira dia meninggal karena demam. Sebelum meninggal, ibunya bercerita soal asal-usulnya dan bahwa gua itu "mengenali yang membawa pemberian".
+3. Remaja: mencari jawaban, dia menemukan Hall of the Givers. **Pintunya menolaknya**, karena niatnya mengambil.
+4. Raihan membawa pulang tablet dari reruntuhan (kanon Bab 1). Daffa menjadikannya alasan untuk mengajak Najwa. Dia butuh Najwa karena Najwa:
+   - membuka segel;
+   - membaca peta;
+   - melepaskan Empu Sangga;
+   - membuka jalan ke jantung Engine.
+5. Gua Arunika (**petunjuk kecil yang disetujui user**): gua mengenali pemberian ibunya di dalam tubuhnya. Daffa tahu, atau curiga, lalu menyembunyikannya. "Nggak" dan "lagi hoki" adalah setengah kebohongan.
+6. Tujuannya: **memotong ikatan manusia dengan perasaannya**, dari jantung Engine, dalam satu ayunan ke semua yang terdaftar. Dunia jadi hampa, seperti Hollow Guardian.
+7. Kenapa dia menolak cara Najwa:
+   - lingkaran: mereka akan menenun Engine baru;
+   - luka: memberi membunuh ibunya;
+   - pemicu: Sendang;
+   - dia ingin Najwa tidak pernah menangis lagi.
+8. Pengkhianatan: setelah Najwa melepaskan Empu Sangga di Tanah Abu, Daffa mengambil Zabuza. Potongan pertamanya adalah ikatannya sendiri dengan Najwa.
+9. [K] **Pertarungan terakhir di jantung Engine**, di bawah ibu kota. Daffa butuh tempat itu, dan Najwa sudah membuka jalannya di Bab 3.
+
+### G. Tema
+Memberi vs mengambil:
+- Inheritance aslinya pemberian; kerajaan menjadikannya perampasan.
+- Zabuza mengembalikan.
+- Najwa memberi.
+- Daffa, anak dari pemberian terbesar, akhirnya ingin mengambil hal terakhir dari manusia: hatinya.
+
+---
+
+### Analisis plot hole
+
+**Sudah diperbaiki di v2:**
+1. **Inskripsi tanpa nama vs nama dihapus kerajaan.** Kerajaan tidak pernah menemukan sanctuary, jadi tidak mungkin menghapus nama di sana. Perbaikan B.6: pemberi memang tidak menandatangani pemberiannya; kerajaan cuma menghapus nama dari catatannya sendiri.
+2. **Gua mengenali "darah Arunika".** Bertentangan dengan Fatih (Bab 2), yang pernah melihat pria dewasa dari desa itu sendiri balik kanan di dalam gua. Perbaikan F.2: gua mengenali **orang yang membawa pemberian**, bukan darah desa.
+3. **Sumpah gua melindungi pemberi, padahal jalan kerajaan dulu terbuka.** Perbaikan F.1: gua adalah jalur rahasia para pemberi untuk melarikan diri. Sejak jalan ditutup, gua jadi satu-satunya jalan (kanon Bab 2).
+4. **Ibu Daffa jadi abu karena Inheritance sukarela.** Kalau semua pemberian membuat orang jadi abu, kenapa ada yang mau memberi? Perbaikan A.3: cuma menanggung **kematian** yang membuat orang jadi abu.
+5. **Najwa memotong ikatan di Bab 2 tanpa Zabuza.** Kalau korban langsung sembuh, Zabuza tidak lagi dibutuhkan. Perbaikan D.6: alat patah sehingga aliran berhenti, tapi yang sudah terkena tidak sembuh.
+6. **Kerajaan tahu letak segel 1 dari mana?** Perbaikan D.4: dari catatan Empu Sangga sendiri, yang dulu orang kerajaan.
+7. **Bagaimana buronan menaruh segel di bawah ibu kota?** Perbaikan B.3: segel itu ditanam di dalam Engine sebelum dia lari.
+8. **Kenapa kerajaan tidak menyerbu Tanah Abu?** Tanah itu sedang mereka pakai, jadi alasan "menghindari kejahatan pertama" lemah. Perbaikan E: Tanah Abu menolak orang yang pernah membuang penderitaan.
+9. **Kenapa kerajaan tidak memakai pemberi untuk mengambil Zabuza?** Perbaikan C.6.
+10. **"Daffa tidak pernah berbohong" (8d, 8e) vs setengah kebohongan di gua (8h).** Mengikuti 8h: satu setengah kebohongan, cuma di gua.
+11. **Tablet Raihan.** Kanonnya tablet bertulisan yang dibawa Raihan dari reruntuhan, bukan pecahan gagang (§4 lama keliru menyebut "pecahan gagang").
+
+**Masih perlu keputusan user:**
+1. **Daffa tidak terdaftar?** Dia lahir dari pemberi yang bersembunyi, jadi mungkin tidak pernah didaftarkan ke Engine. Kalau begitu, potongan Daffa lewat Engine **tidak mengenai dirinya sendiri**. Bisa jadi bahan tragis (dia satu-satunya yang masih merasakan, atau dia berencana memotong hatinya sendiri dengan tangan terakhir) atau dibiarkan. Hal yang sama berlaku untuk pemberi lain yang bersembunyi, yang bisa jadi harapan di akhir cerita.
+2. **Aturan "Daffa tidak pernah menyelesaikan objektif penting" vs adegan gua.** Di gua Daffa yang membuka jalan, padahal tuntunannya cuma muncul setelah pemain gagal 10 kali (bantuan cadangan). Usulan: anggap ini pengecualian yang disengaja, bagian dari petunjuk yang disetujui user.
+3. **Raja berumur ratusan tahun.** Apakah rakyat melihat raja yang sama terus-menerus, atau raja selalu bersembunyi? Pilihan ini memengaruhi desain ibu kota di Bab 3.
+4. **Sendang dialihkan dalam beberapa hari.** Masuk akal karena dinyalakan dari jauh. Perlu dipastikan di Bab 3 lewat register yang menunjukkan 7-C sudah disiapkan sejak lama.
