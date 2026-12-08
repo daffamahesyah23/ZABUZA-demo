@@ -31,6 +31,8 @@ PLAN = {
     'waterwork.png': ('arunikaWater', 1080, None),
     "bayu's workshop.png": ('arunikaForge', 1080, None),
     'Abandoned District.png': ('arunikaDistrict', 1080, None),
+    # The user's Arunika entrance (2026-12-08) is 16:9, so it is kept whole as one 640×360 screen.
+    'Arunika entrance.png': ('arunika', 640, None),
 }
 # Rectangles (source pixels) filled from the same rows `shift` pixels away: removes painted objects
 # that the game draws as separate assets.

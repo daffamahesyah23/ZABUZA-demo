@@ -70,6 +70,73 @@ SCORES = {
          "Bb1/F3 A3 D4 F4", "Eb2/G3 Bb3 C4 Eb4", "G1/G3 Bb3 D4 Eb4", "A1/G3 A3 C#4 E4"],
         ["r:1 A4:2 Bb4:1", "A4:3 r:1", "r:2 F4:1 G4:1", "Eb4:3 r:1",
          "r:1 D5:1.5 C5:.5 A4:1", "Bb4:3 r:1", "G4:1 A4:1 Bb4:1 D5:1", "C#5:3 r:1"]),
+    # ---- Chapter II: every scene has its own cue; none reuses a Chapter I loop. ----
+    # Campfire Hill and the river crossing: a reed over a rolling lute in F lydian, a clear new morning.
+    "hillside": (84, 3, "reed", "lute",
+        ["F2/A3 C4 E4 G4", "G2/B3 D4 E4 G4", "A2/A3 C4 E4 G4", "D3/A3 C4 D4 F4",
+         "Bb2/F3 A3 D4 F4", "C3/G3 Bb3 C4 E4", "F2/A3 C4 F4 G4", "C3/G3 C4 D4 E4"],
+        ["C5:1 F5:1 G5:1", "B4:1.5 D5:.5 G5:1", "E5:2 C5:1", "D5:1 F5:.5 E5:.5 D5:1",
+         "D5:1.5 C5:.5 A4:1", "Bb4:1 G4:1 C5:1", "A4:1 C5:1 F5:1", "E5:2 r:1"]),
+    # Everwold Forest: a flute in E dorian over a lute that never stops walking.
+    "everwold": (96, 4, "flute", "lute",
+        ["E2/B3 D4 E4 G4", "A2/G3 A3 C#4 E4", "C3/G3 B3 D4 E4", "D3/A3 D4 F#4 A4",
+         "E2/G3 B3 D4 F#4", "G2/B3 D4 F#4 A4", "A2/E3 G3 C#4 E4", "B2/F#3 A3 B3 D4"],
+        ["E5:1 G5:.5 F#5:.5 E5:1 B4:1", "C#5:2 A4:1 E5:1", "D5:1.5 B4:.5 G4:2", "F#4:1 A4:1 D5:2",
+         "E5:.5 F#5:.5 G5:1 B5:1 A5:1", "F#5:2 D5:1 B4:1", "C#5:1 E5:1 A4:1 C#5:1", "B4:3 r:1"]),
+    # Everwold Caves: a low cello line in C# minor, marimba drops and falling water.
+    "caves": (56, 4, "cello", "marimba",
+        ["C#2/G#3 B3 C#4 E4", "A1/E3 G#3 B3 C#4", "F#2/A3 C#4 E4 F#4", "G#1/G#3 C4 D#4 F#4",
+         "C#2/E3 G#3 B3 D#4", "A1/E3 A3 B3 E4", "D2/F#3 A3 C#4 E4", "G#1/F#3 G#3 C4 D#4"],
+        ["r:1 G#3:2 B3:1", "C#4:3 r:1", "r:1 A3:1.5 G#3:.5 F#3:1", "G#3:3 r:1",
+         "r:2 E4:1 D#4:1", "C#4:2 B3:2", "A3:1 C#4:1 E4:2", "D#4:3 r:1"]),
+    # Abandoned Royal Supplies: a muted horn in A phrygian over a distant side drum, an empty royal road.
+    "supplies": (84, 4, "horn", "marimba",
+        ["A2/E3 A3 C4 E4", "Bb2/F3 Bb3 D4 F4", "A2/E3 G3 C4 E4", "G2/D3 G3 Bb3 D4",
+         "F2/A3 C4 E4 F4", "Bb2/F3 A3 D4 F4", "D3/A3 C4 D4 F4", "E2/G#3 B3 D4 E4"],
+        ["A4:1.5 C5:.5 E5:1 D5:1", "C5:1 Bb4:1 A4:2", "r:1 E5:1 G5:1 E5:1", "D5:2 Bb4:1 G4:1",
+         "A4:1 C5:1 F5:1.5 E5:.5", "D5:1.5 C5:.5 Bb4:2", "A4:1 D5:1 F5:1 E5:1", "E5:3 r:1"]),
+    # Bayu's training: bright strings in D mixolydian with the anvil keeping time.
+    "forge": (112, 4, "strings", "lute",
+        ["D2/A3 D4 F#4 A4", "C3/G3 C4 E4 G4", "G2/B3 D4 G4 B4", "D2/A3 C4 F#4 A4",
+         "Bb2/F3 Bb3 D4 F4", "C3/G3 C4 E4 G4", "G2/G3 B3 D4 E4", "A2/G3 A3 C#4 E4"],
+        ["D5:.5 E5:.5 F#5:1 A5:1 F#5:1", "E5:1 C5:.5 D5:.5 E5:1 G5:1", "D5:1.5 B4:.5 G4:1 B4:1", "A4:2 r:1 A4:.5 C5:.5",
+         "D5:1 F5:1 Bb5:1 A5:.5 F5:.5", "G5:1.5 E5:.5 C5:1 E5:1", "D5:1 B4:1 G4:.5 A4:.5 B4:1", "A4:2 C#5:1 E5:1"]),
+    # Heartwood: long string lines in B dorian over a flowing harp, a forest older than the kingdom.
+    "heartwood": (62, 4, "strings", "harp",
+        ["B1/F#3 A3 C#4 D4", "G2/F#3 A3 B3 D4", "E2/G3 B3 C#4 D4", "F#2/E3 F#3 A3 C#4",
+         "B1/F#3 B3 D4 E4", "D2/F#3 A3 C#4 E4", "G2/F#3 B3 D4 E4", "A2/E3 G#3 A3 C#4"],
+        ["F#5:3 E5:1", "D5:2 B4:2", "C#5:1.5 D5:.5 E5:2", "F#5:3 r:1",
+         "B5:2 A5:1 F#5:1", "E5:3 C#5:1", "D5:1 E5:1 F#5:1 B4:1", "C#5:3 r:1"]),
+    # The Rootbound King: a snarling reed in E phrygian, driving marimba and low drums.
+    "rootbound": (136, 4, "reed", "marimba",
+        ["E2/B3 D4 E4 G4", "F2/A3 C4 E4 F4", "E2/G#3 B3 D4 E4", "D2/A3 C4 D4 F4",
+         "C2/G3 C4 E4 G4", "F2/A3 C4 D4 F4", "G2/B3 D4 F4 G4", "E2/G#3 B3 D4 F4"],
+        ["E5:.5 E5:.5 B4:.5 E5:.5 F5:1 E5:1", "C5:1.5 A4:.5 F5:1 E5:1", "G#4:.5 B4:.5 D5:.5 E5:.5 F5:1.5 E5:.5", "D5:2 A4:1 C5:1",
+         "E5:.75 G5:.25 C6:1 B5:.5 G5:.5 E5:1", "F5:1.5 E5:.5 D5:1 C5:1", "B4:.5 D5:.5 G5:1 F5:1 D5:1", "E5:3 r:1"]),
+    # The guardian at rest and the First Seal broken: a flute and bells in A flat, three-four.
+    "first-seal": (58, 3, "flute", "bell",
+        ["Ab2/Eb3 Ab3 C4 Eb4", "Db3/F3 Ab3 C4 Eb4", "F2/F3 Ab3 C4 Eb4", "Eb3/G3 Bb3 Db4 Eb4",
+         "Ab2/Eb3 G3 C4 Eb4", "Bb2/F3 Ab3 C4 Db4", "Db3/F3 Ab3 C4 F4", "Eb3/G3 Bb3 C4 Eb4"],
+        ["Eb5:2 C5:1", "Db5:1 F5:1 Ab5:1", "G5:2 Eb5:1", "Eb5:3",
+         "C5:1 Eb5:1 G5:1", "F5:2 Db5:1", "C5:1.5 Db5:.5 F5:1", "Eb5:2 r:1"]),
+    # Kingdom Overlook: broad strings in B flat that borrow G flat, the capital beautiful and wrong.
+    "overlook": (72, 4, "strings", "piano",
+        ["Bb1/F3 Bb3 D4 F4", "F2/F3 A3 C4 F4", "G2/G3 Bb3 D4 F4", "Eb2/G3 Bb3 Eb4 G4",
+         "Gb2/Gb3 Bb3 Db4 F4", "Ab2/Ab3 C4 Eb4 F4", "Eb2/G3 Bb3 C4 Eb4", "F2/F3 A3 C4 Eb4"],
+        ["F4:1 Bb4:1 D5:2", "C5:1.5 A4:.5 F4:2", "G4:1 Bb4:1 D5:1 F5:1", "Eb5:3 r:1",
+         "Db5:1.5 Bb4:.5 F5:2", "Eb5:1 C5:1 Ab4:2", "Bb4:1 C5:1 Eb5:1 G5:1", "F5:3 r:1"]),
+}
+
+CHAPTER_TWO = ('hillside','everwold','caves','supplies','forge','heartwood','rootbound','first-seal','overlook')
+# Sustained string pads under the Chapter II cues.
+PADS = {'everwold':.024,'caves':.03,'supplies':.034,'forge':.03,'heartwood':.042,'rootbound':.036,'first-seal':.03,'overlook':.05}
+# Struck percussion: (beat offset, velocity, kind) for every bar.
+PERCUSSION = {
+    'supplies':[(0,.1,'snare'),(.75,.04,'snare'),(1,.06,'snare'),(2,.09,'snare'),(2.75,.04,'snare'),(3,.06,'snare')],
+    'forge':[(0,.17,'anvil'),(1.5,.09,'anvil'),(2,.14,'anvil'),(3,.07,'anvil'),(0,.13,'tom'),(2,.1,'tom')],
+    'rootbound':[(0,.32,'tom'),(.75,.14,'tom'),(1.5,.22,'tom'),(2,.3,'tom'),(2.75,.14,'tom'),(3,.18,'tom'),(3.5,.12,'tom'),(1,.07,'snare'),(3,.09,'snare')],
+    'overlook':[(0,.12,'timpani')],
+    'caves':[],
 }
 
 
@@ -129,13 +196,32 @@ def render(key, spec, folder):
         pan_pair = np.array([np.cos((pan+1)*np.pi/4), np.sin((pan+1)*np.pi/4)])
         mix[start:start+limit] += samples[:limit,None]*pan_pair*amplitude*rng.uniform(.93,1.04)
 
+    def strike(when, velocity, kind):
+        t = np.arange(int(RATE*(1.2 if kind in ('anvil','timpani') else .6)))/RATE
+        if kind == 'tom':
+            hit = np.sin(TAU*(72*t+2.2*(1-np.exp(-t*15))))*np.exp(-t*9)+.14*rng.normal(size=len(t))*np.exp(-t*50)
+        elif kind == 'snare':
+            hit = sosfilt(butter(2,[900,5200],fs=RATE,btype='band',output='sos'),rng.normal(size=len(t)))*np.exp(-t*26)*1.6
+            hit += .3*np.sin(TAU*190*t)*np.exp(-t*30)
+        elif kind == 'anvil':
+            hit = sum(a*np.sin(TAU*f*t)*np.exp(-t*d) for f,a,d in ((1870,1,6),(2710,.6,8),(4130,.35,11),(5590,.2,15),(980,.25,5)))
+        else:
+            hit = np.sin(TAU*(58*t+1.5*(1-np.exp(-t*6))))*np.exp(-t*2.6)*(1-np.exp(-t*60))
+        hit *= 1-np.exp(-t*520)
+        idx = round(when*beat*RATE)
+        limit = min(len(t), len(mix)-idx)
+        mix[idx:idx+limit] += hit[:limit,None]*velocity
+
     for i in range(bars):
         n = i % len(chords)
         base = i*meter
         bass, chord = chords[n].split('/')
         harmony = chord.split()
         dynamics = .87+.13*np.sin(np.pi*(i+.5)/bars)
-        play(base, 'cello' if key in {'ash','legend','sanctuary','guardian','meadow','abandoned','arunika'} else 'piano',bass, meter*.86,.135*dynamics,-.15)
+        play(base, 'piano' if key == 'hillside' else 'cello' if key in {'ash','legend','sanctuary','guardian','meadow','abandoned','arunika',*CHAPTER_TWO} else 'piano',bass, meter*.86,.135*dynamics,-.15)
+        if key == 'rootbound':
+            for off in (0,.5,1,1.5,2,2.5,3,3.5):
+                play(base+off,'cello',note_number(bass)+12,.3,.09,-.4)
         if key == 'guardian':
             for off in (0,.75,1.5,2,2.5,3.5):
                 play(base+off,"strings",note_number(bass)+12,.34,.15,-.45)
@@ -156,6 +242,21 @@ def render(key, spec, folder):
                 drum = np.sin(TAU*(46*t+1.2*(1-np.exp(-t*14))))*np.exp(-t*10)*(1-np.exp(-t*400))
                 idx = round((base+off)*beat*RATE)
                 mix[idx:idx+len(t)] += drum[:,None]*velocity
+        if key in PADS:
+            for j,p in enumerate(harmony[:3]):
+                play(base+.05+j*.023, 'strings', p, meter*.96, PADS[key], -.65+j*.61)
+        for off,velocity,kind in PERCUSSION.get(key,[]):
+            strike(base+off,velocity,kind)
+        if key == 'caves':
+            # water falling somewhere in the dark: two or three high drops a bar, never on the beat
+            for _ in range(rng.integers(2,4)):
+                when = base+rng.uniform(.1,meter-.2)
+                t = np.arange(int(RATE*.35))/RATE
+                f = rng.uniform(1300,2300)
+                drop = np.sin(TAU*(f*t+f*.9*(1-np.exp(-t*30))/30))*np.exp(-t*22)*(1-np.exp(-t*900))
+                idx = round(when*beat*RATE)
+                pan = rng.uniform(-.8,.8)
+                mix[idx:idx+len(t)] += drop[:,None]*np.array([1-pan,1+pan])*.022
 
         figures = {
             'morning':[(0,0),(.75,2),(1.5,1),(2.5,3),(3,2)],
@@ -167,10 +268,19 @@ def render(key, spec, folder):
             'guardian':[(0,1),(.75,0),(1.5,2),(2,0),(3,2),(3.5,1)],
             'promise':[(0,0),(.75,1),(1.5,3),(2.25,2)] if n%2==0 else [(0,0),(1,1),(2,2)],
             'arunika':[(0,0),(.5,2),(1,1),(1.5,3),(2.5,2),(3,1),(3.5,3)],
-            'abandoned':[(0,0),(.75,1),(1.5,0),(2.25,1),(3,0),(3.5,3)]
+            'abandoned':[(0,0),(.75,1),(1.5,0),(2.25,1),(3,0),(3.5,3)],
+            'hillside':[(0,0),(.5,2),(1,1),(1.5,3),(2,2),(2.5,1)],
+            'everwold':[(0,0),(.5,1),(1,2),(1.5,3),(2,1),(2.5,2),(3,3),(3.5,2)],
+            'caves':[(.5,3),(2.25,2),(3.5,3)] if n%2==0 else [(1.25,1),(3,3)],
+            'supplies':[(0,0),(1,1),(1.5,2),(2,0),(3,1),(3.5,2)],
+            'forge':[(0,0),(.5,2),(1,1),(1.5,3),(2,0),(2.5,2),(3,1),(3.5,3)],
+            'heartwood':[(0,0),(.5,1),(1,2),(1.5,3),(2,2),(2.5,1),(3,0),(3.5,1)],
+            'rootbound':[(0,0),(.5,1),(1,2),(1.5,1),(2,3),(2.5,2),(3,1),(3.5,2)],
+            'first-seal':[(0,3),(1.5,1)] if n%2==0 else [(1,2)],
+            'overlook':[(0,0),(1,1),(1.5,2),(2,3),(3,2)]
         }[key]
         for off,j in figures:
-            play(base+off,comp,harmony[j],.67 if comp!='bell' else 1.2, .10 if key=='guardian' else .083, -.38+j*.20)
+            play(base+off,comp,harmony[j],.67 if comp!='bell' else 1.2, .10 if key in ('guardian','rootbound') else .06 if key in ('caves','first-seal') else .083, -.38+j*.20)
 
         pos = 0
         for event in lines[n].split():
@@ -178,11 +288,11 @@ def render(key, spec, folder):
             span = float(span)
             if pitch != 'r':
                 play(base+pos,lead,pitch,span*(.83 if key=='lonely-minutes' else .91),.21*dynamics,-.06)
-                if i>=len(chords) and key in ('meadow','guardian','legend') and span>=1:
+                if i>=len(chords) and key in ('meadow','guardian','legend','heartwood','overlook','everwold') and span>=1:
                     play(base+pos+.035,'flute',note_number(pitch)+12,span*.8,.049,.32)
             pos += span
         assert abs(pos-meter) < .01, (key, n, pos)
-        if i>=len(chords) and key in ('morning','lonely-minutes','promise','ash','arunika'):
+        if i>=len(chords) and key in ('morning','lonely-minutes','promise','ash','arunika','hillside','first-seal'):
             play(base+meter-.5,'harp',harmony[(n+1)%4],.4,.065,.66)
 
     # Circular early reflections preserve the tail over the exact loop boundary.

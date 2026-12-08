@@ -69,3 +69,8 @@ Chapter II reuses the existing original score. New synthesized foley covers valv
 - `dist/assets/props/crescent.png` (480×320, 16 frames of 120×80): the Crescent Break effect, pixelcore `tools/pixelcore/crescent/`, made straight-alpha by `alpha.py`.
 - `dist/assets/props/waterworks-board.png` (480×204) and `records-board.png` (480×360): puzzle board art, pixelcore `tools/pixelcore/boards/main.js` (`?part=water`, `?part=records`); outside the opaque backdrop the alpha comes from the depth view. Original, code-generated.
 - `dist/assets/audio/arunika.ogg` and `abandoned.ogg`: new cues from `dist/assets/audio/score.py` (`python3 score.py arunika abandoned`). Original, synthesized.
+
+### 2026-12-08 — Arunika dialogue batch (Claude Code)
+- `dist/assets/backgrounds/ch2/arunika.webp` (640×360): the user's new Arunika Entrance painting (supplied as `arunika_2.zip`), fitted by `tools/integrate_art.py`. It replaces the old legacy-panorama Arunika plate.
+- `dist/assets/characters/harun.png` (800×784): Old Harun, from `tools/paint_chapter2_npcs.py --write`. `portraits.png` is widened to 375×50 (new last column = Harun; the earlier columns are unchanged). Original, code-drawn.
+- `dist/assets/audio/hillside.ogg`, `everwold.ogg`, `caves.ogg`, `supplies.ogg`, `forge.ogg`, `heartwood.ogg`, `rootbound.ogg`, `first-seal.ogg`, `overlook.ogg`: new Chapter II cues from `dist/assets/audio/score.py` (`python3 score.py <cue…>`). Original, synthesized. The Chapter I cues are not re-rendered.

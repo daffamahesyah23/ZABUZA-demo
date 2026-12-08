@@ -221,26 +221,81 @@ export const lines = {
  "abiyan": [
   [
    "Abiyan",
-   "Hi! Are you the travellers Kak Fatih told everyone about?",
-   "Halo! Kakak-kakak ini yang diceritain Kak Fatih, ya?"
-  ],
-  [
-   "Najwa",
-   "I suppose we are. I’m Najwa, and this is Daffa.",
-   "Kayaknya iya. Aku Najwa, ini Daffa."
+   "The jars are full! Nek Nada can cook again.",
+   "Tempayannya penuh! Nek Nada bisa masak lagi."
   ],
   [
    "Abiyan",
-   "I’m Abiyan! I live with Nek Nada, by the well.",
-   "Aku Abiyan! Aku tinggal sama Nek Nada, dekat sumur."
+   "Thank you, Kak Najwa. Kak Daffa too.",
+   "Makasih, Kak Najwa. Kak Daffa juga."
+  ],
+  [
+   "Abiyan",
+   "Here. I braided it myself, by the well.",
+   "Ini buat Kakak. Aku sendiri yang menganyamnya di sumur."
+  ],
+  [
+   "Najwa",
+   "It’s lovely. I’ll keep it.",
+   "Bagus banget. Aku simpan, ya."
   ],
   [
    "Daffa",
-   "Nice to meet you, Abiyan.",
-   "Salam kenal, Abiyan."
+   "Abiyan, is there a blacksmith in this village?",
+   "Abiyan, di desa ini ada pandai besi?"
+  ],
+  [
+   "Abiyan",
+   "Pak Bayu! His workshop is past the waterworks. He used to be one of the king’s knights.",
+   "Ada, Pak Bayu! Bengkelnya lewat saluran air. Dulu dia kesatria kerajaan."
+  ],
+  [
+   "Abiyan",
+   "He looks scary, but he’s nice. Mostly.",
+   "Mukanya serem, tapi orangnya baik. Biasanya."
+  ],
+  [
+   "Daffa",
+   "Mostly. Great.",
+   "Biasanya. Mantap."
   ]
  ],
  "bayu": [
+  [
+   "Bayu",
+   "Visitors. Abiyan said you’d come. What brings you this deep into Everwold?",
+   "Ada tamu. Abiyan sudah bilang kalian bakal datang. Ada urusan apa sampai sedalam ini ke Everwold?"
+  ],
+  [
+   "Najwa",
+   "We’re looking for a seal hidden somewhere in this forest.",
+   "Kami mencari segel yang tersembunyi di hutan ini."
+  ],
+  [
+   "Bayu",
+   "A seal... If anything in this forest is sealed away, it’s behind the Heartwood gate, in the old district past this workshop.",
+   "Segel, ya... Kalau ada yang disegel di hutan ini, tempatnya di balik gerbang Heartwood, di kawasan lama di sebelah bengkel ini."
+  ],
+  [
+   "Bayu",
+   "It may be your lead. But I won’t lie to you: no one who went through that gate ever came back alive.",
+   "Mungkin itu petunjuk buat kalian. Tapi aku nggak mau bohong: belum pernah ada yang kembali hidup-hidup dari gerbang itu."
+  ],
+  [
+   "Bayu",
+   "That’s why the district was abandoned. The children are told to stay away.",
+   "Makanya kawasan itu ditinggalkan. Anak-anak dilarang main ke sana."
+  ],
+  [
+   "Daffa",
+   "Encouraging.",
+   "Menyemangati sekali."
+  ],
+  [
+   "Daffa",
+   "Before we go and get ourselves killed... could you look at this?",
+   "Sebelum kami mati konyol di sana... bisa tolong lihat ini?"
+  ],
   [
    "Bayu",
    "The blade is beyond repair. The handle is still good.",
@@ -275,6 +330,11 @@ export const lines = {
  "lesson": [
   [
    "Bayu",
+   "You swing hard, but you swing wide. Every cut tells your opponent where the next one is going.",
+   "Ayunanmu kuat, tapi terlalu lebar. Tiap tebasan memberi tahu lawan ke mana tebasan berikutnya."
+  ],
+  [
+   "Bayu",
    "Strength alone isn't enough. Watch for the moment your opponent exposes their defense.",
    "Tenaga saja nggak cukup. Perhatikan kapan pertahanan lawan terbuka."
   ],
@@ -287,9 +347,34 @@ export const lines = {
    "Bayu",
    "Then you have to open it yourself.",
    "Ya kamu sendiri yang harus membukanya."
+  ],
+  [
+   "Bayu",
+   "So I’ll teach you something new: a short, rising cut that breaks a guard open. Crescent Break.",
+   "Jadi akan kuajari gerakan baru: tebasan pendek melengkung ke atas yang membongkar pertahanan. Tebas Sabit."
+  ],
+  [
+   "Bayu",
+   "Practise it on the dummies in the yard while I finish Daffa’s sword.",
+   "Latih di boneka di halaman, sambil aku menyelesaikan pedang Daffa."
   ]
  ],
  "repaired": [
+  [
+   "Bayu",
+   "Here. A new blade on your old handle.",
+   "Ini. Bilah baru, gagang lama."
+  ],
+  [
+   "Bayu",
+   "And you, Najwa. You learned that fast. You’re a genius.",
+   "Dan kamu, Najwa. Cepat sekali kamu belajar. Kamu seorang jenius."
+  ],
+  [
+   "Najwa",
+   "I had a good teacher.",
+   "Gurunya bagus, sih."
+  ],
   [
    "Daffa",
    "Look at you. A real knight now.",
@@ -317,6 +402,16 @@ export const lines = {
   ]
  ],
  "classification": [
+  [
+   "",
+   "A royal register of villages under observation. Arunika: classification 7-B, devices installed.",
+   "Register kerajaan berisi desa-desa yang diawasi. Arunika: klasifikasi 7-B, alat ukur terpasang."
+  ],
+  [
+   "",
+   "Further down the same page: Teluknaga. Classification 7-B.",
+   "Lebih ke bawah di halaman yang sama: Teluknaga. Klasifikasi 7-B."
+  ],
   [
    "Najwa",
    "Daffa, look. Teluknaga is here too.",
@@ -355,9 +450,9 @@ export const lines = {
    "Jadi Zabuza mungkin bisa menolong orang yang kena Ashening?"
   ],
   [
-   "Nada",
-   "I cannot promise that. But whoever carved this believed it could.",
-   "Ibu nggak bisa janji. Tapi orang yang mengukir ini percaya begitu."
+   "Old Harun",
+   "I can’t promise that. But whoever carved this believed it could.",
+   "Bapak nggak bisa janji. Tapi orang yang mengukir ini percaya begitu."
   ]
  ],
  "promise": [
@@ -590,19 +685,24 @@ export const lines = {
  ],
  "returnNada": [
   [
-   "Nada",
-   "For years, no one could approach Heartwood.",
-   "Sudah bertahun-tahun nggak ada yang bisa mendekati Heartwood."
+   "Old Harun",
+   "You came back. You actually came back.",
+   "Kalian kembali. Kalian benar-benar kembali."
   ],
   [
    "Najwa",
-   "It wasn't trying to hurt us. Something was forcing it to attack.",
-   "Dia nggak mau menyakiti kami. Ada alat yang memaksanya menyerang."
+   "The guardian wasn’t trying to hurt us. Something was forcing it to attack.",
+   "Penjaganya nggak mau menyakiti kami. Ada alat yang memaksanya menyerang."
   ],
   [
-   "Nada",
-   "Perhaps it had been waiting for someone to help it as well.",
-   "Mungkin selama ini dia juga menunggu seseorang datang menolongnya."
+   "Old Harun",
+   "Then perhaps it had been waiting for someone to help it, too.",
+   "Kalau begitu, mungkin selama ini dia juga menunggu seseorang datang menolongnya."
+  ],
+  [
+   "Old Harun",
+   "Maybe I can stop waiting now. Thank you.",
+   "Mungkin sekarang aku bisa berhenti menunggu. Terima kasih."
   ]
  ],
  "postscript": [
@@ -734,6 +834,11 @@ export const lines = {
   ],
   [
    "Merchant",
+   "I didn’t expect to run into monsters this early in the morning. They usually only come out after dark.",
+   "Nggak nyangka bakal ketemu monster pagi-pagi begini. Biasanya mereka baru keluar kalau sudah gelap."
+  ],
+  [
+   "Merchant",
    "Not many people come this deep into Everwold. What brings you two this way?",
    "Jarang ada orang masuk sedalam ini ke Everwold. Ada urusan apa kalian lewat sini?"
   ],
@@ -776,6 +881,112 @@ export const lines = {
    "Daffa",
    "Good thing we are.",
    "Untung kami cukup nekat."
+  ]
+ ],
+ "abiyanAsk": [
+  [
+   "Abiyan",
+   "Hi! Are you the travellers Kak Fatih told everyone about?",
+   "Halo! Kakak-kakak ini yang diceritain Kak Fatih, ya?"
+  ],
+  [
+   "Najwa",
+   "I suppose we are. I’m Najwa, and this is Daffa.",
+   "Kayaknya iya. Aku Najwa, ini Daffa."
+  ],
+  [
+   "Abiyan",
+   "I’m Abiyan! I live with Nek Nada.",
+   "Aku Abiyan! Aku tinggal sama Nek Nada."
+  ],
+  [
+   "Daffa",
+   "Nice to meet you, Abiyan.",
+   "Salam kenal, Abiyan."
+  ],
+  [
+   "Abiyan",
+   "Kak, can I ask you for help? The water jars at home are empty. Everyone’s are.",
+   "Kak, boleh minta tolong? Tempayan air di rumah kosong. Punya tetangga juga."
+  ],
+  [
+   "Abiyan",
+   "Water used to come down from the waterworks, but the pipes broke. Nobody here knows how to fix them.",
+   "Dulu airnya ngalir dari saluran air, tapi pipanya rusak. Nggak ada yang bisa benerin."
+  ],
+  [
+   "Najwa",
+   "Where is the waterworks?",
+   "Saluran airnya di mana?"
+  ],
+  [
+   "Abiyan",
+   "Past the houses, that way! There’s an old drawing of the pipes there somewhere.",
+   "Lewat rumah-rumah, ke sana! Di sana ada gambar lama pipa-pipanya."
+  ],
+  [
+   "Daffa",
+   "Pipes. How hard can it be?",
+   "Pipa doang. Sesusah apa sih?"
+  ],
+  [
+   "Najwa",
+   "We’ll take a look.",
+   "Nanti kami lihat, ya."
+  ],
+  [
+   "Abiyan",
+   "Really? Thank you, Kak!",
+   "Beneran? Makasih, Kak!"
+  ]
+ ],
+ "swingAsk": [
+  [
+   "Bayu",
+   "Good. The iron needs time in the fire. Najwa, draw your sword and swing it for me.",
+   "Bagus. Besinya butuh waktu di api. Najwa, coba ayunkan pedangmu."
+  ],
+  [
+   "Najwa",
+   "Like this?",
+   "Begini?"
+  ]
+ ],
+ "harun": [
+  [
+   "Old Harun",
+   "You two aren’t from Arunika. Come to look at the gate?",
+   "Kalian bukan orang Arunika. Mau lihat gerbang itu?"
+  ],
+  [
+   "Najwa",
+   "Pak Bayu said no one who went through it ever came back.",
+   "Pak Bayu bilang belum pernah ada yang kembali dari sana."
+  ],
+  [
+   "Old Harun",
+   "He’s right. My friend Darma was one of them. We cut wood together, forty years ago.",
+   "Dia benar. Sahabatku, Darma, salah satunya. Dulu kami sama-sama penebang kayu, empat puluh tahun lalu."
+  ],
+  [
+   "Old Harun",
+   "He’d heard the old legend and wanted to see the sword for himself. He went in at dawn. I waited here until dark.",
+   "Dia dengar legenda lama dan ingin melihat pedang itu sendiri. Dia masuk waktu subuh. Aku menunggu di sini sampai gelap."
+  ],
+  [
+   "Old Harun",
+   "I still come most mornings. Somebody ought to be here when he walks out.",
+   "Sampai sekarang aku masih ke sini hampir tiap pagi. Harus ada yang menunggu kalau dia keluar."
+  ],
+  [
+   "Najwa",
+   "What legend?",
+   "Legenda apa?"
+  ],
+  [
+   "Old Harun",
+   "Read the carving by the gate. The kingdom would rather it were forgotten.",
+   "Baca ukiran di dekat gerbang. Kerajaan lebih suka cerita itu dilupakan."
   ]
  ]
 }

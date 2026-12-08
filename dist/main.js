@@ -50,7 +50,7 @@ class Game{
   this.forest.enter();$('bossHud').querySelector('span').textContent='The Hollow Guardian';this.sanctuary=new Sanctuary(this);this.encounter=new GuardianSequence(this);$('qte').hidden=true;this.near=null;this.freeze=0;this.shake=0;this.doorTime=0;this.render.cam=clamp(this.p.x-320,0,this.level.width-640);this.render.zoom=1;this.render.parts=[];this.stepSave=0
   this.backtrack=route.indexOf(key)>0&&!['arena','night'].includes(key)?{id:'back',x:15,label:'Return to '+scenes[route[route.indexOf(key)-1]].name}:null
   if(key==='night'){if(!s.complete)this.p.x=273;this.d.x=292;this.p.face=1;this.d.face=-1;this.p.state='sit';this.d.state='sit'}
-  sound.scene((key==='arena'&&s.flags.guardian||key==='chamber'&&s.flags.ii_liberated)?'passage':this.level.art);$('hud').hidden=false;$('touch').hidden=!matchMedia('(pointer:coarse)').matches
+  sound.scene(key==='arena'&&s.flags.guardian?'passage':key==='chamber'&&s.flags.ii_liberated?'sealed':this.level.art);$('hud').hidden=false;$('touch').hidden=!matchMedia('(pointer:coarse)').matches
   $('sceneNum').textContent='Scene '+this.level.n+'  ·  '+this.level.place;$('location').textContent=this.level.name;this.sync();this.persist()
  }
  afterEnter(restore){

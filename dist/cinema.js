@@ -1,5 +1,5 @@
 import {drawPortrait} from './actors.js'
-const portraitKind={Fatih:'fatih',Merchant:'trader',Bayu:'bayu',Abiyan:'abiyan',Nada:'nada',Najwa:'najwa',Daffa:'daffa',Healer:'healer',Raihan:'edrin',Suri:'suri',Tsuraya:'mina',Rani:'rani',Toma:'edrin'}
+const portraitKind={Fatih:'fatih',Merchant:'trader','Old Harun':'harun',Bayu:'bayu',Abiyan:'abiyan',Nada:'nada',Najwa:'najwa',Daffa:'daffa',Healer:'healer',Raihan:'edrin',Suri:'suri',Tsuraya:'mina',Rani:'rani',Toma:'edrin'}
 const $=id=>document.getElementById(id)
 export class Cinema{
  constructor(game){this.g=game;this.lines=[];this.running=false;this.wait=0;this.mode='';this.focus=null}

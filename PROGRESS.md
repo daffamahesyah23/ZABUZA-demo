@@ -124,3 +124,12 @@ Details: `CHAPTER_II_REVISION.md` A.9.
 - [x] Regression in a scratch copy: mechanics, forest-rules, forest.py, forest-retry.py, caves.py, chapter.py, feedback.py and the offline display test all pass.
 - [ ] A real-time human playtest of the lesson's timing (dodge window) and both boards. A listener check of the two new themes.
 - [x] 2026-12-08: read clues stay interactable (`forest.js` `reread`), verified in browser at the Abandoned District with the records board pending; regression PASS.
+
+### 2026-12-08 Arunika dialogue batch (branch, Claude Code)
+Details: `CHAPTER_II_REVISION.md` A.10.
+- [~] New Arunika Entrance painting: integrated and seen in a game capture.
+- [~] Dialogue rework (merchant, Abiyan, Bayu with the automatic sword swing, "genius"), Old Harun in the Abandoned District, the register on the lectern: forest.py plays through them all; seen in captures.
+- [x] Bayu's workshop is locked until `ii_buckets` (browser check before and after).
+- [~] Nine new Chapter II music cues: all decode in Chromium, and every cue mapping has a file. A listener review is still needed.
+- [ ] Lore review: suggestions are waiting for the user's decision.
+- [ ] Cleanup candidate: `dist/assets/backgrounds/arunika.webp` (the old legacy Arunika plate) is no longer referenced. Delete it only with the user's approval.

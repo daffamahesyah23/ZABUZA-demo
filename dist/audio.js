@@ -1,7 +1,7 @@
 // The score loops are pre-rendered stereo performances; ambience and short foley
 // are synthesized here so dialogue, weather, footsteps, and music can mix separately.
 const cues = {
-  forge:'morning',dawn:'morning',ferrybank:'meadow',everwold:'lonely-minutes',arunika:'arunika',arunikaHomes:'arunika',arunikaWater:'arunika',arunikaForge:'arunika',arunikaDistrict:'abandoned',heartwood:'sanctuary',chamber:'guardian',overlook:'promise',menu: 'promise', title: 'promise', bedroom: 'morning', village: 'morning',
+  forge:'forge',dawn:'hillside',ferrybank:'hillside',everwold:'everwold',cave1:'caves',cave2:'caves',cave3:'caves',supplies:'supplies',arunika:'arunika',arunikaHomes:'arunika',arunikaWater:'arunika',arunikaForge:'arunika',arunikaDistrict:'abandoned',heartwood:'heartwood',chamber:'rootbound',sealed:'first-seal',overlook:'overlook',menu: 'promise', title: 'promise', bedroom: 'morning', village: 'morning',
   tree: 'lonely-minutes', healer: 'ash', shop: 'legend', meadow: 'meadow', ridge: 'meadow', trail: 'meadow',
   exterior: 'sanctuary', sequence: 'sanctuary', light: 'sanctuary', passage: 'sanctuary',
   arena: 'guardian', boss: 'guardian', night: 'promise', ending: 'promise', complete: 'promise'
@@ -204,7 +204,7 @@ async function playCurrentCue() {
 }
 
 function ambienceKind() {
-  if (['bedroom','village','tree','meadow','ridge','trail','healer','exterior','menu','title','dawn','ferrybank','arunika','arunikaHomes','arunikaWater','arunikaForge','arunikaDistrict','everwold','overlook'].includes(location)) return 'outdoor';
+  if (['bedroom','village','tree','meadow','ridge','trail','healer','exterior','menu','title','dawn','ferrybank','arunika','arunikaHomes','arunikaWater','arunikaForge','arunikaDistrict','everwold','overlook','supplies','forge'].includes(location)) return 'outdoor';
   if (['night','ending','complete'].includes(location)) return 'night';
   if (location === 'shop') return 'shop';
   return 'cavern';

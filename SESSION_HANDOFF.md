@@ -180,3 +180,20 @@ Next three steps:
 The user asked that puzzle clues stay interactable once read and while their puzzle is under way. `forest.js` `reread(o)`: an objective with a `note` (`read()`/`clue()` in `forest-story.js`) whose flag is set stays eligible and replays its text without completing anything again. `render.js` gives it no amber "!". This covers the notice board, Supplies evidence, the diagram and reservoir, the five documents, the Heartwood riddles and the device. Interaction is still refused while creatures are near. Suites in a scratch copy: mechanics, forest-rules, forest.py, forest-retry.py, caves.py and chapter.py PASS.
 Next three steps: unchanged from the section above.
 - Update, 2026-12-08: at the user's request, `f589738` was fast-forwarded to `main` for the `/chapter2/` page. The push run hit the same transient artifact error as before; a `workflow_dispatch` run (47966117969) deployed it successfully.
+
+## 2026-12-08 — Arunika dialogue batch (branch `claude/nice-babbage-5l0sq3`, not on main)
+Done (see `CHAPTER_II_REVISION.md` A.10):
+- The user's new Arunika Entrance painting.
+- Reworked merchant, Abiyan and Bayu dialogue. Bayu's automatic sword swing is a `swing` ride in `forest.js`.
+- Old Harun (`harun`) in the Abandoned District in place of Nada, and the royal register on the lectern for Teluknaga.
+- The forge link is locked by `needs:'ii_buckets'`.
+- Nine new Chapter II cues. `audio.js` no longer gives any Chapter II scene a Chapter I cue. The post-boss chamber uses scene key `sealed`.
+
+Notes:
+- The user said "grassroot gate". The game keeps the existing name, "Heartwood gate". Ask whether to rename it.
+- `dist/assets/backgrounds/arunika.webp` is now orphaned (cleanup candidate; ask first).
+
+Next three steps:
+1. The user decides on the lore-review suggestions (sent in chat). Apply only those they approve, in both languages.
+2. A listener review of the nine new cues. Re-render any cue with `python3 score.py <cue>` in `dist/assets/audio`.
+3. Push to `main` and the `/chapter2/` page only when the user asks.

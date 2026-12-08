@@ -71,3 +71,10 @@
 
 ## 2026-12-08 — Readable clues (branch)
 - Clue objects (notice board, evidence, diagram, documents, riddle carvings, the device) can be read again after their first reading, including while their puzzle is the current objective.
+
+## 2026-12-08 — Arunika dialogue batch (branch)
+- New Arunika Entrance painting (one screen).
+- Dialogue reworked: merchant, Abiyan (asks for help, then thanks and points to Bayu), Bayu (the gate warning, an automatic sword swing, the Crescent Break lesson, "you're a genius").
+- New NPC Old Harun replaces Nada in the Abandoned District. The Teluknaga entry is read in the royal register on the lectern.
+- Bayu's workshop is closed until the buckets are filled.
+- Nine new Chapter II music cues. No Chapter II scene plays a Chapter I cue any more.

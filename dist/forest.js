@@ -27,9 +27,8 @@ const extra={
 }
 const additions={
  nada:[['Nada','Royal workers installed measuring devices here. Months later our fingers started turning to ash. Medicine came at first, then the road closed. Now even the well is dry.','Petugas kerajaan memasang alat ukur di sini. Beberapa bulan kemudian, jari kami mulai jadi abu. Obat sempat datang, lalu jalan ditutup. Sekarang sumur pun kering.']],
- abiyan:[['Abiyan','Here. I braided it myself, by the well.','Ini buat Kakak. Aku sendiri yang menganyamnya di sumur.']],
- bayu:[['Bayu','Bring iron stock and fuel. While the new blade heats, I can show you what left those nicks in yours.','Ambil besi dan arang. Sambil menunggu bilah baru panas, akan kutunjukkan kenapa pedangmu penuh takik.']],
- legend:[['Nada','The first seal rests inside Heartwood. Take this key.','Segel pertama ada di dalam Heartwood. Bawa kunci ini.']]
+ bayu:[['Bayu','Bring me iron stock and charcoal from the yard. A new blade takes time.','Ambilkan besi dan arang di halaman. Bilah baru butuh waktu.']],
+ legend:[['Old Harun','After Darma, the village locked the gate and gave me the key. I’m the only one who still comes here.','Setelah Darma, warga mengunci gerbang itu dan menitipkan kuncinya padaku. Cuma aku yang masih ke sini.'],['Old Harun','The first seal rests inside Heartwood. Take it. Walk out again, both of you.','Segel pertama ada di dalam Heartwood. Bawalah. Dan keluarlah lagi, kalian berdua.']]
 }
 // Short lines for an NPC who has nothing new to say yet.
 const ambient={
@@ -37,9 +36,9 @@ const ambient={
  fatih:['Fatih','If you need anything in Arunika, just shout. Everyone knows me.','Kalau butuh apa-apa di Arunika, panggil aja. Semua orang kenal aku.'],
  nada:['Nada','Rest when you need to. The forest will still be there.','Istirahatlah kalau perlu. Hutannya tidak akan ke mana-mana.'],
  bayu:['Bayu','Mind your edge. A blade remembers how it is used.','Jaga mata pedangmu. Bilah selalu ingat cara ia dipakai.'],
- abiyan:['Abiyan','Kak Najwa! Are you going on an adventure again?','Kak Najwa! Mau bertualang lagi, ya?']
+ harun:['Old Harun','I’ll be here. I usually am.','Bapak ada di sini. Biasanya juga begitu.']
 }
-const names={trader:['Merchant','Pedagang'],fatih:'Fatih',nada:'Nada',bayu:'Bayu',abiyan:'Abiyan'}
+const names={trader:['Merchant','Pedagang'],harun:['Old Harun','Pak Harun'],fatih:'Fatih',nada:'Nada',bayu:'Bayu',abiyan:'Abiyan'}
 const pickups={bread:'Travel bread',broken:'Broken sword',abiyan:'Grass bracelet',shipment:'Royal shipment document',legend:'Heartwood key',write:'Letter to Suri',device:'Royal Binding Device'}
 const components={
  drive:'Drive gear',transmit:'Transmission gear',rope:'Spare rope',pin:'Locking pin',brake:'Brake lever',
@@ -78,11 +77,11 @@ export class Forest{
   return key&&forestMaps[key]?(g.language.enabled?placeId[key]:forestMaps[key].name):''
  }
  // NPCs who have finished their part stay where they are and can still be spoken to.
- idle(o){return !!o.actor&&!pending(this.g.s).includes(o)&&this.visible(o)}
+ idle(o){return !!o.actor&&o.actor in ambient&&!pending(this.g.s).includes(o)&&this.visible(o)}
  eligible(o){
   if(this.training||this.ride||o.virtual||o.fight)return false
   if(o.gate!==undefined||o.caveTablet)return this.caves.eligible(o)
-  if(o.link)return o.always||routeLink(this.g.s)===o
+  if(o.link)return o.always&&(!o.needs||!!this.g.s.flags[o.needs])||routeLink(this.g.s)===o
   if(this.idle(o))return true
   // A clue once read stays readable, also while its puzzle is under way.
   if(this.reread(o))return true
@@ -103,13 +102,13 @@ export class Forest{
  }
  say(key,done,opts={}){
   const src=extra[key]||lines[key]||[]
-  const pre=key==='legend'?[['Inscription','He forged a blade not to take human lives, but to return the lives that had been taken from them.','Ia menempa bilah untuk mengembalikan hidup yang direnggut dari manusia.'],['Nada','The kingdom forbade people from telling this version of the legend.','Kerajaan melarang orang menceritakan versi legenda ini.']]:[]
+  const pre=key==='legend'?[['Inscription','He forged a blade not to take human lives, but to return the lives that had been taken from them.','Ia menempa bilah untuk mengembalikan hidup yang direnggut dari manusia.'],['Old Harun','The kingdom forbade people from telling this version of the legend.','Kerajaan melarang orang menceritakan versi legenda ini.']]:[]
   this.speak([...pre,...src,...(additions[key]||[])],done,opts)
  }
  speak(rows,done,opts={}){const g=this.g;g.cine.begin(rows.map(([speaker,en,id])=>[g.language.enabled&&speaker==='Letter to Suri'?'Surat untuk Suri':speaker,this.tr(en,id)]),done,opts)}
  enter(){
   const g=this.g,s=g.s;this.training=null;this.yard=null;this.ride=null;this.king=null;this.gateMotion=null;this.spot={}
-  if(s.scene==='chamber'){if(!s.flags.ii_liberated)guarantee(s);this.king=new Rootbound(g);if(s.flags.ii_liberated){this.king.x=s.forestKingX||820;sound.scene('passage')}}
+  if(s.scene==='chamber'){if(!s.flags.ii_liberated)guarantee(s);this.king=new Rootbound(g);if(s.flags.ii_liberated){this.king.x=s.forestKingX||820;sound.scene('sealed')}}
   if(s.scene==='heartwood'&&s.flags.ii_stock&&!s.flags.ii_liberated&&s.x>=5900)guarantee(s)
   this.caves.enter()
  }
@@ -158,6 +157,8 @@ export class Forest{
   if(o.id==='ii_stock'){g.fx('pickup');this.speak([['','Three field tonics, wrapped in dry moss.','Tiga tonik tersimpan dalam lumut kering.']],done,{focus:o.x,lead:.36});return}
   if(o.id==='ii_cross'){this.startCrossing(o);return}
   if(o.note){this.speak([['',...o.note]],this.reread(o)?null:done,{focus:o.x});return}
+  // Bayu asks for a swing: Najwa shows him three cuts between his two lines, then the lesson goes on.
+  if(o.id==='ii_lesson'){this.say('swingAsk',()=>this.startSwing(()=>this.say('lesson',done,{focus:o.x}),o.x),{focus:o.x});return}
   if(o.script){this.say(o.script,done,{focus:o.x,lead:o.script==='capital'?.8:0,mode:o.script==='capital'?'overlook':'dialogue'});return}
   done()
  }
@@ -174,6 +175,14 @@ export class Forest{
  runIn(dt){const g=this.g,r=this.ride,p=g.p,to=p.x-30;r.t+=dt;p.vx=0;p.state='idle';g.d.vx=0;g.d.state='idle'
   r.x=Math.min(to,r.x+118*dt);if(r.t>.5)p.face=g.d.face=-1
   if(r.x>=to){this.ride=null;this.spot[r.o.id]=r.x;this.say('promise',()=>this.complete(r.o),{focus:r.x,lead:.15})}
+  return true}
+ // She steps clear of Bayu, faces the yard and cuts three times while he watches.
+ startSwing(done,from){const g=this.g;g.keys.clear();$('prompt').hidden=true;g.p.vx=0;this.ride={kind:'swing',t:0,n:0,to:Math.max(g.p.x,from+30),done}}
+ swing(dt){const g=this.g,r=this.ride,p=g.p;p.vx=0;g.d.vx=0;g.d.state='idle'
+  if(Math.abs(p.x-r.to)>1){p.face=Math.sign(r.to-p.x);p.x+=Math.sign(r.to-p.x)*Math.min(Math.abs(r.to-p.x),84*dt);p.state='walk';return true}
+  r.t+=dt;p.face=1;p.actionTime+=dt;if(p.action&&p.actionTime>=p.duration)p.action='';p.state='idle'
+  if(r.n<3&&r.t>=[.25,.73,1.27][r.n]){p.start('light',.35);g.fx('light');r.n++}
+  if(r.t>=1.95){p.action='';this.ride=null;r.done()}
   return true}
  startRide(o,kind,done){this.ride={kind,t:0,x:this.g.p.x,y:this.g.p.y,done};this.g.keys.clear();$('prompt').hidden=true;this.g.fx('door')}
  complete(o){
@@ -203,7 +212,7 @@ export class Forest{
   s.forestStepX=Math.round(g.p.x);g.flag(o.id);g.fx(o.pickup||pickups[id]?'pickup':'puzzle')
  }
  freeKing(){
-  const g=this.g;g.s.forestKingX=this.king.x;g.s.exp+=350;g.flag('ii_liberated');g.fx('victory');sound.scene('passage');this.say('peace',null,{focus:this.king.x,lead:.7})
+  const g=this.g;g.s.forestKingX=this.king.x;g.s.exp+=350;g.flag('ii_liberated');g.fx('victory');sound.scene('sealed');this.say('peace',null,{focus:this.king.x,lead:.7})
  }
  tick(dt){
   const g=this.g,p=g.p
@@ -234,6 +243,7 @@ export class Forest{
  drive(dt){
   if(this.ride.kind==='wake'){const g=this.g,r=this.ride;r.wake.tick(dt);g.p.x=CAMP.najwa;g.d.x=CAMP.daffa;g.p.vx=g.d.vx=0;if(r.wake.done){this.ride=null;r.done()}return true}
   if(this.ride.kind==='runin')return this.runIn(dt)
+  if(this.ride.kind==='swing')return this.swing(dt)
   if(this.caves.motion(dt))return true
   if(this.ride.kind==='cross')return this.crossing(dt)
   return false
