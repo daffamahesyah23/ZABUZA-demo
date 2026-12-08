@@ -1347,8 +1347,8 @@ export const lines = {
   ],
   [
    "Old Harun",
-   "The roots on the arch shivered like they were alive. Then you two walked out, and they closed again behind you.",
-   "Akar di lengkungannya bergetar seperti hidup. Lalu kalian berdua keluar, dan akarnya menutup lagi di belakang kalian."
+   "The roots on the arch shivered like they were alive. The whole gate shook. Then you two walked out of it.",
+   "Akar di lengkungannya bergetar seperti hidup. Seluruh gerbang ikut berguncang. Lalu kalian berdua keluar dari sana."
   ],
   [
    "Nada",
@@ -1486,14 +1486,29 @@ export const lines = {
    "Daffa, jaga mata pedangmu. Najwa, ingat: yang dipotong pengikatnya, bukan yang diikat."
   ],
   [
-   "Daffa",
-   "Pak Harun, about your key...",
-   "Pak Harun, soal kuncinya..."
+   "Najwa",
+   "Pak Harun. Your key.",
+   "Pak Harun. Ini kuncinya."
   ],
   [
    "Old Harun",
-   "Leave it in the lock. That gate has kept enough people waiting. You both walked out. That's all I asked.",
-   "Biarkan saja di lubangnya. Gerbang itu sudah cukup lama membuat orang menunggu. Kalian berdua keluar lagi. Cuma itu yang kuminta."
+   "...Forty years I carried this. I thought I'd be glad to be rid of it.",
+   "...Empat puluh tahun aku membawa ini. Kukira aku bakal lega melepasnya."
+  ],
+  [
+   "Old Harun",
+   "But I'm glad it came back like this. From your hand, with both of you walking out. That's all I asked.",
+   "Tapi aku senang dia kembali begini. Dari tanganmu, dengan kalian berdua keluar lagi. Cuma itu yang kuminta."
+  ],
+  [
+   "Daffa",
+   "The gate's still open, though. Shouldn't someone lock it again?",
+   "Tapi gerbangnya masih terbuka. Nggak dikunci lagi?"
+  ],
+  [
+   "Old Harun",
+   "Let it stand open. It has kept enough people waiting.",
+   "Biarkan terbuka. Gerbang itu sudah cukup lama membuat orang menunggu."
   ],
   [
    "Abiyan",

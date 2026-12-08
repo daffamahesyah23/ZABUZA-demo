@@ -75,6 +75,12 @@ Root cause of the Nada bug (§15): `Forest.visible()` (`dist/forest.js`) shows o
 - [~] Title cards dissolve into the scene. Captured.
 - [ ] Human playtest of the longer boss fight and the new cutscene.
 
+### A.15 Session log 2026-12-08 (Claude Code, Heartwood fixes, Harun's key, Kingdom Overlook)
+- [~] Scale and flame props; scales arrow at the open gate; unsplit roots block the Gearworks; boss roots closer. Captured.
+- [~] District gate unsealed after the gathering; key returned to Harun (EN/ID); "BAB 2 SELESAI". Captured.
+- [~] Overlook: the user's painting behind generated terrain, .37 parallax, walk-in cutscene on entry. All suites PASS.
+- [ ] Human playtest.
+
 ## Part B — The user's instructions, verbatim
 
 ZABUZA — REVISI BESAR CHAPTER II

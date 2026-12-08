@@ -7,7 +7,7 @@ const art=typeof Image==='undefined'?{}:new Image();if(art.src!==undefined)art.s
 export const HALL_GATES={
  heartwood:[[['ii_riddle0','ii_riddle1','ii_riddle2'],1000]],
  heartwoodShrine:[[['ii_offerings'],1000]],
- heartwoodScales:[[['ii_balance'],560]],
+ heartwoodScales:[[['ii_balance'],1000]],
  heartwoodWorks:[[['ii_gears'],1384]]
 }
 export const gateOpen=(flags,keys)=>keys.every(k=>flags[k])

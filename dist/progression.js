@@ -46,6 +46,8 @@ export function restore(data){
   else{delete s.flags.ii_write;delete s.flags.ii_deliverLetter}
   delete s.inventory['Letter to Suri']
  }
+ // 2026-12-08: Najwa keeps Harun's key after the gate and hands it back to him at the gathering.
+ if(s.flags.ii_unlock&&!s.flags.ii_gather&&!s.chapter2Complete)s.inventory['Heartwood key']=1
  return s
 }
 export function load(n=selected){return restore(read(keyFor(n)))}

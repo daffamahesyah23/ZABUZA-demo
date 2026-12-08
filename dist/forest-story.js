@@ -79,7 +79,7 @@ export const sequence=[
  ...on('heartwoodShrine',
   [take('seed',130,'Seed','Benih','herb'),take('coin',230,'Coin','Koin','fragment'),take('waterJar',330,'Water','Air','basket'),take('feather',430,'Feather','Bulu','flower'),take('flame',530,'Flame','Api','lantern'),take('pebble',630,'Stone','Batu','tablet')],
   [board('offerings',800,'Fill the three stone bowls','Isi tiga mangkuk batu','offeringSign')]),
- ...on('heartwoodScales',[board('balance',420,'Balance the stone platforms','Seimbangkan dua pelataran','mechanism')]),
+ ...on('heartwoodScales',[{...board('balance',420,'Balance the stone platforms','Seimbangkan dua pelataran','mechanism'),promptHeight:46}]),
  [...on('heartwoodScales',[take('gear0',700,'Pick up the fallen gear','Ambil roda yang terjatuh','chest'),take('gear1',880,'Recover the buried gear','Ambil roda yang tertimbun','mechanism')])[0],
   ...on('heartwoodWorks',[obj('gear2',160,'Split the roots around the gear · L','Belah akar di roda · L','rootWall',{root:true}),take('gear3',380,'Recover the sentry’s gear','Ambil roda di pos jaga','chest'),take('gear4',580,'Free the gear from its ratchet','Lepas roda dari pengancingnya','mechanism'),take('gear5',760,'Pick up the cracked gear','Ambil roda yang retak','chest')])[0]],
  ...on('heartwoodWorks',
@@ -98,7 +98,7 @@ export const sequence=[
   [obj('gather',792,'Talk with the villagers','Bicara dengan warga',null,{script:'gather',promptHeight:52})],
   [obj('write',806,'Write to Suri','Tulis surat untuk Suri','letter',{script:'write',transient:true})],
   [talk('deliverLetter',CROWD.ilham,'Give Ilham the letter','Titipkan surat ke Ilham','ilham',undefined,{crowd:true})]),
- ...on('overlook',[obj('capital',1730,'Look toward the capital','Pandang ibu kota','binoculars',{script:'capital'})])
+ ...on('overlook',[obj('capital',1690,'Look toward the capital','Pandang ibu kota',null,{script:'capital',virtual:true})])
 ]
 // Map names as the objective hint gives them (English names are the maps' own).
 export const placeId={dawn:'Bukit Api Unggun — Pagi',ferrybank:'Gerbang Everwold',everwold:'Hutan Everwold',cave1:'Gua Everwold I',cave2:'Gua Everwold II',cave3:'Gua Everwold III',
@@ -126,10 +126,10 @@ export const forestMaps={
  heartwoodPath:map('Beyond the Heartwood Gate','Heartwood',640,291,[{...link('heartwood',452,'',''),cutscene:true},link('arunikaDistrict',22,'Return to the Heartwood gate','Kembali ke gerbang Heartwood')],{start:18}),
  heartwood:map('Heartwood Hollow','Heartwood',1080,300,[link('heartwoodShrine',1000,'Hall of Offerings','Balai Persembahan',true)],{combat:true,start:150,enemies:[['bark',580],['wisp',780]]}),
  heartwoodShrine:map('Hall of Offerings','Heartwood',1080,300,[link('heartwood',30,'Heartwood Hollow','Rongga Heartwood',true),link('heartwoodScales',1000,'Hall of Scales','Balai Timbangan',true)],{combat:true,enemies:[['bark',700]]}),
- heartwoodScales:map('Hall of Scales','Heartwood',1080,300,[link('heartwoodShrine',30,'Hall of Offerings','Balai Persembahan',true),link('heartwoodWorks',1050,'The Gearworks','Ruang Mesin',true)],{combat:true,enemies:[['wolf',860]]}),
+ heartwoodScales:map('Hall of Scales','Heartwood',1080,300,[link('heartwoodShrine',30,'Hall of Offerings','Balai Persembahan',true),link('heartwoodWorks',1000,'The Gearworks','Ruang Mesin',true)],{combat:true,enemies:[['wolf',860]]}),
  heartwoodWorks:map('The Gearworks','Heartwood',1440,300,[link('heartwoodScales',30,'Hall of Scales','Balai Timbangan',true),link('chamber',1384,'Enter the Heartwood Chamber','Masuk ke Ruang Heartwood')],{combat:true,enemies:[['wolf',380],['bark',620]]}),
  chamber:map('Heartwood Chamber','Guardian of the First Seal',1350,300,[],{combat:true}),
- overlook:map('Kingdom Overlook','The capital road',2120,300,[])
+ overlook:map('Kingdom Overlook','The capital road',2120,300,[],{start:1480})
 }
 // The rest of the crowd at the gate (Ilham stands at his own objective).
 const crowd=Object.entries(CROWD).filter(([actor])=>actor!=='ilham').map(([actor,x])=>({id:'ii_crowd_'+actor,x,actor,map:'arunikaDistrict',crowd:true,label:'',indo:''}))

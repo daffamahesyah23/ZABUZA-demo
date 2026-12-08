@@ -174,6 +174,8 @@ export class Forest{
    // The chapter opens on its title, which fades away to the two sleepers; the wake waits beneath it.
    this.banner(this.tr('CHAPTER II','BAB II'),this.tr('The Forest That Remembers','Hutan yang Mengingat'),null,{fade:true})
   }
+  // The Overlook opens on its cutscene: the two walk up to the edge on their own, and the capital comes into view.
+  if(s.scene==='overlook'&&!s.flags.ii_capital){const o=pending(s)[0];g.keys.clear();$('prompt').hidden=true;g.p.x=s.x=forestMaps.overlook.start;g.d.x=g.p.x-30;g.p.face=g.d.face=1;g.p.vx=g.d.vx=0;this.ride={kind:'arrive',o};return}
   if(s.scene==='ferrybank'&&!s.flags.ii_bank)this.say('bank',()=>g.flag('ii_bank'),{focus:220})
   if(s.scene==='chamber'&&!s.flags.ii_liberated){g.shake=.2;this.say('king',()=>this.banner('THE ROOTBOUND KING',this.tr('Guardian of the First Seal','Penjaga Segel Pertama')),{lead:.65,focus:this.king.x})}
  }
@@ -235,6 +237,10 @@ export class Forest{
   r.x=Math.min(to,r.x+118*dt);if(r.t>.5)p.face=g.d.face=-1
   if(r.x>=to){this.ride=null;this.spot[r.o.id]=r.x;this.say('promise',()=>this.complete(r.o),{focus:r.x,lead:.15})}
   return true}
+ arrive(dt){const g=this.g,r=this.ride,p=g.p,d=g.d;p.vx=d.vx=0;p.face=d.face=1
+  p.x=Math.min(r.o.x,p.x+70*dt);d.x=p.x-30;p.state=d.state=p.x<r.o.x?'walk':'idle';g.s.x=p.x
+  if(p.x>=r.o.x){this.ride=null;this.interact(r.o)}
+  return true}
  // She steps clear of Bayu, faces the yard and cuts three times while he watches.
  startSwing(done,from){const g=this.g;g.keys.clear();$('prompt').hidden=true;g.p.vx=0;this.ride={kind:'swing',t:0,n:0,to:Math.max(g.p.x,from+30),done}}
  swing(dt){const g=this.g,r=this.ride,p=g.p;p.vx=0;g.d.vx=0;g.d.state='idle'
@@ -262,12 +268,12 @@ export class Forest{
   if(id==='buckets')s.inventory['Water bucket']=2
   if(id==='house1'||id==='house2'){if(--s.inventory['Water bucket']<=0)delete s.inventory['Water bucket']}
   if(id==='deliverLetter')delete s.inventory['Letter to Suri']
-  if(id==='unlock')delete s.inventory['Heartwood key']
+  if(id==='gather')delete s.inventory['Heartwood key']
   if(id==='stock'){guarantee(s,true);s.hp=100;s.stamina=100;g.notify(this.tr('Chest: 3 field tonics. Checkpoint restored.','Peti berisi 3 tonik. Perbekalan checkpoint dipulihkan.'))}
   if(id==='rest'){s.hp=100;s.stamina=100;guarantee(s)}
   if(id==='cross'){delete s.inventory['Travel bread'];s.hp=Math.min(100,s.hp+20)}
   if(id==='seal'){s.firstSeal=true;this.banner(this.tr('FIRST SEAL BROKEN','SEGEL PERTAMA PECAH'),this.tr('1 / 3 SEALS','1 / 3 SEGEL'),()=>this.homeward());g.fx('stone-gate')}
-  if(id==='capital'){s.complete=true;s.chapter2Complete=true;s.x=g.p.x;this.banner(this.tr('CHAPTER 2 COMPLETED','BAB 2 SELESAI'),this.tr('The Forest That Remembers · “The road was long, but neither walked alone.”','Hutan yang Mengingat · “Jalannya panjang, tapi mereka tak pernah berjalan sendirian.”'))}
+  if(id==='capital'){s.complete=true;s.chapter2Complete=true;s.x=g.p.x;this.banner(this.tr('CHAPTER 2 COMPLETED','BAB 2 SELESAI'),'')}
   const got=components[id]||pickups[id];if(got&&o.pickup)g.notify('Acquired · '+got)
   s.forestStepX=Math.round(g.p.x);g.flag(o.id);g.fx(o.pickup||pickups[id]?'pickup':'puzzle')
   if(id==='records')this.say('recordsDone',null,{focus:o.x})
@@ -277,7 +283,8 @@ export class Forest{
  }
  tick(dt){
   const g=this.g,p=g.p
-  if(g.s.scene==='heartwood'&&!g.s.flags.ii_hardened){p.x=Math.min(p.x,284);g.s.x=p.x}
+  // roots not yet split close the way: Najwa can neither walk nor jump past them
+  for(const o of pending(g.s))if(o.root){p.x=p.x<o.x?Math.min(p.x,o.x-18):Math.max(p.x,o.x+18);g.s.x=p.x}
   if(dungeonGates[g.s.scene]){
    // the gate rises once the board has closed and the camera has turned to it, so Najwa sees it open
    const m=this.gateMotion;if(m&&!g.ui.screen){if(m.wait){m.wait=false;g.fx('stone-gate');g.fx('rumble');g.shake=.35}m.t+=dt;if(m.t>=2.8)this.gateMotion=null}
@@ -309,6 +316,7 @@ export class Forest{
  drive(dt){
   if(this.ride.kind==='wake'){const g=this.g,r=this.ride;r.wake.tick(dt);g.p.x=CAMP.najwa;g.d.x=CAMP.daffa;g.p.vx=g.d.vx=0;if(r.wake.done){this.ride=null;r.done()}return true}
   if(this.ride.kind==='runin')return this.runIn(dt)
+  if(this.ride.kind==='arrive')return this.arrive(dt)
   if(this.ride.kind==='swing')return this.swing(dt)
   if(['rift','drop','gone'].includes(this.ride.kind)){if(this.ride.kind!=='gone')this.ride.tick(dt);this.g.s.x=this.g.p.x;return true}
   if(this.ride.kind==='sealbreak'){this.ride.tick(dt);this.g.s.x=this.g.p.x;return true}
@@ -344,7 +352,7 @@ export class Forest{
     drawHallGate(c,x,gy,open,t)
    }
   }
-  if(g.s.scene==='arunikaDistrict'){if(this.ride?.kind==='unseal')this.ride.unseal.draw(c);else if(!g.s.flags.ii_unlock||g.s.flags.ii_back)drawSeal(c,t,g.config.reduced)}
+  if(g.s.scene==='arunikaDistrict'){if(this.ride?.kind==='unseal')this.ride.unseal.draw(c);else if(!g.s.flags.ii_unlock)drawSeal(c,t,g.config.reduced)}
   if(this.ride?.kind==='rift'||this.ride?.kind==='drop'||this.ride?.kind==='gone')this.ride.draw?.(c)
   if(g.s.scene==='dawn'){drawCamp(c,g,t);if(this.ride?.kind==='wake')this.ride.wake.draw(c,g,t)}
   // the gear the roots hold shows through them until Crescent Break frees it

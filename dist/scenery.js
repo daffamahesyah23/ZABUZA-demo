@@ -22,7 +22,9 @@ const scenes = {
 // No map uses them at present; the procedural Campfire Hill set was replaced by the user's painting.
 export const layered={}
 for(const [key,scene] of Object.entries(layered))scenes[key]=scene
-for(const key of ['overlook'])scenes[key]={panorama:true,air:'field'}
+// Kingdom Overlook: the user's painting of the capital (fitted to stage height) slides at .37 of the camera, so the great
+// dome is centred where the capital cutscene stops; the walkable terrain from tools/overlook/paint_terrain.py scrolls 1:1.
+scenes.overlook={layers:[['bg',.37],['ground',1]],air:'field'}
 // The user's Chapter II paintings, fitted to stage density by tools/integrate_art.py (dist/assets/backgrounds/ch2).
 const painted=(air='field')=>({panorama:true,air})
 Object.assign(scenes,{dawn:{...painted(),plate:'ch2/dawn'},ferrybank:{...painted(),plate:'ch2/ferrybank'},everwold:{...painted('ruin'),plate:'ch2/everwold'},
@@ -33,8 +35,6 @@ Object.assign(scenes,{dawn:{...painted(),plate:'ch2/dawn'},ferrybank:{...painted
  heartwoodPath:{...painted(),plate:'ch2/heartwoodPath'},
  // The four Heartwood halls, built with pixelcore (tools/pixelcore/heartwood).
  heartwood:{...painted('cave'),plate:'ch2/heartwood'},heartwoodShrine:{...painted('cave'),plate:'ch2/heartwoodShrine'},heartwoodScales:{...painted('cave'),plate:'ch2/heartwoodScales'},heartwoodWorks:{...painted('cave'),plate:'ch2/heartwoodWorks'},chamber:{...painted('cave'),plate:'ch2/chamber'}})
-const ledge=new Image()
-ledge.src=new URL('./assets/props/overlook-ledge.png',import.meta.url)
 const plates = new Map();
 const loading = new Map();
 const paintedGround = new Map();
@@ -231,25 +231,17 @@ export function drawScenery(c,key,options={}) {
   }
   if(scene.layers){
     c.save();c.imageSmoothingEnabled=false
-    for(const [name,rate] of scene.layers)c.drawImage(image[name],-Math.round(camera*rate),0)
+    for(const [name,rate] of scene.layers){const img=image[name],w=Math.round(img.naturalWidth*H/img.naturalHeight)
+      c.drawImage(img,-Math.round(rate==='fit'?camera*Math.max(0,w-W)/Math.max(1,width-W):camera*rate),0,w,H)}
     if(!reducedMotion){if(scene.air==='field')flight(c,time,camera);if(['ruin','cave','pond'].includes(scene.air))leaves(c,time,camera,scene.air==='cave'?'ruin':scene.air);else dust(c,time,camera,scene.air)}
     c.restore();return
   }
   if(scene.panorama){
     // Authored adjoining panels have their painted ground registered to collision height.
-    const widthOnStage=key==='overlook'?Math.round(image.naturalWidth*H/image.naturalHeight):scene.plateWidth||width
-    const scenicCamera=key==='overlook'?camera*(widthOnStage-W)/(width-W):camera+(scene.offset||0)
+    const widthOnStage=scene.plateWidth||width
+    const scenicCamera=camera+(scene.offset||0)
     c.save();c.imageSmoothingEnabled=false
     c.drawImage(image,-Math.round(scenicCamera),0,widthOnStage,H)
-    if(key==='overlook'&&ledge.naturalWidth){
-      // A separate foreground lip keeps the walkers on grass as the panorama reveals the capital.
-      const block=490,edge=width+25,lastStart=edge-block
-      for(let x=lastStart;x+block>camera-block;x-=block){
-        if(x-camera>W)continue
-        const last=x===lastStart
-        c.drawImage(ledge,last?0:36,last?0:2,last?351:190,last?39:35,Math.round(x-camera),ground-10,block+1,81)
-      }
-    }
     if(!reducedMotion){if(scene.air==='cave'||scene.air==='ruin')dust(c,time,camera,scene.air==='cave'?'stone':'ruin');else dust(c,time,camera,'field')}
     c.restore();return
   }

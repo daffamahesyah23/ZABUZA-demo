@@ -114,3 +114,12 @@
 - Fix (user, same day): the map only says the first seal is somewhere in Everwold. At the gate Najwa now says so, and that Bayu named this gate as the only place anyone ever locked; it is their only lead (`legend`, EN/ID).
 - Pak Harun now calls himself "aku" in every Indonesian line (user, same day).
 - Deleted the unreferenced old `bosses/rootbound.png`, `backgrounds/heartwood.webp` and `backgrounds/chamber.webp` (user approval).
+
+## 2026-12-08 — Heartwood fixes, the gate's key, and the new Kingdom Overlook (branch)
+- Hall of Scales: the puzzle object is drawn as a balance scale (plinth, post, beam, chains, two pans); the way on stands at the open gate (x 1000). Hall of Offerings: the offering bowl holds an animated flame; the board's flame cell is repainted as a flame.
+- Gearworks: a root that is not yet split blocks Najwa, walking or jumping (any `root` objective clamps her position in `forest.js` tick).
+- Rootbound King phase 2: the two regenerating roots stand 240 px apart around Najwa instead of at the arena's ends.
+- After the gathering the district gate is drawn without its seal. Najwa returns Harun's key in the `gather` scene (new lines, EN/ID); she carries it from the gate until then (`restore()` adds it to old saves at that point).
+- Chapter II ending card: only "CHAPTER 2 COMPLETED" / "BAB 2 SELESAI".
+- Kingdom Overlook: the user's new painting of the capital above the clouds (`backgrounds/ch2/overlook-bg.png`, cropped from its white border and fitted to 360 px) slides at .37 of the camera (was 1.79), so the great dome is centred where the cutscene stops. New walkable terrain in front of it (`overlook-ground.png`, `tools/overlook/paint_terrain.py`): a yellow-green flowering meadow over a stone bank, colours sampled from the painting. `scenery.js` layers accept images of any height (drawn at stage height). The old panorama and its ledge are no longer drawn.
+- The Overlook opens on its cutscene: Najwa and Daffa arrive at x 1480 and walk on their own to the edge (x 1690), then the capital dialogue plays and the chapter ends. The binoculars prop is gone; the capital objective is virtual. The overlook camera no longer zooms in (it cropped the dome).

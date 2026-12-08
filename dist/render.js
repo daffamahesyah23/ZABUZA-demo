@@ -115,7 +115,7 @@ export class Renderer{
   const focus=g.encounter.stage?g.encounter.focus:cine.running&&cine.focus!==null?cine.focus:p.x+p.face*31
   const reveal=s.scene==='meadow'&&p.x<480?1+.07*Math.max(0,1-p.x/480):1
   const closeup={fatal:2.2,line:1.76,advance:2.18,core:3.65,fracture:1.8}
-  const desired=g.encounter.stage?(closeup[g.encounter.stage]||1.1):cine.running?(cine.mode==='ending'&&cine.finishWait?1:['throne','throneReveal'].includes(cine.mode)?1.21:cine.mode==='tablet'?1.15:cine.mode==='overlook'?1+Math.max(0,.17-cine.elapsed*.013):1.055):reveal
+  const desired=g.encounter.stage?(closeup[g.encounter.stage]||1.1):cine.running?(cine.mode==='ending'&&cine.finishWait?1:['throne','throneReveal'].includes(cine.mode)?1.21:cine.mode==='tablet'?1.15:cine.mode==='overlook'?1+Math.max(0,.04-cine.elapsed*.01):1.055):reveal
   this.zoom+=(desired-this.zoom)*Math.min(1,dt*2.8)
   const gy=level.ground,z=g.config.reduced?(g.encounter.stage==='core'?2.9:1):this.zoom
   const tight=!!closeup[g.encounter.stage]&&z>1.03

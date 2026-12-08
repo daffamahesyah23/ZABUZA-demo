@@ -330,11 +330,29 @@ export const forestProps={
  feather(p){p.poly('#d2cbb0',[[-6,-1],[-3,-9],[3,-15],[7,-16],[6,-8],[2,-4]]);p.line('#8b7f62',-7,0,6,-14)},
  markerStone(p){p.poly('#6c776d',[[-7,-1],[-8,-4],[-4,-9],[2,-11],[7,-6],[8,-1]]);p.line('#b9b7a1',-4,-8,2,-10)},
  ampoule:p=>flask(p),
+ // the flame offering: a low stone dish with a fire that flickers in four held frames
+ flameBowl(p,v,on,f){contact(p,-8,8)
+  p.box(R.ink,-3,-4,7,4);p.box(R.stone[2],-2,-3,5,3)
+  p.poly(R.ink,[[-8,-9],[8,-9],[6,-4],[-6,-4]]);p.poly(R.stone[2],[[-7,-8],[7,-8],[5,-5],[-5,-5]]);p.box(R.stone[3],-7,-8,14,1)
+  const sway=[0,1,0,-1][f],tall=[0,2,1,3][f]
+  p.poly('#9a3214',[[-6,-9],[6,-9],[5,-14],[1+sway,-21-tall],[-1,-17],[-3,-19+f%2],[-5,-14]])
+  p.poly('#e0761e',[[-4,-9],[4,-9],[3,-13],[sway,-18-tall],[-2,-14],[-3,-12]])
+  p.poly('#f6b83a',[[-2,-9],[2,-9],[1,-12],[sway,-14-tall],[-1,-12]])
+  p.box('#fff4c8',-1,-11,2,2)
+  if(f%2)p.box('#f6b83a',3+sway,-24-tall,1,1);else p.box('#e0761e',-3,-23,1,1)},
+ // the balance trial: a bronze beam scale on a stone plinth, a pan hanging from each end
+ balanceScale(p){contact(p,-20,20)
+  p.box(R.ink,-9,-5,18,5);p.box(R.stone[2],-8,-4,16,3);p.box(R.stone[3],-8,-4,16,1)
+  p.box(R.ink,-2,-31,5,27);p.box(R.bronze[2],-1,-30,3,26);p.box(R.bronze[3],-1,-30,1,26)
+  p.box(R.ink,-3,-36,7,6);p.box(R.bronze[3],-2,-35,5,4);p.box(R.bronze[4],-2,-35,2,1)
+  p.box(R.ink,-19,-31,39,3);p.box(R.bronze[3],-18,-30,37,1);p.box(R.bronze[1],-18,-29,37,1)
+  for(const s of [-1,1]){const x=s*15;p.line(R.iron[3],x-1,-29,x-5,-18);p.line(R.iron[3],x+1,-29,x+5,-18)
+   p.box(R.ink,x-7,-19,15,4);p.box(R.bronze[3],x-6,-18,13,1);p.box(R.bronze[2],x-6,-17,13,1);p.box(R.ink,x-5,-15,11,1)}},
  bindingDevice(p){cog(p,0,-10,11);p.box('#4c5250',-4,-14,9,8);p.line('#d9c68e',-3,-9,0,-13);p.line('#d9c68e',0,-13,3,-9)}
 }
 export const propFor={
  ii_doc0:'ar:docs0',ii_doc1:'ar:docs1',ii_doc2:'ar:docs0',ii_doc3:'ar:docs1',ii_doc4:'ar:docs0',ii_records:'ar:records',ii_legend:'ar:stele',
- ii_bread:'breadBasket',ii_tonics:'tonicCrate',ii_broken:'brokenSword',ii_drive:'driveGear',ii_transmit:'smallGear',ii_rope:'ropeCoil',ii_pin:'lockPin',ii_brake:'brakeLever',ii_ferry:'jettyWinch',ii_bottles:'medicineBottles',ii_crates:'medicineCrate',ii_shipment:'shipmentDoc',ii_banner:'oldBanner',ii_buckets:'ar:buckets',ii_diagram:'ar:diagram',ii_reservoir:'ar:reservoir',ii_water:'ar:manifold',ii_house1:'ar:jar',ii_house2:'ar:jar',ii_iron:'ar:iron',ii_fuel:'ar:charcoal',ii_lift:'winch',ii_offerings:'inscriptionBowls',ii_seed:'seedPod',ii_waterJar:'ampoule',ii_coin:'coin',ii_feather:'feather',ii_pebble:'markerStone',ii_device:'bindingDevice',ii_gear0:'driveGear',ii_gear1:'smallCog',ii_gear3:'smallGear',ii_gear4:'largeCog',ii_gear5:'driveGear'
+ ii_bread:'breadBasket',ii_tonics:'tonicCrate',ii_broken:'brokenSword',ii_drive:'driveGear',ii_transmit:'smallGear',ii_rope:'ropeCoil',ii_pin:'lockPin',ii_brake:'brakeLever',ii_ferry:'jettyWinch',ii_bottles:'medicineBottles',ii_crates:'medicineCrate',ii_shipment:'shipmentDoc',ii_banner:'oldBanner',ii_buckets:'ar:buckets',ii_diagram:'ar:diagram',ii_reservoir:'ar:reservoir',ii_water:'ar:manifold',ii_house1:'ar:jar',ii_house2:'ar:jar',ii_iron:'ar:iron',ii_fuel:'ar:charcoal',ii_lift:'winch',ii_offerings:'inscriptionBowls',ii_seed:'seedPod',ii_waterJar:'ampoule',ii_coin:'coin',ii_feather:'feather',ii_pebble:'markerStone',ii_device:'bindingDevice',ii_flame:'flameBowl',ii_balance:'balanceScale',ii_gear0:'driveGear',ii_gear1:'smallCog',ii_gear3:'smallGear',ii_gear4:'largeCog',ii_gear5:'driveGear'
 }
 export function dock(c,left,right,y,cam){
  const start=Math.max(left,Math.floor((cam-28)/18)*18),end=Math.min(right,cam+665)

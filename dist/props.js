@@ -529,7 +529,7 @@ function travelArrow({poly},variant){
  poly('#ffdd95',turn([[-6,-8],[2,-8],[2,-11],[7,-7],[2,-3],[2,-6],[-6,-6]]))
 }
 const drawings={...forestProps,travelArrow,resetArrow,shopBell,roadMap,friezeMark,milestone,binoculars,offeringSign,unknownSword,tablet,herb,chest,mechanism,mirror,mural,pedestal,lantern,fragment,map:mapArt,campfire,platform,sword,letter,letters,shell,basket,satchel,flower}
-const animated = new Set(['winch','jettyWinch','oldBanner','springCistern','pipeManifold','binoculars','unknownSword','herb','mechanism','lantern','fragment','campfire','flower'])
+const animated = new Set(['winch','jettyWinch','oldBanner','springCistern','pipeManifold','binoculars','unknownSword','herb','mechanism','lantern','fragment','campfire','flower','flameBowl'])
 
 export function drawProp(ctx,kind,x,y,{time=0,active=false,variant=0,open=active?1:0,failure=0}={}){
   if(typeof kind==='string'&&kind.startsWith('ar:'))return drawArunika(ctx,kind.slice(3),x,y,{active,time})
@@ -539,7 +539,7 @@ export function drawProp(ctx,kind,x,y,{time=0,active=false,variant=0,open=active
   if(!draw && !isGate && !isCover)return
   const wrapped=((Number(variant)||0)%3+3)%3
   const v=kind==='mirror' ? Math.round(((variant%(Math.PI*2)+Math.PI*2)%(Math.PI*2))*50)/50 : Math.floor(wrapped)
-  const frame=animated.has(kind)?Math.floor(Math.max(0,time)*(kind==='campfire'?7:2.5))%4:0
+  const frame=animated.has(kind)?Math.floor(Math.max(0,time)*(kind==='campfire'||kind==='flameBowl'?7:2.5))%4:0
   const travel=(isGate||isCover)?Math.round(Math.max(0,Math.min(1,open))*64):0
   const fault=kind==='mechanism'?Math.round(Math.max(0,Math.min(1,failure))*12):0
   const key=[kind,v,Number(!!active),frame,travel,fault].join('/')

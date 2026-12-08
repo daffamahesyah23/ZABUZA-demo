@@ -166,3 +166,10 @@ Details: `CHAPTER_II_REVISION.md` A.14.
 - [~] Heartwood: no seal during "unsealed"; hall arrows at the open gates; Gearworks gate at the far end, door painted out; gears drawn as gears. Captured.
 - [~] Rootbound King 1,000 HP with bigger, brighter telegraphs; First Seal cutscene; title cards dissolve. Captured.
 - [ ] Human playtest of the longer boss fight and the new cutscene.
+
+### 2026-12-08 Heartwood fixes, Harun's key, new Kingdom Overlook (branch, Claude Code)
+Details: `CHAPTER_II_REVISION.md` A.15.
+- [~] Balance-scale and flame props, the scales arrow at the open gate, roots block the Gearworks, boss roots closer, no seal on the district gate after the gathering, the key returned to Harun, "BAB 2 SELESAI" card. Captured.
+- [~] Kingdom Overlook: user's painting + generated terrain, slow parallax, entry cutscene. Captured; mechanics, forest-rules, forest.py, forest-retry.py PASS.
+- [ ] Human playtest of the overlook walk-in and the new dialogue.
+- [ ] Chapter I dialogue lore review reported to the user (no edits yet); casual Indonesian pass pending.

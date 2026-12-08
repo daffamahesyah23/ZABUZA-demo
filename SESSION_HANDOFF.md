@@ -248,3 +248,14 @@ Next three steps:
 1. The user playtests the boss length and the seal cutscene.
 2. Push to `main` only when the user asks; regenerate the ZIP as the last release step.
 3. Ask before deleting the orphaned assets (`bosses/rootbound.png`, `backgrounds/heartwood.webp`, `backgrounds/chamber.webp`).
+
+## 2026-12-08 — Heartwood fixes, Harun's key, Kingdom Overlook (branch `claude/nice-babbage-5l0sq3`)
+Done (A.15):
+- `forest-art.js` `balanceScale`, `flameBowl` (animated in `props.js`); `hall-gate.js` scales gate at 1000; root clamp in `forest.js` tick for every pending `root`; `rootbound.js` phase-2 roots at `mid±120`.
+- `complete('gather')` removes the Heartwood key; `restore()` gives it back to saves between unlock and gather. `drawSeal` only before `ii_unlock`.
+- Overlook: `scenes.overlook={layers:[['bg',.37],['ground',1]]}`; `forestMaps.overlook.start=1480`; `after()` starts the `arrive` ride (walk to the capital objective at 1690), which calls `interact()`. Bot: captures `ii_capital` during the walk-in's dialogue, `o.root` approach.
+- `overlook-bg.png` is the user's painting (source zip `background_endbab2.zip`, "Kota Fantasi di Atas Awan.png", 2172×724): crop rows 124–600, LANCZOS to 1579×346, placed at y 14 with the top row stretched above. Treat as a user asset.
+Next three steps:
+1. Tell the user the Chapter I lore findings and wait for their decisions before editing.
+2. Casual ("gaul") Indonesian pass across Chapters I–II for young speakers; elders stay warm. Then regression.
+3. Ask before deleting the now-unused `backgrounds/overlook.webp` and `props/overlook-ledge.png`. Push to `main` only when asked.

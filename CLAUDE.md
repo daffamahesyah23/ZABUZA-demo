@@ -187,6 +187,7 @@ The game is buildless and static. `dist/` holds all runtime code and assets. It 
 - `tools/package_game.py` builds the downloadable source ZIP and an optional single-file offline HTML.
 - `tools/paint_actors.py` is the Chapter I sprite generator. See the hazards in §9.
 - `dist/assets/audio/score.py` holds the score source.
+- `tools/overlook/paint_terrain.py` writes the Kingdom Overlook terrain (`overlook-ground.png`). The background `overlook-bg.png` is the user's painting (`scenes.overlook` layers, bg at .37). The Overlook opens on an `arrive` ride into the capital dialogue.
 - `tools/pixelcore/heartwood/` renders the Heartwood halls and chamber (`stitch.sh`, `room=` parameter). `tools/rootbound/extract.py` cuts the user's boss design into the rig parts, adds the hand poses and the chest seal from `tools/rootbound/hands.py`, and writes the generated `dist/rootbound-rig.js` (RECT), which `rootbound.js` imports.
 
 ---
@@ -252,7 +253,7 @@ Release checklist:
 - **Sprite generator.** `tools/paint_actors.py` predates Chapter II. Running it rebuilds `portraits.png` **without** the Fatih, Nada, Bayu and Abiyan columns, and doesn't produce their atlases. Don't run it until its Chapter II coverage is restored.
 - **Unreproducible assets.** The Chapter II backgrounds, the four Chapter II NPC atlases, `forest-ferry.png` and `overlook-ledge.png` have no generator in the repository. Treat them as source assets.
 - **Code ids vs display names.** `edrin`/`mina` are code ids for Raihan and Tsuraya. Don't rename the ids, because saves and story triggers depend on them.
-- **Legacy cleanup candidates.** `keepsakes.js`, the unused `block` script in `story.js`, `KeyK` in the preventDefault list, and the orphaned `dist/downloads/ZABUZA-Chapter-I.zip` (19 MB, published to Pages). Remove them only with the user's approval.
+- **Legacy cleanup candidates.** `backgrounds/overlook.webp` and `props/overlook-ledge.png` (no longer drawn), `keepsakes.js`, the unused `block` script in `story.js`, `KeyK` in the preventDefault list, and the orphaned `dist/downloads/ZABUZA-Chapter-I.zip` (19 MB, published to Pages). Remove them only with the user's approval.
 - **Free-roam input.** Once a chapter is complete, its free-roam mode accepts only movement keys, plus E at the night camp for Continue Journey. This is intentional.
 
 ---

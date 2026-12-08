@@ -193,7 +193,7 @@ export class Rootbound{
     }
    }
   }
-  if(this.phase===1&&this.hp<=this.max*.65){this.phase=2;this.hp=this.max*.65;this.roots=[{x:350,live:true},{x:1070,live:true}];this.roar();for(const r of this.roots)this.dust(r.x);g.forest.say('regrow')}
+  if(this.phase===1&&this.hp<=this.max*.65){this.phase=2;this.hp=this.max*.65;{const mid=clamp(g.p.x,180,g.level.width-180);this.roots=[{x:mid-120,live:true},{x:mid+120,live:true}]};this.roar();for(const r of this.roots)this.dust(r.x);g.forest.say('regrow')}
   if(this.phase===2&&this.hp<=this.max*.2){this.hp=this.max*.2;if(this.roots.every(r=>!r.live)){this.phase=3;this.roar();g.forest.say('binding')}}
  }
  // the last binding gone, the royal seal on its chest cracks, springs free and lands on the floor, where it lies as the

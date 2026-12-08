@@ -129,7 +129,10 @@ window.forestStep=async()=>{
  chat();while(g.busy||g.ui.screen==='forestTitle')await wait(80)
  if(g.s.chapter2Complete)return 'complete'
  if(g.s.scene==='night'){at(602);await captureForest('01-continue');tap('KeyE');return 'onward'}
- for(let n=0;g.forest.ride&&n<40;n++){tick(60);chat()}
+ // The Overlook opens on its own walk-in; its capital dialogue is captured once, mid-conversation.
+ for(let n=0;g.forest.ride&&n<40;n++){tick(60);if(g.cine.running&&g.s.scene==='overlook'&&!window.capitalShot){window.capitalShot=1;tick(30);await captureForest('ii_capital')}chat()}
+ while(g.busy||g.ui.screen==='forestTitle')await wait(80)
+ if(g.s.chapter2Complete)return 'complete'
  if(g.ui.screen)throw Error('unexpected '+g.ui.screen)
  const o=pending(g.s)[0]
  if(!o){const l=routeLink(g.s);if(!l)throw Error('No objective and no route in '+g.s.scene);at(l.x);tap('KeyE');tick(2);while(g.busy)await wait(60);return 'link '+l.to}
@@ -148,7 +151,7 @@ window.forestStep=async()=>{
    chat();tick(30);while(g.busy)await wait(60)}
   if(!g.s.flags.ii_back)throw Error('Rift home stalled in '+g.s.scene+' '+g.forest.ride?.kind+' '+g.forest.ride?.phase);return 'ii_back'}
  if(o.fight){at(510);await captureForest('14-king');king();chat();return o.id}
- const approach=o.id==='ii_hardened'?o.x-23:o.x;at(approach);if(g.cine.running)chat()
+ const approach=o.root?o.x-23:o.x;at(approach);if(g.cine.running)chat()
  for(const enemy of g.enemies.filter(e=>e.hp>0&&Math.abs(e.x-o.x)<200)){fight(enemy);at(o.x)}
  if(['ii_trader','ii_bayu','ii_stock','ii_hardened','ii_capital','ii_device','ii_deliverLetter','ii_write'].includes(o.id))await captureForest(o.id)
  if(g.s.flags[o.id]||g.s.complete)return o.id
