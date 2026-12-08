@@ -14,7 +14,7 @@ def run(page):
         if rel=='main.js':body=body.replace(b'new Game()\n',b'window.observer=new Game()\n')
         route.fulfill(body=body,content_type=mimetypes.guess_type(rel)[0] or 'application/octet-stream')
     page.route('https://retry.test/**',serve);page.goto('https://retry.test/')
-    page.evaluate("""async()=>{const {fresh,save}=await import('/progression.js'),{forestMaps}=await import('/forest-story.js');let s=fresh();Object.assign(s,{chapter:2,scene:'heartwood',checkpoint:'heartwood',x:5960});for(const o of forestMaps.heartwood.groups.flat()){if(o.id==='ii_stock')break;s.flags[o.id]=true}Object.assign(s.flags,{tree:true,ii_training:true,ii_repaired:true,chapter1Complete:true});s.kills=forestMaps.heartwood.enemies.map((_,i)=>'heartwood.'+i);save(s);localStorage.setItem('zabuza.settings.v1',JSON.stringify({reduced:true,instant:true,mute:true}))}""")
+    page.evaluate("""async()=>{const {fresh,save}=await import('/progression.js'),{sequence,forestMaps}=await import('/forest-story.js');let s=fresh();Object.assign(s,{chapter:2,scene:'heartwoodWorks',checkpoint:'heartwoodWorks',x:1180});for(const o of sequence.flat()){if(o.id==='ii_stock')break;s.flags[o.id]=true}Object.assign(s.flags,{tree:true,ii_training:true,ii_repaired:true,chapter1Complete:true});s.kills=forestMaps.heartwoodWorks.enemies.map((_,i)=>'heartwoodWorks.'+i);save(s);localStorage.setItem('zabuza.settings.v1',JSON.stringify({reduced:true,instant:true,mute:true}))}""")
     def start():
         page.reload();page.locator('[data-act=continue]').tap();page.wait_for_function('observer.p&&!observer.busy')
     def walk(x):
@@ -25,10 +25,10 @@ def run(page):
         page.evaluate("""()=>{let g=observer;for(let n=0;n<140&&g.cine.running;n++){if(g.cine.wait)g.update(.05);else document.getElementById('advance').click()}}""")
     start()
     assert page.evaluate("!observer.eligible(observer.level.things.at(-1))")
-    walk(5960);touch();chat();assert page.evaluate("observer.s.inventory['Field tonic']===5")
-    walk(6120);touch();chat();start()
+    walk(1180);touch();chat();assert page.evaluate("observer.s.inventory['Field tonic']===5")
+    walk(1290);touch();chat();start()
     for attempt in range(3):
-        walk(6420);touch();page.wait_for_function("observer.s.scene==='chamber'&&!observer.busy")
+        walk(1410);touch();page.wait_for_function("observer.s.scene==='chamber'&&!observer.busy")
         chat();page.wait_for_function("!observer.cine.running&&!observer.ui.screen")
         assert page.evaluate("observer.s.inventory['Field tonic']===5 && observer.forest.king.phase===1 && observer.forest.king.bindings===3")
         assert page.locator('#crescent').is_visible()
@@ -37,7 +37,7 @@ def run(page):
         page.evaluate("""()=>{let g=observer;for(let n=0;n<70000&&!g.ui.screen;n++){g.update(1/60);if(g.s.hp<=65&&g.s.inventory['Field tonic'])window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyQ'}))}}""")
         assert page.evaluate("observer.ui.screen==='defeat'&&!observer.s.inventory['Field tonic']")
         if attempt==1:start()
-        else:page.locator('[data-act=retry]').tap();page.wait_for_function("observer.s.scene==='heartwood'&&!observer.busy")
+        else:page.locator('[data-act=retry]').tap();page.wait_for_function("observer.s.scene==='heartwoodWorks'&&!observer.busy")
         assert page.evaluate("observer.s.hp===100 && observer.s.inventory['Field tonic']===5 && observer.s.flags.ii_stock && observer.s.flags.ii_gears && observer.s.flags.ii_training && observer.s.flags.ii_repaired")
         assert not page.evaluate("observer.eligible(observer.level.things.find(o=>o.id==='ii_stock'))")
     # Test both orientations with touch while an unsolved board is open.

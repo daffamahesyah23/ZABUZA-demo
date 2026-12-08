@@ -1,11 +1,12 @@
 #!/bin/bash
 # stitch.sh PROJECTDIR PORT WIDTH OUT  — render 480-wide tiles across the strip and join them.
+# EXTRA='room=shrine&kind=plain' adds URL params for every tile (tools/pixelcore/heartwood).
 set -e
 D=$1; PORT=$2; WW=$3; OUT=$4; S=/root/.claude/skills/pixelcore
 cd $D; export PX_PORT=$PORT
 node $S/scripts/serve.mjs --port $PORT --detach >/dev/null 2>&1 || true
 xs=""; x=0; while :; do xs="$xs $x"; [ $((x+480)) -ge $WW ] && break; x=$((x+400)); [ $((x+480)) -gt $WW ] && x=$((WW-480)); done
-for x in $xs; do timeout 150 node $S/scripts/shot.mjs index.html --params "cam=$x,0" --out shots/tile-$x.png --view ${VIEW:-final} --timeout 120000 2>&1 | grep -E "ERROR|OK" ; done
+for x in $xs; do timeout 150 node $S/scripts/shot.mjs index.html --params "cam=$x,0${EXTRA:+&$EXTRA}" --out shots/tile-$x.png --view ${VIEW:-final} --timeout 120000 2>&1 | grep -E "ERROR|OK" ; done
 python3 - "$D" "$WW" "$OUT" $xs <<'PY'
 import sys
 from PIL import Image

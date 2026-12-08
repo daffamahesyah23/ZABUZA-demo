@@ -179,8 +179,8 @@ class Game{
   this.busy=false
   this.sync()
  }
- forestRetry(){const s={...this.s,scene:'heartwood',checkpoint:'heartwood',x:6350,hp:100,stamina:100,inventory:{...this.s.inventory}};guarantee(s);return s}
- retry(){this.ui.close();if(this.s.scene==='chamber'&&!this.s.flags.ii_liberated){this.s=this.forestRetry();this.travel('heartwood',true);return}if(this.s.scene==='arena'&&this.s.flags.guardianTonicsGiven)this.s=guardianRetryState(this.s);this.s.hp=100;this.s.stamina=100;if(this.forest.active)this.s.x=this.s.forestStepX??this.level.start??43;this.travel(this.s.checkpoint,this.forest.active)}
+ forestRetry(){const s={...this.s,scene:'heartwoodWorks',checkpoint:'heartwoodWorks',x:1350,hp:100,stamina:100,inventory:{...this.s.inventory}};guarantee(s);return s}
+ retry(){this.ui.close();if(this.s.scene==='chamber'&&!this.s.flags.ii_liberated){this.s=this.forestRetry();this.travel('heartwoodWorks',true);return}if(this.s.scene==='arena'&&this.s.flags.guardianTonicsGiven)this.s=guardianRetryState(this.s);this.s.hp=100;this.s.stamina=100;if(this.forest.active)this.s.x=this.s.forestStepX??this.level.start??43;this.travel(this.s.checkpoint,this.forest.active)}
  toMenu(persist=true){if(persist)this.persist();this.cine.cancel();this.keys.clear();this.encounter?.finish();this.mode='menu';this.ui.menu();sound.scene('menu')}
  input(){
   const press=(code,repeat=false)=>{

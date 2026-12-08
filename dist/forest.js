@@ -4,6 +4,7 @@ import {Workshop} from './forest-puzzles.js'
 import {IrrigationBoard} from './irrigation-board.js'
 import {RecordsBoard} from './records-board.js'
 import {GetekBoard} from './getek-board.js'
+import {OfferingsBoard,BalanceBoard,GearsBoard} from './heartwood-boards.js'
 import {Rootbound,drawRoots} from './rootbound.js'
 import {tonic,count} from './progression.js'
 import {sound} from './audio.js'
@@ -56,7 +57,8 @@ const components={
 }
 // Raft centre while moored at the jetty and after it reaches the far landing.
 const RAFT={moored:RIVER.jetty[1]+36,landed:RIVER.dock}
-const dungeonGates=[['ii_offerings',2930],['ii_balance',3450],['ii_gears',5750]]
+// The stone gate that closes each hall until its puzzle is solved.
+const dungeonGates={heartwoodShrine:[['ii_offerings',930]],heartwoodScales:[['ii_balance',560]],heartwoodWorks:[['ii_gears',1060]]}
 // A soft pulse under the item and a four-point twinkle that crosses it every few seconds.
 function glint(c,x,y,t,still){
  const phase=(t*.42+x*.013)%1,pulse=still?.5:.5+.5*Math.sin(t*2.4+x)
@@ -120,7 +122,7 @@ export class Forest{
  enter(){
   const g=this.g,s=g.s;this.training=null;this.yard=null;this.ride=null;this.king=null;this.gateMotion=null;this.spot={}
   if(s.scene==='chamber'){if(!s.flags.ii_liberated)guarantee(s);this.king=new Rootbound(g);if(s.flags.ii_liberated){this.king.x=s.forestKingX||820;sound.scene('sealed')}}
-  if(s.scene==='heartwood'&&s.flags.ii_stock&&!s.flags.ii_liberated&&s.x>=5900)guarantee(s)
+  if(s.scene==='heartwoodWorks'&&s.flags.ii_stock&&!s.flags.ii_liberated&&s.x>=1150)guarantee(s)
   this.caves.enter()
  }
  after(){
@@ -164,7 +166,7 @@ export class Forest{
   if(this.idle(o)){const [who,en,id]=ambient[o.actor];this.speak([[who,en,id]],null,{focus:o.x});return}
   if(g.enemies.some(e=>e.hp>0&&Math.abs(e.x-o.x)<200)){g.notify(this.tr('Drive the creatures away first.','Usir monster di sekitar sini dulu.'));return}
   if(o.root){g.notify(this.tr('Face the roots and use Crescent Break · L','Hadap ke akar dan gunakan tebas sabit · L'));return}
-  if(o.board){const open=()=>o.board==='ferry'?new GetekBoard(g,o,done):o.board==='water'?new IrrigationBoard(g,o,done):o.board==='records'?new RecordsBoard(g,o,done):new Workshop(g,o,done)
+  if(o.board){const open=()=>o.board==='ferry'?new GetekBoard(g,o,done):o.board==='water'?new IrrigationBoard(g,o,done):o.board==='records'?new RecordsBoard(g,o,done):o.board==='offerings'?new OfferingsBoard(g,o,done):o.board==='balance'?new BalanceBoard(g,o,done):o.board==='gears'?new GearsBoard(g,o,done):new Workshop(g,o,done)
    if(o.board==='balance'&&!s.flags.ii_help)this.say('help',()=>{g.flag('ii_help');open()},{focus:o.x});else open();return}
   if(o.training){$('prompt').hidden=true;g.keys.clear();this.training=new Training(this,o);this.training.intro=true;return}
   if(o.id==='ii_stock'){g.fx('pickup');this.speak([['','Three field tonics, wrapped in dry moss.','Tiga tonik tersimpan dalam lumut kering.']],done,{focus:o.x,lead:.36});return}
@@ -232,11 +234,11 @@ export class Forest{
  }
  tick(dt){
   const g=this.g,p=g.p
-  if(g.s.scene==='heartwood'){
+  if(g.s.scene==='heartwood'&&!g.s.flags.ii_hardened){p.x=Math.min(p.x,284);g.s.x=p.x}
+  if(dungeonGates[g.s.scene]){
    if(this.gateMotion){this.gateMotion.t+=dt;if(this.gateMotion.t>=1.4)this.gateMotion=null}
-   const closed=dungeonGates.find(([key])=>!g.s.flags[key])
-   const wall=!g.s.flags.ii_hardened?204:closed?closed[1]-25:g.level.width
-   p.x=Math.min(p.x,wall);g.s.x=p.x
+   const closed=dungeonGates[g.s.scene].find(([key])=>!g.s.flags[key])
+   if(closed){p.x=Math.min(p.x,closed[1]-25);g.s.x=p.x}
   }
   if(g.s.scene==='ferrybank'){
    p.x=g.s.flags.ii_cross?Math.max(RIVER.landing[0]+10,p.x):Math.min(RIVER.jetty[1]-6,p.x);g.s.x=p.x
@@ -290,8 +292,8 @@ export class Forest{
  }
  draw(c,t){
   const g=this.g,gy=g.level.ground
-  if(g.s.scene==='heartwood'){
-   for(const [key,x] of dungeonGates){if(Math.abs(x-g.render.cam-320)>410)continue
+  if(dungeonGates[g.s.scene]){
+   for(const [key,x] of dungeonGates[g.s.scene]){if(Math.abs(x-g.render.cam-320)>410)continue
     const open=this.gateMotion?.id===key?Math.min(1,this.gateMotion.t/1.4):Number(!!g.s.flags[key])
     drawProp(c,'stoneGate',x,gy,{active:!!g.s.flags[key],open})
    }

@@ -68,6 +68,19 @@ async function records(){
  for(let i=0;i<60&&g.ui.screen==='forestBoard';i++)await wait(80)
  if(g.ui.screen==='forestBoard')throw Error('Puzzle failed: records '+document.querySelector('.boardFeedback')?.textContent)
 }
+// The Heartwood trials are dragged by hand: offerings into the bowls, stones onto the pans, gears onto the axles.
+async function heartwood(k){
+ const H=await import('/heartwood-boards.js'),cv=document.querySelector('.heartwoodBoard canvas'),r=cv.getBoundingClientRect()
+ const ev=(type,x,y)=>cv.dispatchEvent(new PointerEvent(type,{clientX:r.left+x*r.width/320,clientY:r.top+y*r.height/204,bubbles:true,pointerId:1,pointerType:'mouse',isPrimary:true}))
+ const drag=async([x,y],[u,v])=>{ev('pointerdown',x,y);for(let s=1;s<=6;s++)ev('pointermove',x+(u-x)*s/6,y+(v-y)*s/6);ev('pointerup',u,v);await wait(30)}
+ if(k==='offerings')for(const i of [0,1,2])await drag([H.REST(i).x,H.REST(i).y],[H.BOWL[i],92])
+ if(k==='balance'){const at=i=>[H.SHELF[i]+H.size(H.WEIGHTS[i])/2,150-(H.size(H.WEIGHTS[i])-2)/2];for(const [i,x] of [[5,56],[0,56],[2,56],[1,264],[3,264],[4,264]])await drag(at(i),[x,130])}
+ if(k==='gears')for(const [n,i] of [5,10,12,17,18,23].entries())await drag(H.TRAY(5-n),H.SOCK(i))
+ await captureForest('board-'+k+'-set')
+ document.querySelector('.heartwoodBoard footer button').click()
+ for(let i=0;i<80&&g.ui.screen==='forestBoard';i++)await wait(80)
+ if(g.ui.screen==='forestBoard')throw Error('Puzzle failed: '+k+' '+document.querySelector('.boardFeedback')?.textContent)
+}
 function board(k){
  const test=()=>document.querySelector('.mechanic .confirm').click()
  if(k==='water'){for(const i of [3,7,8,11,12,13,18,19])for(let j=0;j<(4-(i*7+3)%4)%4;j++)click(i);[25,27,28].forEach(click)}
@@ -131,7 +144,7 @@ window.forestStep=async()=>{
  if(['ii_trader','ii_bayu','ii_stock','ii_hardened','ii_capital'].includes(o.id))await captureForest(o.id)
  if(g.s.flags[o.id]||g.s.complete)return o.id
  if(o.root){if(g.p.face*(o.x-g.p.x)<-12)walk(o.x);tap('KeyL');tick(48);chat();if(!g.s.flags[o.id]){tick(400);tap('KeyL');tick(48);chat()}}
- else{tap('KeyE');chat();if(o.board){await captureForest('board-'+o.board);if(o.board==='ferry')await getek();else if(o.board==='water')await irrigation();else if(o.board==='records')await records();else board(o.board)}if(o.training){await captureForest('08-training');train()}if(g.forest.ride){tick(45);await captureForest('ride-'+o.id);for(let n=0;g.forest.ride&&n<40;n++){tick(60);chat()}}}
+ else{tap('KeyE');chat();if(o.board){await captureForest('board-'+o.board);if(o.board==='ferry')await getek();else if(o.board==='water')await irrigation();else if(o.board==='records')await records();else if(['offerings','balance','gears'].includes(o.board))await heartwood(o.board);else board(o.board)}if(o.training){await captureForest('08-training');train()}if(g.forest.ride){tick(45);await captureForest('ride-'+o.id);for(let n=0;g.forest.ride&&n<40;n++){tick(60);chat()}}}
  if(!o.to&&!g.s.flags[o.id])throw Error('Objective stalled: '+o.id+' at '+g.p.x+' near '+g.near?.id+' ui '+g.ui.screen)
  return o.id
 }

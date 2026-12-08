@@ -2,6 +2,13 @@
 // ZABUZA Chapter II — the art of two Arunika puzzle boards, painted and lit in pixelcore.
 //   ?part=water    the waterworks wall (0,0 320×204) and 30 pipe squares (x 324…, 28 px pitch): every opening mask
 //                  1…15, dry then wet, each square its own stone back, so a turned pipe keeps the key on its upper left
+//   ?part=offerings  the Heartwood altar (0,0 320×204): three niches with stone bowls, rune channels to a sealed
+//                  circle, a ledge with a cloth; below it six offerings in 24 px cells (y 214): seed, water, flame, coin,
+//                  feather, stone
+//   ?part=balance  the Hall of Scales (0,0 320×204): wall, pivot housing, floor ledge, stops; below it the beam
+//                  (4,214 232×10), a pan (240,214 68×12) and six weights (y 232, 30 px cells) carved 2 3 5 7 8 11
+//   ?part=gears    the gearworks wall (0,0 320×204): a 5×5 field of axle sockets, a tray of loose gears' places, the
+//                  output gate housing; below it six turning frames of a loose gear and of a fixed gear (32 px cells)
 //   ?part=records  the archive (0,0 320×204): a timeline board with five pinned slots and month tags over a desk lit
 //                  by an oil lamp; below it the five document cards, a parchment strip and a wax seal
 import plan from './plan.json' with { type: 'json' };
@@ -17,10 +24,14 @@ const OAK = r([0x24160e, 0x5e3e26, 0x9a6c42, 0xd2a46a], 7), DARK = r([0x140e0a, 
   PIPE = r([0x1e3a10, 0x2f5418, 0x5c9a2a, 0x86c847, 0xb4e27a, 0xdaf5b0], 8), WATER = r([0x14305c, 0x2f78c4, 0x4d9be0, 0x7cc0f0, 0xd2ecfb], 6),
   PAPER = r([0x4a3c28, 0x8a7652, 0xc8b48a, 0xead9b0, 0xfaf0d8], 7), RED = r([0x2a0c0c, 0x6a1c1a, 0xa83a2a, 0xdc7050], 5),
   GOLD = r([0x3a2a10, 0x8a6a2a, 0xc8a568, 0xf4e0a0], 5), INK = r([0x14141c, 0x2c3040, 0x4a5068], 3), FLAME = r([0x6a2a08, 0xd8701c, 0xffc860, 0xfff4c8], 4),
-  CORK = r([0x3a2414, 0x6e4a2a, 0xa07448, 0xc89a68], 5), GLASS = r([0x2a3a3a, 0x6a8a84, 0xb8d4cc], 3);
-registerPalette('plan', buildPalette({ colors: [OAK, DARK, STONE, PALE, MOSS, IRON, PIPE, WATER, PAPER, RED, GOLD, INK, FLAME, CORK, GLASS].flat() }));
+  CORK = r([0x3a2414, 0x6e4a2a, 0xa07448, 0xc89a68], 5), GLASS = r([0x2a3a3a, 0x6a8a84, 0xb8d4cc], 3),
+  DUNGEON = r([0x101614, 0x26302c, 0x46524c, 0x6c7a72, 0x9aa89e], 8), TEAL = r([0x0c3a34, 0x1f7a6a, 0x4fc8ac, 0xa6f4e0], 5),
+  BRONZE = r([0x2e1c08, 0x6a4418, 0xa87a34, 0xdcb066, 0xf8e2a8], 7), ROOT = r([0x24140a, 0x4e3220, 0x7a5236, 0xa47c58], 5),
+  CLOTH = r([0x2a0e14, 0x5a1e28, 0x8a3440, 0xb85a5e], 5), FEATHER = r([0x7c7a72, 0xb8b6ac, 0xe6e4da, 0xfcfcf4], 4);
+registerPalette('plan', buildPalette({ colors: [OAK, DARK, STONE, PALE, MOSS, IRON, PIPE, WATER, PAPER, RED, GOLD, INK, FLAME, CORK, GLASS, DUNGEON, TEAL, BRONZE, ROOT, CLOTH, FEATHER].flat() }));
 const LAMP = { x: 286, y: 150 };
 const ENV = withUrlEnv(B.stack.apply({ ...B.env, palette: 'plan', bloom: { halo: 0, threshold: 0.9, intensity: 1.1, radius: 5 }, lights: { dither: 0 },
+  ...(['offerings', 'balance', 'gears'].includes(PART) ? { ambient: { near: [0.5, 0.56, 0.54], far: [0.5, 0.56, 0.54] } } : {}),
   ...(PART === 'records' ? { ambient: { near: [0.62, 0.58, 0.52], far: [0.62, 0.58, 0.52] } } : {}) }));
 const L = B.layerOf;
 let pb = /** @type {any} */ (null);
@@ -151,9 +162,115 @@ function card(ox, oy, k) {
 }
 function strip(ox, oy) { slab(ox, oy, 150, 22, PAPER, 4, { tex: 0.05, seed: 31 }); for (let x = ox; x < ox + 150; x++) if (hash2(x, 3, 3) < 0.5) put(x, oy + 21, rampAt(PAPER, 2)); }
 function seal(ox, oy) { orb(ox + 8, oy + 8, 8, 8, RED, 2, { tex: 0.08 }); orb(ox + 8, oy + 8, 4.5, 4.5, RED, 3); put(ox + 6, oy + 5, rampAt(RED, 4)); for (const [a, b] of [[8, 6], [7, 8], [9, 8], [8, 10]]) put(ox + a, oy + b, rampAt(GOLD, 2)); }
+// ── HEARTWOOD ──────────────────────────────────────────────────────
+/** a carved dungeon wall: dark ashlar with a darker plinth and roots in the joints */
+function dungeonWall(seed) {
+  ashlar(0, 0, 320, 204, DUNGEON, 3, seed, 14);
+  for (let i = 0; i < 5; i++) { const x0 = Math.floor(hash2(i, 1, seed) * 300); let x = x0, y = 0;
+    for (let k = 0; k < 60 + hash2(i, 2, seed) * 60; k++) { x += hash2(k, i, seed) < 0.5 ? 1 : 0; y += 1; if (y > 200) break; put(x, y, rampAt(ROOT, 2 + (k % 7 === 0 ? 1 : 0)), -0.4, 0); put(x + 1, y, rampAt(ROOT, 1), 0.4, 0); } }
+}
+/** a round-arched niche, its back a step darker */
+function niche(cx, top, w, h) {
+  for (let y = top; y < top + h; y++) for (let x = cx - w / 2; x < cx + w / 2; x++) {
+    const dx = (x + 0.5 - cx) / (w / 2), crown = top + w / 2 - Math.sqrt(Math.max(0, 1 - dx * dx)) * (w / 2); if (y < crown) continue;
+    const rim = Math.abs(dx) > 0.86 || y < crown + 3, rune = !rim && (y - top) % 9 === 4 && Math.abs(dx) < 0.5 && hash2(x >> 1, y, 5) < 0.5; put(x, y, rune ? rampAt(TEAL, 1) : rampAt(DUNGEON, rim ? 4 : 2), rim ? (dx < 0 ? -0.6 : 0.6) : 0, rim && y < crown + 3 ? -0.7 : 0.2); }
+}
+function offeringsBack() {
+  dungeonWall(3);
+  // the frieze and the sealed circle the three channels run to
+  slab(0, 0, 320, 10, DUNGEON, 5, { grain: 'h', pitch: 3 }); for (let x = 8; x < 320; x += 16) orb(x, 5, 2, 2, GOLD, 2);
+  for (let y = 14; y < 46; y++) for (let x = 140; x < 180; x++) { const d = Math.hypot(x + 0.5 - 160, y + 0.5 - 30); if (d > 15) continue;
+    put(x, y, rampAt(d > 12.5 ? GOLD : d > 10 ? DUNGEON : TEAL, d > 12.5 ? 2 : d > 10 ? 2 : 0), (x - 160) / 18, (y - 30) / 18); }
+  for (const cx of [70, 160, 250]) {
+    niche(cx, cx === 160 ? 48 : 22, 58, cx === 160 ? 78 : 104);
+    // a carved numeral plate in each niche
+    slab(cx - 9, cx === 160 ? 62 : 44, 18, 14, PALE, 2, { tex: 0.06 });
+    // the pedestal and the bowl (its fill is drawn live): stone, a gold rim
+    slab(cx - 12, 116, 24, 16, DUNGEON, 4, { grain: 'h', pitch: 4 }); slab(cx - 16, 130, 32, 6, DUNGEON, 5);
+    for (let y = 100; y < 118; y++) for (let x = cx - 22; x <= cx + 22; x++) { const u = (x - cx) / 22, v = (y - 100) / 18, bowl = v > 0.12 && v < 1 && Math.abs(u) < Math.sqrt(Math.max(0, 1 - (v - 0.1) ** 2 * 0.8));
+      if (y < 103 && Math.abs(u) <= 1) { put(x, y, rampAt(GOLD, y === 100 ? 3 : 2), u * 0.5, -0.8); continue; }
+      if (bowl) put(x, y, rampAt(STONE, 3 - (v > 0.7 ? 1 : 0)), u * 0.7, v * 0.5); }
+    for (let y = 103; y < 106; y++) for (let x = cx - 18; x <= cx + 18; x++) put(x, y, rampAt(DARK, 0), 0, 0.6);
+  }
+  // rune channels: from each bowl's rim up to the circle (lit live when they carry)
+  for (const [ax, ay] of [[70, 100], [250, 100]]) for (let k = 0; k <= 60; k++) { const t = k / 60, x = Math.round(ax + (160 - ax) * t), y = Math.round(ay - 36 * Math.sin(t * Math.PI / 2) - (30 - 0) * t * 0.6);
+    put(x, y, rampAt(TEAL, 0), 0, 0.4); put(x, y + 1, rampAt(DUNGEON, 1), 0, 0.5); }
+  for (let y = 46; y < 100; y++) { put(160, y, rampAt(TEAL, 0)); put(161, y, rampAt(DUNGEON, 1)); }
+  // the ledge and the offering cloth
+  slab(0, 140, 320, 64, DUNGEON, 3, { grain: 'h', pitch: 8, tex: 0.08, seed: 6 }); slab(0, 140, 320, 3, DUNGEON, 5);
+  slab(14, 150, 292, 44, CLOTH, 1, { tex: 0.06, seed: 7 }); for (let y = 154; y < 190; y++) for (let x = 18; x < 302; x++) { const u = Math.abs(((x - 18) % 24) - 12) + Math.abs(((y - 154) % 18) - 9) * 1.3; if (Math.abs(u - 8) < 0.7) put(x, y, rampAt(CLOTH, 3)); } for (let x = 14; x < 306; x++) { put(x, 151, rampAt(GOLD, 2)); put(x, 192, rampAt(GOLD, 1)); }
+  for (let x = 16; x < 306; x += 6) put(x, 194, rampAt(GOLD, 2), 0, 0.5);
+  // two torch brackets on the wall
+  for (const tx of [22, 298]) { slab(tx - 2, 54, 5, 16, IRON, 2); orb(tx, 50, 3, 5, FLAME, 2, { emis: 150 }); put(tx, 45, rampAt(FLAME, 3), 0, 0, 200); }
+}
+function offering(ox, oy, k) {
+  const cx = ox + 12, cy = oy + 12;
+  if (k === 0) { orb(cx, cy + 3, 6, 7, OAK, 3, { tex: 0.1 }); orb(cx - 2, cy + 1, 2, 3, OAK, 4); for (let i = 0; i < 6; i++) put(cx + (i > 3 ? 1 : 0), cy - 4 - i, rampAt(MOSS, 3), 0, -0.5); orb(cx + 3, cy - 9, 3, 2, MOSS, 3); }
+  if (k === 1) { orb(cx, cy + 4, 7, 7, OAK, 2, { tex: 0.05 }); slab(cx - 3, cy - 6, 7, 5, OAK, 2); slab(cx - 4, cy - 7, 9, 2, OAK, 4); orb(cx, cy - 6, 2.5, 1.2, WATER, 3); for (let i = 0; i < 3; i++) put(cx + 8, cy - 2 + i * 2, rampAt(WATER, 4)); }
+  if (k === 2) { slab(cx - 7, cy + 4, 15, 4, BRONZE, 3); orb(cx, cy + 3, 5, 3, BRONZE, 2); orb(cx + 1, cy - 3, 2.5, 5, FLAME, 2); put(cx + 1, cy - 8, rampAt(FLAME, 3)); put(cx + 1, cy - 4, rampAt(FLAME, 3)); }
+  if (k === 3) { orb(cx, cy + 1, 8, 8, BRONZE, 3); orb(cx, cy + 1, 5, 5, BRONZE, 2); slab(cx - 1, cy - 2, 3, 6, BRONZE, 4); }
+  if (k === 4) { for (let i = 0; i < 18; i++) { const x = cx - 7 + i * 0.8, y = cy + 8 - i * 1.0; put(x, y, rampAt(FEATHER, 1)); for (let q = 1; q < 4 - Math.abs(i - 9) / 4; q++) { put(x - q, y - q * 0.4, rampAt(FEATHER, 3 - (q > 2 ? 1 : 0)), -0.4, -0.4); put(x + q, y + q * 0.2, rampAt(FEATHER, 2), 0.4, 0.2); } } }
+  if (k === 5) { orb(cx, cy + 3, 9, 6, STONE, 3, { tex: 0.12 }); orb(cx - 3, cy + 1, 3, 2, STONE, 4); }
+}
+function balanceBack() {
+  dungeonWall(11);
+  slab(0, 0, 320, 10, DUNGEON, 5, { grain: 'h', pitch: 3 });
+  // the pivot housing: a carved block on two corbels, a bronze bearing where the beam hangs (drawn live)
+  slab(136, 10, 48, 26, DUNGEON, 4, { grain: 'h', pitch: 6, tex: 0.05 }); slab(130, 34, 60, 4, DUNGEON, 5);
+  orb(160, 34, 7, 7, BRONZE, 3); orb(160, 34, 3, 3, IRON, 2);
+  // the two stops the pans rest on, and the pit between them
+  for (const sx of [56, 264]) { slab(sx - 22, 168, 44, 10, DUNGEON, 4, { grain: 'h', pitch: 5 }); slab(sx - 26, 166, 52, 3, IRON, 2); for (let x = sx - 24; x < sx + 24; x += 8) put(x, 167, rampAt(IRON, 4)); }
+  slab(0, 178, 320, 26, DUNGEON, 3, { grain: 'h', pitch: 8, tex: 0.08, seed: 13 }); slab(0, 178, 320, 2, DUNGEON, 5);
+  slab(110, 178, 100, 26, DARK, 0); for (let x = 110; x < 210; x++) put(x, 178, rampAt(DUNGEON, 4), 0, -0.8);
+  // where the weights wait: a low shelf along the pit's edge
+  slab(100, 150, 120, 6, DUNGEON, 5, { grain: 'v', pitch: 20 }); slab(102, 156, 116, 3, DARK, 1);
+  // two plaques for the pans' totals and the reinforced mark on the left
+  for (const px of [56, 264]) slab(px - 14, 186, 28, 12, PALE, 2, { tex: 0.05 });
+  for (const tx of [16, 304]) { slab(tx - 2, 64, 5, 16, IRON, 2); orb(tx, 60, 3, 5, FLAME, 2, { emis: 150 }); put(tx, 55, rampAt(FLAME, 3), 0, 0, 200); }
+}
+function beam(ox, oy) { slab(ox, oy + 2, 232, 6, BRONZE, 3, { grain: 'v', pitch: 29 }); slab(ox, oy + 1, 232, 2, BRONZE, 5); for (let x = ox + 6; x < ox + 232; x += 22) orb(x, oy + 5, 1.5, 1.5, IRON, 3); orb(ox + 116, oy + 5, 5, 5, BRONZE, 4); orb(ox + 3, oy + 5, 3, 3, IRON, 2); orb(ox + 229, oy + 5, 3, 3, IRON, 2); }
+function pan(ox, oy) { for (let y = 0; y < 12; y++) for (let x = 0; x < 68; x++) { const u = (x - 34) / 34, v = y / 12, w = 1 - v * 0.25; if (Math.abs(u) > w) continue; put(ox + x, oy + y, rampAt(y < 2 ? STONE : DUNGEON, y < 2 ? 4 : 4 - (v > 0.6 ? 1 : 0)), u * 0.6, y < 2 ? -0.8 : 0.4); } for (let x = 4; x < 64; x += 10) put(ox + x, oy + 6, rampAt(IRON, 3)); }
+function weight(ox, oy, w) {
+  const s = 6 + Math.round(w * 1.7), cx = ox + 15, base = oy + 28;
+  for (let y = base - s; y < base; y++) for (let x = cx - s / 2 - 1; x < cx + s / 2 + 1; x++) { const top = y < base - s + 2, u = (x - cx) / (s / 2), chamfer = Math.abs(u) > 0.9 && (y < base - s + 3);
+    if (chamfer) continue; put(x, y, rampAt(STONE, top ? 4 : 3 - (u > 0.6 ? 1 : 0) + (hash2(x, y, w) < 0.08 ? -1 : 0)), u * 0.6, top ? -0.8 : 0.1); }
+  if (w === 11) for (const yy of [base - s + 4, base - 4]) for (let x = cx - s / 2 - 1; x < cx + s / 2 + 1; x++) put(x, yy, rampAt(IRON, 2 + (x % 3 === 0 ? 1 : 0)), 0, 0.3);
+  orb(cx, base - s - 1, 2, 1.5, IRON, 2);
+}
+const GSTEP = 36, GX0 = 88, GY0 = 14;
+function gearsBack() {
+  dungeonWall(17);
+  slab(0, 0, 320, 8, DUNGEON, 5, { grain: 'h', pitch: 3 });
+  // the field: a bronze-framed panel of dark stone with 25 axle sockets
+  slab(GX0 - 12, GY0 - 6, GSTEP * 5 + 6, GSTEP * 5 + 6, BRONZE, 3, { grain: 'h', pitch: 3 }); slab(GX0 - 8, GY0 - 2, GSTEP * 5 - 2, GSTEP * 5 - 2, DUNGEON, 1, { tex: 0.06 });
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) { const x = GX0 + 8 + c * GSTEP, y = GY0 + 14 + r * GSTEP; orb(x, y, 5, 5, DARK, 1); orb(x, y, 2.5, 2.5, IRON, 3); }
+  // the tray of loose gears on the left
+  slab(8, 30, 60, 150, OAK, 2, { grain: 'h', pitch: 5, tex: 0.05 }); slab(12, 34, 52, 142, DARK, 1);
+  for (let k = 0; k < 6; k++) orb(38, 50 + k * 22, 4, 4, DARK, 0);
+  // the output: a portcullis housing on the right (the gate is drawn live)
+  slab(272, 20, 44, 170, DUNGEON, 4, { grain: 'h', pitch: 10 }); slab(278, 40, 32, 140, DARK, 0);
+  for (let y = 24; y < 36; y++) for (let x = 276; x < 312; x++) put(x, y, rampAt(BRONZE, 3 + (x % 6 === 0 ? -1 : 0)), 0, -0.3);
+  // the drive at S: a root-wrapped water channel; the drive shaft into the field
+  slab(0, 182, 320, 22, DUNGEON, 3, { grain: 'h', pitch: 7, tex: 0.08, seed: 19 }); slab(0, 182, 320, 2, DUNGEON, 5);
+  for (const tx of [76, 304]) { slab(tx - 2, 196 - 30, 5, 14, IRON, 2); }
+}
+/** a gear seen face-on, turned by `a` (radians); teeth 10, bronze or iron with a gold hub */
+function gear(ox, oy, a, fixed) {
+  const cx = ox + 16, cy = oy + 16, R = 12, ramp = fixed ? IRON : BRONZE;
+  for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
+    const dx = x + 0.5 - 16, dy = y + 0.5 - 16, d = Math.hypot(dx, dy), t = Math.atan2(dy, dx) - a, ph = (((t / (Math.PI * 2)) * 10) % 1 + 1) % 1;
+    const tooth = d > R && d <= R + 3.5 && ph < 0.46, rim = d > R - 3 && d <= R, hub = d <= 3.6, spoke = d > 3.6 && d < R - 3 && Math.abs((((t / (Math.PI * 2)) * 5) % 1 + 1) % 1 - 0.5) * d * 1.26 < 1.7;
+    if (!(tooth || rim || hub || spoke)) continue;
+    const nx = dx / (d || 1), ny = dy / (d || 1);
+    put(ox + x, oy + y, hub ? rampAt(fixed ? GOLD : IRON, d < 1.8 ? 3 : 2) : rampAt(ramp, tooth ? 3 : rim ? (d > R - 1 ? 4 : 3) : 2), nx * 0.7, ny * 0.7);
+  }
+}
 const stages = [{ name: 'boards', paint(/** @type {any} */ ctx) {
   pb = ctx.layers[L.play]; pb.brush({ z: Z.PROP, occ: 0 });
   if (PART === 'water') { waterWall(); let i = 0; for (const wet of [0, 1]) for (let m = 1; m < 16; m++, i++) pipeTile(324 + (i % 5) * 31, 2 + Math.floor(i / 5) * 29, m, wet); }
+  else if (PART === 'offerings') { offeringsBack(); for (let k = 0; k < 6; k++) offering(4 + k * 26, 214, k); }
+  else if (PART === 'balance') { balanceBack(); beam(4, 214); pan(240, 214); [2, 3, 5, 7, 8, 11].forEach((w, k) => weight(4 + k * 30, 232, w)); }  // weights: cells 30 wide, foot at y 260
+  else if (PART === 'gears') { gearsBack(); for (let f = 0; f < 6; f++) { gear(4 + f * 34, 214, f * (Math.PI * 2 / 10) / 6, false); gear(4 + f * 34, 250, f * (Math.PI * 2 / 10) / 6, true); } }
   else { recordsBack(); for (let k = 0; k < 5; k++) card(4 + k * 52, 214, k); strip(4, 256); seal(170, 256); }
   pb.brush({ nx: 0, ny: 0, emis: 0 });
 } }];

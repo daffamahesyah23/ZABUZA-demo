@@ -12,6 +12,10 @@ Everwold Forest|Hutan Everwold
 Arunika Village|Desa Arunika
 Heartwood Chamber|Ruang Heartwood
 Beyond the Heartwood Gate|Di Balik Gerbang Heartwood
+Heartwood Hollow|Rongga Heartwood
+Hall of Offerings|Balai Persembahan
+Hall of Scales|Balai Timbangan
+The Gearworks|Ruang Mesin
 Kingdom Overlook|Bukit Pandang Kerajaan
 Guardian of the First Seal|Penjaga Segel Pertama
 The Rootbound King|Raja Akar

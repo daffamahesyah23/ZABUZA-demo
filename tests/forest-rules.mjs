@@ -8,9 +8,8 @@ import {getekCheck,getekInitial} from '../dist/getek-board.js'
 globalThis.Image=class {decode(){return Promise.resolve()}}
 const {guarantee}=await import('../dist/forest.js')
 for(const [start,total] of [[0,5],[1,5],[2,5],[4,7],[8,11]]){
- const s=fresh();s.chapter=2;s.scene='heartwood';s.inventory[tonic]=start
- const throughChest=forestMaps.heartwood.groups.slice(0,-2).flat()
- throughChest.filter(o=>o.id!=='ii_stock').forEach(o=>s.flags[o.id]=true)
+ const s=fresh();s.chapter=2;s.scene='heartwoodWorks';s.inventory[tonic]=start
+ for(const o of sequence.flat()){if(o.id==='ii_stock')break;s.flags[o.id]=true}
  assert.deepEqual(pending(s).map(o=>o.id),['ii_stock'])
  guarantee(s,true);assert.equal(count(s,tonic),total)
  guarantee(s,true);assert.equal(count(s,tonic),total)

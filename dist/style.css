@@ -130,3 +130,4 @@
 @media(max-width:560px){.records .conclusions{grid-template-columns:1fr}}
 .records .getekCanvas{max-width:min(800px,calc((90dvh - 290px)*320/204))}@media(max-height:500px){.records .getekCanvas{max-width:min(800px,calc((95dvh - 150px)*320/204))}}
 .records.deducing .getekCanvas{max-width:min(640px,calc((90dvh - 400px)*320/204))}
+.mechanic.heartwoodBoard{width:min(760px,97%)}.heartwoodBoard .getekCanvas{max-width:min(800px,calc((90dvh - 270px)*320/204));border-color:#3a4a44;outline-color:#0f1412}@media(max-height:500px){.heartwoodBoard .getekCanvas{max-width:min(800px,calc((95dvh - 140px)*320/204))}}

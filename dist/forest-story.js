@@ -69,16 +69,21 @@ export const sequence=[
   [talk('promise',858,'Head through the Heartwood gate','Masuk lewat gerbang Heartwood','abiyan',undefined,{runIn:true})],
   // Harun's key opens the root seal across the arch (heartwood-gate.js).
   [obj('unlock',880,'Unseal the Heartwood gate with Harun’s key','Buka segel gerbang Heartwood dengan kunci Pak Harun',null,{unseal:true,promptHeight:92})]),
+ // Heartwood is four halls under the tree (tools/pixelcore/heartwood): the hollow they fall into, the Hall of Offerings,
+ // the Hall of Scales and the Gearworks. The six gears lie across the last two, one group done in any order.
  ...on('heartwood',
-  [obj('hardened',220,'Cut the hardened roots · L','Potong akar keras · L','rootWall',{root:true})],
-  [clue('riddle0',550,'I carry a forest within me, though I have neither branch nor leaf.','Aku menyimpan hutan, tapi aku tak berdaun atau bercabang.'),clue('riddle1',900,'I possess no roots, yet every root searches for me. I am neither born nor buried.','Aku tak berakar, tapi semua akar mencariku. Aku tak lahir ataupun dikubur.'),clue('riddle2',1210,'I consume what once stood tall. What remains of my feast returns to the earth.','Kulalap yang dulu berdiri tinggi. Sisa santapanku kembali ke tanah.')],
-  [take('seed',1510,'Seed','Benih','herb'),take('coin',1700,'Coin','Koin','fragment'),take('waterJar',1880,'Water','Air','basket'),take('feather',2070,'Feather','Bulu','flower'),take('flame',2310,'Flame','Api','lantern'),take('pebble',2520,'Stone','Batu','tablet')],
-  [board('offerings',2770,'Fill the three stone bowls','Isi tiga mangkuk batu','offeringSign')],
-  [board('balance',3310,'Balance the stone platforms','Seimbangkan dua pelataran','mechanism')],
-  [take('gear0',3660,'Search the equipment locker','Periksa lemari mesin','chest'),take('gear1',4020,'Recover the buried gear','Ambil roda yang tertimbun','mechanism'),obj('gear2',4380,'Split the roots around the gear · L','Belah akar di roda · L','rootWall',{root:true}),take('gear3',4710,'Recover the sentry’s gear','Ambil roda di pos jaga','chest'),take('gear4',5070,'Release the ratchet','Lepas pengunci roda','mechanism'),take('gear5',5380,'Empty the tool bin','Periksa kotak alat','chest')],
-  [board('gears',5620,'Engage the mechanical gate','Aktifkan gerbang mekanis','mechanism')],
-  [obj('stock',5960,'Open the checkpoint chest','Buka peti perbekalan','chest')],
-  [obj('rest',6120,'Rest with Daffa','Istirahat bersama Daffa','lantern',{script:'rest'})]),
+  [obj('hardened',300,'Cut the hardened roots · L','Potong akar keras · L','rootWall',{root:true})],
+  [clue('riddle0',470,'I carry a forest within me, though I have neither branch nor leaf.','Aku menyimpan hutan, tapi aku tak berdaun atau bercabang.'),clue('riddle1',660,'I possess no roots, yet every root searches for me. I am neither born nor buried.','Aku tak berakar, tapi semua akar mencariku. Aku tak lahir ataupun dikubur.'),clue('riddle2',850,'I consume what once stood tall. What remains of my feast returns to the earth.','Kulalap yang dulu berdiri tinggi. Sisa santapanku kembali ke tanah.')]),
+ ...on('heartwoodShrine',
+  [take('seed',130,'Seed','Benih','herb'),take('coin',230,'Coin','Koin','fragment'),take('waterJar',330,'Water','Air','basket'),take('feather',430,'Feather','Bulu','flower'),take('flame',530,'Flame','Api','lantern'),take('pebble',630,'Stone','Batu','tablet')],
+  [board('offerings',800,'Fill the three stone bowls','Isi tiga mangkuk batu','offeringSign')]),
+ ...on('heartwoodScales',[board('balance',420,'Balance the stone platforms','Seimbangkan dua pelataran','mechanism')]),
+ [...on('heartwoodScales',[take('gear0',700,'Search the equipment locker','Periksa lemari mesin','chest'),take('gear1',880,'Recover the buried gear','Ambil roda yang tertimbun','mechanism')])[0],
+  ...on('heartwoodWorks',[obj('gear2',160,'Split the roots around the gear · L','Belah akar di roda · L','rootWall',{root:true}),take('gear3',380,'Recover the sentry’s gear','Ambil roda di pos jaga','chest'),take('gear4',580,'Release the ratchet','Lepas pengunci roda','mechanism'),take('gear5',760,'Empty the tool bin','Periksa kotak alat','chest')])[0]],
+ ...on('heartwoodWorks',
+  [board('gears',960,'Engage the mechanical gate','Aktifkan gerbang mekanis','mechanism')],
+  [obj('stock',1180,'Open the checkpoint chest','Buka peti perbekalan','chest')],
+  [obj('rest',1290,'Rest with Daffa','Istirahat bersama Daffa','lantern',{script:'rest'})]),
  ...on('chamber',
   [obj('liberated',690,'Free the Rootbound King','Bebaskan Raja Akar',null,{fight:true})],
   [take('device',800,'Recover the Royal Binding Device','Ambil alat pengikat kerajaan','fragment')],
@@ -97,7 +102,7 @@ export const sequence=[
 // Map names as the objective hint gives them (English names are the maps' own).
 export const placeId={dawn:'Bukit Api Unggun — Pagi',ferrybank:'Gerbang Everwold',everwold:'Hutan Everwold',cave1:'Gua Everwold I',cave2:'Gua Everwold II',cave3:'Gua Everwold III',
  supplies:'Gudang Kerajaan Terbengkalai',arunika:'Gerbang Arunika',arunikaHomes:'Permukiman Arunika',arunikaWater:'Saluran Air Arunika',arunikaForge:'Bengkel Bayu',
- arunikaDistrict:'Kawasan Terbengkalai Arunika',heartwoodPath:'Di Balik Gerbang Heartwood',heartwood:'Heartwood',chamber:'Ruang Heartwood',overlook:'Puncak Pandang Kerajaan'}
+ arunikaDistrict:'Kawasan Terbengkalai Arunika',heartwoodPath:'Di Balik Gerbang Heartwood',heartwood:'Rongga Heartwood',heartwoodShrine:'Balai Persembahan',heartwoodScales:'Balai Timbangan',heartwoodWorks:'Ruang Mesin Heartwood',chamber:'Ruang Heartwood',overlook:'Puncak Pandang Kerajaan'}
 const map=(name,place,width,ground,links,extra={})=>({n:'II',name,place,width,ground,links,...extra})
 export const forestMaps={
  // Widths and foot lines follow the user's paintings (tools/integrate_art.py), drawn 1:1 on the stage.
@@ -117,7 +122,10 @@ export const forestMaps={
  arunikaDistrict:map('Arunika Abandoned District','Arunika Village',1080,315,[link('arunikaForge',30,'Bayu’s Workshop','Bengkel Bayu',true),link('heartwoodPath',880,'Enter Heartwood','Masuk ke Heartwood')],{combat:true}),
  // Beyond the gate: the user's forest painting, one screen. Its only way on is the rift (portal.js), never an arrow.
  heartwoodPath:map('Beyond the Heartwood Gate','Heartwood',640,291,[{...link('heartwood',452,'',''),cutscene:true}],{start:18}),
- heartwood:map('Heartwood','The sanctuary within',6500,301,[link('chamber',6420,'Enter the Heartwood Chamber','Masuk ke Ruang Heartwood')],{combat:true,enemies:[['bark',822],['wisp',1900],['bark',3590],['wolf',4680],['bark',5090]]}),
+ heartwood:map('Heartwood Hollow','Heartwood',1080,300,[link('heartwoodShrine',1050,'Hall of Offerings','Balai Persembahan',true)],{combat:true,start:150,enemies:[['bark',580],['wisp',780]]}),
+ heartwoodShrine:map('Hall of Offerings','Heartwood',1080,300,[link('heartwood',30,'Heartwood Hollow','Rongga Heartwood',true),link('heartwoodScales',1050,'Hall of Scales','Balai Timbangan',true)],{combat:true,enemies:[['bark',700]]}),
+ heartwoodScales:map('Hall of Scales','Heartwood',1080,300,[link('heartwoodShrine',30,'Hall of Offerings','Balai Persembahan',true),link('heartwoodWorks',1050,'The Gearworks','Ruang Mesin',true)],{combat:true,enemies:[['wolf',860]]}),
+ heartwoodWorks:map('The Gearworks','Heartwood',1440,300,[link('heartwoodScales',30,'Hall of Scales','Balai Timbangan',true),link('chamber',1410,'Enter the Heartwood Chamber','Masuk ke Ruang Heartwood')],{combat:true,enemies:[['wolf',380],['bark',620]]}),
  chamber:map('Heartwood Chamber','Guardian of the First Seal',1350,301,[link('arunikaDistrict',1280,'Take the old road to Arunika','Kembali ke Arunika')],{combat:true}),
  overlook:map('Kingdom Overlook','The capital road',2120,300,[])
 }
