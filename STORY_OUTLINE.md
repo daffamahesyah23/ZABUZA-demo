@@ -267,3 +267,13 @@ Tujuan Najwa: memotong benang palsu Engine, menyembuhkan korban, dan mengembalik
 4. **Emosional: menyelamatkan Najwa juga.** Daffa tidak membenci Najwa. Dia tahu Najwa akan terus memberi sampai habis, seperti ibunya. Dunia tanpa perasaan berarti Najwa tidak akan pernah menangis lagi (adegan pembuka Bab 1: Najwa bangun dan meneteskan air mata). Dia memotong ikatannya dengan Najwa justru karena ikatan itu yang membuatnya ragu.
 
 Catatan kanon: semua ini baru boleh terungkap di Bab 3–4. Di Bab 1–2 tidak ada petunjuk, termasuk tentang ibu Daffa.
+
+### 8d. Koreksi urutan waktu: Inheritance sukarela masih hidup [S]
+User memilih opsi 1 (2026-12-08). Ini mengoreksi §1 di rangkuman terpadu dan lapis 2 di 8c:
+- Inheritance sukarela **tidak pernah hilang**. Ia bertahan sebagai praktik rakyat di desa-desa terpencil, diwariskan turun-temurun, dan cuma bekerja antara dua orang yang saling terikat (misalnya ibu dan anak).
+- Sejak Engine dibangun, kerajaan **melarangnya**: pemberian bebas mengganggu jalur Engine, dan orang yang tahu Inheritance itu ada bisa membongkar rahasia Engine. Yang ketahuan dihukum, dan praktiknya tinggal bisik-bisik.
+- **Ibu Daffa** menanggung sakit Daffa kecil secara diam-diam lewat Inheritance sukarela. Daffa sembuh, ibunya jadi abu.
+- Akibatnya:
+  - Daffa sudah tahu Inheritance itu ada jauh sebelum Najwa, dan dia menjelajah lebih dulu karena mencari jawaban soal kematian ibunya.
+  - Di Bab 1–2 dia tidak pernah berbohong soal ini; dia cuma tidak pernah menceritakannya. Tetap tanpa petunjuk.
+  - Bukti tambahan kejahatan kerajaan: kebaikan dilarang karena mengganggu kemakmuran pusat.
