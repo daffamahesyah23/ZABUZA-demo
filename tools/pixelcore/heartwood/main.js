@@ -12,11 +12,12 @@ import hollow from './plan-hollow.json' with { type: 'json' };
 import shrine from './plan-shrine.json' with { type: 'json' };
 import scales from './plan-scales.json' with { type: 'json' };
 import works from './plan-works.json' with { type: 'json' };
+import chamber from './plan-chamber.json' with { type: 'json' };
 import { createApp, setFrame, withUrlEnv, bakeScene, blockoutScene, buildPalette, registerPalette, hexToLinear,
   rampAt, hash2, Z } from './engine/pixelcore.js';
 
 const ROOM = new URLSearchParams(globalThis.location?.search ?? '').get('room') || 'hollow';
-const plan = /** @type {any} */ ({ hollow, shrine, scales, works })[ROOM];
+const plan = /** @type {any} */ ({ hollow, shrine, scales, works, chamber })[ROOM];
 const R0 = layout.rooms[ROOM], G = layout.G, H = 360, W = R0.width, [VW] = plan.size;
 setFrame(VW, H);
 const B = blockoutScene(plan, { view: [VW, H] });
@@ -28,7 +29,7 @@ const KIND = new URLSearchParams(globalThis.location?.search ?? '').get('kind') 
 const LIGHTS = B.lamps.slice(0, LAMPS).map((l, i) => ({ name: `lamp${i + 1}`, ...l, color: hexToLinear(l.color), kind: KIND, intensity: l.radius > 80 ? 1.35 : 0.6 }));
 const R = (/** @type {string} */ id) => /** @type {number[]} */ (plan.palette.ramps[plan.shapes.find((/** @type {any} */ s) => s.id === id).material.ramp]);
 const VOID = R('void'), DEEP = R('deep'), WALL = R('wall'), TOP = R('walltop'), FLOOR = R('floor'), ROOT = R('root'), MOSS = R('moss'),
-  CARVE = R('carve'), RUBBLE = R('rubble'), BRONZE = R('bronze'), IRON = R('iron'), GOLD = R('gold'), FLAME = R('flame0'), CRYS = R('crystal0');
+  CARVE = R('carve'), RUBBLE = R('rubble'), BRONZE = R('bronze'), IRON = R('iron'), GOLD = R('gold'), FLAME = R('flame0'), CRYS = R('crystal0'), CORE = plan.shapes.some((/** @type {any} */ s) => s.id === 'core') ? R('core') : FLAME;
 const L = B.layerOf, SEED = 23;
 const h = (/** @type {number} */ a, /** @type {number} */ b, s = 0) => hash2(a | 0, b | 0, SEED + s);
 const clampN = (/** @type {number} */ v) => Math.max(-1, Math.min(1, v));
@@ -65,7 +66,7 @@ function tube(/** @type {any} */ pb, /** @type {number[][]} */ pts, /** @type {n
  *  that spiral slowly round it, knots where a rootlet died, moss on the upper side, a rough silhouette. The normal
  *  turns across it (round in section), so the torches model it; albedo holds only the bark's own pattern. */
 function root(/** @type {any} */ pb, /** @type {number[][]} */ pts, s = 0, o = {}) {
-  const twist = o.twist ?? 0.05, mossy = o.moss ?? 0.5, knots = [];
+  const twist = o.twist ?? 0.05, mossy = o.moss ?? 0.5, dim = o.dim ?? 0, knots = [];
   let total = 0; for (let i = 0; i < pts.length - 1; i++) total += Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]);
   for (let at = 60 + h(s, 90, 80) * 80; at < total - 30; at += 140 + h(s, at, 81) * 160) knots.push(at);
   const noise = (/** @type {number} */ v, /** @type {number} */ k) => { const i = Math.floor(v), f = v - i, a = h(i, k, 82 + s), b = h(i + 1, k, 82 + s); return a + (b - a) * f * f * (3 - 2 * f); };
@@ -81,14 +82,15 @@ function root(/** @type {any} */ pb, /** @type {number[][]} */ pts, s = 0, o = {
         const side = q < 0 ? 0 : 1, rough = h(Math.floor(len / 2), side, 83 + s) < 0.25 ? 0.6 : 0;
         if (Math.abs(q) > r - 0.5 + rough) continue;
         const u = q / r, wrap = Math.asin(Math.max(-1, Math.min(1, u))) / Math.PI * r * 3.1 + len * twist;  // around-the-girth coordinate
-        const wl = wrap + Math.sin(len / 9 + h(s, 7, 95) * 6) * 0.9, lane = Math.floor(wl / 2.6), lf = wl / 2.6 - lane, plate = Math.floor((len + h(lane, 3, 84 + s) * 40) / (5 + h(lane, 4, 85 + s) * 9));
-        const fissure = r > 2.2 && h(lane, plate, 86 + s) < 0.45 && lf < 0.34, lip = r > 2.2 && !fissure && lf > 0.7 && h(lane + 1, Math.floor((len + h(lane + 1, 3, 84 + s) * 40) / (5 + h(lane + 1, 4, 85 + s) * 9)), 86 + s) < 0.45;
-        let step = (u < -0.55 ? 3 : u < 0.25 ? 2 : u < 0.75 ? 1 : 0) - (fissure ? (u > 0.25 ? 1 : 2) : 0) + (lip && u < 0.75 ? 1 : 0);
+        const wl = wrap + Math.sin(len / 23 + h(s, 7, 95) * 6) * 1.6, lane = Math.floor(wl / 2.2), lf = wl / 2.2 - lane, plate = Math.floor((len + h(lane, 3, 84 + s) * 90) / (26 + h(lane, 4, 85 + s) * 56));
+        const fissure = r > 2.2 && h(lane, plate, 86 + s) < 0.5 && lf < 0.26, lip = r > 2.2 && !fissure && lf > 0.78 && h(lane + 1, Math.floor((len + h(lane + 1, 3, 84 + s) * 90) / (26 + h(lane + 1, 4, 85 + s) * 56)), 86 + s) < 0.5;
+        const strand = h(lane, Math.floor((len + lane * 31) / 70), 96 + s), tone = (o.tone ?? 0) + (strand < 0.25 ? -1 : strand > 0.8 ? 1 : 0);  // long light and dark fibres, as in old wood
+        let step = (u < -0.55 ? 3 : u < 0.25 ? 2 : u < 0.75 ? 1 : 0) + (fissure ? 0 : tone) - (fissure ? (u > 0.25 ? 1 : 2) : 0) + (lip && u < 0.75 ? 1 : 0);
         let ramp = ROOT;
         if (knot !== undefined && r > 3) { const d = Math.hypot((len - knot) / 1.2, q); if (d < r * 0.6) { const ring = Math.abs(d - r * 0.38) < 0.8; step = ring ? 1 : 2 + (u < 0 ? 1 : 0); } }
         if (mossy > 0 && u < -0.62 && noise(len / 9, 5) < 0.3 * mossy + 0.1 && h(Math.floor(len), Math.round(q * 2), 87 + s) < 0.7) { ramp = MOSS; step = 2 + (u < -0.85 ? 1 : 0); }
         const ny = Math.sqrt(Math.max(0, 1 - u * u));
-        put(pb, x + px * q, y + py * q, ramp, step, px * u * 0.9 + (fissure ? 0 : 0), py * u * 0.9 - 0.12 * ny);
+        put(pb, x + px * q, y + py * q, ramp, step - dim, px * u * 0.9, py * u * 0.9 - 0.12 * ny);
       }
     }
   }
@@ -139,6 +141,8 @@ const stages = [
   // ---- the wall: dressed blocks in courses, chiselled edges, a frieze, a plinth; arches cut through to the deep hall.
   { name: 'wall', paint(/** @type {any} */ ctx) {
     const pb = ctx.layers[L.play]; pb.brush({ z: Z.WALL, occ: 0 });
+    // long cracks that wander down across several courses
+    const CR = new Set(); for (let i = 0; i < W / 110; i++) { let cx = h(i, 1, 37) * W, cy = 84 + h(i, 2, 38) * 150; for (let k = 0, n = 30 + h(i, 3, 39) * 70; k < n; k++) { cx += (h(k, i, 40) - 0.5) * 2.6; cy += 1; CR.add(Math.round(cx) + ',' + Math.round(cy)); if (h(k, i, 41) < 0.06) CR.add(Math.round(cx) + 1 + ',' + Math.round(cy)); } }
     for (let y = 40; y < G; y++) for (let x = 0; x < W; x++) {
       if (inArch(x, y)) continue;
       const frieze = y >= 62 && y < 80, plinth = y >= G - 20;
@@ -159,6 +163,18 @@ const stages = [
       let step = 2 + (h(block, course, 14) < 0.22 ? 1 : 0) - (h(block, course, 15) < 0.18 ? 1 : 0) - (seam || crack ? 2 : 0) + (top ? 1 : 0) + (plinth && v < 2 ? 1 : 0);
       step -= h(x >> 1, y >> 1, 16) < 0.015 ? 1 : 0;
       const nx = left ? -0.55 : right ? 0.55 : (h(block, course, 17) - 0.5) * 0.3, ny = top ? -0.75 : seam ? 0.7 : v === chh - 2 ? 0.45 : plinth ? 0.05 : -0.05;
+      // weathering: shade toward the vault and the floor, stains run down from the frieze and dry to salts, shadow
+      // either side of each pillar, worn block corners, long cracks, grit
+      const ao = y < 112 ? (112 - y) / 72 : y > G - 44 ? (y - (G - 44)) / 56 : 0;
+      if (h(x, y, 31) < ao) step--;
+      const sc = Math.floor((x + Math.sin(y * 0.07 + x * 0.013) * 2) / 3), sy0 = 80 + h(sc, 2, 33) * 30, sl = 30 + h(sc, 3, 34) * 170;
+      if (!plinth && h(sc, 1, 32) < 0.14 && y > sy0 && y < sy0 + sl && h(x, y, 42) < 0.85) step += y > sy0 + sl - 5 ? 1 : -1;
+      for (const px of R0.pillars) { const d = Math.abs(x - px); if (d >= 9 && d < 20 && h(x, y, 35) < (20 - d) / 14) step--; }
+      if ((u <= 1 || u >= bw - 2) && (v === 0 || v >= chh - 2)) step--;
+      if (CR.has(x + ',' + y)) step = 0; else if (CR.has(x + ',' + (y - 1))) step++;
+      const grit = h(x >> 1, y >> 1, 36); if (grit < 0.02) step--; else if (grit > 0.975) step++;
+      if (top && y > G - 120 && h(block, course, 43) < 0.3 && h(x >> 1, 1, 44) < 0.75) { put(pb, x, y, MOSS, 2 + (h(x, y, 45) < 0.3 ? 1 : 0), nx, -0.7); continue; }
+      if (y >= 80 && y < 80 + 2 + 14 * h(x, 3, 46) && h(x >> 1, 4, 47) < 0.08) { put(pb, x, y, MOSS, 1 + (y < 83 ? 1 : 0), 0, 0.2); continue; }
       // damp low on the wall: moss in the bottom joints and climbing a little from the plinth
       const damp = (seam && y > G - 60 && h(x >> 2, y, 18) < 0.5) || (y > G - 26 && h(x >> 2, y >> 2, 19) < 0.18 && y - (G - 26) > 8 * h(x >> 3, 1, 20));
       if (damp) put(pb, x, y, MOSS, 1 + (h(x, y, 21) < 0.3 ? 1 : 0), nx, -0.3); else put(pb, x, y, WALL, step, nx, ny);
@@ -187,10 +203,14 @@ const stages = [
       }
     }
     pb.brush({ z: Z.WALL - 0.02, occ: 0 });
-    for (let i = 0, n = Math.ceil(W / 220); i < n; i++) {
-      const x0 = i * 220 - 60 + h(i, 4, 35) * 60, y0 = 14 + h(i, 5, 36) * 14;
-      rootTree(pb, wander(x0 + 40, y0 + 14, x0 + 260, 26 + h(i, 8, 39) * 16, 5 + h(i, 9, 40) * 2, 2, i * 3 + 2, 14), i + 950, { kids: 0, hair: 5, moss: 0.3 });
-      rootTree(pb, wander(x0, y0 + 4, x0 + 300, 22 + h(i, 6, 37) * 18, 12 + h(i, 7, 38) * 5, 6, i * 3 + 1, 10), i + 900, { kids: 1, hair: 9 });
+    // one great root along the whole vault, entering and leaving off the frame, and loops that dive out of the rock
+    // and back into it: every end is hidden in stone or off the edge, so nothing reads as sawn off
+    const main = []; for (let i = 0, n = Math.ceil((W + 160) / 240); i < n; i++) { const x0 = -80 + i * 240, seg = wander(x0, 24 + h(i, 5, 36) * 10, x0 + 240, 24 + h(i + 1, 5, 36) * 10, 13, 13, i * 3 + 1, 9); main.push(...(i ? seg.slice(1) : seg)); }
+    rootTree(pb, main.map(([x, y, r], k) => [x, y, r - 2 + 3 * h(k >> 2, 9, 41)]), 900, { kids: 0, hair: Math.round(W / 40) });
+    for (let i = 0, n = Math.ceil(W / 300); i < n; i++) {
+      const x0 = i * 300 + h(i, 4, 35) * 120 - 40, w = 140 + h(i, 6, 37) * 120, sag = 30 + h(i, 7, 38) * 22, pts = [];
+      for (let k = 0; k <= 14; k++) { const t = k / 14; pts.push([x0 + w * t, -12 + Math.sin(t * Math.PI) * sag + Math.sin(t * 9 + i) * 2, 7 + h(i, 8, 39) * 3]); }
+      rootTree(pb, pts, 950 + i, { kids: 1, hair: 4, moss: 0.3 });
     }
   } },
   // ---- pillars: square shafts with a capital and a base, an iron bracket and a burning torch on the lit ones.
@@ -231,6 +251,63 @@ const stages = [
         if (border) put(pb, x, y, CARVE, (u < 2 || v < 2 ? 3 : 2) - (u >= w - 2 || v >= hh - 2 ? 1 : 0), u < 5 ? -0.6 : u >= w - 5 ? 0.6 : 0, v < 5 ? -0.7 : v >= hh - 5 ? 0.6 : 0);
         else put(pb, x, y, CARVE, glyph ? 0 : inner ? 0 : 1, inner ? 0.4 : 0, inner ? 0.5 : -0.1);
       }
+    }
+    // the Heartwood Chamber: the heart of the tree, seven colossal roots braided from the vault to the floor, pinched
+    // at a waist where they part round a hollow; in the hollow the core glows, its light running out along cracks
+    if (R0.heart) {
+      const cx = R0.heart, hy = 150, base = G - 84;
+      pb.brush({ z: Z.WALL - 0.03, occ: 0 });
+      // the trunk as ONE mass (after the user's banyan reference): broad where it meets the vault, a twisted waist,
+      // then a skirt of buttress roots flaring wide to the floor, dark hollows between them, the outer roots running
+      // out along the floor to points. The bark's fibres follow the flare, so they fan out with it.
+      const top = -12, waist = 118, half = (y) => y < waist ? 44 + 72 * ((waist - y) / (waist - top)) ** 2.2 : 44 + 8 * ((y - waist) / (G - waist)) + 150 * ((y - waist) / (G - waist)) ** 3;
+      const RU = [-0.93, -0.72, -0.5, -0.27, -0.06, 0.16, 0.38, 0.6, 0.8, 0.95], RS = RU.map((_, k) => 0.075 + h(k, 2, 131) * 0.04);
+      let narrow = 1; const ridge = (u) => { let m = 0; for (let k = 0; k < RU.length; k++) m = Math.max(m, Math.exp(-(((u - RU[k]) / (RS[k] * narrow)) ** 2))); return m; };
+      const sm = (v, k) => { const i = Math.floor(v), f = v - i, a0 = h(i, k, 132), b0 = h(i + 1, k, 132); return a0 + (b0 - a0) * f * f * (3 - 2 * f); };
+      // the outer roots run on along the floor past the flare, tapering to a point (drawn first; the flare covers their start)
+      for (const [k, u0] of RU.entries()) { if (Math.abs(u0) < 0.55) continue; const d = Math.sign(u0), x0 = cx + u0 * half(G - 14) * 0.92, run = 34 + h(k, 3, 133) * 40, pts = [];
+        for (let i = 0; i <= 12; i++) { const t = i / 12; pts.push([x0 + d * run * t, G - 9 + 6 * t ** 0.7 + Math.sin(t * 5 + k) * 1.2, Math.max(1.1, 7.5 * (1 - t * 0.85))]); }
+        root(pb, pts, 1400 + k, { moss: 0.3, twist: 0.02 }); }
+      for (let y = Math.max(0, top); y < G; y++) {
+        const split = Math.max(0, Math.min(1, (y - waist - 26) / (G - waist - 26))), w = half(y) * (1 + 0.05 * split * Math.sin(y * 0.09)), turn = (1 - split) * 0.07 * Math.sin(y * 0.026 + 1.3);
+        for (let x = Math.floor(cx - w - 1); x <= Math.ceil(cx + w + 1); x++) {
+          const u = (x - cx) / w, uu = u + turn * (1 - u * u);
+          if (Math.abs(u) > 1 - 0.035 * sm(y / 5, 1 + (u > 0 ? 1 : 0))) continue;
+          narrow = 1 - 0.38 * split; const r = ridge(uu), gap = split ** 0.75 * (0.7 + 0.24 * sm(uu * 9, 3)) + (Math.abs(uu) < 0.16 ? split ** 1.5 * 0.5 : 0);
+          // between the roots, low down: a hollow. Near the outer edge it is open to the wall; inside it is deep dark
+          if (split > 0 && r < gap) { if (Math.abs(u) > 0.74 && r < gap * 0.75) continue; put(pb, x, y, DEEP, r < gap * 0.55 ? 0 : 1, -Math.sign(u) * 0.2, -0.3); continue; }
+          const slope = (ridge(uu + 0.02) - ridge(uu - 0.02)) / 0.04, nx = Math.max(-1, Math.min(1, u * 0.75 - slope * 0.06 * split)), ny = -0.25 - 0.35 * split;
+          // fibres along the flow: lanes of constant u, long light and dark strands, fissures where lanes meet
+          const lanes = 26 + 18 * split, lw = (uu + 1) * lanes, lane = Math.floor(lw), lf = lw - lane, strand = sm(y / (40 + h(lane, 1, 134) * 50) + lane * 3.1, 4 + lane % 7);
+          const fissure = lf < 0.18 && h(lane, Math.floor(y / 34), 135) < 0.55, tone = strand < 0.3 ? -1 : strand > 0.72 ? 1 : 0;
+          let step = 2 + tone + (u < -0.45 ? 1 : 0) - (u > 0.55 ? 1 : 0) + (split > 0 && r > 0.8 ? 1 : 0) - (split > 0 && r < gap + 0.12 ? 1 : 0) - (fissure ? 1 : 0);
+          let ramp = ROOT;
+          if (split > 0.15 && r > 0.75 && sm(x / 7, 6) * sm(y / 6, 7) > 0.42 && h(x, y, 136) < 0.75) { ramp = MOSS; step = 2 + (h(x, y, 137) < 0.3 ? 1 : 0); }
+          put(pb, x, y, ramp, step, nx, ny);
+        }
+      }
+      // the socket in the trunk where the core sits (the core itself is drawn and animated by the game), and the veins
+      // of light it sends into the wood round it
+      for (let y = hy - 33; y <= hy + 33; y++) for (let x = cx - 33; x <= cx + 33; x++) {
+        const d = Math.hypot(x - cx, y - hy); if (d > 31) continue;
+        if (d > 27) { put(pb, x, y, ROOT, y < hy ? 3 : 1, (x - cx) / 31, (y - hy) / 31); continue; }
+        put(pb, x, y, DEEP, 0, -(x - cx) / 40, -(y - hy) / 40);
+      }
+      // (the veins of light round the socket are drawn and animated by the game: dist/heart-core.js)
+      pb.brush({ emis: 0, nx: 0, ny: 0, z: Z.WALL - 0.025 });
+    }
+    // the First Seal, carved on the far wall: a stone disc, a gold ring, three sockets; the first faintly alive
+    if (R0.seal) {
+      const cx = R0.seal, cy = 168, rr = 40;
+      for (let y = cy - rr - 4; y <= cy + rr + 4; y++) for (let x = cx - rr - 4; x <= cx + rr + 4; x++) {
+        const d = Math.hypot(x - cx, y - cy); if (d > rr + 3) continue;
+        const ring = d > rr - 4 && d <= rr, outer = d > rr, a = Math.atan2(y - cy, x - cx), spoke = d < rr - 8 && d > 10 && Math.abs(((a / (Math.PI * 2 / 3)) % 1 + 1) % 1 - 0.25) * d < 1.2;
+        put(pb, x, y, ring ? GOLD : CARVE, ring ? (d > rr - 2 ? 3 : 2) : outer ? 1 : spoke ? 0 : 2 + (h(x >> 2, y >> 2, 125) < 0.12 ? -1 : 0), (x - cx) / (rr + 4) * (ring || outer ? 0.8 : 0.2), (y - cy) / (rr + 4) * (ring || outer ? 0.8 : 0.2));
+      }
+      for (let k = 0; k < 3; k++) { const a = -Math.PI / 2 + k * Math.PI * 2 / 3, sx = cx + Math.cos(a) * 24, sy = cy + Math.sin(a) * 24;
+        for (let y = sy - 7; y <= sy + 7; y++) for (let x = sx - 6; x <= sx + 6; x++) { const d = Math.hypot((x - sx) / 6, (y - sy) / 7); if (d > 1) continue;
+          if (k === 0 && d < 0.6) { pb.brush({ emis: 90 }); put(pb, x, y, CRYS, d < 0.3 ? 3 : 2, 0, 0); pb.brush({ emis: 0 }); }
+          else put(pb, x, y, d > 0.75 ? GOLD : DEEP, d > 0.75 ? 2 : 0, (x - sx) / 8, (y - sy) / 8); } }
     }
     // the Hall of Offerings: the giving tree in relief, its roots cupping three hollows (seed, water, flame), and the
     // altar apse behind where the bowls stand, trimmed in old gold

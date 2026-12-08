@@ -172,6 +172,7 @@ The game is buildless and static. `dist/` holds all runtime code and assets. It 
 | `forest-puzzles.js` | `Workshop` DOM boards plus the validators `flow`, `gearTrain` and `evaluate`. |
 | `rootbound.js` | The `Rootbound` boss and `drawRoots`. |
 | `forest-art.js` | Chapter II pixel props, `propFor`, `dock`. |
+| `heartwood-boards.js`, `hall-gate.js`, `heart-core.js` | Heartwood trial boards; the per-hall portcullis gates (`HALL_GATES`: which trial flags open which gate); the chamber's animated golden core. |
 | `keepsakes.js` | **Unused legacy** (removed optional studies). |
 
 **Save shape.**
@@ -184,6 +185,7 @@ The game is buildless and static. `dist/` holds all runtime code and assets. It 
 - `tools/package_game.py` builds the downloadable source ZIP and an optional single-file offline HTML.
 - `tools/paint_actors.py` is the Chapter I sprite generator. See the hazards in §9.
 - `dist/assets/audio/score.py` holds the score source.
+- `tools/pixelcore/heartwood/` renders the Heartwood halls and chamber (`stitch.sh`, `room=` parameter). `tools/rootbound/extract.py` cuts the user's boss design into the rig parts; the RECT numbers it prints must match `rootbound.js`.
 
 ---
 

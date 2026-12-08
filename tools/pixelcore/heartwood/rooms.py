@@ -11,22 +11,27 @@ import json, os, subprocess, sys
 G = 300
 ROOMS = {
  # The hollow they fall into: a root-choked antechamber, three carved riddle panels, the way on to the right.
- 'hollow': dict(width=1080, pillars=[40, 380, 580, 760, 960], torches=[380, 760, 960], arches=[[200, 92], [1020, 70]],
+ 'hollow': dict(width=1080, pillars=[40, 380, 580, 760, 960], torches=[380, 760, 960], arches=[],
   panels=[470, 660, 850], roots=[[0, 80, 'wall'], [262, 80, 'curtain'], [600, 110, 'hang'], [900, 100, 'hang']],
   crystals=[[130, 297], [300, 297], [560, 297], [720, 297], [1000, 297]], rubble=[[60, 150], [940, 60]], feature='hollow'),
  # The Hall of Offerings: the six objects on the floor, the great relief of the giving tree, the altar and the first gate.
- 'shrine': dict(width=1080, pillars=[60, 250, 720, 980], torches=[60, 250, 720, 980], arches=[[150, 64], [880, 74]],
+ 'shrine': dict(width=1080, pillars=[60, 250, 720, 980], torches=[60, 250, 720, 980], arches=[],
   panels=[], roots=[[0, 60, 'wall'], [330, 90, 'hang'], [1010, 60, 'wall']],
-  crystals=[[340, 297], [610, 297], [900, 297]], rubble=[[1040, 40]], feature='shrine', relief=[480, 640], altar=800),
+  crystals=[[340, 297], [610, 297], [900, 297]], rubble=[[1040, 40]], feature='shrine', relief=[480, 640]),
  # The Hall of Scales: two great chains drop from the dark over the balance, a pit behind the floor, then the lockers.
- 'scales': dict(width=1080, pillars=[40, 260, 580, 780, 1000], torches=[260, 580, 1000], arches=[[700, 120]],
+ 'scales': dict(width=1080, pillars=[40, 260, 580, 780, 1000], torches=[260, 580, 1000], arches=[],
   panels=[], roots=[[120, 100, 'hang'], [860, 100, 'hang'], [1040, 40, 'wall']],
   crystals=[[150, 297], [520, 297], [860, 297]], rubble=[[940, 70]], feature='scales', chains=[360, 480]),
  # The Gearworks: bronze wheels set in the walls, pipes, the mechanical gate, then a warm resting nook and the chamber door.
- 'works': dict(width=1440, pillars=[40, 460, 840, 1100, 1400], torches=[460, 840, 1100, 1400], arches=[[250, 90], [640, 80]],
+ 'works': dict(width=1440, pillars=[40, 460, 840, 1100], torches=[460, 840, 1100], arches=[],
   panels=[], roots=[[0, 60, 'wall'], [520, 100, 'hang'], [1200, 90, 'hang']],
   crystals=[[160, 297], [560, 297], [760, 297], [1020, 297]], rubble=[[1180, 50]], feature='works',
-  gears=[[180, 120, 44], [330, 150, 30], [940, 116, 52], [1040, 160, 24]], door=1410, nook=1260),
+  gears=[[180, 120, 44], [330, 150, 30], [940, 116, 52], [1040, 160, 24]], door=1392, nook=1260),
+  # The Heartwood Chamber: the boss arena. The heart of the tree, a braid of colossal roots from vault to floor with a
+  # glowing core, stands behind the fight; the First Seal is carved on the wall at the far end, the old road beyond it.
+ 'chamber': dict(width=1350, pillars=[40, 330, 1110, 1320], torches=[330, 1110], arches=[],
+  panels=[], roots=[[0, 70, 'wall'], [440, 90, 'hang'], [930, 90, 'hang'], [1300, 50, 'wall']],
+  crystals=[[250, 297], [520, 297], [880, 297], [1180, 297]], rubble=[[40, 120], [1200, 50]], feature='chamber', heart=690, seal=1050),
 }
 TONES = {'wall': '#5f6a66', 'walltop': '#7e8a83', 'floor': '#6c6a5e', 'deep': '#2a3a3a', 'void': '#0f1718', 'root': '#6b4a33',
  'moss': '#4f7a46', 'crystal': '#7fe8d0', 'flame': '#ffb45a', 'bronze': '#a07a3a', 'iron': '#4e5658', 'carve': '#8a8f80',
@@ -57,6 +62,9 @@ def brief(key, r):
     for i, (x, y) in enumerate(r['crystals']):
         shapes.append({'id': f'crystal{i}', 'plane': 'play', 'box': [fx(x - 5), round((y - 8) / H, 4), fx(10), 0.025], 'tone': TONES['crystal'], 'form': 'flat', 'pattern': 'none', 'role': 'light', 'emis': 100})
         lamps.append({'x': fx(x), 'y': round((y - 4) / H, 4), 'radius': 0.16, 'color': '#5fe0c4', 'plane': 'play'})
+    if r.get('heart'):
+        shapes.append({'id': 'core', 'plane': 'play', 'box': [fx(r['heart'] - 14), 0.38, fx(28), 0.08], 'tone': '#ffcf7a', 'form': 'flat', 'pattern': 'none', 'role': 'light', 'emis': 110})
+        lamps.append({'x': fx(r['heart']), 'y': 0.42, 'radius': 0.42, 'color': '#ffc46a', 'plane': 'play'})
     return {'size': [480, 360], 'scene': [W, H], 'planes': ['bg1', 'bg2'], 'backdrop': False, 'shapes': shapes,
             'light': {'key': {'azimuth': 100, 'elevation': 72, 'behind': False, 'color': '#a9c4c8', 'intensity': 0.5},
                       'fill': {'near': 0.34, 'far': 0.26}, 'haze': {'color': '#13221f', 'from': 0.3, 'to': 0.7}, 'lamps': lamps, 'mirrors': []},

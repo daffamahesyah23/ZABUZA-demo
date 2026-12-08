@@ -137,3 +137,11 @@ Details: `CHAPTER_II_REVISION.md` A.10.
 - [x] Lore review: suggestions 1, 2, 3, 5, 6 and 7 applied; 4 and 8 are waiting for the user (2026-12-08). caves.py and forest.py PASS.
 - [x] 2026-12-08: Bayu's seal guess, his directions to the old district, Fatih→Nada, records reaction, and the cave oath lore (merchant). forest.py and caves.py PASS.
 - [x] 2026-12-08: Arunika NPCs ask about the cave crossing; the gate name stays Heartwood. forest.py PASS.
+
+### 2026-12-08 Heartwood dungeon batch (branch, Claude Code)
+Details: `CHAPTER_II_REVISION.md` A.11.
+- [~] Four Heartwood halls plus the chamber, re-rendered for realism; the halls have no painted gates. Seen in renders and captures.
+- [x] Hall gates: each stays shut until its trial is done, then rises with the camera on it. Browser check in all four halls (blocked before, passed after); forest.py PASS.
+- [~] Chamber trunk as one banyan mass with buttress roots; animated golden core and veins. Seen in renders and captures.
+- [~] Rootbound King from the user's design: rig, outer glow, Stone Grasp, the new sweep. Every move captured (boss.py, phase 1–3, no JS errors); forest.py's bot defeats it; forest-retry.py PASS (three deaths).
+- [ ] A human playtest of the boss's difficulty and of the grasp and sweep timing. Cleanup of the three unreferenced old images (ask first).

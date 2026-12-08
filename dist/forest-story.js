@@ -126,7 +126,7 @@ export const forestMaps={
  heartwoodShrine:map('Hall of Offerings','Heartwood',1080,300,[link('heartwood',30,'Heartwood Hollow','Rongga Heartwood',true),link('heartwoodScales',1050,'Hall of Scales','Balai Timbangan',true)],{combat:true,enemies:[['bark',700]]}),
  heartwoodScales:map('Hall of Scales','Heartwood',1080,300,[link('heartwoodShrine',30,'Hall of Offerings','Balai Persembahan',true),link('heartwoodWorks',1050,'The Gearworks','Ruang Mesin',true)],{combat:true,enemies:[['wolf',860]]}),
  heartwoodWorks:map('The Gearworks','Heartwood',1440,300,[link('heartwoodScales',30,'Hall of Scales','Balai Timbangan',true),link('chamber',1410,'Enter the Heartwood Chamber','Masuk ke Ruang Heartwood')],{combat:true,enemies:[['wolf',380],['bark',620]]}),
- chamber:map('Heartwood Chamber','Guardian of the First Seal',1350,301,[link('arunikaDistrict',1280,'Take the old road to Arunika','Kembali ke Arunika')],{combat:true}),
+ chamber:map('Heartwood Chamber','Guardian of the First Seal',1350,300,[link('arunikaDistrict',1280,'Take the old road to Arunika','Kembali ke Arunika')],{combat:true}),
  overlook:map('Kingdom Overlook','The capital road',2120,300,[])
 }
 // An NPC rests here after finishing an objective marked `rest`, until their next objective comes up.

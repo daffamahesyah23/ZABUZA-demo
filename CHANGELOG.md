@@ -78,3 +78,10 @@
 - New NPC Old Harun replaces Nada in the Abandoned District. The Teluknaga entry is read in the royal register on the lectern.
 - Bayu's workshop is closed until the buckets are filled.
 - Nine new Chapter II music cues. No Chapter II scene plays a Chapter I cue any more.
+
+## 2026-12-08 — Heartwood dungeon batch (branch)
+- Heartwood is four pixelcore dungeon halls (`heartwood`, `heartwoodShrine`, `heartwoodScales`, `heartwoodWorks`) plus the chamber. Realism pass on every hall: weathered walls, water stains, moss, one continuous ceiling root, roots with long fibre strands, no painted gates.
+- Drag-and-drop trial boards for offerings, balance and gears (`heartwood-boards.js`).
+- Each hall's trial raises a big portcullis gate (`hall-gate.js`, `props/hall-gate.png`). The camera turns to the gate and Daffa remarks on it while it rises.
+- Chamber: a banyan-style trunk drawn as one mass, flaring into buttress roots with deep hollows. An animated golden core (`heart-core.js`): bead ring, sparks, pulsing heart and gold veins with light running out along them.
+- The Rootbound King is the user's design (`tools/rootbound/boss-design.png`), cut into body and two limbs and rigged in `rootbound.js`. It has a black outer glow, a lit seam and eye, and eased poses with anticipation and follow-through. New Stone Grasp: a limb hunts Najwa, drops and stays stuck, open to her blade. Low Sweep now runs out along the floor and comes home overhead. It keeps poise and stagger, phase roots and bindings.

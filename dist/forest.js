@@ -17,6 +17,8 @@ import {Training,SEAT} from './training.js'
 import {drawSprite} from './arunika-art.js'
 import {Unseal,drawSeal} from './heartwood-gate.js'
 import {PathRift,Drop,DROP} from './portal.js'
+import {HALL_GATES,gateOpen,drawHallGate} from './hall-gate.js'
+import {drawCore} from './heart-core.js'
 const $=id=>document.getElementById(id)
 const extra={
  arrive:[['Fatih','Hold on. Strangers? Nobody comes to Arunika anymore. How did you two get here?','Eh, tunggu. Orang asing? Udah lama nggak ada yang datang ke Arunika. Kalian sampai sini lewat mana?'],['Najwa','We crossed the river from Campfire Hill, went through Everwold, then through the caves.','Kami nyebrang sungai dari Campfire Hill, lewat Hutan Everwold, terus tembus gua.'],['Daffa','With a little luck.','Modal sedikit untung.'],['Fatih','Through the caves? Without anyone showing you the way? That cave doesn’t let just anyone through.','Lewat gua? Tanpa ada yang menunjukkan jalannya? Gua itu nggak sembarangan membiarkan orang lewat.'],['Fatih','Well, welcome to Arunika. I’m Fatih.','Ya udah, selamat datang di Arunika. Aku Fatih.'],['Fatih','It’s a small village. Farmers and woodcutters, mostly. The spring under the hill used to keep every field green.','Desanya kecil. Kebanyakan petani sama penebang kayu. Dulu mata air di bawah bukit bikin semua ladang hijau.'],['Fatih','Now the water barely runs, and more of us fall sick every season. There are fewer lamps than there used to be.','Sekarang airnya hampir nggak ngalir, dan tiap musim makin banyak yang sakit. Lampunya nggak sebanyak dulu.'],['Najwa','We’re looking for a seal hidden in this forest. And a friend of ours in Teluknaga is sick with the Ashening.','Kami mencari segel yang tersembunyi di hutan ini. Teman kami di Teluknaga juga lagi sakit Ashening.'],['Fatih','The Ashening...? Then go and see Nek Nada. She’s the oldest one here, and she has it too. Past the gate, among the houses.','Ashening...? Temui Nek Nada. Dia yang paling tua di sini, dan dia juga kena penyakit itu. Lewat gerbang, di antara rumah-rumah.']],
@@ -58,7 +60,7 @@ const components={
 // Raft centre while moored at the jetty and after it reaches the far landing.
 const RAFT={moored:RIVER.jetty[1]+36,landed:RIVER.dock}
 // The stone gate that closes each hall until its puzzle is solved.
-const dungeonGates={heartwoodShrine:[['ii_offerings',930]],heartwoodScales:[['ii_balance',560]],heartwoodWorks:[['ii_gears',1060]]}
+const dungeonGates=HALL_GATES
 // A soft pulse under the item and a four-point twinkle that crosses it every few seconds.
 function glint(c,x,y,t,still){
  const phase=(t*.42+x*.013)%1,pulse=still?.5:.5+.5*Math.sin(t*2.4+x)
@@ -213,7 +215,7 @@ export class Forest{
   for(const key of spent[id]||[])delete s.inventory[components[key]]
   if(id==='gears')delete s.inventory['Loose gate gear']
   if(id==='water')g.fx('water-flow')
-  if(['gears','offerings','balance'].includes(id)){g.fx('stone-gate');this.gateMotion={id:o.id,t:0}}
+  for(const [keys,x] of dungeonGates[s.scene]||[])if(keys.includes(o.id)&&gateOpen(s.flags,keys)){this.gateMotion={id:keys.join(),t:0,x,wait:true};this.speak([['Daffa','Hear that? The gate ahead is giving way.','Dengar itu? Gerbang di depan mulai terbuka.']],null,{focus:x,lead:2.4})}
   if(id==='tonics')s.inventory[tonic]=count(s,tonic)+2
   if(id==='repaired'){delete s.inventory['Broken sword'];s.inventory['Daffa’s repaired sword']=1}
   if(id==='buckets')s.inventory['Water bucket']=2
@@ -236,8 +238,9 @@ export class Forest{
   const g=this.g,p=g.p
   if(g.s.scene==='heartwood'&&!g.s.flags.ii_hardened){p.x=Math.min(p.x,284);g.s.x=p.x}
   if(dungeonGates[g.s.scene]){
-   if(this.gateMotion){this.gateMotion.t+=dt;if(this.gateMotion.t>=1.4)this.gateMotion=null}
-   const closed=dungeonGates[g.s.scene].find(([key])=>!g.s.flags[key])
+   // the gate rises once the board has closed and the camera has turned to it, so Najwa sees it open
+   const m=this.gateMotion;if(m&&!g.ui.screen){if(m.wait){m.wait=false;g.fx('stone-gate');g.fx('rumble');g.shake=.35}m.t+=dt;if(m.t>=2.8)this.gateMotion=null}
+   const closed=dungeonGates[g.s.scene].find(([keys])=>!gateOpen(g.s.flags,keys))
    if(closed){p.x=Math.min(p.x,closed[1]-25);g.s.x=p.x}
   }
   if(g.s.scene==='ferrybank'){
@@ -292,10 +295,11 @@ export class Forest{
  }
  draw(c,t){
   const g=this.g,gy=g.level.ground
+  if(g.s.scene==='chamber')drawCore(c,690,150,g.config.reduced?0:t,{fast:this.king&&this.king.mode!=='peace'&&this.king.phase>1,calm:g.s.flags.ii_liberated})
   if(dungeonGates[g.s.scene]){
-   for(const [key,x] of dungeonGates[g.s.scene]){if(Math.abs(x-g.render.cam-320)>410)continue
-    const open=this.gateMotion?.id===key?Math.min(1,this.gateMotion.t/1.4):Number(!!g.s.flags[key])
-    drawProp(c,'stoneGate',x,gy,{active:!!g.s.flags[key],open})
+   for(const [keys,x] of dungeonGates[g.s.scene]){if(Math.abs(x-g.render.cam-320)>410)continue
+    const open=this.gateMotion?.id===keys.join()?Math.max(0,Math.min(1,(this.gateMotion.t-.3)/2)):Number(gateOpen(g.s.flags,keys))
+    drawHallGate(c,x,gy,open,t)
    }
   }
   if(g.s.scene==='arunikaDistrict'){if(this.ride?.kind==='unseal')this.ride.unseal.draw(c);else if(!g.s.flags.ii_unlock)drawSeal(c,t,g.config.reduced)}

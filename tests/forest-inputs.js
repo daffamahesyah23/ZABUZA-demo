@@ -118,6 +118,9 @@ function king(){
   else{tap('KeyL');tap('KeyJ');tick(4)}
   if(b.mode==='warn'&&b.timer<.18&&['slam','sweep'].includes(b.move))tap('Space')
   if(b.hazards.some(h=>h.kind==='root'&&Math.abs(h.x-g.p.x)<19&&h.age>-.18&&h.age<0))tap('Space')
+ if(b.hazards.some(h=>h.kind==='wave'&&h.age>=0&&!h.hit&&Math.sign(h.v)*(g.p.x-h.x)>0&&Math.abs(g.p.x-h.x)<26))tap('Space')
+ const grasp=b.hazards.find(h=>h.kind==='grasp'&&h.age>=-h.lock-.05&&h.age<.02&&Math.abs(h.x-g.p.x)<30);if(grasp)walk(g.p.x+(g.p.x>grasp.x?44:-44),8)
+ const fall=b.hazards.find(h=>(h.kind==='seed'||h.kind==='rock')&&h.age<0&&h.age>-.45&&Math.abs(h.x-g.p.x)<20);if(fall)walk(g.p.x+(g.p.x>fall.x?40:-40),6)
  }if(b.mode!=='peace')throw Error('King stalled')
 }
 window.forestStep=async()=>{

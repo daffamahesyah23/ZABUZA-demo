@@ -9,6 +9,8 @@
 //                  (4,214 232×10), a pan (240,214 68×12) and six weights (y 232, 30 px cells) carved 2 3 5 7 8 11
 //   ?part=gears    the gearworks wall (0,0 320×204): a 5×5 field of axle sockets, a tray of loose gears' places, the
 //                  output gate housing; below it six turning frames of a loose gear and of a fixed gear (32 px cells)
+//   ?part=gate     the Heartwood hall gate: the stone arch with its dark passage (4,214 104×140) and the iron
+//                  portcullis that rises out of it (120,218 68×116)
 //   ?part=records  the archive (0,0 320×204): a timeline board with five pinned slots and month tags over a desk lit
 //                  by an oil lamp; below it the five document cards, a parchment strip and a wax seal
 import plan from './plan.json' with { type: 'json' };
@@ -31,7 +33,7 @@ const OAK = r([0x24160e, 0x5e3e26, 0x9a6c42, 0xd2a46a], 7), DARK = r([0x140e0a, 
 registerPalette('plan', buildPalette({ colors: [OAK, DARK, STONE, PALE, MOSS, IRON, PIPE, WATER, PAPER, RED, GOLD, INK, FLAME, CORK, GLASS, DUNGEON, TEAL, BRONZE, ROOT, CLOTH, FEATHER].flat() }));
 const LAMP = { x: 286, y: 150 };
 const ENV = withUrlEnv(B.stack.apply({ ...B.env, palette: 'plan', bloom: { halo: 0, threshold: 0.9, intensity: 1.1, radius: 5 }, lights: { dither: 0 },
-  ...(['offerings', 'balance', 'gears'].includes(PART) ? { ambient: { near: [0.5, 0.56, 0.54], far: [0.5, 0.56, 0.54] } } : {}),
+  ...(['offerings', 'balance', 'gears', 'gate'].includes(PART) ? { ambient: { near: [0.5, 0.56, 0.54], far: [0.5, 0.56, 0.54] } } : {}),
   ...(PART === 'records' ? { ambient: { near: [0.62, 0.58, 0.52], far: [0.62, 0.58, 0.52] } } : {}) }));
 const L = B.layerOf;
 let pb = /** @type {any} */ (null);
@@ -265,11 +267,42 @@ function gear(ox, oy, a, fixed) {
     put(ox + x, oy + y, hub ? rampAt(fixed ? GOLD : IRON, d < 1.8 ? 3 : 2) : rampAt(ramp, tooth ? 3 : rim ? (d > R - 1 ? 4 : 3) : 2), nx * 0.7, ny * 0.7);
   }
 }
+// ── THE HALL GATE ──────────────────────────────────────────────────
+/** a great arched gate of carved dungeon stone: two pillars with teal rune channels, voussoirs and a gold keystone,
+ *  roots over the crown; the passage behind is dark */
+function gateArch(ox, oy) {
+  const GW = 104, GH = 140, cx = ox + GW / 2, R = 34, spring = oy + 40;
+  // the passage: dark, a little lighter low down where its floor catches light
+  for (let y = oy + 6; y < oy + GH; y++) for (let x = ox + 18; x < ox + GW - 18; x++) { const dx = x + 0.5 - cx; if (y < spring && Math.hypot(dx, y - spring) > R) continue;
+    put(x, y, rampAt(DARK, y > oy + GH - 10 ? 1 : 0), 0, 0); }
+  // the pillars: courses of block, a rune channel down each face, a plinth and a capital
+  for (const [x0, side] of [[ox, -1], [ox + GW - 18, 1]]) {
+    ashlar(x0, oy + 34, 18, GH - 34, DUNGEON, 4, x0 + 3, 11);
+    for (let y = oy + 48; y < oy + GH - 16; y++) { const rx = x0 + 8; put(rx, y, rampAt(TEAL, (y - oy) % 9 < 5 ? 1 : 0), 0, 0); if ((y - oy) % 9 === 2) { put(rx - 1, y, rampAt(TEAL, 1)); put(rx + 1, y, rampAt(TEAL, 1)); } }
+    slab(x0 - 3, oy + GH - 10, 24, 10, DUNGEON, 5, { grain: 'h', pitch: 5 }); slab(x0 - 3, oy + 30, 24, 6, DUNGEON, 6);
+    for (let y = oy + 34; y < oy + GH - 10; y++) put(side < 0 ? x0 : x0 + 17, y, rampAt(DUNGEON, side < 0 ? 6 : 2), side < 0 ? -0.8 : 0.8, 0);
+  }
+  // the arch: wedge stones round the crown, a keystone with the tree in gold
+  for (let y = oy; y < spring + 2; y++) for (let x = ox + 14; x < ox + GW - 14; x++) { const dx = x + 0.5 - cx, dy = y + 0.5 - spring, d = Math.hypot(dx, dy);
+    if (d < R || d > R + 14 || dy > 1) continue; const a = Math.atan2(dy, dx), seg = Math.floor((a + Math.PI) / (Math.PI / 9)), edge = Math.abs(((a + Math.PI) / (Math.PI / 9)) % 1) < 0.08 || d > R + 13;
+    put(x, y, rampAt(DUNGEON, edge ? 2 : 4 + (hash2(seg, 1, 7) < 0.4 ? 1 : 0) + (d < R + 2 ? -1 : 0)), dx / (R + 14) * 0.7, dy / (R + 14) * 0.7); }
+  slab(cx - 8, oy - 2, 16, 18, DUNGEON, 6, { tex: 0.05 }); orb(cx, oy + 7, 5, 6, GOLD, 2); slab(cx - 1, oy + 7, 2, 6, GOLD, 3); for (const d of [-3, 3]) put(cx + d, oy + 4, rampAt(GOLD, 3));
+  // moss on the capitals
+  moss(ox - 2, ox + 20, oy + 30, 3, 3); moss(ox + GW - 20, ox + GW + 2, oy + 30, 5, 3);
+}
+/** the portcullis: round iron bars, riveted cross bands, spiked feet, a little rust */
+function portcullis(ox, oy) {
+  const PW = 68, PH = 116;
+  for (let x = ox + 1; x < ox + PW - 1; x += 9) for (let y = oy; y < oy + PH; y++) { const tip = y > oy + PH - 7, w = tip ? Math.max(0, 3 - Math.floor((y - (oy + PH - 7)) / 2)) : 3;
+    for (let q = 0; q < w; q++) put(x + q + (3 - w) / 2, y, rampAt(IRON, q === 0 ? 3 : q === 1 ? 2 : 1) , q === 0 ? -0.7 : q === 2 ? 0.7 : 0, 0); if (!tip && hash2(x, y, 11) < 0.05) put(x + 1, y, rampAt(BRONZE, 1)); }
+  for (const by of [6, 40, 74, 100]) { slab(ox, oy + by, PW, 5, IRON, 2, { grain: 'v', pitch: 9 }); for (let x = ox + 2; x < ox + PW; x += 9) put(x, oy + by + 2, rampAt(IRON, 4)); }
+}
 const stages = [{ name: 'boards', paint(/** @type {any} */ ctx) {
   pb = ctx.layers[L.play]; pb.brush({ z: Z.PROP, occ: 0 });
   if (PART === 'water') { waterWall(); let i = 0; for (const wet of [0, 1]) for (let m = 1; m < 16; m++, i++) pipeTile(324 + (i % 5) * 31, 2 + Math.floor(i / 5) * 29, m, wet); }
   else if (PART === 'offerings') { offeringsBack(); for (let k = 0; k < 6; k++) offering(4 + k * 26, 214, k); }
   else if (PART === 'balance') { balanceBack(); beam(4, 214); pan(240, 214); [2, 3, 5, 7, 8, 11].forEach((w, k) => weight(4 + k * 30, 232, w)); }  // weights: cells 30 wide, foot at y 260
+  else if (PART === 'gate') { gateArch(4, 214); portcullis(120, 218); }
   else if (PART === 'gears') { gearsBack(); for (let f = 0; f < 6; f++) { gear(4 + f * 34, 214, f * (Math.PI * 2 / 10) / 6, false); gear(4 + f * 34, 250, f * (Math.PI * 2 / 10) / 6, true); } }
   else { recordsBack(); for (let k = 0; k < 5; k++) card(4 + k * 52, 214, k); strip(4, 256); seal(170, 256); }
   pb.brush({ nx: 0, ny: 0, emis: 0 });

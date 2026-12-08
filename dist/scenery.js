@@ -22,7 +22,7 @@ const scenes = {
 // No map uses them at present; the procedural Campfire Hill set was replaced by the user's painting.
 export const layered={}
 for(const [key,scene] of Object.entries(layered))scenes[key]=scene
-for(const key of ['chamber','overlook'])scenes[key]={panorama:true,air:'field'}
+for(const key of ['overlook'])scenes[key]={panorama:true,air:'field'}
 // The user's Chapter II paintings, fitted to stage density by tools/integrate_art.py (dist/assets/backgrounds/ch2).
 const painted=(air='field')=>({panorama:true,air})
 Object.assign(scenes,{dawn:{...painted(),plate:'ch2/dawn'},ferrybank:{...painted(),plate:'ch2/ferrybank'},everwold:{...painted('ruin'),plate:'ch2/everwold'},
@@ -32,7 +32,7 @@ Object.assign(scenes,{dawn:{...painted(),plate:'ch2/dawn'},ferrybank:{...painted
  arunikaForge:{...painted(),plate:'ch2/arunikaForge'},arunikaDistrict:{...painted('ruin'),plate:'ch2/arunikaDistrict'},
  heartwoodPath:{...painted(),plate:'ch2/heartwoodPath'},
  // The four Heartwood halls, built with pixelcore (tools/pixelcore/heartwood).
- heartwood:{...painted('cave'),plate:'ch2/heartwood'},heartwoodShrine:{...painted('cave'),plate:'ch2/heartwoodShrine'},heartwoodScales:{...painted('cave'),plate:'ch2/heartwoodScales'},heartwoodWorks:{...painted('cave'),plate:'ch2/heartwoodWorks'}})
+ heartwood:{...painted('cave'),plate:'ch2/heartwood'},heartwoodShrine:{...painted('cave'),plate:'ch2/heartwoodShrine'},heartwoodScales:{...painted('cave'),plate:'ch2/heartwoodScales'},heartwoodWorks:{...painted('cave'),plate:'ch2/heartwoodWorks'},chamber:{...painted('cave'),plate:'ch2/chamber'}})
 const ledge=new Image()
 ledge.src=new URL('./assets/props/overlook-ledge.png',import.meta.url)
 const plates = new Map();

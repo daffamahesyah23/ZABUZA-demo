@@ -201,3 +201,17 @@ Tests in a scratch copy: mechanics, forest-rules, forest.py, forest-retry.py, ca
 - Update: lore suggestions 1, 2, 3, 5, 6 and 7 applied (A.10). Suggestions 4 and 8 are waiting for the user's answer. caves.py and forest.py PASS.
 - Update: Bayu's seal guess and directions, Fatih→Nada, the records reaction and the cave oath lore are applied (A.10). Still open: whether to rename to "grassroot gate", and whether to delete the orphaned `backgrounds/arunika.webp`.
 - Update: Arunika NPCs ask about the cave crossing. The gate name stays Heartwood (user decision). Still open: deleting the orphaned `backgrounds/arunika.webp`.
+
+## 2026-12-08 — Heartwood dungeon batch (branch `claude/nice-babbage-5l0sq3`, not on main)
+Done (see `CHAPTER_II_REVISION.md` A.11):
+- Realism re-render of all four halls and the chamber.
+- The halls have no painted gates. Each trial raises a portcullis gate (`hall-gate.js`). The rise waits until the board has closed; the camera then turns to the gate and Daffa comments.
+- The chamber trunk is one banyan mass. `heart-core.js` animates the golden core and its veins.
+- The Rootbound King uses the user's design, rigged in `rootbound.js`. New Stone Grasp; the reworked sweep. The bot in `tests/forest-inputs.js` steps out from under a grasp.
+- The Gearworks nook left of the chamber door is the resting place (the `rest` objective, 1290). It is not a gate.
+
+Next three steps:
+1. The user reviews the boss in play (difficulty, grasp and sweep timing) and the new trunk.
+2. Ask before deleting `bosses/rootbound.png`, `backgrounds/heartwood.webp` and `backgrounds/chamber.webp`.
+3. Push to `main` only when the user asks. Regenerate the ZIP as the last release step.
+Tests in a scratch copy: mechanics, forest-rules, forest.py and forest-retry.py PASS. Hall gate browser check PASS.
