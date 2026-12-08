@@ -4,3 +4,6 @@ Upload files here with the exact names from the brief. The coding agent integrat
 
 ## latar_bab2/ (received 2026-12-07)
 The user's first batch: one painting per map, from Campfire Hill (Morning) through Abandoned Royal Supplies. They are kept unmodified. `python3 tools/integrate_art.py art-inbox/latar_bab2` fits them to the stage and writes `dist/assets/backgrounds/ch2/*.webp`. The user called these temporary backgrounds.
+
+## latar_bab3/ (received 2026-12-08)
+The user's Chapter III paintings, one per map, from `ART_BRIEF_CHAPTER_III.md`. All 13 are 2172×724 and kept unmodified. `python3 tools/integrate_art.py art-inbox/latar_bab3` writes `dist/assets/backgrounds/ch3/*.webp` at 1080×360.

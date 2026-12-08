@@ -912,3 +912,7 @@ Tidak ada NPC Bab 1–2 yang muncul; Suri dan Harun cuma lewat surat.
   - Touch: tombol kemampuan sendiri, seperti tombol Crescent Break.
 - K baru aktif setelah dipelajari di Bab 3. Di Bab 1–2, K tidak melakukan apa-apa.
 - Ini **keputusan baru user**. Serangan berat K lama (Bab 1) tetap dihapus. K sekarang dipakai untuk kemampuan yang berbeda.
+
+### Keputusan user (2026-12-08): durasi Bab 3
+- Bab 3 harus bisa **diselesaikan dalam sekitar 1 jam** waktu main. Jumlah map, puzzle, pertarungan dan dialog disesuaikan dengan target ini.
+- 13 latar Bab 3 dari user sudah diterima (`art-inbox/latar_bab3/`) dan dipasang ke `dist/assets/backgrounds/ch3/`.
