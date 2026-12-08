@@ -258,3 +258,12 @@ User bertanya: apakah Daffa harus memotong perasaan manusia satu per satu? Jawab
   - Najwa memotong **benang-benang palsunya**: ikatan paksa putus, korban dipulihkan.
   - Daffa memotong **tempat benang itu tertambat**, yaitu kemampuan hati untuk terikat. Potongannya merambat lewat jaring ke semua orang yang terdaftar, dalam satu ayunan.
 - Karena itu Daffa butuh Engine, dan Engine cuma bisa dicapai lewat ujian kebenaran yang dibuka Najwa (8a.4). Satu-satunya potongan "satu per satu" yang dia lakukan adalah potongan pertama: ikatannya sendiri dengan Najwa.
+
+### 8c. Kenapa Daffa menolak tujuan Najwa [B]
+Tujuan Najwa: memotong benang palsu Engine, menyembuhkan korban, dan mengembalikan penderitaan ke pemiliknya. Daffa menolaknya karena empat lapis:
+1. **Filosofis: lingkaran yang tidak putus.** Inheritance dulu pemberian, lalu dibelokkan jadi perampasan. Kalau Engine dipotong, penderitaan pulang ke ibu kota, dan orang yang takut sakit dan mati akan membangun Engine baru. "Kau memotong benangnya, Najwa. Mereka akan menenun yang baru." Selama manusia bisa takut kehilangan, selalu ada yang membuang sakitnya ke orang lain. Akarnya hati, bukan mesin.
+2. **Luka asal (mengisi bagian terbuka).** Waktu Daffa kecil, ibunya menanggung sakitnya **dengan Inheritance sukarela**, dengan tangan terbuka, persis nilai yang dijunjung segel dan dipegang Najwa. Daffa sembuh; ibunya jadi abu. Bagi Daffa, "memberi" bukan kebajikan: memberi adalah hal yang membunuh ibunya, dan cinta adalah salurannya. Itu juga sebabnya segel menolaknya: dia membenci memberi.
+3. **Pemicu di Bab 3: pengalihan.** Setelah Najwa memutus jalur 7-B di Bab 2, Suri membaik, tetapi kerajaan langsung mengalihkan beban itu ke desa lain. Daffa melihat desa itu. "Kau menyelamatkan Arunika, dan orang lain yang membayar." Baginya, cara Najwa cuma memindahkan korban.
+4. **Emosional: menyelamatkan Najwa juga.** Daffa tidak membenci Najwa. Dia tahu Najwa akan terus memberi sampai habis, seperti ibunya. Dunia tanpa perasaan berarti Najwa tidak akan pernah menangis lagi (adegan pembuka Bab 1: Najwa bangun dan meneteskan air mata). Dia memotong ikatannya dengan Najwa justru karena ikatan itu yang membuatnya ragu.
+
+Catatan kanon: semua ini baru boleh terungkap di Bab 3–4. Di Bab 1–2 tidak ada petunjuk, termasuk tentang ibu Daffa.
