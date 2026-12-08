@@ -578,3 +578,27 @@ Menggantikan usulan A/B di lanjutan 9 dan usulan nasib Zabuza sebelumnya.
 - Kenapa Daffa sekarat: luka dari pertarungan dengan Najwa (usulan), bukan dari Zabuza. Zabuza hanya memotong hal tak berwujud.
 - Siapa yang memotong benang palsu Engine dan kapan: Najwa, setelah mengambil Zabuza dari sisi Daffa (usulan).
 - Ke mana Empu Sangga setelah segel ketiga dibuka di Tanah Abu, dan bagaimana ia muncul lagi di ending.
+
+---
+
+## 2026-12-08 (lanjutan 11): raja, final fight, dan akhir Zabuza
+
+Menjawab poin "perlu disambungkan" di lanjutan 10.
+
+### Disepakati
+- **Raja dikalahkan di Bab 3.** Ia tidak bisa mati (kematiannya dipindahkan lewat Engine) dan sulit terluka. Najwa dan Daffa hanya **mengurungnya**.
+- **Final fight:** Daffa memakai **Zabuza** melawan Najwa. Melawan tubuh, Zabuza tidak punya kekuatan khusus, tapi tetap berguna seperti pedang biasa.
+  - Daffa menebas Najwa berkali-kali dengan Zabuza, tapi **perasaan Najwa terlalu kuat dan tidak terhapus**. Itulah kenapa Najwa yang terpilih.
+  - Kontras inti: Daffa menghapus perasaannya kepada Najwa dengan mudah, sedangkan perasaan Najwa kepada Daffa tidak bisa dihapus.
+- **Ending:**
+  1. Zabuza menebas Engine dan memutus aliran penderitaan.
+  2. Lalu pedang itu memakai **kekuatan terakhirnya** untuk menyembuhkan semua orang yang terkena Ashening. Itu membuat Zabuza lenyap.
+  3. Empu Sangga yang melenyapkannya (lanjutan 10).
+- **Kenapa tidak dari dulu:** selama Engine masih bekerja, menyembuhkan semua orang sia-sia, karena penderitaan akan terus dialirkan lagi. Engine harus dihentikan lebih dulu.
+
+### Usulan (belum dikonfirmasi)
+- Yang menebas Engine adalah **Najwa**, sesuai kanon bahwa Najwa yang menuntaskan setiap kemenangan besar. Ia mengambil Zabuza setelah Daffa mati. Empu Sangga muncul sesudahnya, lalu memakai sisa kekuatan pedang untuk penyembuhan.
+- **Raja setelah Engine diputus:** kematian-kematian yang ia pindahkan selama berabad-abad pulang kepadanya. Ia menua dan menjadi abu di dalam kurungannya. Ini akhir yang sunyi, tanpa pertarungan kedua.
+
+### Masih terbuka
+- Ke mana Empu Sangga antara segel ketiga dibuka di Tanah Abu dan ending.
