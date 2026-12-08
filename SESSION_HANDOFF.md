@@ -179,3 +179,4 @@ Next three steps:
 ## 2026-12-08 — Clues stay readable (branch)
 The user asked that puzzle clues stay interactable once read and while their puzzle is under way. `forest.js` `reread(o)`: an objective with a `note` (`read()`/`clue()` in `forest-story.js`) whose flag is set stays eligible and replays its text without completing anything again. `render.js` gives it no amber "!". This covers the notice board, Supplies evidence, the diagram and reservoir, the five documents, the Heartwood riddles and the device. Interaction is still refused while creatures are near. Suites in a scratch copy: mechanics, forest-rules, forest.py, forest-retry.py, caves.py and chapter.py PASS.
 Next three steps: unchanged from the section above.
+- Update, 2026-12-08: at the user's request, `f589738` was fast-forwarded to `main` for the `/chapter2/` page. The push run hit the same transient artifact error as before; a `workflow_dispatch` run (47966117969) deployed it successfully.
