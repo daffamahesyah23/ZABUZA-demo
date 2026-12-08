@@ -905,3 +905,10 @@ Tidak ada NPC Bab 1–2 yang muncul; Suri dan Harun cuma lewat surat.
   - menyeberangi saluran sempit di Engine;
   - di fight raja: menembus barisan Penjaga Lili menuju saluran lili.
 - **Aset:** baris atlas `dodge` (dash) dan `light` (tebasan) yang sudah ada dipakai ulang. Proporsi sprite tetap.
+
+### Penegasan user (2026-12-08): input Dawn Rush
+- **Cukup tekan K sekali.** Charge sepersekian detik itu **bagian dari animasi serangan**, bukan tombol yang ditahan. Ini menggantikan usulan "tahan J".
+  - Urutannya: ancang-ancang singkat (sekitar 0,25 detik, Najwa menarik pedang ke belakang, ada kilau cahaya), lalu dash dan tebasan area sejauh sekitar 3 m.
+  - Touch: tombol kemampuan sendiri, seperti tombol Crescent Break.
+- K baru aktif setelah dipelajari di Bab 3. Di Bab 1–2, K tidak melakukan apa-apa.
+- Ini **keputusan baru user**. Serangan berat K lama (Bab 1) tetap dihapus. K sekarang dipakai untuk kemampuan yang berbeda.

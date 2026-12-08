@@ -37,7 +37,7 @@ Audited 2026-12-07 at commit `88579ff`.
 
 Superseded and **not to be reintroduced**:
 - Phaser/TypeScript/Vite
-- the heavy attack (the K key)
+- the heavy attack (the K key). As of 2026-12-08 the user reassigned K to a different, Chapter III ability, Dawn Rush (a single press: a short wind-up inside the attack animation, then a short dash-slash with an area hit; see `STORY_OUTLINE.md` lanjutan 15). Don't bring back the old heavy attack.
 - optional keepsake studies
 - the names Edrin and Mina in player-facing text
 - Daffa's five-tonic gift
