@@ -25,7 +25,7 @@ export const sequence=[
  ...on('dawn',
   [talk('pack',372,'Talk to Daffa','Bicara dengan Daffa',null)],
   [take('bread',262,'Pack the bread','Kemasi roti','basket'),take('tonics',420,'Collect the travel tonics','Ambil tonik perjalanan')],
-  [obj('broken',535,'Retrieve the broken sword','Ambil pedang yang patah','sword',{script:'broken'})],
+  [obj('broken',535,'Retrieve the broken sword','Ambil pedang yang patah','sword',{script:'broken',claimed:true})],
   [talk('farewell',700,'Look toward Teluknaga with Daffa','Pandang Teluknaga bersama Daffa',null)]),
  ...on('ferrybank',
   [read('manual',222,'Read the notice board','Baca papan pengumuman',null,MANUAL.en,MANUAL.id)],

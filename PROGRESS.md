@@ -184,3 +184,8 @@ Details: `CHAPTER_II_REVISION.md` A.15.
 ### 2026-12-08 Pixelcore terrain overlays (Claude Code)
 - [~] The walkable ground of all 27 painted maps (14 Chapter I, 13 Chapter II) repainted with pixelcore and drawn over the paintings (`assets/backgrounds/terrain/`). Paintings unchanged; objects on the ground, water and every painted interactive object left as painted. Compared before/after on every map. mechanics, forest-rules, chapter.py, forest.py, forest-retry.py, feedback.py, caves.py PASS; scenery_registration 0 on every map except the known Overlook parallax; offline build PASS (display.py). Pushed to `main`.
 - [ ] The user's look on Pages (healer and night grass read busier than the painting; the Light chamber ledge top gained moss).
+
+### 2026-12-08 Playtest fixes (Claude Code)
+- [~] Broken sword gone after it is claimed (probed: visible before, hidden after).
+- [~] Iron-grey irrigation pipes; crisp records-board text; Rootbound King 1,600 HP; Overlook meadow tufts blend into the painting. Captured; suites PASS.
+- [ ] The user's look on Pages.

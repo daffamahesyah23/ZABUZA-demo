@@ -58,7 +58,7 @@ const REST={L:centre('armL_open'),R:centre('armR_open')}
 // the seal's place on the chest, local, and the floor spot where it comes to rest as the Royal Binding Device
 const SEAL_Y=-83,SEAL_REST=800,CRACKS=[[0,-1],[1,-2],[1,-3],[2,-4],[-1,0],[-2,1],[-3,1],[-4,2],[1,1],[2,2],[2,3],[3,4],[-1,-2],[-2,-3],[-2,-5]]
 export class Rootbound{
- constructor(g){this.g=g;this.max=1000;this.hp=this.max;this.x=820;this.y=g.level.ground;this.phase=1;this.turn=0;this.roots=[];this.bindings=3;this.hazards=[];this.parts=[];this.mode=g.s.flags.ii_liberated?'peace':'approach';this.timer=1.1;this.warnTime=1;this.move='strike';this.shield=false;this.face=-1;this.poise=0;this.hurt=0;this.t=0;this.anim=0;this.walked=0;this.breaks=[];this.ring=0;this.handHurt={L:0,R:0}
+ constructor(g){this.g=g;this.max=1600;this.hp=this.max;this.x=820;this.y=g.level.ground;this.phase=1;this.turn=0;this.roots=[];this.bindings=3;this.hazards=[];this.parts=[];this.mode=g.s.flags.ii_liberated?'peace':'approach';this.timer=1.1;this.warnTime=1;this.move='strike';this.shield=false;this.face=-1;this.poise=0;this.hurt=0;this.t=0;this.anim=0;this.walked=0;this.breaks=[];this.ring=0;this.handHurt={L:0,R:0}
   const f=g.s.flags;this.seal={s:f.ii_liberated?(f.ii_device?'gone':'ground'):'on',t:0}
   const calm=this.aim()
   this.rig={b:[...calm.b],head:[...calm.head],L:[...calm.L],R:[...calm.R],eye:calm.eye}}

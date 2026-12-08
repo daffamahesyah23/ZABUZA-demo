@@ -278,3 +278,13 @@ Next three steps:
 1. The user looks at the terrain on Pages; tune per map in `SPEC` (a `keep`/`hard` box for anything wrongly covered).
 2. Ask before deleting the unused `backgrounds/overlook.webp` and `props/overlook-ledge.png`.
 3. Regenerate the ZIP at the next release.
+
+## 2026-12-08 — Playtest fixes (sword, pipes, records text, boss HP, Overlook grass)
+- `forest-story.js` `broken` has `claimed:true`; `forest.js visible()` hides a `claimed` object once its flag is set (it stays visible before).
+- `tools/pixelcore/boards/iron_pipes.py SRC DST` recolours the pipes of `waterworks-board.png`; it was applied in place. If the board art is re-rendered with pixelcore, run it again.
+- `records-board.js` draws at `S=4` with `setTransform`; `.records .getekCanvas{image-rendering:auto}`.
+- `rootbound.js` `max=1600`. `paint_terrain.py` meadow tufts and shaded rim.
+Next three steps:
+1. The user looks at these on Pages.
+2. Ask before deleting the unused `backgrounds/overlook.webp` and `props/overlook-ledge.png`.
+3. Regenerate the ZIP at the next release.

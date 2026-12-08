@@ -3,7 +3,7 @@
 // painted and lit in pixelcore (tools/pixelcore/boards, ?part=records). Rules stay in forest-puzzles.js `evaluate`.
 import {evaluate} from './forest-puzzles.js'
 import {papers} from './forest-story.js'
-const W=320,H=204,CW=44,CH=30
+const W=320,H=204,CW=44,CH=30,S=4 // S: the canvas is drawn at 4× so its small labels stay sharp; the art stays nearest-neighbour
 const art=typeof Image==='undefined'?{}:new Image();if(art.src!==undefined)art.src=new URL('./assets/props/records-board.png',import.meta.url)
 // Where the art sits in records-board.png: the board, then the five cards, the parchment strip and the wax seal.
 const CARD=k=>[4+k*52,214],STRIP=[4,256,150,22],SEAL=[170,256,17,17]
@@ -35,7 +35,7 @@ export class RecordsBoard{
   el('small',this.tr('FIELD JOURNAL  /  ARUNIKA ABANDONED DISTRICT','JURNAL PERJALANAN  /  KAWASAN TERBENGKALAI ARUNIKA'))
   el('h2',this.tr('The Missing Records','Arsip yang Hilang'))
   this.help=el('p',this.tr('Drag each document onto the timeline, then tap the left or right of its tag to set the month. Tap a document to read it.','Seret tiap dokumen ke papan urutan, lalu ketuk kiri atau kanan labelnya untuk mengatur bulan. Ketuk dokumen untuk membacanya.'));this.help.className='getekHelp'
-  const canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;canvas.className='getekCanvas';canvas.setAttribute('aria-label',this.tr('Timeline board','Papan urutan waktu'));wrap.append(canvas);this.canvas=canvas;this.c=canvas.getContext('2d')
+  const canvas=document.createElement('canvas');canvas.width=W*S;canvas.height=H*S;canvas.className='getekCanvas';canvas.setAttribute('aria-label',this.tr('Timeline board','Papan urutan waktu'));wrap.append(canvas);this.canvas=canvas;this.c=canvas.getContext('2d')
   this.feedback=el('p','');this.feedback.className='boardFeedback';this.feedback.setAttribute('role','status')
   this.answers=el('div','');this.answers.className='conclusions';this.answers.hidden=true
   CONCLUSIONS.forEach((a,i)=>{const b=el('button',this.tr(...a),this.answers);b.type='button';b.dataset.answer=String(i);b.onclick=e=>{e.stopPropagation();this.conclude(i)}})
@@ -104,10 +104,10 @@ export class RecordsBoard{
   c.drawImage(art,sx,sy,CW,CH,Math.round(x),Math.round(y)-lift,CW,CH)
   // a short name on a clean label across the paper, so the five can be told apart at a glance
   const X=Math.round(x),Y=Math.round(y)-lift;c.fillStyle='#f3e6c2';c.fillRect(X+3,Y+12,38,9);c.fillStyle='#c8b48a';c.fillRect(X+3,Y+20,38,1)
-  c.font='7px Pixel';c.textAlign='center';c.fillStyle='#3a2c1c';c.fillText(this.tr(...LABEL[i]),X+22,Y+19)
+  c.font='7px Pixel';c.textAlign='center';c.fillStyle='#3a2c1c';c.fillText(this.tr(...LABEL[i]),X+22,Y+19,36)
  }
  draw(){
-  const c=this.c,t=this.t;c.imageSmoothingEnabled=false
+  const c=this.c,t=this.t;c.setTransform(S,0,0,S,0,0);c.imageSmoothingEnabled=false
   if(!art.complete||!art.naturalWidth){c.fillStyle='#191c1b';c.fillRect(0,0,W,H);return}
   const sh=this.shake>0?Math.round(Math.sin(t*60)*2*this.shake/.45):0
   c.drawImage(art,0,0,W,H,0,0,W,H)

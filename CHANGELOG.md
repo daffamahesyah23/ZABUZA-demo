@@ -148,3 +148,11 @@
 
 ## 2026-12-08 — Fix: "A game asset could not load" stuck until reload (branch → main)
 - Reported at the Fallen Aqueduct. A background that failed to download once (a dropped connection, or Pages mid-deploy) stayed cached as failed, so every retry failed until the page was reloaded. `scenery.js` now forgets a failed plate, and `travel()` retries the download twice (0.7 s apart) before showing the message. Verified by aborting `ridge.webp` 2× (recovers on its own) and 4× (the message, then the next attempt loads).
+
+## 2026-12-08 — Playtest fixes: sword, iron pipes, records text, boss HP, Overlook grass (branch → main)
+- Campfire Hill: the broken sword lies at the camp from the start and is gone once Najwa has claimed it (`claimed:true` in `forest-story.js`, `visible()` in `forest.js`).
+- Irrigation board: the pipes are grey iron. `waterworks-board.png` recoloured by `tools/pixelcore/boards/iron_pipes.py` (green px on the board half → neutral iron greys at the same lightness); `irrigation-board.js` `PIPE` colours to match.
+- Abandoned District records board: the canvas draws at 4× (1280×816) with smooth scaling, so the card and month text are crisp instead of a blurry 320 px upscale.
+- Rootbound King: 1,600 HP (was 1,000). Phase thresholds stay at 65 % and 20 %.
+- Kingdom Overlook: the meadow's top edge grows up into the painting in clumps of tufts (2 px roots, lit tips, leaning, taller where the clump noise is high) instead of a straight line with lone 1 px blades; the rim is shaded, no bright line. `paint_terrain.py`, `overlook-ground.png` regenerated.
+- Tests: mechanics, forest-rules, chapter.py, forest.py, forest-retry.py PASS.

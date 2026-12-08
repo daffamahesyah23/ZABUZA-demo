@@ -76,9 +76,10 @@ export function solveIrrigation(p){
 const art=typeof Image==='undefined'?{}:new Image();if(art.src!==undefined)art.src=new URL('./assets/props/waterworks-board.png',import.meta.url)
 const tileAt=(mask,wet)=>{const i=(wet?15:0)+mask-1;return [324+(i%5)*31,2+Math.floor(i/5)*29]}
 const px=(c,color,x,y,w=1,h=1)=>{c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h)}
-// Colours after the user's reference: bright green pipes with a dark outline, a lit band and collar rings,
-// blue water with bubbles, set in pale bevelled stone squares inside a dark timber frame.
-const PIPE={ink:'#2f5418',dark:'#5c9a2a',body:'#86c847',lit:'#b4e27a',collar:'#6fae36'}
+// Grey iron pipes (the user's choice) with a dark outline, a lit band and collar rings, blue water with
+// bubbles, set in pale bevelled stone squares inside a dark timber frame. The sheet's pipes are recoloured to match
+// by tools/pixelcore/boards/iron_pipes.py.
+const PIPE={ink:'#24282d',dark:'#4f575f',body:'#78818a',lit:'#a9b2ba',collar:'#5f6870'}
 const WATER={deep:'#2f78c4',body:'#4d9be0',lit:'#7cc0f0',bubble:'#d2ecfb'}
 const STONE={hi:'#f1f1ea',lit:'#e2e3dc',face:'#d4d6ce',low:'#b9bcb3',edge:'#9c9f97',ink:'#53564f'}
 function tileBack(c,x,y){

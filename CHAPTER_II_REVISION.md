@@ -70,7 +70,7 @@ Root cause of the Nada bug (§15): `Forest.visible()` (`dist/forest.js`) shows o
 - [~] The Bayu arrow waits for Abiyan's objective; gold markers over objective NPCs. Captured.
 - [~] Harun's lore (no knowledge of the seal or of what lies beyond the gate), lesson, Ilham and road lines revised.
 - [~] Heartwood: seal hidden during "unsealed"; hall arrows at the open gates; Gearworks gate at the old door; door painted out; gear pickups drawn as gears. Captured.
-- [~] Rootbound King 1,000 HP; larger, brighter telegraphs and effects. Captured.
+- [~] Rootbound King 1,600 HP (2026-12-08 playtest; was 1,000); larger, brighter telegraphs and effects. Captured.
 - [~] First Seal cutscene (`seal-break.js`). Captured.
 - [~] Title cards dissolve into the scene. Captured.
 - [ ] Human playtest of the longer boss fight and the new cutscene.

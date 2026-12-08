@@ -138,6 +138,8 @@ export class Forest{
  if(o.crowd)return !!s.flags.ii_back&&s.scene==='arunikaDistrict'
  if(o.actor&&s.flags.ii_back&&o.actor in CROWD)return false
  if(o.actor)return actorSpot(s,o.actor)===o
+  // lies at the camp from the start and is gone once Najwa has claimed it
+  if(o.claimed)return !s.flags[o.id]
   if(o.link||o.root||o.fight||o.pickup||o.transient)return this.eligible(o)
   return true}
  label(o){if(o.gate!==undefined||o.caveTablet)return this.caves.label(o);const n=names[o.actor];return this.idle(o)?this.tr('Talk to ','Bicara dengan ')+(Array.isArray(n)?this.tr(...n):n):null}

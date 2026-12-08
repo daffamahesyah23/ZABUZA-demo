@@ -99,7 +99,7 @@ def meadow(L, top, foot, seed, lit=0.0, flowers=0.0):
     m = (L.Y >= edge) & (L.Y < foot)
     depth = np.clip((L.Y - top[None, :]) / 40, 0, 1)
     streak = ((L.X + (L.Y * 3) // 7) % 6 < 1) & (blades > .55)
-    t = .8 + lit - .25 * depth + .35 * (n - .5) - .25 * streak + .15 * (L.Y < top[None, :] + 2)
+    t = .8 + lit - .25 * depth + .35 * (n - .5) - .25 * streak - .15 * (L.Y < top[None, :] + 3)  # a shaded rim: no bright line along the top
     L.tone(m, t, MEADOW)
     rng = np.random.default_rng(seed + 2)
     for _ in range(int(L.w * flowers)):  # patches of 4-10 flowers of one colour
@@ -116,11 +116,18 @@ def paint_ground():
     L = Layer(WORLD + 2); rng = np.random.default_rng(100)
     top = GROUND - 5 + 2 * noise1(L.w, 30, 2, 101)
     meadow(L, top, 324, 102, lit=.06, flowers=.05)
-    # blades of grass standing over the top edge, in clumps
-    for x in range(0, L.w - 1):
-        if rng.random() < .35 + .3 * (noise1(1, 1, 1, x)[0] > 0):
-            h = int(rng.integers(2, 7)); y = int(top[x]) - 2
-            L.rect(x, y - h, x + 1, y, MEADOW[int(rng.integers(3, 7))])
+    # tufts over the top edge, so the meadow grows up into the painting instead of ending on a line: clumps of
+    # blades 2 px wide at the root and 1 px at the tip, dark olive at the root (the painting's valley green) and
+    # lit toward the tip, leaning a little; taller and denser where the clump noise is high
+    clump = noise1(L.w, 14, 2, 120)
+    for x in range(0, L.w - 2):
+        c = clump[x]
+        if rng.random() > .3 + .45 * (c > 0): continue
+        h = int(rng.integers(3, 6) + max(0, c) * 9); lean = int(rng.integers(-1, 2)); y = int(top[x]) + 2
+        for k in range(h):
+            xx = x + (lean * k) // 3; w = 2 if k < h * .6 else 1
+            tone = 1 + (k * 4) // max(1, h) + (1 if rng.random() < .25 else 0)
+            L.rect(xx, y - k - 1, xx + w, y - k, MEADOW[min(5, tone)])
     # the bank under the path: broad flat stones laid in dark earth, lit along their tops, moss on the upper course
     edge = 318 + 3 * noise1(L.w, 9, 2, 103)
     bank = L.Y >= edge[None, :]

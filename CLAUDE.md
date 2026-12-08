@@ -136,7 +136,7 @@ The full spec is in `CHAPTER_II.md`. The reference solutions are in `GAME_DESIGN
   - The Heartwood chest gives +3 once (`ii_stock`) and sets `forestReserve = max(5, count)`.
   - Checkpoint, entry and retry apply `count = max(5, forestReserve, count)`, never adding.
   - Must hold for 0/1/2/4/8 carried tonics, repeated deaths, reloads and chest revisits.
-- **Rootbound King** (1,000 HP since 2026-12-08; was 650):
+- **Rootbound King** (1,600 HP since 2026-12-08; was 650, then 1,000):
   - **Phase 1:** Root Strike, Heavy Slam, Low Sweep, Thorn Burst, Bark Shield. Crescent Break breaks the shield.
   - **Phase 2 (65 %):** two regenerating roots that Najwa must cut with Crescent Break, plus Root Pursuit.
   - **Phase 3 (20 %):** three bindings, breakable only by Crescent Break during recovery. Normal attacks and Daffa cannot bypass them.
