@@ -136,3 +136,4 @@
   - These override the matching lines in the original brief (GAME_DESIGN.md 543, 648, 666).
 - Kingdom Overlook background replaced by the user's dusk painting ("Benteng Fantasi di Atas Awan Senja"), fitted to 1247×360, sliding at .25 of the camera. The terrain is repainted in dusk colours sampled from it.
 - Overlook air `breeze`: a few rust and gold leaves drift on a westerly breeze behind the walkers, three larger leaves pass in front of them (`drawForeground`), faint gust streaks cross the sky, and the outdoor ambience adds a soft wind gust. Reduced motion turns the visuals off.
+- Release: the offline packer rewrites the Heartwood board images (`heartwood-boards.js`), which had stopped the build; `dist/downloads/ZABUZA.zip` regenerated; `tests/display.py` PASS on the standalone build. Pushed to `main` (Pages).
