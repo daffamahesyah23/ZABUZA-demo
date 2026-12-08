@@ -871,3 +871,37 @@ Tidak ada NPC Bab 1–2 yang muncul; Suri dan Harun cuma lewat surat.
 - Mekanik boss raja: "luka dibuang ke Sendang".
 - Jumlah puzzle (6) dan jenisnya.
 - Kemampuan baru Najwa di Bab 3, seperti Crescent Break di Bab 2, atau tidak ada.
+
+---
+
+## 2026-12-08 (lanjutan 15): Bab 3 disetujui, kemampuan baru, prompt latar
+
+### Disepakati
+- User menyetujui draf detail Bab 3 (lanjutan 14):
+  - nama ibu kota **Puspakencana**;
+  - raja tanpa nama pribadi (**Sang Mahkota**);
+  - mekanik boss "luka dibuang ke Sendang";
+  - enam puzzle.
+- **Kemampuan baru Bab 3 (ide user):** serangan charge. Najwa mengisi tenaga sepersekian detik, lalu menebas sambil dash ke depan. Serangannya kena area, dan jaraknya **tidak terlalu panjang**.
+- Prompt latar Bab 3 ditulis di `ART_BRIEF_CHAPTER_III.md`. User yang men-generate.
+
+### Usulan kemampuan (detail, belum dikonfirmasi)
+- **Nama:** *Dawn Rush* / *Terjang Fajar*, sesuai lambang matahari Arunika dan rumah Najwa.
+- **Input:**
+  - **Tahan J** sekitar 0,35 detik, lalu lepas. Tekan J biasa tetap untuk combo.
+  - Touch: tahan tombol serang.
+  - Tombol K tidak dipakai, karena serangan berat K sudah dihapus dan tidak boleh kembali.
+- **Gerak dan hitbox:**
+  - Dash sekitar 3 m (±48 px, kira-kira dua kali tinggi Najwa).
+  - Hitbox berupa area sepanjang lintasan dash, ditambah busur kecil di ujungnya.
+  - I-frame selama dash.
+- **Biaya dan kekuatan:**
+  - 20 stamina, cooldown 5 detik.
+  - Damage 1,8× serangan biasa.
+  - Tidak mematahkan tameng; itu tetap tugas Crescent Break.
+- **Dipelajari:** di Jalan Kerajaan Lama. Daffa mengajak Najwa latih tanding di pinggir jalan. Momen hangat yang di Bab 4 jadi pahit, karena di final fight mereka beradu pedang.
+- **Dipakai di Bab 3:**
+  - menembus kerumunan Bayang Abu;
+  - menyeberangi saluran sempit di Engine;
+  - di fight raja: menembus barisan Penjaga Lili menuju saluran lili.
+- **Aset:** baris atlas `dash` dan `attack` yang sudah ada dipakai ulang. Proporsi sprite tetap.
