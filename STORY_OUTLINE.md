@@ -242,3 +242,10 @@ User memilih **A** untuk tujuan Daffa. Bagian ini merangkum semua lore yang nyam
 
 ### 9. Tema besar
 Memberi vs mengambil. Inheritance yang asli adalah pemberian; kerajaan mengubahnya jadi perampasan; Zabuza mengembalikan; Najwa memberi; Daffa, demi menghapus penderitaan, akhirnya mengambil hal terakhir yang tersisa dari manusia: hatinya.
+
+### 8a. Kenapa Najwa penting bagi tujuan Daffa [U]/[B]
+1. [U] **Pembuka segel.** Segel menolak pengambil; Najwa pemberi. Tanpa dia, Daffa tidak pernah lewat pintu Bab 1.
+2. [U] **Pembaca peta.** Peta cuma bicara ke pemecah segel. Kalau dicuri, yang tampak cuma tanda mati.
+3. [B] **Pelepas penempa.** Segel ketiga terbuka cuma kalau penempa rela dilepaskan, dan dia cuma melepaskan Zabuza ke tangan yang memberi. Begitu Najwa memotong ikatannya dan Zabuza bebas, pedang itu tidak dijaga apa pun lagi, dan Daffa mengambilnya.
+4. [B] **Jalan ke semua hati.** Zabuza harus menyentuh yang dipotongnya. Untuk menyentuh hati seluruh Elaris, Daffa butuh jaringan yang sudah terhubung ke semua orang: **Inheritance Engine**. Najwa, lewat ujian kebenaran di Bab 3, membuka jalan ke jantung Engine. Rencana Daffa: Zabuza diayunkan di jantung Engine, dan potongannya merambat lewat jaringan ke setiap orang. Senjata kerajaan dipakai untuk kejahatan yang lebih besar.
+5. [B] **Ikatan terakhirnya.** Najwa satu-satunya hal yang masih mengikat hati Daffa. Selama ikatan itu ada, dia ragu. Memotongnya adalah bukti bagi dirinya bahwa caranya benar: "kalau aku bisa memotongmu, aku bisa memotong apa saja."
