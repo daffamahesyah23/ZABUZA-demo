@@ -180,3 +180,7 @@ Details: `CHAPTER_II_REVISION.md` A.15.
 - [~] Chapter I lore findings 1, 2, 4, 5 revised (EN/ID).
 - [~] Dusk Overlook painting (user), dusk terrain, falling leaves and breeze. Captured.
 - [ ] The user's own playtest of Chapters I–II on Pages.
+
+### 2026-12-08 Pixelcore terrain overlays (Claude Code)
+- [~] The walkable ground of all 27 painted maps (14 Chapter I, 13 Chapter II) repainted with pixelcore and drawn over the paintings (`assets/backgrounds/terrain/`). Paintings unchanged; objects on the ground, water and every painted interactive object left as painted. Compared before/after on every map.
+- [ ] The user's look on Pages (healer and night grass read busier than the painting; the Light chamber ledge top gained moss).

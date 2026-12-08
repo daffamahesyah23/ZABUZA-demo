@@ -85,6 +85,10 @@ Root cause of the Nada bug (§15): `Forest.visible()` (`dist/forest.js`) shows o
 - [~] The user's dusk painting at the Overlook; dusk terrain; falling leaves and breeze; Chapter I lore lines 1, 2, 4, 5 revised. Pushed to `main`.
 - [ ] The user's playtest.
 
+### A.17 Session log 2026-12-08 (Claude Code, pixelcore terrain)
+- [~] The ground of every painted Chapter II map (dawn to heartwoodPath, 13) repainted with pixelcore over the paintings; objects kept. Chapter I's 14 maps too.
+- [ ] The user's look.
+
 ## Part B — The user's instructions, verbatim
 
 ZABUZA — REVISI BESAR CHAPTER II

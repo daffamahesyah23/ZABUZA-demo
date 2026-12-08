@@ -269,3 +269,12 @@ Next three steps:
 1. The user playtests Chapters I–II on Pages and sends revisions.
 2. Finding 3 (Daffa's "change everything") was left as it is by the user's choice.
 3. Ask before deleting the unused `backgrounds/overlook.webp` and `props/overlook-ledge.png`.
+
+## 2026-12-08 — Pixelcore terrain overlays (branch `claude/nice-babbage-5l0sq3`)
+- `scenery.js`: `TERRAIN` set, `loadTerrain`/`terrainOf`. Panoramas draw the overlay at `-scenicCamera`; Chapter I registered layers paint it onto the layer canvas (cache keyed by the terrain image). Missing file → the painting alone.
+- Pipeline in `tools/pixelcore/terrain/`: `dump.py OUT` (terrain requests blocked) → `prep.py BASE MAPS` (`SPEC` per map: `top`, `use`, `keep`, `hard`, `force`, `water`, `greenTo/greenSat`, `tol`, `key`) → copy `maps/` and `main.js` into a pixelcore project (`new-project.mjs --kind still`), serve it, `render_all.sh WORK PORT OUT` → `compose.py BASE MAPS OUT dist`. About 1–1.5 min per map.
+- Hazards: `main.js` fills holes from the row before baking (the bake otherwise eats or darkens px beside kept objects); marks must be ≥2 px (the join pass removes 1 px). Grass and dirt take the painted tone step; wood uses the zone with procedural planks. The Overlook ground was not replaced.
+Next three steps:
+1. The user looks at the terrain on Pages; tune per map in `SPEC` (a `keep`/`hard` box for anything wrongly covered).
+2. Ask before deleting the unused `backgrounds/overlook.webp` and `props/overlook-ledge.png`.
+3. Regenerate the ZIP at the next release.
