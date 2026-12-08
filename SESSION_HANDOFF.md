@@ -228,3 +228,10 @@ Next three steps:
 3. Push to `main` only when the user asks. Regenerate the ZIP as the last release step.
 - Update: new `underroot` cue for the four halls (score.py). At the user's request this batch goes to `main` for the `/chapter2/` page.
 - Update: banner canon decided (sun on cream = Arunika, gold lily on maroon = kingdom, gold gear on brick red = Bayu's sign). Seal mark → gold lily. Abiyan's waterworks lines. If new art adds banners, follow this rule. Not yet on `main`.
+
+## 2026-12-08 — The rift home and the gathering (branch `claude/nice-babbage-5l0sq3`)
+Done (A.13): after the seal, `homeward()` opens a rift in the chamber; `Drop(…,BACK)` throws them out on `heartwoodPath`, which sets `ii_back`; the district's crowd (`CROWD` in forest-story.js) and the `gather` scene; `write` and `deliverLetter` (Ilham) on the district; link to the overlook at x 1050. `restore()` migrates the old return.
+Next three steps:
+1. The user's next revision list (same day): Najwa's swing animation, a 3-hit idle attack animation after training, Bayu's-workshop arrow only after Abiyan, objective markers over NPCs, Harun's lore, the gate still drawn sealed after unlocking, Heartwood arrows in front of open gates, gear pickups drawn as gears, the door shape in the Gearworks, boss HP, a seal cutscene, a dialogue review, bigger boss effects, a fade after title cards.
+2. Push to `main` only when the user asks.
+3. Ask before deleting the orphaned assets.

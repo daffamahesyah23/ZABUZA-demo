@@ -9,6 +9,7 @@ garments, silhouette and accessory.
 
   python3 tools/paint_chapter2_npcs.py --preview OUT.png    # contact sheet only, nothing written to dist
   python3 tools/paint_chapter2_npcs.py --write              # atlases + their portrait columns
+  python3 tools/paint_chapter2_npcs.py --write --only ilham,sari   # just these (the others stay as they are)
 """
 from PIL import Image
 from math import sin, cos, pi
@@ -19,7 +20,7 @@ import paint_actors as pa
 from paint_actors import Painter, legs, blade, NAJWA, DAFFA, CW, CH, AX, AY, STATES
 ROOT=Path(__file__).resolve().parents[1]
 CHAR=ROOT/'dist'/'assets'/'characters'
-PEOPLE=['najwa','daffa','healer','edrin','girl','villager','mina','rani','suri','fatih','nada','bayu','abiyan','trader','harun']
+PEOPLE=['najwa','daffa','healer','edrin','girl','villager','mina','rani','suri','fatih','nada','bayu','abiyan','trader','harun','ilham','sari','danu','nisa']
 
 # Palettes keep the Chapter I key names so legs() and blade() read them unchanged.
 TRADER=DAFFA|dict(ink='#2a2422',dark='#241f21',hair='#332b2b',mid='#463a37',light='#5c4c45',glint='#76625a',
@@ -51,7 +52,28 @@ HARUN=DAFFA|dict(ink='#262124',dark='#8e8a86',hair='#c9c4bc',mid='#ddd8cf',light
  skinDark='#956048',skin='#c08360',skinLight='#d69c76',
  coat='#6a6b4a',coatDark='#4a4b33',trim='#8c8c64',ivory='#8a6a4c',ivoryMid='#6e533b',ivoryDark='#523e2c',
  lower='#4f4a5e',lowDark='#383447',lowLight='#6a6479',boot='#5a4134',bootLight='#7a5c48')
-PALETTES=dict(fatih=FATIH,nada=NADA,bayu=BAYU,abiyan=ABIYAN,trader=TRADER,harun=HARUN)
+# The gathering at the Heartwood gate (2026-12-08). Ilham: a travelling cloth merchant bound for Teluknaga, a rust
+# shirt, a green iket headcloth, khaki trousers and a batik bundle on his back. Sari: a village mother in a dusty-rose
+# kerudung and a green kebaya over a sarong, a basket on her arm. Danu: a farmer in a red-brown iket, a faded blue
+# shirt and rolled trousers, a hoe over his shoulder. Nisa: a small girl in a yellow dress with two braids.
+ILHAM=DAFFA|dict(ink='#251f1f',dark='#1d1a1c',hair='#2b2526',mid='#3f3636',light='#564a49',glint='#6e605d',
+ skinDark='#9e6244',skin='#c7875f',skinLight='#dca277',
+ coat='#9a5530',coatDark='#6e3a22',trim='#c9a066',ivory='#d8c49a',ivoryMid='#b9a37a',ivoryDark='#907e5c',
+ lower='#8c7b58',lowDark='#665a40',lowLight='#a8976f',boot='#4e3a2c',bootLight='#6e5442')
+SARI=NAJWA|dict(ink='#2a2226',dark='#8a5a62',hair='#b5787f',mid='#cf959a',light='#e4b4b5',glint='#f1d2cf',
+ skinDark='#a8694b',skin='#d29571',skinLight='#e6b18a',
+ coat='#5d7d4f',coatDark='#405a37',trim='#c9b089',ivory='#e6d8bb',ivoryMid='#c9b899',ivoryDark='#a3927a',
+ lower='#5a3d52',lowDark='#3f2a3a',lowLight='#76526c',boot='#5a4134',bootLight='#7a5c48')
+DANU=DAFFA|dict(ink='#252022',dark='#1c191b',hair='#2a2527',mid='#3d3537',light='#54494a',glint='#6c5f5f',
+ skinDark='#8f5536',skin='#b97650',skinLight='#cf9068',
+ coat='#5a7690',coatDark='#3f546b',trim='#8ea3b4',ivory='#ddd2b8',ivoryMid='#bdb194',ivoryDark='#968b72',
+ lower='#4d4337',lowDark='#363027',lowLight='#665a4a',boot='#b97650',bootLight='#cf9068')
+NISA=NAJWA|dict(ink='#241f22',dark='#1e1a1d',hair='#2c272b',mid='#3e373c',light='#544a50',glint='#6c6168',
+ skinDark='#ab6c4d',skin='#d69a73',skinLight='#ebb78c',
+ coat='#d9b14a',coatDark='#a9852f',trim='#8f7330',ivory='#e9dcc0',ivoryMid='#cdbf9f',ivoryDark='#a59779',
+ lower='#d9b14a',lowDark='#a9852f',lowLight='#ecca6c',boot='#9a5b45',bootLight='#bd7a60')
+PALETTES=dict(fatih=FATIH,nada=NADA,bayu=BAYU,abiyan=ABIYAN,trader=TRADER,harun=HARUN,ilham=ILHAM,sari=SARI,danu=DANU,nisa=NISA)
+CHILD=('abiyan','nisa')
 
 def sleeve_arm(p,c,shoulder,elbow,hand,far,upper,fore=None):
     """An arm whose sleeve colour can stop at the elbow (rolled sleeves) or run to the wrist."""
@@ -71,7 +93,7 @@ def face(p,c,blink,speak,kind):
     P(c['skinLight'],(1,-32),(5,-32),(6,-30),(6,-27),(4,-27),(4,-24),(1,-23),(-1,-24),(-1,-29))
     D(c['skinLight'],7,-25);E(c['skin'],-7,-28,-4,-25);D(c['skinDark'],-5,-26)
     ink=c['ink'];eyeX=2
-    if kind=='abiyan':
+    if kind in CHILD:
         # A child's eyes sit a touch lower and rounder.
         if blink:L(ink,(eyeX,-25),(eyeX+1,-25))
         else:R(ink,eyeX,-27,eyeX+1,-25);D('#f7dbb0',eyeX,-27);D(c['mid'],eyeX+1,-25)
@@ -157,7 +179,52 @@ def harun_head(p,c):
     P(c['dark'],(1,-23),(5,-23),(4,-19),(2,-19));P(c['hair'],(2,-23),(4,-23),(3,-20));D(c['light'],3,-22)
     L(c['mid'],(1,-24),(5,-24))  # moustache
 
-HEADS=dict(trader=trader_head,fatih=fatih_head,nada=nada_head,bayu=bayu_head,abiyan=abiyan_head,harun=harun_head)
+def ilham_head(p,c):
+    P,L,D=p.poly,p.line,p.pixel
+    # Short black hair under a folded green iket with a gold edge and the knot at the back; a thin moustache.
+    P(c['dark'],(-8,-31),(-9,-28),(-7,-25),(-5,-27),(-5,-31))
+    P(c['hair'],(-7,-30),(-8,-28),(-6,-27),(-6,-30))
+    P('#1f3a2c',(-9,-31),(-8,-36),(-4,-38),(2,-38),(6,-37),(8,-34),(8,-31),(3,-32),(-3,-32))
+    P('#2f5a43',(-8,-32),(-7,-35),(-4,-37),(2,-37),(5,-36),(7,-33),(3,-33),(-3,-33))
+    L('#c9a45c',(-8,-32),(-3,-33),(3,-33),(8,-32));L('#4f7d5f',(-5,-36),(1,-36))
+    P('#1f3a2c',(-12,-35),(-8,-36),(-8,-32),(-11,-31));P('#2f5a43',(-11,-34),(-9,-35),(-9,-33))
+    L(c['ink'],(1,-29),(3,-29))  # brow
+    L(c['hair'],(2,-23),(5,-23))  # moustache
+
+def sari_head(p,c):
+    P,L,D=p.poly,p.line,p.pixel
+    # A dusty-rose kerudung framing the face, falling over the shoulders, a small brooch under the chin.
+    P(c['ink'],(-10,-29),(-9,-35),(-6,-39),(0,-40),(5,-39),(8,-36),(9,-32),(8,-29),(7,-31),(5,-34),(0,-35),(-4,-33),(-6,-29),(-6,-25),(-4,-22),(0,-20),(4,-20),(6,-18),(-2,-17),(-8,-18),(-11,-22))
+    P(c['dark'],(-9,-29),(-8,-35),(-5,-38),(0,-39),(5,-38),(7,-35),(8,-32),(6,-32),(4,-35),(0,-36),(-5,-34),(-7,-29),(-7,-24),(-4,-20),(2,-19),(-2,-18),(-8,-19),(-10,-23))
+    P(c['hair'],(-8,-30),(-7,-35),(-4,-37),(0,-38),(4,-37),(6,-34),(4,-34),(0,-35),(-5,-33),(-7,-29),(-7,-24),(-5,-21),(-8,-21),(-9,-25))
+    L(c['mid'],(-6,-35),(-3,-37),(1,-37));L(c['light'],(-4,-36),(-1,-37));L(c['mid'],(-8,-27),(-8,-23))
+    D('#d9b46a',1,-19);D('#f0d58e',2,-19)
+
+def danu_head(p,c):
+    P,L,D=p.poly,p.line,p.pixel
+    # A red-brown iket tied tight round the head, the knot's two ends up at the back; stubble and a sun-worn face.
+    P(c['dark'],(-8,-31),(-9,-27),(-7,-25),(-5,-27),(-5,-31))
+    P('#4e2a20',(-9,-31),(-8,-36),(-4,-38),(2,-38),(6,-37),(8,-34),(8,-31),(2,-32),(-4,-32))
+    P('#7d4130',(-8,-32),(-7,-35),(-4,-37),(2,-37),(5,-36),(7,-33),(2,-33),(-4,-33))
+    for x in (-5,-1,3):D('#b0704f',x,-35)
+    L('#a95a40',(-6,-36),(-1,-37))
+    P('#4e2a20',(-9,-35),(-13,-38),(-12,-35),(-9,-33));P('#7d4130',(-9,-34),(-12,-37),(-11,-35))
+    L(c['ink'],(1,-29),(4,-29))  # brow
+    D(c['skinDark'],2,-22);D(c['skinDark'],4,-22);D(c['skinDark'],3,-21);D(c['skinDark'],5,-23)  # stubble
+
+def nisa_head(p,c):
+    P,L,D=p.poly,p.line,p.pixel
+    # Black hair parted in the middle, a fringe, and two short braids tied with yellow ribbon.
+    P(c['dark'],(-9,-30),(-9,-35),(-6,-39),(-1,-40),(4,-39),(7,-37),(8,-34),(8,-31),(6,-32),(4,-33),(1,-32),(-2,-33),(-5,-30),(-6,-27),(-8,-27))
+    P(c['hair'],(-8,-31),(-8,-35),(-5,-38),(-1,-39),(3,-38),(6,-36),(7,-33),(4,-34),(1,-33),(-3,-34),(-5,-31),(-7,-29))
+    L(c['mid'],(-6,-36),(-3,-38),(1,-38));L(c['light'],(-4,-37),(-1,-38))
+    for x0 in (-9,):
+        P(c['ink'],(x0-1,-29),(x0+2,-29),(x0+2,-20),(x0,-19),(x0-1,-21));P(c['dark'],(x0,-28),(x0+1,-28),(x0+1,-21),(x0,-21))
+        D(c['mid'],x0,-26);D(c['mid'],x0+1,-23);D('#ecca6c',x0,-20);D('#ecca6c',x0+1,-20)
+    P(c['ink'],(6,-31),(9,-31),(9,-23),(7,-22),(6,-24));P(c['dark'],(7,-30),(8,-30),(8,-24),(7,-24));D('#ecca6c',7,-23);D('#ecca6c',8,-23)
+    D('#e29a86',5,-24);D('#e29a86',6,-24)  # rosy cheek
+
+HEADS=dict(trader=trader_head,fatih=fatih_head,nada=nada_head,bayu=bayu_head,abiyan=abiyan_head,harun=harun_head,ilham=ilham_head,sari=sari_head,danu=danu_head,nisa=nisa_head)
 
 def npc(kind,state,f,n,portrait_scale=False):
     p=Painter();c=PALETTES[kind]
@@ -196,7 +263,7 @@ def npc(kind,state,f,n,portrait_scale=False):
             ax=base-side*spread;ay=0;kx=(base+ax)/2+int(bob>1);ky=-5+bob*.6
         return ((base,-11+bob),(kx,ky),(ax,ay))
     for side in [-1,1]:
-        hip,knee,ankle=gait(side);legs(p,c,hip,ankle,knee,side==-1,kind=='abiyan')
+        hip,knee,ankle=gait(side);legs(p,c,hip,ankle,knee,side==-1,kind in CHILD)
     p.shift=(lean+stoop,bob)
     opp=-phaseSin*(4 if run else 2)*(.6 if kind in ('nada','harun') else 1) if walk else 0
     # The trader's rattan pack rides behind everything on the body.
@@ -208,9 +275,17 @@ def npc(kind,state,f,n,portrait_scale=False):
         p.line('#c39a5d',(-11,-24),(-11,-13))
         p.poly(c['ink'],(-16,-31),(-3,-31),(-3,-26),(-16,-26))
         p.poly('#4f6d5f',(-15,-30),(-4,-30),(-4,-27),(-15,-27));p.line('#7c9a83',(-15,-29),(-4,-29));p.line('#344b42',(-10,-30),(-10,-27))
+    # Ilham's cloth bundle: batik wrapped round his wares, knotted over the shoulder.
+    if kind=='ilham':
+        p.poly(c['ink'],(-15,-26),(-11,-30),(-5,-30),(-3,-26),(-3,-13),(-6,-10),(-13,-10),(-16,-14))
+        p.poly('#3b4f6e',(-14,-25),(-11,-29),(-6,-29),(-4,-25),(-4,-14),(-7,-11),(-12,-11),(-15,-14))
+        p.poly('#566f94',(-12,-26),(-8,-28),(-6,-25),(-6,-15),(-9,-13),(-12,-15))
+        for x,y in ((-12,-22),(-9,-19),(-12,-16),(-7,-23),(-6,-17),(-10,-25)):p.pixel('#d3b26a',x,y)
+        p.poly('#3b4f6e',(-6,-30),(-2,-27),(0,-24),(-2,-24),(-5,-27));p.pixel('#566f94',-3,-26)
     # Back arm.
     back=dict(trader=((c['ivoryMid'],c['ivoryDark']),None),fatih=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),nada=((c['coat'],c['coatDark']),None),
-              bayu=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),abiyan=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),harun=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])))[kind]
+              bayu=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),abiyan=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),harun=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),
+              ilham=((c['coat'],c['coatDark']),None),sari=((c['coat'],c['coatDark']),None),danu=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),nisa=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])))[kind]
     sleeve_arm(p,c,(4,-20),(6-opp,-16) if not cower else (8,-15),(5-opp,-12) if not cower else (7,-10),True,*back)
     # Torso, by character.
     if kind=='bayu':
@@ -266,6 +341,33 @@ def npc(kind,state,f,n,portrait_scale=False):
         p.poly(c['lowDark'],(-5,-11),(4,-11),(5,-5),(4,-4),(-4,-4),(-6,-5))
         for x in (-4,-1,2):p.line(c['lower'],(x,-11),(x,-4))
         for y in (-9,-6):p.line(c['lowLight'],(-5,y),(4,y))
+    if kind=='ilham':
+        # A long rust shirt with a cream placket, a dark sash and a coin pouch.
+        p.poly(c['ivoryMid'],(0,-22),(2,-22),(2,-12),(0,-12));p.line(c['ivory'],(1,-21),(1,-13))
+        p.poly(c['ink'],(-6,-12),(5,-12),(6,-7),(-6,-7));p.poly(c['coatDark'],(-5,-11),(5,-11),(5,-8),(-5,-8));p.line(c['coat'],(-3,-10),(4,-10))
+        p.line('#2f2a26',(-5,-12),(5,-12),w=2);p.line('#4a423a',(-4,-12),(4,-12))
+        p.rect('#6b4a2c',3,-11,5,-8);p.pixel('#c9a45c',4,-10)
+    if kind=='sari':
+        # Kebaya over a long purple batik sarong; the shawl end of the kerudung on the chest.
+        p.poly(c['ivoryMid'],(0,-21),(2,-22),(3,-19),(2,-15),(1,-15));p.pixel(c['ivory'],1,-20)
+        p.poly(c['ink'],(-6,-13),(5,-13),(6,-6),(6,0),(-6,0),(-7,-6))
+        p.poly(c['lowDark'],(-5,-12),(4,-12),(5,-6),(5,-1),(-5,-1),(-6,-6))
+        p.poly(c['lower'],(-3,-12),(4,-12),(4,-6),(4,-2),(-2,-2),(-3,-6))
+        for x,y in ((-4,-9),(-1,-6),(2,-10),(3,-4),(-3,-3),(1,-3)):p.pixel('#d6b36a',x,y)
+        p.line(c['lowLight'],(1,-12),(2,-2))
+    if kind=='danu':
+        # A faded blue shirt open over a white singlet, sleeves rolled, trousers rolled to the shin.
+        p.poly(c['ivory'],(-1,-22),(2,-22),(3,-14),(-1,-14));p.line(c['ivoryMid'],(-1,-21),(-1,-15))
+        p.line(c['coatDark'],(-2,-22),(-2,-11));p.line(c['coatDark'],(3,-21),(3,-11))
+        p.rect(c['coatDark'],-5,-18,-3,-16)
+        p.line('#3a2f25',(-5,-11),(5,-11),w=2)
+    if kind=='nisa':
+        # A yellow dress to the knee with a white collar.
+        p.poly(c['ink'],(-6,-14),(6,-14),(8,-5),(6,-4),(-6,-4),(-8,-5))
+        p.poly(c['coatDark'],(-5,-14),(5,-14),(7,-5),(-7,-5))
+        p.poly(c['coat'],(-3,-14),(4,-14),(5,-6),(-3,-6))
+        p.line(c['lowLight'],(1,-13),(3,-6))
+        p.line(c['ivory'],(-2,-22),(3,-22));p.pixel(c['ivoryMid'],0,-21)
     if kind=='abiyan':
         # An oversized cream shirt with a patched elbow and knee-length shorts.
         p.poly(c['ink'],(-6,-14),(6,-14),(7,-8),(6,-6),(-6,-6),(-7,-8))
@@ -283,6 +385,10 @@ def npc(kind,state,f,n,portrait_scale=False):
         if kind=='bayu':hx,hy=-4,-11;ex,ey=-6,-16
         if kind=='abiyan':hx,hy=-2,-12;ex,ey=-5,-16
         if kind=='harun':hx,hy=-2,-12;ex,ey=-5,-15
+        if kind=='ilham':hx,hy=-1,-20;ex,ey=-6,-17   # holds the bundle's knot
+        if kind=='sari':hx,hy=-5,-13;ex,ey=-6,-17    # basket on the forearm
+        if kind=='danu':hx,hy=-2,-23;ex,ey=-7,-19    # steadies the hoe on his shoulder
+        if kind=='nisa':hx,hy=-3,-12;ex,ey=-5,-16
     if kind in ('nada','harun') and walk:hx,hy=4-opp*.3,-12;ex,ey=-1-opp*.3,-15
     if sit:hx,hy=3,-10;ex,ey=-4,-12
     if cower:hx,hy=5,-10;ex,ey=1,-15
@@ -300,8 +406,19 @@ def npc(kind,state,f,n,portrait_scale=False):
     HEADS[kind](p,c)
     p.shift=hp
     front=dict(trader=((c['ivory'],c['ivoryMid']),None),fatih=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),nada=((c['coat'],c['coatDark']),None),
-               bayu=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),abiyan=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),harun=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])))[kind]
+               bayu=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),abiyan=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),harun=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),
+               ilham=((c['coat'],c['coatDark']),None),sari=((c['coat'],c['coatDark']),None),danu=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),nisa=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])))[kind]
+    calm=state in ['idle','talk','walk']
+    if kind=='danu' and calm:
+        # The hoe rides on his shoulder, blade behind him.
+        p.line(c['ink'],(hx+1,hy+2),(-11,-31),w=3);p.line('#8a6a48',(hx+1,hy+2),(-11,-31))
+        p.poly(c['ink'],(-14,-34),(-9,-32),(-10,-26),(-14,-27));p.poly('#6e6e72',(-13,-33),(-10,-32),(-11,-27),(-13,-28))
     sleeve_arm(p,c,(-4,-20),(ex,ey),(hx,hy),False,*front)
+    if kind=='sari' and calm:
+        # A woven basket hung on the forearm, greens poking out.
+        p.poly(c['ink'],(-10,-15),(-2,-15),(-3,-8),(-9,-8));p.poly('#9a7442',(-9,-14),(-3,-14),(-4,-9),(-8,-9))
+        p.line('#c39a5d',(-8,-12),(-4,-12));p.line('#7a5a34',(-8,-10),(-4,-10))
+        p.line('#5f8a3e',(-8,-16),(-6,-15));p.pixel('#86b052',-5,-16);p.pixel('#b04a3a',-7,-16)
     if kind=='nada':
         # Two fingers lost to the Ashening: ash-grey, flaking.
         p.pixel('#8c8a88',hx+1,hy);p.pixel('#b3b0aa',hx+1,hy-1);p.pixel('#6f6d6c',hx+2,hy)
@@ -318,7 +435,7 @@ def npc(kind,state,f,n,portrait_scale=False):
         angle=[0,0,0,0,18,40,65,83][f]
         im=p.im.rotate(angle,resample=Image.Resampling.NEAREST,center=(AX,AY-8),expand=False)
         bb=im.getbbox();out=Image.new('RGBA',im.size);out.alpha_composite(im,(0,AY-bb[3]+1));p.im=out
-    if kind=='abiyan' and not portrait_scale:
+    if kind in CHILD and not portrait_scale:
         # Same child scale as Suri in Chapter I.
         bb=p.im.getbbox();part=p.im.crop(bb)
         part=part.resize((round(part.width*.78),round(part.height*.78)),Image.Resampling.NEAREST)
@@ -332,7 +449,7 @@ def npc(kind,state,f,n,portrait_scale=False):
 
 def portrait(kind,blinking=False):
     sprite=npc(kind,'talk',7 if blinking else 0,8,portrait_scale=True)
-    top={'trader':-45,'abiyan':-44,'fatih':-43}.get(kind,-42);left=-14 if kind=='trader' else -13
+    top={'trader':-45,'abiyan':-44,'nisa':-44,'fatih':-43,'ilham':-43,'sari':-43,'danu':-43}.get(kind,-42);left=-14 if kind=='trader' else -13
     return sprite.crop((AX+left,AY+top,AX+left+25,AY+top+25))
 
 # The trader alone has a fifteenth row: cowering while creatures hold the Everwold road (actors.js `cower`).
@@ -345,7 +462,7 @@ def atlas(kind):
     return sheet
 
 def preview(path):
-    kinds=['fatih','nada','bayu','abiyan','trader','harun']
+    kinds=[k for k in PALETTES if not ONLY or k in ONLY]
     old={k:Image.open(CHAR/(k+'.png')) for k in [*kinds,'najwa','daffa'] if (CHAR/(k+'.png')).exists()}
     cell=lambda im,row,f:im.crop((f*CW,row*CH,(f+1)*CW,(row+1)*CH))
     W,H=(len(kinds)+2)*64,3*58+40
@@ -368,18 +485,23 @@ def preview(path):
     full=Image.new('RGBA',(out.width,out.height+strip.height));full.alpha_composite(out,(0,0));full.alpha_composite(strip,(0,out.height))
     full.save(path)
 
+ONLY=[]
 def write():
-    for k in PALETTES:atlas(k).save(CHAR/(k+'.png'),optimize=True)
+    for k in PALETTES:
+        if ONLY and k not in ONLY:continue
+        atlas(k).save(CHAR/(k+'.png'),optimize=True)
     sheet=Image.open(CHAR/'portraits.png').convert('RGBA')
     if sheet.width<len(PEOPLE)*25:
         wide=Image.new('RGBA',(len(PEOPLE)*25,sheet.height));wide.alpha_composite(sheet,(0,0));sheet=wide
     for k in PALETTES:
+        if ONLY and k not in ONLY:continue
         col=PEOPLE.index(k)*25
         for row,blink in ((0,False),(25,True)):
             sheet.paste((0,0,0,0),(col,row,col+25,row+25));sheet.alpha_composite(portrait(k,blink),(col,row))
     sheet.save(CHAR/'portraits.png',optimize=True)
 
 if __name__=='__main__':
+    if '--only' in sys.argv:ONLY[:]=sys.argv[sys.argv.index('--only')+1].split(',')
     if '--preview' in sys.argv:preview(sys.argv[sys.argv.index('--preview')+1])
     elif '--write' in sys.argv:write()
     else:print(__doc__)

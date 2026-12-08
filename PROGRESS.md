@@ -153,3 +153,8 @@ Details: `CHAPTER_II_REVISION.md` A.12.
 - [ ] A human playtest of the boss and the seal drop.
 - [~] `underroot` music cue for the Heartwood halls: loads and decodes in Chromium, measured loudness matches the other cues. A listener review is pending.
 - [x] Banner canon and the seal's lily mark; Abiyan's royal-waterworks lines (EN/ID). Seal checked in boss.py captures; forest.py PASS.
+
+### 2026-12-08 The rift home and the gathering at the gate (branch, Claude Code)
+Details: `CHAPTER_II_REVISION.md` A.13.
+- [~] Guardian bow, `device` dialogue, chamber rift and the path drop, the gathering with 4 new NPCs, the letter via Ilham, the capital arrow at the district's right. All suites PASS; captures checked.
+- [ ] Human playtest.

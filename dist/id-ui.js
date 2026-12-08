@@ -5,6 +5,8 @@ Chapter II|Bab II
 CHAPTER II|BAB II
 Merchant|Pedagang
 Old Harun|Pak Harun
+Sari|Bu Sari
+Danu|Pak Danu
 The Forest That Remembers|Hutan yang Mengingat
 Campfire Hill — Morning|Bukit Api Unggun — Pagi
 Everwold Entrance|Gerbang Everwold

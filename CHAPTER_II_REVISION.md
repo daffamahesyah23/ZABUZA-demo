@@ -60,6 +60,11 @@ Root cause of the Nada bug (§15): `Forest.visible()` (`dist/forest.js`) shows o
 
 ---
 
+### A.13 Session log 2026-12-08 (Claude Code, the rift home and the gathering)
+- [~] Guardian bow, warmer `peace`, `device` examination on pickup. Captured.
+- [~] Chamber rift → path beyond the gate → walk left → the gathering at the gate (`gather`), Write to Suri, Give Ilham the letter, the capital arrow on the district's right. forest.py and forest-retry.py PASS; old-save migration covered in forest-rules.
+- [ ] Human playtest and a dialogue read-through.
+
 ## Part B — The user's instructions, verbatim
 
 ZABUZA — REVISI BESAR CHAPTER II

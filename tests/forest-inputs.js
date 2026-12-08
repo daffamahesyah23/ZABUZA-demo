@@ -125,6 +125,7 @@ function king(){
 }
 window.forestStep=async()=>{
  while(g.busy||g.ui.screen==='forestTitle')await wait(80)
+ if(g.s.flags.ii_back&&!g.s.flags.ii_gather&&g.cine.running&&!window.gatherShot){window.gatherShot=1;tick(40);await captureForest('gather')}
  chat();while(g.busy||g.ui.screen==='forestTitle')await wait(80)
  if(g.s.chapter2Complete)return 'complete'
  if(g.s.scene==='night'){at(602);await captureForest('01-continue');tap('KeyE');return 'onward'}
@@ -141,10 +142,15 @@ window.forestStep=async()=>{
   at(GATES[g.s.scene][choice]);if(at0===0&&before===0)await captureForest('cave-gates');tap('KeyE');tick(70);while(g.busy)await wait(60)
   if(g.s.cave.mistakes!==before+1||g.s.scene!=='cave1')throw Error('Wrong gate did not count and send back to Cave I '+JSON.stringify([before,g.s.cave.mistakes,g.s.scene,g.p.x,choice,GATES[g.s.scene]?.[choice],g.forest.ride?.kind,g.cine.running,g.ui.screen,g.near?.id]))
   return 'gate '+choice}
+ // The rift home: the chamber's tear pulls them out to the path beyond the gate, which throws them back out.
+ if(o.id==='ii_back'){for(let n=0;n<80&&!g.s.flags.ii_back;n++){if(g.forest.ride?.phase==='stare'&&!window.riftShot){window.riftShot=1;await captureForest('rift-home')}
+   if(g.s.scene==='heartwoodPath'&&g.cine.running&&!window.backShot){window.backShot=1;await captureForest('back-out')}
+   chat();tick(30);while(g.busy)await wait(60)}
+  if(!g.s.flags.ii_back)throw Error('Rift home stalled in '+g.s.scene+' '+g.forest.ride?.kind+' '+g.forest.ride?.phase);return 'ii_back'}
  if(o.fight){at(510);await captureForest('14-king');king();chat();return o.id}
  const approach=o.id==='ii_hardened'?o.x-23:o.x;at(approach);if(g.cine.running)chat()
  for(const enemy of g.enemies.filter(e=>e.hp>0&&Math.abs(e.x-o.x)<200)){fight(enemy);at(o.x)}
- if(['ii_trader','ii_bayu','ii_stock','ii_hardened','ii_capital'].includes(o.id))await captureForest(o.id)
+ if(['ii_trader','ii_bayu','ii_stock','ii_hardened','ii_capital','ii_device','ii_deliverLetter','ii_write'].includes(o.id))await captureForest(o.id)
  if(g.s.flags[o.id]||g.s.complete)return o.id
  if(o.root){if(g.p.face*(o.x-g.p.x)<-12)walk(o.x);tap('KeyL');tick(48);chat();if(!g.s.flags[o.id]){tick(400);tap('KeyL');tick(48);chat()}}
  else{tap('KeyE');chat();if(o.board){await captureForest('board-'+o.board);if(o.board==='ferry')await getek();else if(o.board==='water')await irrigation();else if(o.board==='records')await records();else if(['offerings','balance','gears'].includes(o.board))await heartwood(o.board);else board(o.board)}if(o.training){await captureForest('08-training');train()}if(g.forest.ride){tick(45);await captureForest('ride-'+o.id);for(let n=0;g.forest.ride&&n<40;n++){tick(60);chat()}}}

@@ -1,4 +1,4 @@
-import {pending,routeLink,actorSpot,forestMaps,currentGroup,placeId} from './forest-story.js'
+import {pending,routeLink,actorSpot,forestMaps,currentGroup,placeId,CROWD} from './forest-story.js'
 import {lines} from './forest-lines.js'
 import {Workshop} from './forest-puzzles.js'
 import {IrrigationBoard} from './irrigation-board.js'
@@ -16,7 +16,7 @@ import {drawProp} from './props.js'
 import {Training,SEAT} from './training.js'
 import {drawSprite} from './arunika-art.js'
 import {Unseal,drawSeal} from './heartwood-gate.js'
-import {PathRift,Drop,DROP} from './portal.js'
+import {PathRift,Drop,DROP,BACK} from './portal.js'
 import {HALL_GATES,gateOpen,drawHallGate} from './hall-gate.js'
 import {drawCore} from './heart-core.js'
 const $=id=>document.getElementById(id)
@@ -25,9 +25,6 @@ const extra={
  sitOut:[['Najwa','You’re not training?','Kamu nggak latihan?'],['Daffa','I’m already good at it.','Aku sudah jago.']],
  standUp:[['Daffa','Not bad. Now you’re almost as good as me.','Lumayan. Sekarang kamu hampir sejago aku.']],
  pack:[['Daffa','You take the food. I’ll roll up the blankets. Leave the coals cold.','Kamu kemasi makanan, ya. Biar aku gulung selimut. Baranya harus padam dulu.']],
- returnBayu:[['Bayu','Three cuts in the binding and not one in the guardian. That’s how I know you learned the lesson.','Tiga tebasan ke pengikat, tak satu pun ke penjaganya. Kamu sudah paham pelajarannya.']],
- letterRoad:[['Fatih','I’m taking the medicine road toward Teluknaga. Anything I can carry?','Aku mau lewat jalur obat ke Teluknaga. Ada yang mau dititipkan?']],
- deliverLetter:[['Fatih','For Suri. I’ll put it into her own hands.','Untuk Suri. Akan kusampaikan langsung ke tangannya.']],
  write:[['Letter to Suri','Suri,\n\nI haven’t found Zabuza yet, but we’ve managed to break the first seal.','Suri,\n\nAku belum menemukan Zabuza, tapi kami berhasil memecahkan segel pertama.'],['Letter to Suri','There’s a tree here bigger than all the houses in Teluknaga. I also met a child named Abiyan, who gave me a bracelet. I think you two would get along.','Di sini ada pohon yang lebih besar dari semua rumah di Teluknaga. Aku juga kenal anak bernama Abiyan. Dia memberiku gelang. Kayaknya kalian bakal akrab.'],['Letter to Suri','I’ve learned a new sword technique. I’ll show you when I come home. Remember to take your medicine. Wait for us, okay?\n\n— Najwa','Aku belajar jurus pedang baru. Nanti kutunjukkan kalau sudah pulang. Jangan lupa minum obat. Tunggu kami, ya?\n\n— Najwa'],['Letter to Suri','P.S. Najwa can cut down trees now. Be careful.\n\n— Daffa','P.S. Sekarang Najwa bisa menebang pohon. Hati-hati.\n\n— Daffa'],...lines.postscript]
 }
 const additions={
@@ -51,7 +48,20 @@ const ambient={
  bayu:['Bayu','Mind your edge. A blade remembers how it is used.','Jaga mata pedangmu. Bilah selalu ingat cara ia dipakai.'],
  harun:['Old Harun','I’ll be here. I usually am.','Bapak ada di sini. Biasanya juga begitu.']
 }
-const names={trader:['Merchant','Pedagang'],harun:['Old Harun','Pak Harun'],fatih:'Fatih',nada:'Nada',bayu:'Bayu',abiyan:'Abiyan'}
+// What each of the crowd at the Heartwood gate says once the gathering is over (forest-story.js `CROWD`).
+const parting={
+ harun:['Old Harun','I’ll still come by in the mornings. Old habits.','Bapak tetap ke sini tiap pagi. Kebiasaan lama.'],
+ nada:['Nada','Eat properly on the road. I mean it.','Makan yang benar di jalan. Nenek serius.'],
+ bayu:['Bayu','The binding, never the one bound.','Pengikatnya, bukan yang diikat.'],
+ fatih:['Fatih','The road east runs straight to the capital. Hard to get lost, even for Daffa.','Jalan ke timur lurus sampai ibu kota. Daffa pun susah nyasar.'],
+ abiyan:['Abiyan','When you come back, I’ll be big enough to go in there too.','Nanti kalau Kakak balik, aku sudah cukup gede buat masuk ke sana.'],
+ sari:['Sari','Take some greens for the road. Go on, take them.','Bawa sayurnya buat bekal. Ambil saja, nggak apa-apa.'],
+ danu:['Danu','My dog really is nicer now. Mostly.','Anjingku sekarang beneran sudah jinak. Kebanyakan.'],
+ nisa:['Nisa','Next time, bring me a bracelet too.','Lain kali, bawain aku gelang juga, ya.'],
+ ilham:['Ilham','Take your time with the letter. The cart isn’t going anywhere yet.','Santai saja menulis suratnya. Gerobaknya belum berangkat.']
+}
+const sent=['Ilham','Suri, Teluknaga. I won’t forget.','Suri, Teluknaga. Saya tidak akan lupa.']
+const names={trader:['Merchant','Pedagang'],harun:['Old Harun','Pak Harun'],fatih:'Fatih',nada:'Nada',bayu:'Bayu',abiyan:'Abiyan',ilham:'Ilham',sari:['Sari','Bu Sari'],danu:['Danu','Pak Danu'],nisa:'Nisa'}
 const pickups={bread:'Travel bread',broken:'Broken sword',abiyan:'Grass bracelet',shipment:'Royal shipment document',legend:'Heartwood key',write:'Letter to Suri',device:'Royal Binding Device'}
 const components={
  drive:'Drive gear',transmit:'Transmission gear',rope:'Spare rope',pin:'Locking pin',brake:'Brake lever',
@@ -91,7 +101,7 @@ export class Forest{
   return key&&forestMaps[key]?(g.language.enabled?placeId[key]:forestMaps[key].name):''
  }
  // NPCs who have finished their part stay where they are and can still be spoken to.
- idle(o){return !!o.actor&&o.actor in ambient&&!pending(this.g.s).includes(o)&&this.visible(o)}
+ idle(o){return !!o.actor&&(o.crowd?!!this.g.s.flags.ii_gather:o.actor in ambient)&&!pending(this.g.s).includes(o)&&this.visible(o)}
  eligible(o){
   if(this.training||this.ride||o.virtual||o.fight)return false
   if(o.gate!==undefined||o.caveTablet)return this.caves.eligible(o)
@@ -107,6 +117,9 @@ export class Forest{
  visible(o){const s=this.g.s
   if(o.virtual)return false
   if(o.runIn&&!s.flags[o.id])return this.ride?.o===o||o.id in (this.spot||{})
+ // After the seal breaks, Arunika waits at the Heartwood gate: the crowd stands there and nowhere else.
+ if(o.crowd)return !!s.flags.ii_back&&s.scene==='arunikaDistrict'
+ if(o.actor&&s.flags.ii_back&&o.actor in CROWD)return false
  if(o.actor)return actorSpot(s,o.actor)===o
   if(o.link||o.root||o.fight||o.pickup||o.transient)return this.eligible(o)
   return true}
@@ -131,6 +144,10 @@ export class Forest{
   const g=this.g,s=g.s
   if(this.caves.after())return
   // Beyond the gate the path walks itself: the rift takes them to Heartwood. Their first arrival there falls out of it.
+  // On the way home the rift on the path throws them back out, facing the gate.
+  if(s.scene==='heartwoodPath'&&s.flags.ii_seal){if(!s.flags.ii_back){g.keys.clear();this.ride=Object.assign(new Drop(this,()=>{this.ride=null;g.flag('ii_back')},BACK),{kind:'drop'})}return}
+  if(s.scene==='chamber'&&s.flags.ii_seal&&!s.flags.ii_back){this.homeward();return}
+  if(s.scene==='arunikaDistrict'&&s.flags.ii_back&&!s.flags.ii_gather){const o=g.level.things.find(o=>o.id==='ii_gather');g.keys.clear();g.p.face=-1;if(g.d.x<g.p.x)g.d.x=g.p.x+26;g.d.face=-1;this.say('gather',()=>this.complete(o),{focus:CROWD.bayu,lead:.6});return}
   if(s.scene==='heartwoodPath'){g.keys.clear();this.ride=Object.assign(new PathRift(this,()=>{this.ride.kind='gone';this.go('heartwood',DROP.najwa)}),{kind:'rift'});return}
   if(s.scene==='heartwood'&&!s.flags.ii_arrived&&!forestMaps.heartwood.things.some(o=>s.flags[o.id])){g.keys.clear();this.ride=Object.assign(new Drop(this,()=>{this.ride=null;g.flag('ii_arrived')}),{kind:'drop'});return}
   if(s.scene==='dawn'&&!s.flags.ii_open){
@@ -143,6 +160,9 @@ export class Forest{
   if(s.scene==='ferrybank'&&!s.flags.ii_bank)this.say('bank',()=>g.flag('ii_bank'),{focus:220})
   if(s.scene==='chamber'&&!s.flags.ii_liberated){g.shake=.2;this.say('king',()=>this.banner('THE ROOTBOUND KING',this.tr('Guardian of the First Seal','Penjaga Segel Pertama')),{lead:.65,focus:this.king.x})}
  }
+ // The broken seal opens a rift in the chamber, and it pulls them back to the path beyond the Heartwood gate.
+ homeward(){const g=this.g;g.keys.clear();$('prompt').hidden=true
+  this.ride=Object.assign(new PathRift(this,()=>{this.ride.kind='gone';this.go('heartwoodPath',BACK.najwa)},{x:1190,lift:44,start:'open',talk:'riftHome'}),{kind:'rift'})}
  banner(a,b,done,{fade=false}={}){
   const g=this.g;g.ui.screen='forestTitle';g.keys.clear();const host=$('center');host.hidden=false;host.className='forestTitle';host.replaceChildren()
   const box=document.createElement('div');box.className='forestTitleCard';const title=document.createElement('strong');title.textContent=a;const subtitle=document.createElement('p');subtitle.textContent=b;box.append(title,subtitle);host.append(box)
@@ -165,7 +185,7 @@ export class Forest{
    this.go(o.to,s.scene==='chamber'?forestMaps[o.to].width-80:undefined);return
   }
   if(o.gate!==undefined||o.caveTablet){this.caves.interact(o);return}
-  if(this.idle(o)){const [who,en,id]=ambient[o.actor];this.speak([[who,en,id]],null,{focus:o.x});return}
+  if(this.idle(o)){const [who,en,id]=o.crowd?o.actor==='ilham'&&s.flags.ii_deliverLetter?sent:parting[o.actor]:ambient[o.actor];this.speak([[who,en,id]],null,{focus:o.x});return}
   if(g.enemies.some(e=>e.hp>0&&Math.abs(e.x-o.x)<200)){g.notify(this.tr('Drive the creatures away first.','Usir monster di sekitar sini dulu.'));return}
   if(o.root){g.notify(this.tr('Face the roots and use Crescent Break · L','Hadap ke akar dan gunakan tebas sabit · L'));return}
   if(o.board){const open=()=>o.board==='ferry'?new GetekBoard(g,o,done):o.board==='water'?new IrrigationBoard(g,o,done):o.board==='records'?new RecordsBoard(g,o,done):o.board==='offerings'?new OfferingsBoard(g,o,done):o.board==='balance'?new BalanceBoard(g,o,done):o.board==='gears'?new GearsBoard(g,o,done):new Workshop(g,o,done)
@@ -177,6 +197,8 @@ export class Forest{
   if(o.note){this.speak([['',...o.note]],this.reread(o)?null:done,{focus:o.x});return}
   // Bayu asks for a swing: Najwa shows him three cuts between his two lines, then the lesson goes on.
   if(o.id==='ii_lesson'){this.say('swingAsk',()=>this.startSwing(()=>this.say('lesson',done,{focus:o.x}),o.x),{focus:o.x});return}
+  // The device is in her hand before they look at it.
+  if(o.pickup&&o.script){done();this.say(o.script,null,{focus:o.x});return}
   if(o.script){this.say(o.script,done,{focus:o.x,lead:o.script==='capital'?.8:0,mode:o.script==='capital'?'overlook':'dialogue'});return}
   done()
  }
@@ -225,7 +247,7 @@ export class Forest{
   if(id==='stock'){guarantee(s,true);s.hp=100;s.stamina=100;g.notify(this.tr('Chest: 3 field tonics. Checkpoint restored.','Peti berisi 3 tonik. Perbekalan checkpoint dipulihkan.'))}
   if(id==='rest'){s.hp=100;s.stamina=100;guarantee(s)}
   if(id==='cross'){delete s.inventory['Travel bread'];s.hp=Math.min(100,s.hp+20)}
-  if(id==='seal'){s.firstSeal=true;this.banner(this.tr('FIRST SEAL BROKEN','SEGEL PERTAMA PECAH'),this.tr('1 / 3 SEALS','1 / 3 SEGEL'));g.fx('stone-gate')}
+  if(id==='seal'){s.firstSeal=true;this.banner(this.tr('FIRST SEAL BROKEN','SEGEL PERTAMA PECAH'),this.tr('1 / 3 SEALS','1 / 3 SEGEL'),()=>this.homeward());g.fx('stone-gate')}
   if(id==='capital'){s.complete=true;s.chapter2Complete=true;s.x=g.p.x;this.banner(this.tr('CHAPTER 2 COMPLETED','BAB 2 SELESAI'),this.tr('The Forest That Remembers · “The road was long, but neither walked alone.”','Hutan yang Mengingat · “Jalannya panjang, tapi mereka tak pernah berjalan sendirian.”'))}
   const got=components[id]||pickups[id];if(got&&o.pickup)g.notify('Acquired · '+got)
   s.forestStepX=Math.round(g.p.x);g.flag(o.id);g.fx(o.pickup||pickups[id]?'pickup':'puzzle')
@@ -302,7 +324,7 @@ export class Forest{
     drawHallGate(c,x,gy,open,t)
    }
   }
-  if(g.s.scene==='arunikaDistrict'){if(this.ride?.kind==='unseal')this.ride.unseal.draw(c);else if(!g.s.flags.ii_unlock)drawSeal(c,t,g.config.reduced)}
+  if(g.s.scene==='arunikaDistrict'){if(this.ride?.kind==='unseal')this.ride.unseal.draw(c);else if(!g.s.flags.ii_unlock||g.s.flags.ii_back)drawSeal(c,t,g.config.reduced)}
   if(this.ride?.kind==='rift'||this.ride?.kind==='drop'||this.ride?.kind==='gone')this.ride.draw?.(c)
   if(g.s.scene==='dawn'){drawCamp(c,g,t);if(this.ride?.kind==='wake')this.ride.wake.draw(c,g,t)}
   for(const o of pending(g.s))if(o.root)drawRoots(c,o.x,gy,53,t)

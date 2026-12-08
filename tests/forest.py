@@ -54,7 +54,7 @@ def run(browser):
     assert label=='complete'
     page.wait_for_function("!observer.ui.screen && !observer.busy")
     load()
-    assert page.evaluate("observer.s.scene==='overlook' && observer.s.chapter2Complete && observer.s.firstSeal && observer.s.flags.ii_deliverLetter && observer.s.inventory['Royal Binding Device'] && observer.s.inventory['Grass bracelet'] && !observer.s.inventory['Letter to Suri']")
+    assert page.evaluate("observer.s.scene==='overlook' && observer.s.chapter2Complete && observer.s.firstSeal && observer.s.flags.ii_deliverLetter && observer.s.flags.ii_gather && observer.s.flags.ii_back && observer.s.inventory['Royal Binding Device'] && observer.s.inventory['Grass bracelet'] && !observer.s.inventory['Letter to Suri']")
     old=page.evaluate('observer.p.x');page.keyboard.down('ArrowLeft');page.wait_for_timeout(450);page.keyboard.up('ArrowLeft')
     assert page.evaluate('observer.p.x')<old-10
     assert not errors,errors

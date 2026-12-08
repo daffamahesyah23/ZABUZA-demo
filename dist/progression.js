@@ -38,6 +38,14 @@ export function restore(data){
  }
  // The Everwold rescue was Fatih's until the 2026-12-07 revision gave it to a travelling merchant.
  if(s.flags.ii_fatih){s.flags.ii_trader=true;delete s.flags.ii_fatih}
+ // 2026-12-08: after the First Seal a rift takes them back to the gate, where Arunika gathers and Ilham takes the letter.
+ // The old walk back through the village is gone; a save part-way along it rejoins at the gathering.
+ if(s.flags.ii_seal&&!s.chapter2Complete&&!s.flags.ii_gather){
+  if(!['chamber','heartwoodPath'].includes(s.scene))s.flags.ii_back=true
+  if(s.scene==='overlook')Object.assign(s.flags,{ii_gather:true,ii_write:true,ii_deliverLetter:true})
+  else{delete s.flags.ii_write;delete s.flags.ii_deliverLetter}
+  delete s.inventory['Letter to Suri']
+ }
  return s
 }
 export function load(n=selected){return restore(read(keyFor(n)))}

@@ -98,7 +98,9 @@ export class Rootbound{
   const bob=Math.round(Math.sin(step*2.2)*2),bl=Math.round(Math.sin(step*2.2+1.3)*2),br=Math.round(Math.sin(step*2.2+2.6)*2)
   const P={b:[0,bob],head:[0,bob],L:[REST.L[0],REST.L[1]+bl,'open'],R:[REST.R[0],REST.R[1]+br,'open'],eye:.55,rate:10}
   const both=(l,r,pose='fist')=>{P.L=[l[0],l[1],pose];P.R=[r[0],r[1],pose]}
-  if(m==='peace'){P.b=[0,12];P.head=[0,13+Math.round(Math.sin(step*.9))];both([-58,-AH],[56,-AH],'open');P.eye=.35;P.rate=3}
+  if(m==='peace'){P.b=[0,12];P.head=[0,13+Math.round(Math.sin(step*.9))];both([-58,-AH],[56,-AH],'open');P.eye=.35;P.rate=3
+   // freed, it bows low to Najwa before anyone speaks, and holds the bow while they talk
+   if(this.bowT!=null&&this.bowT<3.2){P.b=[-7,24];P.head=[-18,40];both([-44,-AH+20],[42,-AH+20],'palm');P.rate=this.bowT<.3?1.5:2.4}}
   else if(m==='stagger'||(m==='recover'&&this.phase===3)){const j=m==='stagger'&&this.timer>1.6?Math.round(Math.sin(t*40)*2):0;P.b=[j,14];P.head=[j,18];both([-60,-AH],[58,-AH],'open');P.eye=m==='stagger'?(Math.floor(t*12)%3?.15:.6):.3;P.rate=m==='stagger'&&this.anim<.3?22:8}
   else if(m==='roar'){const s=this.anim<.25?ease(this.anim/.25):1;P.b=[0,-6*s];P.head=[0,-12*s];both([-78,-86],[78,-86],'claw');P.eye=1;P.rate=16}
   else if(m==='guard'){P.b=[2,4];P.head=[2,6];P.L=[-12,-62,'fist'];P.R=[12,-68,'fist'];P.eye=.7;P.rate=14}
@@ -134,6 +136,7 @@ export class Rootbound{
   // every part eases toward its pose: fast for a blow, slow for a settle
   const P=this.aim(),a=1-Math.exp(-dt*P.rate);for(const key of ['b','head','L','R']){const r=this.rig[key];r[0]+=(P[key][0]-r[0])*a;r[1]+=(P[key][1]-r[1])*a;if(P[key].length>2)r[2]=P[key][2]}this.rig.eye+=(P.eye-this.rig.eye)*Math.min(1,dt*8)
   if(this.seal.s==='crack'||this.seal.s==='fly')this.releaseSeal(dt)
+  if(this.bowT!=null){this.bowT+=dt;if(this.bowT>=1.6&&!this.freed){this.freed=true;g.forest.freeKing()}}
   if(this.mode==='peace'||g.s.flags.ii_liberated)return
   this.timer-=dt;this.poise=Math.max(0,this.poise-dt*(this.mode==='stagger'?0:6))
   // the living roots feed it: sap runs along the floor to its body, and a cut root grows back if the other still stands
@@ -194,12 +197,12 @@ export class Rootbound{
   if(this.phase===2&&this.hp<=this.max*.2){this.hp=this.max*.2;if(this.roots.every(r=>!r.live)){this.phase=3;this.roar();g.forest.say('binding')}}
  }
  // the last binding gone, the royal seal on its chest cracks, springs free and lands on the floor, where it lies as the
- // Royal Binding Device; only then does the guardian speak
+ // Royal Binding Device; the guardian bows, and only then do they speak
  releaseSeal(dt){const g=this.g,S=this.seal,was=S.t;S.t+=dt;const at=k=>was<k&&S.t>=k
   if(S.s==='crack'){if(at(.05))g.fx('stone-hit');if(at(.45)){g.fx('binding-break');g.shake=.2}
    if(Math.random()<dt*20)this.chips(this.x+(Math.random()-.5)*20,this.y+SEAL_Y+this.rig.b[1]+(Math.random()-.5)*20,1,['#ffe9a8',SAP,'#c8a568'],{up:60,spread:60,life:.5})
    if(S.t>=1){S.s='fly';S.t=0;S.from=[this.x,this.y+SEAL_Y+Math.round(this.rig.b[1])];g.fx('portal-flash');g.freeze=.08;this.chips(S.from[0],S.from[1],16,['#ffe9a8',SAP,'#c8a568',...STONE.slice(1,3)],{up:150,spread:110})}}
-  else if(S.t>=.85){S.s='ground';S.t=0;g.fx('thud');g.shake=.22;this.dust(SEAL_REST-8);this.dust(SEAL_REST+8);this.chips(SEAL_REST,this.y-6,8,['#ffe9a8',SAP,'#c8a568'],{up:80,spread:60,life:.5});g.forest.freeKing()}}
+  else if(S.t>=.85){S.s='ground';S.t=0;g.fx('thud');g.shake=.22;this.dust(SEAL_REST-8);this.dust(SEAL_REST+8);this.chips(SEAL_REST,this.y-6,8,['#ffe9a8',SAP,'#c8a568'],{up:80,spread:60,life:.5});this.bowT=0;g.fx('rumble')}}
  // where the seal is in the world while it flies: a high arc from the chest to its resting place
  sealAt(){const S=this.seal,k=clamp(S.t/.85,0,1),[x0,y0]=S.from,y1=this.y-17;return [Math.round(x0+(SEAL_REST-x0)*k),Math.round(y0+(y1-y0)*k*k-70*Math.sin(Math.PI*k))]}
  roar(){this.mode='roar';this.timer=1.4;this.anim=0;this.shield=false;this.poise=0;this.hazards=[];this.g.shake=.5;this.g.fx('boss');this.leaves(18);this.dust(this.x-30);this.dust(this.x+30)}

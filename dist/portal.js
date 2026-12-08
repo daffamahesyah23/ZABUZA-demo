@@ -25,30 +25,32 @@ class Stream{
 }
 const walkTo=(a,to,v,dt)=>{const gap=to-a.x;a.x+=Math.sign(gap)*Math.min(Math.abs(gap),v*dt);a.face=Math.abs(gap)>1?Math.sign(gap):a.face;a.state=Math.abs(gap)>1?'walk':'idle';return Math.abs(gap)<=1}
 
+// `HomeRift` is the same tear opening in the Heartwood Chamber once the seal breaks: it starts at `open` where they stand.
 export class PathRift{
- constructor(f,done){this.f=f;this.g=f.g;this.done=done;this.phase='walk';this.t=0;this.stream=new Stream();this.sounds=new Set();this.warp={};this.flash=0
-  const g=this.g;g.p.x=-14;g.d.x=-50;g.p.face=g.d.face=1}
+ constructor(f,done,{x=RIFT.x,lift=RIFT.lift,start='walk',talk='rift'}={}){this.f=f;this.g=f.g;this.done=done;this.phase=start;this.t=0;this.stream=new Stream();this.sounds=new Set();this.warp={};this.flash=0
+  Object.assign(this,{x,lift,talk});const g=this.g;if(start==='walk'){g.p.x=-14;g.d.x=-50;g.p.face=g.d.face=1}else if(start==='open')this.once('open','portal-open')}
  once(key,name){if(!this.sounds.has(key)){this.sounds.add(key);this.g.fx(name)}}
- get y(){return this.g.level.ground-RIFT.lift}
+ get y(){return this.g.level.ground-this.lift}
  tick(dt){
   const g=this.g,p=g.p,d=g.d,ph=this.phase;this.t+=dt;p.vx=d.vx=0
-  this.stream.tick(dt,RIFT.x,this.y,ph==='pull'?1.8:1);if(ph==='stare'&&Math.floor(g.time*8)!==Math.floor((g.time-dt)*8))this.stream.spawn(RIFT.x,this.y,1,130)
+  this.stream.tick(dt,this.x,this.y,ph==='pull'?1.8:1);if(ph==='stare'&&Math.floor(g.time*8)!==Math.floor((g.time-dt)*8))this.stream.spawn(this.x,this.y,1,130)
   if(['open','stare','pull'].includes(ph)&&(this.hum=(this.hum??0)-dt)<=0){this.hum=1.3;g.fx('portal-hum')}
   if(g.cine.running){g.cine.tick(dt);p.state=d.state='idle';return}
   if(ph==='walk'){const a=walkTo(p,236,58,dt),b=walkTo(d,198,58,dt);if(a&&b){this.phase='talk';this.f.say('pathQuiet',()=>{this.phase='onward';this.t=0},{focus:236})}}
   else if(ph==='onward'){const a=walkTo(p,330,46,dt),b=walkTo(d,294,46,dt)
    if(this.t>.9){this.once('rumble','rumble');this.once('rustle','rustle');g.shake=Math.max(g.shake||0,.18)}
    if(a&&b&&this.t>1.6){this.phase='open';this.t=0;this.once('open','portal-open');g.shake=.3}}
-  else if(ph==='open'){p.face=d.face=1;p.state=d.state='idle';if(this.t<1)this.stream.spawn(RIFT.x,this.y,1,140)
-   if(this.t>=1.5){this.phase='stare';this.f.say('rift',()=>{this.phase='pull';this.t=0;this.once('pull','portal-pull')},{focus:RIFT.x})}}
+  else if(ph==='open'){for(const a of [p,d])a.face=Math.sign(this.x-a.x)||1;p.state=d.state='idle';if(this.t<1)this.stream.spawn(this.x,this.y,1,140)
+   if(this.t<.9)g.shake=Math.max(g.shake||0,.12)
+   if(this.t>=1.5){this.phase='stare';this.f.say(this.talk,()=>{this.phase='pull';this.t=0;this.once('pull','portal-pull')},{focus:this.x})}}
   else if(ph==='pull'){
    // They lean away and try to walk back, but the ground slides them in; Najwa first, Daffa reaching after her.
-   const k=Math.min(1,this.t/2.1),v=20+260*k*k;this.stream.spawn(RIFT.x,this.y,3);g.shake=Math.max(g.shake||0,.1)
+   const k=Math.min(1,this.t/2.1),v=20+260*k*k;this.stream.spawn(this.x,this.y,3);g.shake=Math.max(g.shake||0,.1)
    for(const [a,who,lag] of [[p,'najwa',0],[d,'daffa',.35]]){if(this.warp[who]?.gone)continue
-    const pull=Math.max(0,this.t-lag);a.face=-1;a.state=pull<1.4?'walk':'jump';a.x+=Math.min(RIFT.x-a.x,v*dt*(pull>0?1:.2))
-    const near=Math.max(0,1-(RIFT.x-a.x)/70),lift=near*near
+    const pull=Math.max(0,this.t-lag),side=Math.sign(this.x-a.x)||1;a.face=-side;a.state=pull<1.4?'walk':'jump';a.x+=side*Math.min(Math.abs(this.x-a.x),v*dt*(pull>0?1:.2))
+    const near=Math.max(0,1-Math.abs(this.x-a.x)/70),lift=near*near
     this.warp[who]={sx:1-.85*lift,sy:1+.35*lift,dy:-lift*(g.level.ground-this.y),alpha:1-Math.max(0,(lift-.7)/.3)}
-    if(RIFT.x-a.x<2){this.warp[who]={alpha:0,gone:true};this.once(who,'portal-enter')}}
+    if(Math.abs(this.x-a.x)<2){this.warp[who]={alpha:0,gone:true};this.once(who,'portal-enter')}}
    if(this.warp.najwa?.gone&&this.warp.daffa?.gone){this.phase='flash';this.t=0;this.once('flash','portal-flash');this.once('travel','portal-travel')}}
   else if(ph==='flash'){this.flash=Math.min(1,this.t/.45);if(this.t>=.7&&!this.left){this.left=true;this.done()}}
  }
@@ -56,38 +58,41 @@ export class PathRift{
   if(['walk','talk','onward'].includes(ph))return null
   if(ph==='open'&&t<.8)return Math.floor(t/.8*7.99)
   return 8+Math.floor(time*10)%8}
- draw(c){const f=this.frame();if(f===null)return;const open=this.phase==='open'?ease(Math.min(1,this.t/.8)):1;drawRift(c,RIFT.x,this.y,f,open);this.stream.draw(c)}
+ draw(c){const f=this.frame();if(f===null)return;const open=this.phase==='open'?ease(Math.min(1,this.t/.8)):1;drawRift(c,this.x,this.y,f,open);this.stream.draw(c)}
  over(c){if(this.flash>0){c.save();c.setTransform(1,0,0,1,0,0);c.fillStyle=`rgba(236,250,240,${this.flash})`;c.fillRect(0,0,c.canvas.width,c.canvas.height);c.restore()}}
 }
 
 // Heartwood, the first time: white light fading, a rift above the floor, both thrown out, the rift pinching shut.
-export const DROP={x:104,lift:72,najwa:156,daffa:118}
+// `BACK` is the way home: the same rift on the path beyond the gate throws them out toward the gate, on the left.
+export const DROP={x:104,lift:72,najwa:156,daffa:118,face:1,talk:'fell',sound:'otherworld'}
+export const BACK={x:RIFT.x,lift:58,najwa:392,daffa:424,face:-1,talk:'backOut',sound:null}
 export class Drop{
- constructor(f,done){this.f=f;this.g=f.g;this.done=done;this.phase='glare';this.t=0;this.sounds=new Set();this.warp={najwa:{alpha:0},daffa:{alpha:0}};this.flash=1;this.stream=new Stream()
-  const g=this.g;g.p.x=DROP.najwa;g.d.x=DROP.daffa}
+ constructor(f,done,at=DROP){this.f=f;this.g=f.g;this.done=done;this.at=at;this.phase='glare';this.t=0;this.sounds=new Set();this.warp={najwa:{alpha:0},daffa:{alpha:0}};this.flash=1;this.stream=new Stream()
+  const g=this.g;g.p.x=at.najwa;g.d.x=at.daffa}
  once(key,name){if(!this.sounds.has(key)){this.sounds.add(key);this.g.fx(name)}}
- get y(){return this.g.level.ground-DROP.lift}
+ get y(){return this.g.level.ground-this.at.lift}
  tick(dt){
-  const g=this.g,p=g.p,d=g.d,ground=g.level.ground;this.t+=dt;p.vx=d.vx=0
+  const g=this.g,p=g.p,d=g.d,ground=g.level.ground,A=this.at;this.t+=dt;p.vx=d.vx=0
   if(g.cine.running){g.cine.tick(dt);p.state=d.state='idle';return}
   if(this.phase==='glare'){this.flash=Math.max(0,1-this.t/.6);if(this.t>=.75){this.phase='spit';this.t=0;this.once('out','portal-out')}}
   else if(this.phase==='spit'){
    // Each is thrown out of the rift's mouth on an arc and lands; Daffa a beat later, and less gracefully.
-   for(const [a,who,lag,to] of [[p,'najwa',.15,DROP.najwa],[d,'daffa',.5,DROP.daffa]]){const k=Math.min(1,Math.max(0,(this.t-lag)/.55))
+   for(const [a,who,lag,to] of [[p,'najwa',.15,A.najwa],[d,'daffa',.5,A.daffa]]){const k=Math.min(1,Math.max(0,(this.t-lag)/.55))
     if(k<=0){this.warp[who]={alpha:0};continue}
     this.once('out'+who,'whoosh')
-    a.x=DROP.x+(to-DROP.x)*k;a.y=this.y+(ground-this.y)*k*k-Math.sin(k*Math.PI)*22;a.face=Math.sign(to-DROP.x)||1;a.state=k<1?'jump':'idle'
+    a.x=A.x+(to-A.x)*k;a.y=this.y+(ground-this.y)*k*k-Math.sin(k*Math.PI)*22;a.face=Math.sign(to-A.x)||1;a.state=k<1?'jump':'idle'
     this.warp[who]=k<.25?{sx:.4+k*2.4,sy:1.2-k*.8,alpha:k*4}:{}
     if(k>=1&&!this.sounds.has('land'+who)){this.once('land'+who,who==='daffa'?'thud':'land');g.shake=Math.max(g.shake||0,who==='daffa'?.22:.12)}}
-   if(this.t>=1.4){this.phase='close';this.t=0;this.once('close','portal-close');p.face=1;d.face=1}}
-  else if(this.phase==='close'){if(this.t>=.75){this.phase='talk';this.once('other','otherworld');this.f.say('fell',()=>{this.phase='end'},{focus:DROP.najwa})}}
+   if(this.t>=1.4){this.phase='close';this.t=0;this.once('close','portal-close');p.face=d.face=A.face}}
+  else if(this.phase==='close'){if(this.t>=.75){this.phase='talk';if(A.sound)this.once('other',A.sound);this.f.say(A.talk,()=>{this.phase='end'},{focus:A.najwa})}}
   else if(this.phase==='end'&&!this.ended){this.ended=true;this.warp={};this.done()}
-  this.stream.tick(dt,DROP.x,this.y,1)
+  this.stream.tick(dt,A.x,this.y,1)
  }
  draw(c){const ph=this.phase,t=this.t
-  if(ph==='glare')drawRift(c,DROP.x,this.y,Math.min(7,Math.floor(t/.75*7.99)),ease(Math.min(1,t/.75)))
-  else if(ph==='spit')drawRift(c,DROP.x,this.y,8+Math.floor(this.g.time*10)%8,1)
-  else if(ph==='close'&&t<.6)drawRift(c,DROP.x,this.y,16+Math.floor(t/.6*5.99),1-t/.6)
+  const x=this.at.x
+  if(ph==='glare')drawRift(c,x,this.y,Math.min(7,Math.floor(t/.75*7.99)),ease(Math.min(1,t/.75)))
+  else if(ph==='spit')drawRift(c,x,this.y,8+Math.floor(this.g.time*10)%8,1)
+  else if(ph==='close'&&t<.6)drawRift(c,x,this.y,16+Math.floor(t/.6*5.99),1-t/.6)
  }
  over(c){if(this.flash>0){c.save();c.setTransform(1,0,0,1,0,0);c.fillStyle=`rgba(236,250,240,${this.flash})`;c.fillRect(0,0,c.canvas.width,c.canvas.height);c.restore()}}
 }

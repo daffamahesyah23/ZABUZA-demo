@@ -55,13 +55,21 @@ let rigs=0,hauls=[]
 {const s={...fresh(),chapter:2,scene:'dawn',flags:{}},order=[]
  for(let n=0;n<200&&targetMap(s);n++){const goal=targetMap(s)
   if(goal==='supplies'&&s.scene.startsWith('cave'))s.scene='cave3'
+  // The broken seal's rift carries them from the chamber to the path beyond the gate (portal.js `HomeRift`).
+  if(s.scene==='chamber'&&s.flags.ii_back)s.scene='heartwoodPath'
   for(let hop=0;s.scene!==goal&&!(goal==='cave1'&&s.scene.startsWith('cave'));hop++){const l=routeLink(s);assert(l,'no route from '+s.scene+' to '+goal);assert(hop<8);s.scene=l.to}
   const p=pending(s);assert(p.length,'empty objective in '+s.scene);order.push(...p.map(o=>o.id))
-  for(const actor of ['trader','fatih','nada','bayu','abiyan'])assert(actorSpot(s,actor),actor+' has no place')
+  for(const actor of ['trader','fatih','nada','bayu','abiyan','ilham'])assert(actorSpot(s,actor),actor+' has no place')
   for(const o of p)s.flags[o.id]=true}
  assert.equal(order.length,sequence.flat().length);assert.equal(order.at(-1),'ii_capital')
  assert(!order.some(id=>/trail|lift/.test(id)),'removed puzzles must not return')
  assert(order.indexOf('ii_caves')<order.indexOf('ii_wagon')&&order.indexOf('ii_water')<order.indexOf('ii_abiyan')&&order.indexOf('ii_training')<order.indexOf('ii_records'))}
+// Saves from the old walk back through Arunika rejoin at the gathering; one already at the Overlook keeps its place.
+{const old=(scene,flags)=>restore(JSON.parse(JSON.stringify({...fresh(),chapter:2,scene,flags:Object.fromEntries(['ii_device','ii_seal',...flags].map(k=>[k,true])),inventory:{'Letter to Suri':1}})))
+ const mid=old('arunika',['ii_returnNada','ii_returnBayu','ii_letterRoad','ii_write']);assert(mid.flags.ii_back&&!mid.flags.ii_write&&!mid.inventory['Letter to Suri'])
+ assert.equal(targetMap(mid),'arunikaDistrict');assert(routeLink(mid),'old save finds the gate')
+ const end=old('overlook',['ii_returnNada','ii_write','ii_deliverLetter','ii_goodbye']);assert(end.flags.ii_gather&&end.flags.ii_deliverLetter);assert.equal(pending(end)[0].id,'ii_capital')
+ const inChamber=old('chamber',[]);assert(!inChamber.flags.ii_back,'the chamber rift still plays')}
 // Nada stays where she last spoke until her next scene, through a reload.
 {const s={...fresh(),chapter:2,scene:'arunikaHomes',flags:{}};for(const o of sequence.flat()){s.flags[o.id]=true;if(o.id==='ii_nada')break}
  for(const id of ['ii_water','ii_abiyan','ii_repaired']){s.flags[id]=true;const spot=actorSpot(restore(JSON.parse(JSON.stringify(s))),'nada');assert.equal(spot.id,'ii_nada')}}

@@ -762,18 +762,18 @@ export const lines = {
   ],
   [
    "Daffa",
-   "You're not going to finish it?",
-   "Nggak kamu habisi?"
+   "It's... bowing. I think that's a thank-you.",
+   "Dia... menunduk. Kayaknya itu tanda terima kasih."
   ],
   [
    "Najwa",
-   "It stopped attacking.",
-   "Dia sudah berhenti menyerang."
+   "It was never fighting us. It was fighting that thing on its chest.",
+   "Dari awal dia nggak melawan kita. Dia melawan benda di dadanya itu."
   ],
   [
    "Daffa",
-   "...Alright. Let's go.",
-   "...Iya. Ayo."
+   "Then let's not keep it waiting. It's earned some quiet.",
+   "Kalau gitu jangan bikin dia nunggu. Dia pantas dapat tenang."
   ]
  ],
  "seal": [
@@ -808,28 +808,6 @@ export const lines = {
    "Kita cari sendiri jawabannya."
   ]
  ],
- "returnNada": [
-  [
-   "Old Harun",
-   "You came back. You actually came back.",
-   "Kalian kembali. Kalian benar-benar kembali."
-  ],
-  [
-   "Najwa",
-   "The guardian wasn’t trying to hurt us. Something was forcing it to attack.",
-   "Penjaganya nggak mau menyakiti kami. Ada alat yang memaksanya menyerang."
-  ],
-  [
-   "Old Harun",
-   "Then perhaps it had been waiting for someone to help it, too.",
-   "Kalau begitu, mungkin selama ini dia juga menunggu seseorang datang menolongnya."
-  ],
-  [
-   "Old Harun",
-   "Maybe I can stop waiting now. Thank you.",
-   "Mungkin sekarang aku bisa berhenti menunggu. Terima kasih."
-  ]
- ],
  "postscript": [
   [
    "Najwa",
@@ -840,28 +818,6 @@ export const lines = {
    "Daffa",
    "I just don't want her to get bored reading it.",
    "Aku cuma nggak mau dia bosan bacanya."
-  ]
- ],
- "goodbye": [
-  [
-   "Abiyan",
-   "Are you leaving now?",
-   "Sekarang Kakak pergi?"
-  ],
-  [
-   "Najwa",
-   "Yeah. But I promised I'd visit again before leaving, remember?",
-   "Iya. Tapi aku sudah mampir sesuai janji, kan?"
-  ],
-  [
-   "Abiyan",
-   "Don't throw away the bracelet.",
-   "Gelangnya jangan dibuang."
-  ],
-  [
-   "Najwa",
-   "I won't.",
-   "Pasti kusimpan."
   ]
  ],
  "capital": [
@@ -1285,6 +1241,371 @@ export const lines = {
    "Najwa",
    "Then we go forward. If the seal is anywhere, it’s down here.",
    "Kalau begitu kita maju. Kalau segelnya ada, pasti di bawah sini."
+  ]
+ ],
+ "device": [
+  [
+   "Najwa",
+   "It's still warm.",
+   "Masih hangat."
+  ],
+  [
+   "Daffa",
+   "That lily. It's the same as the red flags on the waterworks.",
+   "Lili itu. Sama kayak bendera merah di saluran air."
+  ],
+  [
+   "Najwa",
+   "And the torn banner on the royal wagon. And here, stamped under it: 7-B.",
+   "Sama kayak panji robek di kereta kerajaan. Terus di bawahnya ada cap: 7-B."
+  ],
+  [
+   "Daffa",
+   "Same as the register in the abandoned district.",
+   "Sama kayak register di kawasan terbengkalai."
+  ],
+  [
+   "Najwa",
+   "Why would something of the kingdom's be chained to a forest guardian?",
+   "Kenapa barang kerajaan bisa terpasang di dada penjaga hutan?"
+  ],
+  [
+   "Daffa",
+   "Maybe someone stole it from them. Maybe not.",
+   "Mungkin ada yang mencurinya dari mereka. Mungkin juga nggak."
+  ],
+  [
+   "Najwa",
+   "Either way, I'm keeping it. Somebody owes us an explanation.",
+   "Yang jelas, ini kusimpan. Ada yang berutang penjelasan ke kita."
+  ]
+ ],
+ "riftHome": [
+  [
+   "Daffa",
+   "Uh, Najwa? The air's doing that thing again.",
+   "Eh, Najwa? Udaranya begitu lagi."
+  ],
+  [
+   "Najwa",
+   "A rift. Like the one that brought us here.",
+   "Celah itu. Sama kayak yang bawa kita ke sini."
+  ],
+  [
+   "Daffa",
+   "Please be the way back. Please be the way back.",
+   "Semoga ini jalan pulang. Semoga ini jalan pulang."
+  ],
+  [
+   "Najwa",
+   "Hold on to something!",
+   "Pegangan!"
+  ]
+ ],
+ "backOut": [
+  [
+   "Daffa",
+   "...Grass. Real grass. And sky.",
+   "...Rumput. Rumput beneran. Sama langit."
+  ],
+  [
+   "Najwa",
+   "It's the path behind the Heartwood gate. We're back.",
+   "Ini jalan di balik gerbang Heartwood. Kita sudah kembali."
+  ],
+  [
+   "Daffa",
+   "The guardian sent us home. Polite of it.",
+   "Penjaganya memulangkan kita. Sopan juga dia."
+  ],
+  [
+   "Najwa",
+   "The gate's back that way. Come on.",
+   "Gerbangnya di sebelah sana. Ayo."
+  ]
+ ],
+ "gather": [
+  [
+   "Najwa",
+   "Everyone's here... What's going on?",
+   "Kok semua orang ada di sini? Ada apa?"
+  ],
+  [
+   "Fatih",
+   "You tell us! The ground shook a moment ago. Bu Sari's pots came off the shelf.",
+   "Justru kami yang mau tanya! Barusan tanahnya goyang hebat. Panci di rak Bu Sari sampai jatuh."
+  ],
+  [
+   "Sari",
+   "Every last one of them.",
+   "Semuanya, tanpa sisa."
+  ],
+  [
+   "Danu",
+   "We followed the shaking. It all came from this gate.",
+   "Kami ikuti arah getarannya. Sumbernya dari gerbang ini."
+  ],
+  [
+   "Old Harun",
+   "The roots on the arch shivered like they were alive. Then you two walked out, and they closed again behind you.",
+   "Akar di lengkungannya bergetar seperti hidup. Lalu kalian berdua keluar, dan akarnya menutup lagi di belakang kalian."
+  ],
+  [
+   "Nada",
+   "So it was you.",
+   "Ternyata itu kalian."
+  ],
+  [
+   "Abiyan",
+   "Kak Najwa! Kak Daffa! You came back!",
+   "Kak Najwa! Kak Daffa! Kalian balik!"
+  ],
+  [
+   "Nada",
+   "What happened in there, child?",
+   "Apa yang terjadi di dalam sana, Nak?"
+  ],
+  [
+   "Najwa",
+   "There was a guardian under the great tree. Stone and roots, taller than this gate.",
+   "Di bawah pohon besar itu ada penjaga. Badannya batu dan akar, lebih tinggi dari gerbang ini."
+  ],
+  [
+   "Daffa",
+   "And very angry. At first.",
+   "Dan galak banget. Awalnya."
+  ],
+  [
+   "Najwa",
+   "It wasn't angry. Something was bound to its chest, forcing it to fight. We cut the bindings and set it free.",
+   "Dia nggak marah. Ada sesuatu yang terikat di dadanya, memaksanya bertarung. Kami potong pengikatnya, dan dia bebas."
+  ],
+  [
+   "Najwa",
+   "Then we broke the first seal. I think that's what you felt.",
+   "Terus kami pecahkan segel pertama. Kayaknya itu getaran yang kalian rasakan."
+  ],
+  [
+   "Old Harun",
+   "And Darma? Did you see anyone else in there?",
+   "Dan Darma? Kalian lihat orang lain di dalam sana?"
+  ],
+  [
+   "Najwa",
+   "No one, Pak. Only the guardian. And at the end it was gentle. I don't think it ever wanted to hurt anybody.",
+   "Nggak ada, Pak. Cuma penjaga itu. Dan di akhir dia lembut sekali. Kurasa dia nggak pernah mau menyakiti siapa pun."
+  ],
+  [
+   "Old Harun",
+   "...Then wherever he is, he wasn't left with something cruel. That's enough for me.",
+   "...Berarti di mana pun dia, dia tidak ditinggal bersama sesuatu yang kejam. Itu sudah cukup buat Bapak."
+  ],
+  [
+   "Old Harun",
+   "Maybe I can stop waiting now. Thank you, both of you.",
+   "Mungkin sekarang Bapak bisa berhenti menunggu. Terima kasih, kalian berdua."
+  ],
+  [
+   "Bayu",
+   "What was bound to its chest? Show me.",
+   "Apa yang terikat di dadanya? Coba kulihat."
+  ],
+  [
+   "Najwa",
+   "This.",
+   "Ini."
+  ],
+  [
+   "Bayu",
+   "...That lily. I wore it on my shoulder for twelve years.",
+   "...Lili itu. Dua belas tahun aku memakainya di bahuku."
+  ],
+  [
+   "Bayu",
+   "Keep it wrapped on the road. If the wrong people see you carrying that, they'll want to know where you found it.",
+   "Bungkus baik-baik selama di jalan. Kalau orang yang salah melihatmu membawanya, mereka akan bertanya dari mana kamu mendapatkannya."
+  ],
+  [
+   "Daffa",
+   "The wrong people, like who?",
+   "Orang yang salah itu siapa?"
+  ],
+  [
+   "Bayu",
+   "Anyone wearing the same lily.",
+   "Siapa pun yang memakai lili yang sama."
+  ],
+  [
+   "Abiyan",
+   "So the guardian wasn't a monster? Somebody just tied it up?",
+   "Jadi penjaganya bukan monster? Cuma diikat orang?"
+  ],
+  [
+   "Najwa",
+   "Mm. It's free now.",
+   "Hmm. Sekarang dia sudah bebas."
+  ],
+  [
+   "Abiyan",
+   "Like Pak Danu's dog when it was chained up. It only bit people because it was scared.",
+   "Kayak anjingnya Pak Danu waktu dirantai. Dia gigit orang cuma karena takut."
+  ],
+  [
+   "Danu",
+   "Leave my dog out of this.",
+   "Anjingku jangan dibawa-bawa."
+  ],
+  [
+   "Nada",
+   "You did more than break a seal. You let something rest.",
+   "Kalian bukan cuma memecahkan segel. Kalian membiarkan sesuatu beristirahat."
+  ],
+  [
+   "Najwa",
+   "We have to keep going. The map points somewhere new now.",
+   "Kami harus lanjut. Petanya sekarang menunjuk ke tempat baru."
+  ],
+  [
+   "Fatih",
+   "Already? You only just got back!",
+   "Sudah mau pergi? Baru juga balik!"
+  ],
+  [
+   "Daffa",
+   "We're in demand. It's a burden.",
+   "Kami banyak yang nyari. Berat juga jadinya."
+  ],
+  [
+   "Nada",
+   "Then go carefully. And eat properly, the both of you.",
+   "Kalau begitu hati-hati. Dan makan yang benar, kalian berdua."
+  ],
+  [
+   "Bayu",
+   "Daffa, keep that edge clean. Najwa, remember: the binding, never the one bound.",
+   "Daffa, jaga mata pedangmu. Najwa, ingat: yang dipotong pengikatnya, bukan yang diikat."
+  ],
+  [
+   "Daffa",
+   "Pak Harun, about your key...",
+   "Pak Harun, soal kuncinya..."
+  ],
+  [
+   "Old Harun",
+   "Leave it in the lock. That gate has kept enough people waiting. You both walked out. That's all I asked.",
+   "Biarkan saja di lubangnya. Gerbang itu sudah cukup lama membuat orang menunggu. Kalian berdua keluar lagi. Cuma itu yang Bapak minta."
+  ],
+  [
+   "Abiyan",
+   "Kak Najwa... you kept your promise. You came back before leaving.",
+   "Kak Najwa... Kakak nepatin janji. Kakak mampir dulu sebelum pergi."
+  ],
+  [
+   "Najwa",
+   "I told you I would.",
+   "Kan sudah kubilang."
+  ],
+  [
+   "Abiyan",
+   "Don't throw away the bracelet.",
+   "Gelangnya jangan dibuang."
+  ],
+  [
+   "Najwa",
+   "Never.",
+   "Nggak akan."
+  ],
+  [
+   "Nisa",
+   "Abiyan gave you a bracelet? He never gives me anything.",
+   "Abiyan kasih Kakak gelang? Aku aja nggak pernah dikasih."
+  ],
+  [
+   "Abiyan",
+   "Nisa!",
+   "Nisa!"
+  ],
+  [
+   "Ilham",
+   "Excuse me. Fatih tells me you two are from Teluknaga?",
+   "Permisi. Kata Fatih, kalian berdua dari Teluknaga, ya?"
+  ],
+  [
+   "Najwa",
+   "That's right.",
+   "Iya, betul."
+  ],
+  [
+   "Ilham",
+   "I'm Ilham. I bring cloth and salt up the medicine road. As it happens, Teluknaga is where I'm trading next.",
+   "Saya Ilham. Saya bawa kain dan garam lewat jalur obat. Kebetulan, tujuan dagang saya berikutnya Teluknaga."
+  ],
+  [
+   "Najwa",
+   "Teluknaga? Then... could you carry a letter for us? To a girl named Suri.",
+   "Teluknaga? Kalau begitu... boleh titip surat? Buat anak perempuan namanya Suri."
+  ],
+  [
+   "Ilham",
+   "Gladly. Write it now. My cart won't be loaded before noon.",
+   "Dengan senang hati. Tulis saja sekarang. Gerobak saya belum selesai dimuat sampai siang."
+  ],
+  [
+   "Daffa",
+   "I'm writing the P.S.",
+   "P.S.-nya aku yang tulis."
+  ],
+  [
+   "Najwa",
+   "Of course you are.",
+   "Sudah kuduga."
+  ]
+ ],
+ "deliverLetter": [
+  [
+   "Najwa",
+   "Here. For Suri, in Teluknaga.",
+   "Ini. Untuk Suri, di Teluknaga."
+  ],
+  [
+   "Ilham",
+   "Suri, Teluknaga. I'll put it into her own hands.",
+   "Suri, Teluknaga. Akan saya serahkan langsung ke tangannya."
+  ],
+  [
+   "Ilham",
+   "Is she ill? You held that letter the way people hold medicine.",
+   "Dia sedang sakit? Kalian memegang surat itu seperti orang memegang obat."
+  ],
+  [
+   "Najwa",
+   "...She is. That's why we can't stop now.",
+   "...Iya. Makanya kami belum bisa berhenti."
+  ],
+  [
+   "Najwa",
+   "Pak Harun, which way is the capital from here?",
+   "Pak Harun, dari sini ke ibu kota lewat mana?"
+  ],
+  [
+   "Old Harun",
+   "Straight on, past the end of the district. It's a long way, but you only have to keep going straight.",
+   "Lurus saja, lewat ujung kawasan ini. Agak jauh, tapi tinggal lurus saja."
+  ],
+  [
+   "Daffa",
+   "Straight. I can do straight.",
+   "Lurus. Kalau lurus aku bisa."
+  ],
+  [
+   "Fatih",
+   "Come back through Arunika someday. The jars will be full.",
+   "Kapan-kapan mampir lagi ke Arunika. Tempayannya bakal penuh terus."
+  ],
+  [
+   "Najwa",
+   "We will.",
+   "Pasti."
   ]
  ]
 }

@@ -11,6 +11,8 @@ const board=(id,x,en,idn,prop)=>obj(id,x,en,idn,prop,{board:id})
 const clue=(id,x,en,idn)=>read(id,x,'Read the carving','Baca ukiran','tablet',en,idn)
 const on=(map,...groups)=>groups.map(group=>group.map(o=>({...o,map})))
 // Links between maps. `always` links stay open (the Arunika areas); the others open when the story needs that road.
+// The villagers who gather at the Heartwood gate once the seal breaks, and where each stands.
+export const CROWD={danu:548,nisa:574,sari:598,ilham:628,fatih:656,bayu:684,nada:710,abiyan:736,harun:762}
 const link=(to,x,en,idn,always=false)=>({id:'link_'+to,x,label:en,indo:idn,marker:'travelArrow',to,link:true,always})
 export const papers=[
  ['Installation order','Perintah pemasangan','Install the measuring devices in the first month of the year.','Pasang alat ukur pada bulan pertama tahun ini.'],
@@ -86,17 +88,16 @@ export const sequence=[
   [obj('rest',1290,'Rest with Daffa','Istirahat bersama Daffa','lantern',{script:'rest'})]),
  ...on('chamber',
   [obj('liberated',690,'Free the Rootbound King','Bebaskan Raja Akar',null,{fight:true})],
-  [{...take('device',800,'Recover the Royal Binding Device','Ambil alat pengikat kerajaan',null),promptHeight:44}],
-  [read('inspectDevice',900,'Examine the device','Periksa alat pengikat','tablet','The same royal insignia, and the same classification stamped beneath it as in the register at Arunika: 7-B.','Lambang kerajaan yang sama, dan di bawahnya tercap klasifikasi yang sama dengan register di Arunika: 7-B.')],
+  // Picked up, then examined on the spot (`device` in forest-lines.js).
+  [{...take('device',800,'Recover the Royal Binding Device','Ambil alat pengikat kerajaan',null),script:'device',promptHeight:44}],
   [obj('seal',1070,'Break the First Seal','Pecahkan segel pertama','pedestal',{script:'seal'})]),
- // The return to Arunika, walking back through the village toward the ridge road.
- ...on('arunikaDistrict',[talk('returnNada',760,'Tell Old Harun about the guardian','Ceritakan penjaganya ke Pak Harun','harun')]),
- ...on('arunikaForge',[talk('returnBayu',372,'Say goodbye to Bayu','Pamit ke Bayu','bayu')]),
- ...on('arunika',
-  [talk('letterRoad',212,'Ask Fatih about the road','Tanya Fatih soal jalan','fatih')],
-  [obj('write',330,'Write to Suri','Tulis surat untuk Suri','letter',{script:'write',transient:true})],
-  [talk('deliverLetter',212,'Give Fatih the letter','Titipkan surat ke Fatih','fatih')],
-  [talk('goodbye',452,'Keep your promise to Abiyan','Temui Abiyan sesuai janji','abiyan')]),
+ // A rift takes them back out to the path beyond the gate (portal.js `HomeRift`, `Drop`); they walk back to the gate,
+ // where all of Arunika has gathered after the tremor. Ilham, a merchant bound for Teluknaga, carries the letter to Suri.
+ [obj('back',452,'Return through the rift','Kembali lewat celah',null,{maps:['chamber','heartwoodPath'],virtual:true})],
+ ...on('arunikaDistrict',
+  [obj('gather',792,'Talk with the villagers','Bicara dengan warga',null,{script:'gather',promptHeight:52})],
+  [obj('write',806,'Write to Suri','Tulis surat untuk Suri','letter',{script:'write',transient:true})],
+  [talk('deliverLetter',CROWD.ilham,'Give Ilham the letter','Titipkan surat ke Ilham','ilham',undefined,{crowd:true})]),
  ...on('overlook',[obj('capital',1730,'Look toward the capital','Pandang ibu kota','binoculars',{script:'capital'})])
 ]
 // Map names as the objective hint gives them (English names are the maps' own).
@@ -115,20 +116,23 @@ export const forestMaps={
  cave3:map('Everwold Cave III','The deep hall',1080,297,[link('supplies',1030,'Leave the caves','Keluar dari gua')],{combat:true,start:80}),
  supplies:map('Abandoned Royal Supplies','The old royal road',1080,294,[link('arunika',1052,'Follow the road to Arunika','Ikuti jalan ke Arunika')],{combat:true,start:96,enemies:[['wolf',300],['bark',990]]}),
  // The user's entrance painting is one screen wide: the village gate in the middle, the residential road to the right.
- arunika:map('Arunika Entrance','Arunika Village',640,306,[link('arunikaHomes',612,'Residential Area','Permukiman',true),link('overlook',26,'Take the ridge road','Lewati jalan bukit')],{combat:true,start:48}),
+ arunika:map('Arunika Entrance','Arunika Village',640,306,[link('arunikaHomes',612,'Residential Area','Permukiman',true)],{combat:true,start:48}),
  arunikaHomes:map('Arunika Residential Area','Arunika Village',1688,318,[link('arunika',30,'Village Entrance','Gerbang desa',true),link('arunikaWater',1658,'Waterworks','Saluran air',true)],{combat:true}),
  arunikaWater:map('Arunika Waterworks','Arunika Village',1080,310,[link('arunikaHomes',30,'Residential Area','Permukiman',true),{...link('arunikaForge',1050,'Bayu’s Workshop','Bengkel Bayu',true),needs:'ii_buckets'}],{combat:true}),
  arunikaForge:map('Bayu’s Workshop','Arunika Village',1080,314,[link('arunikaWater',30,'Waterworks','Saluran air',true),link('arunikaDistrict',1050,'Abandoned District','Kawasan terbengkalai',true)],{combat:true}),
- arunikaDistrict:map('Arunika Abandoned District','Arunika Village',1080,315,[link('arunikaForge',30,'Bayu’s Workshop','Bengkel Bayu',true),link('heartwoodPath',880,'Enter Heartwood','Masuk ke Heartwood')],{combat:true}),
- // Beyond the gate: the user's forest painting, one screen. Its only way on is the rift (portal.js), never an arrow.
- heartwoodPath:map('Beyond the Heartwood Gate','Heartwood',640,291,[{...link('heartwood',452,'',''),cutscene:true}],{start:18}),
+ arunikaDistrict:map('Arunika Abandoned District','Arunika Village',1080,315,[link('arunikaForge',30,'Bayu’s Workshop','Bengkel Bayu',true),link('heartwoodPath',880,'Enter Heartwood','Masuk ke Heartwood'),link('overlook',1050,'To the capital','Ke ibu kota')],{combat:true}),
+ // Beyond the gate: the user's forest painting, one screen. Its only way on is the rift (portal.js), never an arrow;
+ // on the way home the arrow back to the gate is its only way out.
+ heartwoodPath:map('Beyond the Heartwood Gate','Heartwood',640,291,[{...link('heartwood',452,'',''),cutscene:true},link('arunikaDistrict',22,'Return to the Heartwood gate','Kembali ke gerbang Heartwood')],{start:18}),
  heartwood:map('Heartwood Hollow','Heartwood',1080,300,[link('heartwoodShrine',1050,'Hall of Offerings','Balai Persembahan',true)],{combat:true,start:150,enemies:[['bark',580],['wisp',780]]}),
  heartwoodShrine:map('Hall of Offerings','Heartwood',1080,300,[link('heartwood',30,'Heartwood Hollow','Rongga Heartwood',true),link('heartwoodScales',1050,'Hall of Scales','Balai Timbangan',true)],{combat:true,enemies:[['bark',700]]}),
  heartwoodScales:map('Hall of Scales','Heartwood',1080,300,[link('heartwoodShrine',30,'Hall of Offerings','Balai Persembahan',true),link('heartwoodWorks',1050,'The Gearworks','Ruang Mesin',true)],{combat:true,enemies:[['wolf',860]]}),
  heartwoodWorks:map('The Gearworks','Heartwood',1440,300,[link('heartwoodScales',30,'Hall of Scales','Balai Timbangan',true),link('chamber',1410,'Enter the Heartwood Chamber','Masuk ke Ruang Heartwood')],{combat:true,enemies:[['wolf',380],['bark',620]]}),
- chamber:map('Heartwood Chamber','Guardian of the First Seal',1350,300,[link('arunikaDistrict',1280,'Take the old road to Arunika','Kembali ke Arunika')],{combat:true}),
+ chamber:map('Heartwood Chamber','Guardian of the First Seal',1350,300,[],{combat:true}),
  overlook:map('Kingdom Overlook','The capital road',2120,300,[])
 }
+// The rest of the crowd at the gate (Ilham stands at his own objective).
+const crowd=Object.entries(CROWD).filter(([actor])=>actor!=='ilham').map(([actor,x])=>({id:'ii_crowd_'+actor,x,actor,map:'arunikaDistrict',crowd:true,label:'',indo:''}))
 // An NPC rests here after finishing an objective marked `rest`, until their next objective comes up.
 const presence=[]
 for(const group of sequence)for(const o of group)if(o.rest){const [mapKey,x]=o.rest;presence.push({id:'ii_presence_'+o.actor,x,actor:o.actor,map:mapKey,presence:true,label:'',indo:''})}
@@ -137,7 +141,7 @@ for(const [key,xs] of Object.entries(GATES))forestMaps[key].fixtures=[...xs.map(
 for(const [key,level] of Object.entries(forestMaps)){
  level.art=key
  level.groups=sequence.map(group=>group.filter(o=>o.map===key)).filter(group=>group.length)
- level.things=[...level.groups.flat(),...presence.filter(o=>o.map===key),...level.links,...level.fixtures||[]]
+ level.things=[...level.groups.flat(),...presence.filter(o=>o.map===key),...level.links,...level.fixtures||[],...key==='arunikaDistrict'?crowd:[]]
  for(const o of level.things)if(propFor[o.id])o.prop=propFor[o.id]
 }
 export const onMap=(o,key)=>o.maps?o.maps.includes(key):o.map===key
