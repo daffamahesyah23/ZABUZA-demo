@@ -198,3 +198,4 @@ Next three steps:
 2. A listener review of the nine new cues. Re-render any cue with `python3 score.py <cue>` in `dist/assets/audio`.
 3. Push to `main` and the `/chapter2/` page only when the user asks.
 Tests in a scratch copy: mechanics, forest-rules, forest.py, forest-retry.py, caves.py, chapter.py, feedback.py and the offline display test all PASS.
+- Update: lore suggestions 1, 2, 3, 5, 6 and 7 applied (A.10). Suggestions 4 and 8 are waiting for the user's answer. caves.py and forest.py PASS.

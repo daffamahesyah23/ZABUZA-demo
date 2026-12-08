@@ -58,8 +58,8 @@ def run(page):
         page.evaluate('()=>{for(let i=0;i<1500&&observer.forest.ride;i++)observer.update(1/60)}');settle()
     assert page.evaluate("observer.s.scene==='supplies'"),page.evaluate('observer.s.scene')
     chat()
-    assert any('This is my lucky day, I guess.' in l for l in lines),lines
-    assert any('Kamu yakin tadi cuma nebak?' in l for l in lines)
+    assert any(l in ('This is my lucky day, I guess.','Hari ini aku lagi hoki, kayaknya.') for l in lines),lines
+    assert any('Lain kali kamu saja yang jalan duluan dari awal.' in l for l in lines)
     assert page.evaluate("observer.s.flags.ii_caves && observer.s.cave.helped && !observer.s.cave.guide && observer.s.flags.ii_caveExit && !observer.forest.ride")
     old=page.evaluate('observer.p.x');walk(old+60);assert page.evaluate('observer.p.x')>old+40
     start();assert not page.evaluate('observer.cine.running')

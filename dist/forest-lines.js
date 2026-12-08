@@ -76,6 +76,21 @@ export const lines = {
  "farewell": [
   [
    "Najwa",
+   "Three seals, somewhere in Elaris.",
+   "Tiga segel, entah di mana di Elaris."
+  ],
+  [
+   "Daffa",
+   "Then let’s start with the closest one.",
+   "Kalau gitu kita mulai dari yang paling dekat."
+  ],
+  [
+   "Najwa",
+   "Across the river, inside Everwold. That’s what the map says.",
+   "Di seberang sungai, di dalam Everwold. Begitu kata petanya."
+  ],
+  [
+   "Najwa",
    "I wonder how Suri's doing.",
    "Kira-kira Suri gimana sekarang?"
   ],
@@ -118,13 +133,13 @@ export const lines = {
   ],
   [
    "Najwa",
-   "The bridge is broken.",
-   "Jembatannya putus."
+   "There’s no bridge. Just an old raft.",
+   "Nggak ada jembatan. Cuma ada getek tua."
   ],
   [
    "Daffa",
-   "Of course it is.",
-   "Ya, tentu saja."
+   "Of course there isn’t.",
+   "Ya, tentu saja nggak ada."
   ]
  ],
  "cross": [

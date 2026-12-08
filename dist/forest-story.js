@@ -38,7 +38,7 @@ export const sequence=[
  ...on('supplies',
   [read('bottles',372,'Inspect the medicine bottles','Periksa botol obat','basket','Each bottle bears the royal dispensary stamp. All are empty.','Semua botol bercap apotek kerajaan. Isinya sudah habis.'),
    read('crates',488,'Open the medicine crates','Buka peti obat','chest','Straw packing for forty doses, stamped for Arunika. Every slot is empty.','Jerami pembungkus untuk empat puluh dosis, bercap Arunika. Semua tempatnya kosong.'),
-   read('shipment',596,'Read the shipping document','Baca dokumen pengiriman','letters','Medical supplies for Arunika. The last receipt is years old.','Obat untuk Arunika. Tanda terima terakhir sudah berumur bertahun-tahun.'),
+   read('shipment',596,'Read the shipping document','Baca dokumen pengiriman','letters','Medical supplies for Arunika. The last receipt is years old. The final entry reads: “Deliveries suspended until further notice. Road to be closed.”','Obat untuk Arunika. Tanda terima terakhir sudah berumur bertahun-tahun. Catatan paling akhirnya: “Pengiriman dihentikan sampai ada pemberitahuan. Jalan akan ditutup.”'),
    read('banner',905,'Examine the torn banner','Periksa panji yang robek','fragment','The gold thread matches the stamp on the crates.','Benang emasnya cocok dengan cap di peti.')],
   [obj('wagon',770,'Compare the wagon evidence','Cocokkan bukti dari kereta',null,{script:'wagon'})]),
  ...on('arunika',

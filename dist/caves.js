@@ -10,12 +10,12 @@ const help=[
 const outHelped=[
  ['Najwa','Wait... you just picked three right gates. In a row.','Tunggu... kamu barusan milih tiga gerbang yang benar. Berturut-turut.'],
  ['Daffa','Yeah?','Iya?'],
- ['Najwa','Are you sure you were just guessing?','Kamu yakin tadi cuma nebak?'],
- ['Daffa','This is my lucky day, I guess.','This is my lucky day, I guess.']
+ ['Najwa','Next time, you go first from the start.','Lain kali kamu saja yang jalan duluan dari awal.'],
+ ['Daffa','This is my lucky day, I guess.','Hari ini aku lagi hoki, kayaknya.']
 ]
 const outNormal=[
  ['Najwa','Daylight... We’re out.','Cahaya matahari... Kita keluar.'],
- ['Daffa','Remind me never to argue with a carving again.','Ingatkan aku buat nggak pernah ngeyel sama ukiran lagi.'],
+ ['Daffa','Remind me never to go into a cave without a lamp again.','Ingatkan aku buat nggak masuk gua tanpa lampu lagi.'],
  ['Najwa','Look over there. Those wagons carry the royal crest.','Lihat ke sana. Kereta-kereta itu berlambang kerajaan.']
 ]
 // Ambushes wait in Cave I, where a wrong gate always leads back; they stand between Najwa and the gates.
