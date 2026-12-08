@@ -78,9 +78,9 @@ export const idLines = {
     'Zabuza?',
     'Sebilah pedang yang sanggup memutus apa yang semestinya tak tersentuh mata pedang.',
     'Kutukan juga?',
-    'Kalau legenda itu benar, bahkan maut sekalipun.',
-    'Lihat garis di bawah gagangnya? Garis itu terputus di tepi batu. Ada kepingan lain di kuil tua.',
-    'Kalau memang ada benang yang ngikat penyakit ini ke Teluknaga… mungkin pedang itu bisa motongnya.',
+    'Kalau legenda itu benar, bahkan ikatan yang tak kasatmata sekalipun.',
+    'Lihat tanda-tanda di bawah gagangnya? Tulisannya terputus di tepi batu. Sisanya ada di kuil tua.',
+    'Kalau Ashening itu semacam kutukan… mungkin pedang itu bisa motongnya.',
     'Nah, terus nunggu apa lagi?',
     'Kamu ngomongnya kayak gampang aja.',
     'Apa-apa emang lebih gampang kalau berdua.'
@@ -122,7 +122,7 @@ export const idLines = {
     'Kayaknya pohon-pohon ini udah nemuin tempat ini jauh sebelum Raihan.'
   ],
   inscription: [
-    'Apa yang diberikan kepada seseorang mesti diambil dari orang lain.',
+    'Apa yang diberikan dengan tulus harus diterima dengan tangan terbuka.',
     'Nggak ada nama di bawah tulisannya.',
     'Mungkin mereka kira semua orang udah tahu siapa yang nulis.'
   ],
@@ -132,7 +132,7 @@ export const idLines = {
   lucky: [
     'Coba pencet takik di bawah pinggirannya. Nah.',
     'Kok kamu tahu?',
-    'Tebakan doang. Untung bener.'
+    'Batunya licin banget di situ. Semua orang sebelum kita pasti neken bagian yang sama.'
   ],
   lightclue: [
     'Ikutin berkas cahaya dari celah di atas. Sisi yang mengilap mantulin cahaya. Bagian belakang yang tembaga nahan cahayanya.',

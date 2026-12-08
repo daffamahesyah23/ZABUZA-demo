@@ -197,7 +197,7 @@ export class Renderer{
 
   for(const part of this.parts){if(!g.ui.screen){const step=cine.running&&cine.mode==='block'&&cine.elapsed<1.25?dt*.27:dt;part.life-=step;part.x+=part.vx*step;part.y+=part.vy*step;part.vy+=120*step}c.fillStyle=part.color;c.fillRect(Math.round(part.x),Math.round(part.y),2,2)}
   this.parts=this.parts.filter(a=>a.life>0)
-  c.translate(Math.round(this.cam),0);drawForeground(c,level.art,this.cam);c.restore()
+  c.translate(Math.round(this.cam),0);drawForeground(c,level.art,this.cam,g.time,g.config.reduced);c.restore()
   if(g.forest.active)g.forest.ride?.over?.(c)
  }
 }

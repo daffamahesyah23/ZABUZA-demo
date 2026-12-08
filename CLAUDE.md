@@ -187,7 +187,7 @@ The game is buildless and static. `dist/` holds all runtime code and assets. It 
 - `tools/package_game.py` builds the downloadable source ZIP and an optional single-file offline HTML.
 - `tools/paint_actors.py` is the Chapter I sprite generator. See the hazards in §9.
 - `dist/assets/audio/score.py` holds the score source.
-- `tools/overlook/paint_terrain.py` writes the Kingdom Overlook terrain (`overlook-ground.png`). The background `overlook-bg.png` is the user's painting (`scenes.overlook` layers, bg at .37). The Overlook opens on an `arrive` ride into the capital dialogue.
+- `tools/overlook/paint_terrain.py` writes the Kingdom Overlook terrain (`overlook-ground.png`). The background `overlook-bg.png` is the user's painting (`scenes.overlook` layers, bg at .25, `air:'breeze'` leaves and gusts). The Overlook opens on an `arrive` ride into the capital dialogue.
 - `tools/pixelcore/heartwood/` renders the Heartwood halls and chamber (`stitch.sh`, `room=` parameter). `tools/rootbound/extract.py` cuts the user's boss design into the rig parts, adds the hand poses and the chest seal from `tools/rootbound/hands.py`, and writes the generated `dist/rootbound-rig.js` (RECT), which `rootbound.js` imports.
 
 ---

@@ -261,3 +261,11 @@ Next three steps:
 3. Ask before deleting the now-unused `backgrounds/overlook.webp` and `props/overlook-ledge.png`. Push to `main` only when asked.
 
 Update (same day): casual Indonesian pass done for young speakers (id-story.js, forest-lines.js, forest.js). Chapter I lore findings were reported to the user, no edits; wait for their decisions.
+
+## 2026-12-08 — Lore fixes, dusk Overlook, breeze; pushed to `main` at the user's request
+- `story.js`/`id-story.js`: shop (piece → inscription, death → unseen binding, curse instead of the Teluknaga thread), inscription (open hand), lucky (worn stone).
+- `overlook-bg.png` is now the user's dusk painting (zip `background_endbab2_2.zip`, crop rows 0–626, LANCZOS to 1247×360). `scenes.overlook` bg rate .25, `air:'breeze'` (`breeze`, `breezeFront`, `leaf` in scenery.js; `drawForeground` takes time and reduced). Overlook gust in `audio.js`.
+Next three steps:
+1. The user playtests Chapters I–II on Pages and sends revisions.
+2. Finding 3 (Daffa's "change everything") was left as it is by the user's choice.
+3. Ask before deleting the unused `backgrounds/overlook.webp` and `props/overlook-ledge.png`.

@@ -3,9 +3,9 @@
 
 The ground layer (dist/assets/backgrounds/ch2/overlook-ground.png, 2122x360, RGBA, transparent above the grass)
 scrolls 1:1 with the camera. The background (overlook-bg.png) is the user's painting, drawn at stage height behind
-it at .37 of the camera's speed (scenery.js), so the great dome stands centred where the capital cutscene stops.
+it at .25 of the camera's speed (scenery.js), so the great dome stands centred where the capital cutscene stops.
 
-Sunlit yellow-green meadow (colours sampled from the background's cliff tops) with tufted top edge and flower patches over a bank of packed stones in dark earth, a few grey stone
+Dusk-lit olive-gold meadow (colours sampled from the background's cliff top and mauve rock) with tufted top edge and flower patches over a bank of packed stones in dark earth, a few grey stone
 clusters on the grass. 1 art px = 1 stage px, ramps lit from the upper left, 2x2 ordered dithering. Deterministic.
 Usage:
     python3 tools/overlook/paint_terrain.py [--out dist/assets/backgrounds/ch2] [--preview shot.png --cam 0,830,1480]
@@ -14,13 +14,13 @@ import argparse, math
 import numpy as np
 from PIL import Image
 
-H = 360; GROUND = 300; WORLD = 2120; W = 640; BG_RATE = .37  # as scenes.overlook in scenery.js
+H = 360; GROUND = 300; WORLD = 2120; W = 640; BG_RATE = .25  # as scenes.overlook in scenery.js
 
 def hexes(*cs): return [tuple(int(c[i:i + 2], 16) for i in (1, 3, 5)) for c in cs]
-MEADOW = hexes('#2f5a1c', '#467a1e', '#5f9222', '#80a926', '#9db629', '#bccb2a', '#d6d64a')
-EARTH = hexes('#262238', '#33304a', '#45405a')
-ROCK = hexes('#3f4260', '#5a5068', '#76606a', '#8a726d', '#9e7a6e', '#b58e7e')
-FLOWER = hexes('#6a4ca8', '#9478d0', '#c2acec', '#f6f2f8', '#f2d35a')
+MEADOW = hexes('#33361f', '#4a4a28', '#6e6c3c', '#83783e', '#a98a3b', '#bb9a3a', '#dcb64c')
+EARTH = hexes('#1f1a2a', '#2b2338', '#3a3048')
+ROCK = hexes('#3a3048', '#4c3d5a', '#5e4760', '#75525f', '#8a6066', '#a37670')
+FLOWER = hexes('#7a5aa0', '#a184c4', '#e8c8d8', '#fbe9d6', '#f2c95a')
 
 B2 = (np.array([[0, 2], [3, 1]]) + .5) / 4  # ordered threshold, applied in 2x2 clusters
 def bayer(h, w):

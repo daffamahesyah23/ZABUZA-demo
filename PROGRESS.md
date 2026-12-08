@@ -175,3 +175,8 @@ Details: `CHAPTER_II_REVISION.md` A.15.
 - [ ] Chapter I dialogue lore review reported to the user (no edits yet); casual Indonesian pass pending.
 
 - [~] Casual Indonesian pass for young speakers in both chapters (EN unchanged). Read-through by a native speaker pending.
+
+### 2026-12-08 Lore fixes, dusk Overlook, breeze (Claude Code)
+- [~] Chapter I lore findings 1, 2, 4, 5 revised (EN/ID).
+- [~] Dusk Overlook painting (user), dusk terrain, falling leaves and breeze. Captured.
+- [ ] The user's own playtest of Chapters I–II on Pages.

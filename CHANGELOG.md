@@ -126,3 +126,13 @@
 
 ## 2026-12-08 — Casual Indonesian pass (branch)
 - Indonesian dialogue for the young speakers is rewritten in everyday casual Jakarta Indonesian where it read stiff: Chapter I Najwa, Daffa and Suri (82 lines in `id-story.js`); Chapter II Najwa, Daffa, Abiyan, Fatih and Nisa (47 rewritten lines plus `sudah/saja/seperti/begitu/tidak` → `udah/aja/kayak/gitu/nggak` in `forest-lines.js`), and the inline lines and the letter to Suri in `forest.js`. Najwa calls herself "Kakak" to Abiyan. Elders (Harun, Nada, Bayu, Healer, Tsuraya, Raihan) and the stranger Ilham keep their warmer, politer register. Puzzle rule text keeps its exact meaning. English is unchanged.
+
+## 2026-12-08 — Chapter I lore fixes, the dusk Overlook, breeze (branch → main)
+- Chapter I lore (user's choice of findings 1, 2, 4, 5), EN/ID:
+  - Raihan no longer says another *piece* lies in the sanctuary: "The rest of the inscription lies in the old sanctuary" (Zabuza is whole, hidden by three seals).
+  - "even death itself" → "even a binding no one can see" (Zabuza cuts the intangible: curses, contracts, bindings).
+  - Daffa explains the notch: "The stone's worn smooth right there. Everyone before us pressed the same spot." (no "Lucky guess").
+  - Najwa: "If the Ashening is some kind of curse…" instead of "a thread tying this sickness to Teluknaga"; the sanctuary inscription reads "What is given freely must be received with an open hand." (both hinted Inheritance too early).
+  - These override the matching lines in the original brief (GAME_DESIGN.md 543, 648, 666).
+- Kingdom Overlook background replaced by the user's dusk painting ("Benteng Fantasi di Atas Awan Senja"), fitted to 1247×360, sliding at .25 of the camera. The terrain is repainted in dusk colours sampled from it.
+- Overlook air `breeze`: a few rust and gold leaves drift on a westerly breeze behind the walkers, three larger leaves pass in front of them (`drawForeground`), faint gust streaks cross the sky, and the outdoor ambience adds a soft wind gust. Reduced motion turns the visuals off.

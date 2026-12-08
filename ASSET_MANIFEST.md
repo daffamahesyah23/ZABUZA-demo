@@ -97,3 +97,4 @@ Chapter II reuses the existing original score. New synthesized foley covers valv
 - `dist/assets/props/offerings-board.png`: the flame cell (24×14 at 56,214) repainted by hand as a pixel flame; `tools/pixelcore/boards/main.js` still draws the old cell, so re-apply after regenerating.
 - Procedural props `balanceScale` and `flameBowl` in `forest-art.js` (no files).
 - No longer drawn: `backgrounds/overlook.webp` (old panorama) and `props/overlook-ledge.png`. Delete only with the user's approval.
+- 2026-12-08 (later): `overlook-bg.png` replaced by the user's dusk painting "Benteng Fantasi di Atas Awan Senja" (`background_endbab2_2.zip`, 2172×724; rows 0–626 kept, LANCZOS to 1247×360). User asset: don't redraw. `overlook-ground.png` regenerated with dusk ramps.

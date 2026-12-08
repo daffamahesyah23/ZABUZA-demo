@@ -22,9 +22,9 @@ const scenes = {
 // No map uses them at present; the procedural Campfire Hill set was replaced by the user's painting.
 export const layered={}
 for(const [key,scene] of Object.entries(layered))scenes[key]=scene
-// Kingdom Overlook: the user's painting of the capital (fitted to stage height) slides at .37 of the camera, so the great
+// Kingdom Overlook: the user's painting of the capital (fitted to stage height) slides at .25 of the camera, so the great
 // dome is centred where the capital cutscene stops; the walkable terrain from tools/overlook/paint_terrain.py scrolls 1:1.
-scenes.overlook={layers:[['bg',.37],['ground',1]],air:'field'}
+scenes.overlook={layers:[['bg',.25],['ground',1]],air:'breeze'}
 // The user's Chapter II paintings, fitted to stage density by tools/integrate_art.py (dist/assets/backgrounds/ch2).
 const painted=(air='field')=>({panorama:true,air})
 Object.assign(scenes,{dawn:{...painted(),plate:'ch2/dawn'},ferrybank:{...painted(),plate:'ch2/ferrybank'},everwold:{...painted('ruin'),plate:'ch2/everwold'},
@@ -139,6 +139,40 @@ function leaves(c,t,cam,theme) {
   c.globalAlpha=1;
 }
 
+// Kingdom Overlook: a light evening breeze from the west carries a few leaves across and leaves faint gust streaks.
+const leafColors=['#9a4722','#c4672c','#7a6a2a','#d8913a'];
+function leaf(c,x,y,flip,big,color) {
+  c.fillStyle=color;
+  if(big){pixel(c,x,y,4,2);pixel(c,x+flip,y+2,4,1);pixel(c,x+(flip>0?3:-1),y-1,2,1);c.fillStyle='#4e2614';pixel(c,x+(flip>0?-1:4),y+1,1,2)}
+  else{pixel(c,x,y,3,2);pixel(c,x+flip,y+2,2,1);c.fillStyle='#5a2c16';pixel(c,x+(flip>0?-1:3),y+1)}
+}
+function breeze(c,t,cam) {
+  for (let i=0;i<9;i++) {
+    const cycle=wrap(t*(.05+i*.004)+i*.137,1);
+    const x=wrap(cycle*720+i*83-cam*.4,700)-30, y=40+wrap(i*67,190)+cycle*95+Math.sin(t*1.3+i*2.1)*9;
+    c.globalAlpha=Math.min(1,cycle*10,(1-cycle)*10)*.95;
+    leaf(c,x,y,Math.sin(t*3.1+i)>0?1:-1,false,leafColors[i%4]);
+  }
+  c.fillStyle='#fff3e0';
+  for (let i=0;i<5;i++) {
+    const life=wrap(t*.18+i*.21,1), len=22+(i*7)%20;
+    const x=wrap(i*157+t*110-cam*.3,W+120)-60, y=60+i*45+Math.sin(t*.6+i)*6;
+    c.globalAlpha=Math.sin(life*Math.PI)*.42;
+    pixel(c,x,y,len,1); pixel(c,x+len*.4,y-1,Math.round(len*.5),1);
+  }
+  c.globalAlpha=1;
+}
+// A few larger leaves pass in front of the walkers, drifting down toward the meadow.
+function breezeFront(c,t,cam) {
+  for (let i=0;i<3;i++) {
+    const cycle=wrap(t*(.07+i*.011)+i*.31,1);
+    const x=wrap(cycle*760+i*241-cam*1.1,760)-60, y=150+i*38+cycle*130+Math.sin(t*1.7+i*1.9)*12;
+    c.globalAlpha=Math.min(1,cycle*8,(1-cycle)*8);
+    leaf(c,x,y,Math.sin(t*2.6+i*2)>0?1:-1,true,leafColors[(i+1)%4]);
+  }
+  c.globalAlpha=1;
+}
+
 function dust(c,t,cam,theme) {
   const dim = ['stone','mural','arena'].includes(theme);
   c.fillStyle=dim?'#cad1ad':'#ffe9b0';
@@ -233,7 +267,7 @@ export function drawScenery(c,key,options={}) {
     c.save();c.imageSmoothingEnabled=false
     for(const [name,rate] of scene.layers){const img=image[name],w=Math.round(img.naturalWidth*H/img.naturalHeight)
       c.drawImage(img,-Math.round(rate==='fit'?camera*Math.max(0,w-W)/Math.max(1,width-W):camera*rate),0,w,H)}
-    if(!reducedMotion){if(scene.air==='field')flight(c,time,camera);if(['ruin','cave','pond'].includes(scene.air))leaves(c,time,camera,scene.air==='cave'?'ruin':scene.air);else dust(c,time,camera,scene.air)}
+    if(!reducedMotion){if(scene.air==='field'||scene.air==='breeze')flight(c,time,camera);if(scene.air==='breeze')breeze(c,time,camera);else if(['ruin','cave','pond'].includes(scene.air))leaves(c,time,camera,scene.air==='cave'?'ruin':scene.air);else dust(c,time,camera,scene.air)}
     c.restore();return
   }
   if(scene.panorama){
@@ -276,8 +310,9 @@ export function drawScenery(c,key,options={}) {
 }
 
 // Foreground parallax passes in front of the actors. Called in screen space.
-export function drawForeground(c,key,camera=0){
+export function drawForeground(c,key,camera=0,time=0,reducedMotion=false){
   const scene=scenes[key],image=plates.get(key)
+  if(scene?.air==='breeze'&&!reducedMotion){c.save();breezeFront(c,time,camera);c.restore()}
   if(!scene?.front||!image?.front)return
   c.save();c.imageSmoothingEnabled=false;c.drawImage(image.front,-Math.round(camera*scene.front),0);c.restore()
 }

@@ -222,6 +222,8 @@ function scatterAmbience() {
       if (beat%4===2) tone(f*.83, f*1.04, .095, .024, 'sine', 'ambience', .39);
     } else noise(1.1, .075, 800, 280, .5, 'ambience');
     if (location === 'village' && beat%4===3) chime([76, 72], 'ambience', .015, .22);
+    // The Overlook's evening breeze: a soft gust that rises and falls.
+    if (location === 'overlook' && beat%2===0) { noise(2.2, .035, 380, 620, .5, 'ambience'); noise(1.8, .028, 620, 300, .5, 'ambience', .6); }
   } else if (kind === 'night') {
     for (let i=0; i<4; i++) {
       const freq = rand(3370,3460);
