@@ -309,3 +309,43 @@ Next three steps:
 1. A5 gate: guards turning back "anyone from 7-B", the Grain Yard sliding-cart board (BFS validator), the ride in on the empty cart.
 2. A5 upper city and Hall of Healing: unaging portraits, townsfolk, the dispatch dial "7-B: SEVERED → rerouted 7-C", a healer NPC (new atlases).
 3. Chapter III creatures for the road, then the Engine.
+
+## 2026-12-08 — Paused at the start of A5 (Claude Code)
+The user asked to stop here and resume later. A4 is committed (`af59f98`). A5 has no code yet; this is the design worked out so far, for whoever picks it up.
+
+**capitalGate** (~6 min, ground 312; granary sheds on the left, the inner gate arch around x 940):
+- First-arrival line: the walls, the aqueduct running full.
+- Group 1: gate guards (new `guard` atlas: maroon tabard with a gold lily, steel cap, spear). One objective NPC at about x 905, a second guard drawn by `Capital.draw` at about x 990 facing left. They want a road pass and are looking for "two travellers from 7-B".
+- Group 2: Pak Tarno the carter (new `carter` atlas: caping, rolled lurik sleeves, a towel round the neck). His grain cart is stuck in the jammed yard and he's late for the palace kitchens. The sacks are stencilled SENDANG: the grain still goes uphill.
+- Group 3: the **Grain Yard** board (rush-hour style sliding carts, 6×6, his cart on row 2, exit to the right). The rules go in `capital-puzzles.js` (`YARD`, slide, moves, BFS `yardSearch`) and the validator in `capital-rules.mjs`. Aim for a 12–16-move minimum.
+  - The random generator in the scratchpad was too slow (BFS ×40 000). Generate fewer candidates, or hand-author a layout and check it with BFS.
+- The cart ride as a `Forest.ride`:
+  - Hide Najwa and Daffa with `ride.warp={najwa:{alpha:0},daffa:{alpha:0}}` (`render.actor` skips alpha ≤ 0), and move `g.p.x` along with the cart so the camera follows.
+  - Tarno walks between the shafts. A short guard check at the gate, then travel to `capitalSquare`.
+- The cart itself is procedural (`capital-art.js`).
+
+**capitalSquare** (market on the left, fountain at the centre, colonnade wall on the right):
+- First-arrival line: they climb out of the cart; nobody's coughing.
+- One group:
+  - **Unaging portraits** on the colonnade wall, about x 960 (procedural triptych, promptHeight about 90);
+  - **Ki Harsa** (new `harsa` atlas: an old gentleman with a cane and stoop like Harun, white hair, blangkon, cream beskap). He has aged normally, but the king looked the same when he was a boy;
+  - **Bu Ratna** (new `ratna` atlas: fruit seller at the stall, about x 170). Proud of the harvests that "come up from the provinces every week".
+
+**capitalHealing** (empty beds, a central alcove at about x 540):
+- **Tabib Wisesa** (new `wisesa` atlas: white robe with a gold lily band, white cap). Sincere and knows nothing: "Come in sick, go home well… Where does it go? It goes away. That's what healing is."
+- The **dispatch dial** in the alcove: a brass lily device with an animated needle and a red lamp. It opens a close-up viewer on the `CapitalBoard` base with these rows:
+  - "7-A — SPENT" (no place named);
+  - "7-B ARUNIKA · TELUKNAGA — SEVERED";
+  - "→ rerouted 7-C SENDANG — ACTIVE".
+- Then Najwa and Daffa talk, and the next objective is the archive.
+
+**Wiring for each new NPC:**
+- `PALETTES`, `HEADS`, torso branch, back and front sleeve dicts and hand pose in `tools/paint_chapter2_npcs.py`. Add Harsa to the stoop, cane and slow-step cases alongside nada and harun.
+- `PEOPLE` (in both the tool and `actors.js`), then `--write --only guard,carter,harsa,ratna,wisesa`.
+- `cinema.js` `portraitKind`, the `render.js` actor→speaker map, `audio.js` talk pitch, `MARK_LIFT`, `capitalNames`, `capitalAmbient`.
+- Every string in EN plus casual ID.
+
+Next three steps:
+1. The Grain Yard rules, validator and board, plus the five NPC atlases.
+2. The gate objectives, the cart ride, and the square and healing-hall objectives with the dial viewer.
+3. Extend `tests/capital.py` through A5, run the regression with `reg.sh`, then docs, commit and push.
