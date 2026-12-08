@@ -25,7 +25,7 @@ SPEC = {
  'healer': dict(top=288, use=['grass', 'dirt'], key=(60, 50, '#fff1d0')),
  'shop': dict(top=289, use=['wood', 'stone'], force=[[289, 331, 'wood'], [331, 360, 'stone']], key=(60, 40, '#ffd9a0')),
  'meadow': dict(top=266, use=['grass', 'stone', 'dirt'], keep=[[30, 300, 140, 360], [740, 300, 830, 360], [840, 300, 920, 360], [1340, 300, 1450, 360]], key=(120, 50, '#fff1d0')),
- 'ridge': dict(top=268, use=['grass', 'dirt'], hard=[[430, 300, 590, 360]], key=(120, 50, '#fff1d0')),
+ 'ridge': dict(top=268, use=['grass', 'dirt'], hard=[[462, 316, 562, 360]], key=(120, 50, '#fff1d0')),
  'trail': dict(water=True, top=275, use=['grass', 'dirt', 'stone'], keep=[[750, 240, 1115, 360], [60, 290, 190, 360]], key=(120, 50, '#fff1d0')),
  'exterior': dict(greenTo=120, greenSat=0.3, top=284, use=['stone', 'moss'], keep=[[0, 330, 850, 360]], key=(90, 55, '#cfe6d8')),
  'sequence': dict(greenTo=120, greenSat=0.3, top=286, use=['stone', 'moss'], key=(90, 55, '#cfe6d8')),

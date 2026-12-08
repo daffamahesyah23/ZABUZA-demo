@@ -37,7 +37,7 @@ const sunCol = hexToLinear(hex(map.light.color));
 registerPalette('terrain', buildPalette({ ramps: Object.values(RAMP) }));
 const ENV = withUrlEnv(B.stack.apply({ ...B.env, palette: 'terrain', bloom: { halo: 0, threshold: 0.95, intensity: 0.2, radius: 2 },
   lights: { dither: 0.02 }, ambient: { ...(B.env.ambient || {}), near: [0.5, 0.5, 0.5] }, sun: { ...(B.env.sun || {}), intensity: 0.75 },
-  occlusion: { strength: 0.25 } }));
+  occlusion: { strength: 0 } }));
 
 const SEED = 41, h = (/** @type {number} */ a, /** @type {number} */ b, s = 0) => hash2(a | 0, b | 0, SEED + s);
 const clampN = (/** @type {number} */ v) => Math.max(-1, Math.min(1, v));
@@ -77,22 +77,19 @@ for (let gy = 0; gy < H; gy += 5) for (let gx = 0; gx < W; gx += 11) {
 /** how the tone of a px moves from its zone, by material: crisp procedural surfaces over the painting's big zones */
 function surface(/** @type {string} */ name, /** @type {number} */ x, /** @type {number} */ y, /** @type {number} */ m, /** @type {number} */ painted) {
   const z = zoneAt(x, y), d = depthIn(x, y, m, 8), above = mat(x, y - d - 1);
-  // a zone → the middle of the ramp: shade 1, lit 5
-  let step = 0.8 + (z - 1) * 1.1, ny = -0.3, nx = 0;
+  // grass and earth keep the painting's own tone, in crisp clusters (prep.py's mode filter): its light patches, the
+  // shade under a tree and the darker crust stay where they were painted. The texture on top is what makes it sharp.
+  let step = painted, ny = -0.3, nx = 0;
   if (name === 'grass' || name === 'moss') {
     // a blade field: 2 px wide strokes in staggered rows, a lit tip, a dark gap under it; lighter clumps in patches
     const c = x >> 1, o = Math.floor(h(c, (y + Math.floor(h(c, 7, 40) * 6)) / 6 | 0, 41) * 6), k = (y + o + Math.floor(h(c, 3, 42) * 6)) % 6;
     if (k === 0) { step += 1; ny = -0.8; } else if (k === 1) { step += 0.5; ny = -0.5; } else if (k === 5) { step -= 1; ny = 0.4; }
-    const patch = vnoise(x, y, 18, 9, 43);
-    if (patch > 0.68) step += 1; else if (patch < 0.24) step -= 1;
     // the lip of a grass mass: a lit rounded edge, its blades a step brighter
-    if (d === 0) { step = Math.max(step, z + 2); ny = -1; } else if (d === 1) step += 1;
+    if (d === 0) { step = Math.max(step, painted + 1.5); ny = -1; } else if (d === 1) step += 1;
     if (name === 'moss') step -= 0.5;
   } else if (name === 'dirt') {
-    // packed earth: long low patches of a lighter and a darker crust with hard edges, pebbles, a lit lip, and the dark
+    // packed earth: the painted crust, pebbles, a lit lip, and the dark
     // band where the grass hangs over the earth
-    const n = vnoise(x, y, 22, 6, 50) * 0.7 + vnoise(x, y, 7, 3, 51) * 0.3;
-    if (n > 0.66) step += 1; else if (n < 0.3) step -= 1;
     const p = PEB.get(y * W + x); if (p) { step += p[0]; ny = p[1]; nx = p[2]; }
     if (d === 0 && isGrass(above)) { step -= 2; ny = 0.5; } else if (d === 1 && isGrass(above)) step -= 1;
     else if (d === 0) { step += 1; ny = -0.9; }
@@ -121,10 +118,14 @@ function surface(/** @type {string} */ name, /** @type {number} */ x, /** @type 
 const stages = [
   { name: 'terrain', paint(/** @type {any} */ ctx) {
     const pb = ctx.layers[B.layerOf.play]; pb.brush({ z: 0.5, occ: 0 });
+    // A hole (an object, water, the sky beside a slope) is filled from the nearest terrain px in its row, so the bake's
+    // finishing passes never see an edge there and never eat or darken the terrain px beside it; compose.py cuts the
+    // holes out again with the mask.
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      const m = mat(x, y); if (!m) continue;
-      const name = NAMES[m], ramp = RAMP[name + (D[at(x, y)] & 3)]; if (!ramp) continue;
-      const [step, nx, ny] = surface(name, x, y, m, D[at(x, y) + 1]);
+      let m = mat(x, y), sx = x;
+      if (!m) { for (let r = 1; r <= 48; r++) { if (mat(x - r, y)) { sx = x - r; break; } if (mat(x + r, y)) { sx = x + r; break; } } m = mat(sx, y); if (!m) continue; }
+      const name = NAMES[m], ramp = RAMP[name + (D[at(sx, y)] & 3)]; if (!ramp) continue;
+      const [step, nx, ny] = surface(name, sx, y, m, D[at(sx, y) + 1]);
       put(pb, x, y, ramp, step, nx, ny);
     }
     pb.brush({ nx: 0, ny: 0 });
