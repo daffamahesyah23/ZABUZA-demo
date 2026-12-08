@@ -904,4 +904,4 @@ Tidak ada NPC Bab 1–2 yang muncul; Suri dan Harun cuma lewat surat.
   - menembus kerumunan Bayang Abu;
   - menyeberangi saluran sempit di Engine;
   - di fight raja: menembus barisan Penjaga Lili menuju saluran lili.
-- **Aset:** baris atlas `dash` dan `attack` yang sudah ada dipakai ulang. Proporsi sprite tetap.
+- **Aset:** baris atlas `dodge` (dash) dan `light` (tebasan) yang sudah ada dipakai ulang. Proporsi sprite tetap.
