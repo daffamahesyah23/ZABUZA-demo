@@ -33,10 +33,11 @@ export class PathRift{
  tick(dt){
   const g=this.g,p=g.p,d=g.d,ph=this.phase;this.t+=dt;p.vx=d.vx=0
   this.stream.tick(dt,RIFT.x,this.y,ph==='pull'?1.8:1);if(ph==='stare'&&Math.floor(g.time*8)!==Math.floor((g.time-dt)*8))this.stream.spawn(RIFT.x,this.y,1,130)
+  if(['open','stare','pull'].includes(ph)&&(this.hum=(this.hum??0)-dt)<=0){this.hum=1.3;g.fx('portal-hum')}
   if(g.cine.running){g.cine.tick(dt);p.state=d.state='idle';return}
   if(ph==='walk'){const a=walkTo(p,236,58,dt),b=walkTo(d,198,58,dt);if(a&&b){this.phase='talk';this.f.say('pathQuiet',()=>{this.phase='onward';this.t=0},{focus:236})}}
   else if(ph==='onward'){const a=walkTo(p,330,46,dt),b=walkTo(d,294,46,dt)
-   if(this.t>.9){this.once('rumble','rumble');g.shake=Math.max(g.shake||0,.18)}
+   if(this.t>.9){this.once('rumble','rumble');this.once('rustle','rustle');g.shake=Math.max(g.shake||0,.18)}
    if(a&&b&&this.t>1.6){this.phase='open';this.t=0;this.once('open','portal-open');g.shake=.3}}
   else if(ph==='open'){p.face=d.face=1;p.state=d.state='idle';if(this.t<1)this.stream.spawn(RIFT.x,this.y,1,140)
    if(this.t>=1.5){this.phase='stare';this.f.say('rift',()=>{this.phase='pull';this.t=0;this.once('pull','portal-pull')},{focus:RIFT.x})}}
@@ -47,8 +48,8 @@ export class PathRift{
     const pull=Math.max(0,this.t-lag);a.face=-1;a.state=pull<1.4?'walk':'jump';a.x+=Math.min(RIFT.x-a.x,v*dt*(pull>0?1:.2))
     const near=Math.max(0,1-(RIFT.x-a.x)/70),lift=near*near
     this.warp[who]={sx:1-.85*lift,sy:1+.35*lift,dy:-lift*(g.level.ground-this.y),alpha:1-Math.max(0,(lift-.7)/.3)}
-    if(RIFT.x-a.x<2){this.warp[who]={alpha:0,gone:true};this.once(who,'dodge')}}
-   if(this.warp.najwa?.gone&&this.warp.daffa?.gone){this.phase='flash';this.t=0;this.once('flash','portal-out')}}
+    if(RIFT.x-a.x<2){this.warp[who]={alpha:0,gone:true};this.once(who,'whoosh')}}
+   if(this.warp.najwa?.gone&&this.warp.daffa?.gone){this.phase='flash';this.t=0;this.once('flash','portal-flash')}}
   else if(ph==='flash'){this.flash=Math.min(1,this.t/.45);if(this.t>=.7&&!this.left){this.left=true;this.done()}}
  }
  frame(){const ph=this.phase,t=this.t,time=this.g.time
@@ -74,10 +75,11 @@ export class Drop{
    // Each is thrown out of the rift's mouth on an arc and lands; Daffa a beat later, and less gracefully.
    for(const [a,who,lag,to] of [[p,'najwa',.15,DROP.najwa],[d,'daffa',.5,DROP.daffa]]){const k=Math.min(1,Math.max(0,(this.t-lag)/.55))
     if(k<=0){this.warp[who]={alpha:0};continue}
+    this.once('out'+who,'whoosh')
     a.x=DROP.x+(to-DROP.x)*k;a.y=this.y+(ground-this.y)*k*k-Math.sin(k*Math.PI)*22;a.face=Math.sign(to-DROP.x)||1;a.state=k<1?'jump':'idle'
     this.warp[who]=k<.25?{sx:.4+k*2.4,sy:1.2-k*.8,alpha:k*4}:{}
-    if(k>=1&&!this.sounds.has('land'+who)){this.once('land'+who,'land');g.shake=Math.max(g.shake||0,who==='daffa'?.22:.12)}}
-   if(this.t>=1.4){this.phase='close';this.t=0;this.once('close','seal-slide');p.face=1;d.face=1}}
+    if(k>=1&&!this.sounds.has('land'+who)){this.once('land'+who,who==='daffa'?'thud':'land');g.shake=Math.max(g.shake||0,who==='daffa'?.22:.12)}}
+   if(this.t>=1.4){this.phase='close';this.t=0;this.once('close','portal-close');p.face=1;d.face=1}}
   else if(this.phase==='close'){if(this.t>=.75){this.phase='talk';this.f.say('fell',()=>{this.phase='end'},{focus:DROP.najwa})}}
   else if(this.phase==='end'&&!this.ended){this.ended=true;this.warp={};this.done()}
   this.stream.tick(dt,DROP.x,this.y,1)

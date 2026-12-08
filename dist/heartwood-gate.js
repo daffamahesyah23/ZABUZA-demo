@@ -51,9 +51,9 @@ export class Unseal{
    return
   }
   p.state=d.state='idle';p.face=d.face=1
-  if(this.phase==='key'){this.once('lift','pickup');if(this.t>=1.1){this.phase='turn';this.t=0}}
-  else if(this.phase==='turn'){if(this.t>.25)this.once('click','gear-click');if(this.t>.55)this.once('rune','rune');if(this.t>1.1)this.once('crack','locked');g.shake=Math.max(g.shake||0,this.t>1?.12:0);if(this.t>=1.5){this.phase='break';this.t=0;this.once('burst','binding-break');g.shake=.35}}
-  else if(this.phase==='break'){this.once('roots','boss-dissolve')
+  if(this.phase==='key'){this.once('lift','pickup');if(this.t>.85)this.once('insert','key-insert');if(this.t>=1.1){this.phase='turn';this.t=0}}
+  else if(this.phase==='turn'){if(this.t>.25)this.once('click','key-turn');if(this.t>.45)this.once('click2','gear-click');if(this.t>.8)this.once('creak','root-creak');if(this.t>.55)this.once('rune','rune');if(this.t>1.1)this.once('crack','locked');g.shake=Math.max(g.shake||0,this.t>1?.12:0);if(this.t>=1.5){this.phase='break';this.t=0;this.once('burst','binding-break');g.shake=.35}}
+  else if(this.phase==='break'){this.once('roots','boss-dissolve');if(this.t>.3)this.once('ember','ember');if(this.t>.9)this.once('ember2','ember')
    const p0=Math.max(0,(this.t-.15)/1.5);if(p0<1)for(let n=0;n<3;n++){const a=Math.random()*Math.PI*2,r=Math.min(95,8+p0*95);this.motes.push({x:SEAL.lockX+Math.cos(a)*r*.62,y:SEAL.lockY+Math.sin(a)*r*.88,vy:-14-Math.random()*20,vx:(Math.random()-.5)*10,life:1})}
    if(this.t>=1.9){this.phase='after';this.t=0}}
   else if(this.phase==='after'&&this.t>=.6&&!this.ended){this.ended=true;this.done()}

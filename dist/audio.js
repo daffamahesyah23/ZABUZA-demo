@@ -332,6 +332,17 @@ function fx(key = '') {
     case 'portal-open': noise(1.1,.42,320,2600,.6);tone(110,230,1,.14,'triangle');tone(660,990,.8,.05,'sine','sfx',.3);break;
     case 'portal-pull': noise(1.7,.5,600,3900,.5);tone(220,880,1.6,.1,'sine');tone(330,1320,1.2,.05,'triangle','sfx',.35);break;
     case 'portal-out': noise(.6,.42,2600,380,.7);tone(880,300,.5,.09,'triangle');break;
+    case 'portal-hum': tone(82,80,1.3,.07,'sine');tone(164,167,1.3,.03,'triangle');noise(1.2,.07,900,1150,.9);break;
+    case 'portal-close': tone(900,200,.4,.08,'sine');noise(.35,.3,3000,300,.7);tone(140,70,.18,.18,'triangle','sfx',.32);break;
+    case 'portal-flash': noise(.5,.3,1800,6000,.5);chime([86,93,98],'sfx',.07,.05);break;
+    case 'whoosh': noise(.45,.36,500,3600,.6);tone(300,900,.35,.06,'sine');break;
+    case 'thud': noise(.2,.5,600,90,.8);tone(90,45,.2,.26,'triangle');break;
+    case 'rustle': noise(.8,.15,2500,4200,.5);noise(.5,.1,3200,2200,.6,'sfx',.3);break;
+    // Harun's key: the bit scraping into the lock, the wards giving, the root lattice creaking and burning away.
+    case 'key-insert': noise(.2,.3,3200,1500,.8);tone(1400,1100,.08,.05,'square','sfx',.12);break;
+    case 'key-turn': stoneKnock(0,.5);tone(620,420,.06,.09,'square');tone(480,360,.06,.08,'square','sfx',.16);break;
+    case 'root-creak': tone(88,142,.7,.08,'sawtooth');tone(120,96,.5,.05,'sawtooth','sfx',.3);noise(.6,.12,700,1400,.8);break;
+    case 'ember': noise(.5,.2,4200,6400,.4);noise(.3,.12,5200,3800,.5,'sfx',.22);break;
     case 'blade-break':
       noise(.083,.57,4200,950,1.1);tone(2050,690,.16,.19,'triangle');
       tone(1310,1230,.4,.105,'sine','sfx',.046);tone(954,774,.21,.09,'triangle','sfx',.14);

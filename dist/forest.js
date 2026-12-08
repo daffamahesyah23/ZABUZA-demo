@@ -254,7 +254,11 @@ export class Forest{
  motion(dt){
   if(!this.ride)return false
   // Scripted walks move Daffa directly; his stride is timed by the distance he covers.
-  const d=this.g.d,from=d.x,moved=this.drive(dt);d.distance+=Math.abs(d.x-from);return moved
+  const g=this.g,d=g.d,p=g.p,from=d.x,pfrom=p.x,moved=this.drive(dt);d.distance+=Math.abs(d.x-from)
+  // A ride bypasses movement.js, so scripted walks get their footsteps here: one per stride of either walker.
+  this.stride=(this.stride||0)+(p.state==='walk'?Math.abs(p.x-pfrom):0)+(d.state==='walk'?Math.abs(d.x-from):0)
+  if(this.stride>34){this.stride=0;g.fx(/cave|heartwood(?!Path)|chamber|District/.test(g.s.scene)?'step-stone':g.s.scene==='ferrybank'?'step-wood':'step-grass')}
+  return moved
  }
  drive(dt){
   if(this.ride.kind==='wake'){const g=this.g,r=this.ride;r.wake.tick(dt);g.p.x=CAMP.najwa;g.d.x=CAMP.daffa;g.p.vx=g.d.vx=0;if(r.wake.done){this.ride=null;r.done()}return true}
