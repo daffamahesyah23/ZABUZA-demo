@@ -11,6 +11,7 @@ Everwold Entrance|Gerbang Everwold
 Everwold Forest|Hutan Everwold
 Arunika Village|Desa Arunika
 Heartwood Chamber|Ruang Heartwood
+Beyond the Heartwood Gate|Di Balik Gerbang Heartwood
 Kingdom Overlook|Bukit Pandang Kerajaan
 Guardian of the First Seal|Penjaga Segel Pertama
 The Rootbound King|Raja Akar

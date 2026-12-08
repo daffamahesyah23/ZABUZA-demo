@@ -14,6 +14,8 @@ import {terrain} from './movement.js'
 import {drawProp} from './props.js'
 import {Training,SEAT} from './training.js'
 import {drawSprite} from './arunika-art.js'
+import {Unseal,drawSeal} from './heartwood-gate.js'
+import {PathRift,Drop,DROP} from './portal.js'
 const $=id=>document.getElementById(id)
 const extra={
  arrive:[['Fatih','Hold on. Strangers? Nobody comes to Arunika anymore. How did you two get here?','Eh, tunggu. Orang asing? Udah lama nggak ada yang datang ke Arunika. Kalian sampai sini lewat mana?'],['Najwa','We crossed the river from Campfire Hill, went through Everwold, then through the caves.','Kami nyebrang sungai dari Campfire Hill, lewat Hutan Everwold, terus tembus gua.'],['Daffa','With a little luck.','Modal sedikit untung.'],['Fatih','Through the caves? Without anyone showing you the way? That cave doesn’t let just anyone through.','Lewat gua? Tanpa ada yang menunjukkan jalannya? Gua itu nggak sembarangan membiarkan orang lewat.'],['Fatih','Well, welcome to Arunika. I’m Fatih.','Ya udah, selamat datang di Arunika. Aku Fatih.'],['Fatih','It’s a small village. Farmers and woodcutters, mostly. The spring under the hill used to keep every field green.','Desanya kecil. Kebanyakan petani sama penebang kayu. Dulu mata air di bawah bukit bikin semua ladang hijau.'],['Fatih','Now the water barely runs, and more of us fall sick every season. There are fewer lamps than there used to be.','Sekarang airnya hampir nggak ngalir, dan tiap musim makin banyak yang sakit. Lampunya nggak sebanyak dulu.'],['Najwa','We’re looking for a seal hidden in this forest. And a friend of ours in Teluknaga is sick with the Ashening.','Kami mencari segel yang tersembunyi di hutan ini. Teman kami di Teluknaga juga lagi sakit Ashening.'],['Fatih','The Ashening...? Then go and see Nek Nada. She’s the oldest one here, and she has it too. Past the gate, among the houses.','Ashening...? Temui Nek Nada. Dia yang paling tua di sini, dan dia juga kena penyakit itu. Lewat gerbang, di antara rumah-rumah.']],
@@ -28,7 +30,15 @@ const extra={
 const additions={
  nada:[['Nada','Royal workers installed measuring devices here. Months later our fingers started turning to ash. Medicine came at first, then the road closed. Now even the well is dry.','Petugas kerajaan memasang alat ukur di sini. Beberapa bulan kemudian, jari kami mulai jadi abu. Obat sempat datang, lalu jalan ditutup. Sekarang sumur pun kering.']],
  bayu:[['Bayu','Bring me iron stock and charcoal from the yard. A new blade takes time.','Ambilkan besi dan arang di halaman. Bilah baru butuh waktu.']],
- legend:[['Old Harun','After Darma, the village locked the gate and gave me the key. I’m the only one who still comes here.','Setelah Darma, warga mengunci gerbang itu dan menitipkan kuncinya padaku. Cuma aku yang masih ke sini.'],['Old Harun','The first seal rests inside Heartwood. Take it. Walk out again, both of you.','Segel pertama ada di dalam Heartwood. Bawalah. Dan keluarlah lagi, kalian berdua.']]
+ legend:[['Old Harun','After Darma, the elders sealed the gate. Roots woven across the arch, and a lock stone at their heart.','Setelah Darma, para tetua menyegel gerbang itu. Akar dianyam menutupi lengkungannya, dengan batu kunci di tengahnya.'],
+  ['Old Harun','Then they gave the key to me, since I was the one who kept coming back. I’ve carried it forty years.','Lalu kuncinya dititipkan padaku, karena aku yang selalu kembali ke sini. Sudah empat puluh tahun kubawa.'],
+  ['Najwa','And you never opened it?','Dan Bapak nggak pernah membukanya?'],
+  ['Old Harun','Every morning I thought about it. Every morning I went home.','Tiap pagi aku memikirkannya. Tiap pagi juga aku pulang.'],
+  ['Old Harun','The first seal rests inside Heartwood. You came through the cave and you read the carving instead of laughing at it.','Segel pertama ada di dalam Heartwood. Kalian lolos dari gua, dan kalian membaca ukiran itu, bukan menertawakannya.'],
+  ['Old Harun','Here. Put it in the lock stone and turn it. The roots will remember who they were waiting for.','Ini. Masukkan ke batu kunci itu, lalu putar. Akar-akarnya akan ingat siapa yang mereka tunggu.'],
+  ['Daffa','We’ll bring it back. The key, I mean. And ourselves.','Nanti kami kembalikan. Kuncinya, maksudku. Sama kami juga.'],
+  ['Old Harun','Walk out again, both of you. That’s all I ask.','Keluarlah lagi, kalian berdua. Cuma itu permintaanku.']],
+ unsealed:[['Daffa','Huh. I expected it to at least creak.','Hah. Kukira paling nggak bakal berderit.'],['Najwa','The path is open. Come on.','Jalannya sudah terbuka. Ayo.']]
 }
 // Short lines for an NPC who has nothing new to say yet.
 const ambient={
@@ -81,6 +91,7 @@ export class Forest{
  eligible(o){
   if(this.training||this.ride||o.virtual||o.fight)return false
   if(o.gate!==undefined||o.caveTablet)return this.caves.eligible(o)
+  if(o.cutscene)return false
   if(o.link)return o.always&&(!o.needs||!!this.g.s.flags[o.needs])||routeLink(this.g.s)===o
   if(this.idle(o))return true
   // A clue once read stays readable, also while its puzzle is under way.
@@ -115,6 +126,9 @@ export class Forest{
  after(){
   const g=this.g,s=g.s
   if(this.caves.after())return
+  // Beyond the gate the path walks itself: the rift takes them to Heartwood. Their first arrival there falls out of it.
+  if(s.scene==='heartwoodPath'){g.keys.clear();this.ride=Object.assign(new PathRift(this,()=>{this.ride.kind='gone';this.go('heartwood',DROP.najwa)}),{kind:'rift'});return}
+  if(s.scene==='heartwood'&&!s.flags.ii_arrived&&!forestMaps.heartwood.things.some(o=>s.flags[o.id])){g.keys.clear();this.ride=Object.assign(new Drop(this,()=>{this.ride=null;g.flag('ii_arrived')}),{kind:'drop'});return}
   if(s.scene==='dawn'&&!s.flags.ii_open){
    // Both wake beside the cold fire before the opening conversation (§3).
    g.p.x=s.x=CAMP.najwa;g.p.face=1;g.d.x=CAMP.daffa;g.d.face=-1;g.keys.clear()
@@ -144,7 +158,6 @@ export class Forest{
   if(o.link){
    if(!o.always&&g.enemies.some(e=>e.hp>0)){g.notify(this.tr('Make the trail safe before leaving.','Amankan jalurnya sebelum pergi.'));return}
    if(o.to==='chamber'){guarantee(s);g.persist()}
-   if(o.to==='heartwood')delete s.inventory['Heartwood key']
    this.go(o.to,s.scene==='chamber'?forestMaps[o.to].width-80:undefined);return
   }
   if(o.gate!==undefined||o.caveTablet){this.caves.interact(o);return}
@@ -156,6 +169,7 @@ export class Forest{
   if(o.training){$('prompt').hidden=true;g.keys.clear();this.training=new Training(this,o);this.training.intro=true;return}
   if(o.id==='ii_stock'){g.fx('pickup');this.speak([['','Three field tonics, wrapped in dry moss.','Tiga tonik tersimpan dalam lumut kering.']],done,{focus:o.x,lead:.36});return}
   if(o.id==='ii_cross'){this.startCrossing(o);return}
+  if(o.unseal){g.keys.clear();$('prompt').hidden=true;this.ride={kind:'unseal',o,unseal:new Unseal(g,()=>{this.ride=null;this.say('unsealed',done,{focus:o.x})})};return}
   if(o.note){this.speak([['',...o.note]],this.reread(o)?null:done,{focus:o.x});return}
   // Bayu asks for a swing: Najwa shows him three cuts between his two lines, then the lesson goes on.
   if(o.id==='ii_lesson'){this.say('swingAsk',()=>this.startSwing(()=>this.say('lesson',done,{focus:o.x}),o.x),{focus:o.x});return}
@@ -203,6 +217,7 @@ export class Forest{
   if(id==='buckets')s.inventory['Water bucket']=2
   if(id==='house1'||id==='house2'){if(--s.inventory['Water bucket']<=0)delete s.inventory['Water bucket']}
   if(id==='deliverLetter')delete s.inventory['Letter to Suri']
+  if(id==='unlock')delete s.inventory['Heartwood key']
   if(id==='stock'){guarantee(s,true);s.hp=100;s.stamina=100;g.notify(this.tr('Chest: 3 field tonics. Checkpoint restored.','Peti berisi 3 tonik. Perbekalan checkpoint dipulihkan.'))}
   if(id==='rest'){s.hp=100;s.stamina=100;guarantee(s)}
   if(id==='cross'){delete s.inventory['Travel bread'];s.hp=Math.min(100,s.hp+20)}
@@ -245,6 +260,8 @@ export class Forest{
   if(this.ride.kind==='wake'){const g=this.g,r=this.ride;r.wake.tick(dt);g.p.x=CAMP.najwa;g.d.x=CAMP.daffa;g.p.vx=g.d.vx=0;if(r.wake.done){this.ride=null;r.done()}return true}
   if(this.ride.kind==='runin')return this.runIn(dt)
   if(this.ride.kind==='swing')return this.swing(dt)
+  if(['rift','drop','gone'].includes(this.ride.kind)){if(this.ride.kind!=='gone')this.ride.tick(dt);this.g.s.x=this.g.p.x;return true}
+  if(this.ride.kind==='unseal'){this.ride.unseal.tick(dt);this.g.s.x=this.g.p.x;return true}
   if(this.caves.motion(dt))return true
   if(this.ride.kind==='cross')return this.crossing(dt)
   return false
@@ -275,6 +292,8 @@ export class Forest{
     drawProp(c,'stoneGate',x,gy,{active:!!g.s.flags[key],open})
    }
   }
+  if(g.s.scene==='arunikaDistrict'){if(this.ride?.kind==='unseal')this.ride.unseal.draw(c);else if(!g.s.flags.ii_unlock)drawSeal(c,t,g.config.reduced)}
+  if(this.ride?.kind==='rift'||this.ride?.kind==='drop'||this.ride?.kind==='gone')this.ride.draw?.(c)
   if(g.s.scene==='dawn'){drawCamp(c,g,t);if(this.ride?.kind==='wake')this.ride.wake.draw(c,g,t)}
   for(const o of pending(g.s))if(o.root)drawRoots(c,o.x,gy,53,t)
   if(g.s.scene==='ferrybank'){

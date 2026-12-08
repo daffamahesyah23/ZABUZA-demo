@@ -33,6 +33,8 @@ PLAN = {
     'Abandoned District.png': ('arunikaDistrict', 1080, None),
     # The user's Arunika entrance (2026-12-08) is 16:9, so it is kept whole as one 640×360 screen.
     'Arunika entrance.png': ('arunika', 640, None),
+    # The user's forest beyond the Heartwood gate (2026-12-08): one screen, crossed in the portal cutscene.
+    'Hutan setelah gerbang heartwood.png': ('heartwoodPath', 640, None),
 }
 # Rectangles (source pixels) filled from the same rows `shift` pixels away: removes painted objects
 # that the game draws as separate assets.

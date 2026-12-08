@@ -1190,5 +1190,61 @@ export const lines = {
    "Good question. Maybe the answer is somewhere here.",
    "Pertanyaan bagus. Mungkin jawabannya ada di sini."
   ]
+ ],
+ "pathQuiet": [
+  [
+   "Daffa",
+   "So this is what the elders sealed away. It just looks like… more forest.",
+   "Jadi ini yang disegel para tetua. Kelihatannya cuma… hutan biasa."
+  ],
+  [
+   "Najwa",
+   "It’s too quiet. No birds, no insects. Nothing at all.",
+   "Terlalu sepi. Nggak ada burung, nggak ada serangga. Nggak ada apa-apa."
+  ],
+  [
+   "Daffa",
+   "Maybe they’re all asleep. Let’s keep our voices down, then.",
+   "Mungkin lagi pada tidur. Ya udah, kita pelan-pelan aja."
+  ]
+ ],
+ "rift": [
+  [
+   "Najwa",
+   "Daffa… what is that?",
+   "Daffa… itu apa?"
+  ],
+  [
+   "Daffa",
+   "I was about to ask you the same thing.",
+   "Baru aja aku mau nanya hal yang sama."
+  ],
+  [
+   "Daffa",
+   "Okay. Nobody touch it. We back away slowly, nice and—",
+   "Oke. Jangan ada yang nyentuh. Kita mundur pelan-pelan, terus—"
+  ]
+ ],
+ "fell": [
+  [
+   "Daffa",
+   "…Ow. Next time I’m checking the door before we walk through it.",
+   "…Aduh. Lain kali aku cek dulu pintunya sebelum kita lewat."
+  ],
+  [
+   "Najwa",
+   "This isn’t the forest anymore. We’re somewhere underneath it.",
+   "Ini bukan hutan lagi. Kita ada di suatu tempat di bawahnya."
+  ],
+  [
+   "Daffa",
+   "Old stone, old roots, and no way back up. Perfect.",
+   "Batu tua, akar tua, dan nggak ada jalan balik ke atas. Sempurna."
+  ],
+  [
+   "Najwa",
+   "Then we go forward. If the seal is anywhere, it’s down here.",
+   "Kalau begitu kita maju. Kalau segelnya ada, pasti di bawah sini."
+  ]
  ]
 }

@@ -1,7 +1,7 @@
 // The score loops are pre-rendered stereo performances; ambience and short foley
 // are synthesized here so dialogue, weather, footsteps, and music can mix separately.
 const cues = {
-  forge:'forge',dawn:'hillside',ferrybank:'hillside',everwold:'everwold',cave1:'caves',cave2:'caves',cave3:'caves',supplies:'supplies',arunika:'arunika',arunikaHomes:'arunika',arunikaWater:'arunika',arunikaForge:'arunika',arunikaDistrict:'abandoned',heartwood:'heartwood',chamber:'rootbound',sealed:'first-seal',overlook:'overlook',menu: 'promise', title: 'promise', bedroom: 'morning', village: 'morning',
+  forge:'forge',dawn:'hillside',ferrybank:'hillside',everwold:'everwold',cave1:'caves',cave2:'caves',cave3:'caves',supplies:'supplies',arunika:'arunika',arunikaHomes:'arunika',arunikaWater:'arunika',arunikaForge:'arunika',arunikaDistrict:'abandoned',heartwood:'heartwood',heartwoodPath:'heartwood',chamber:'rootbound',sealed:'first-seal',overlook:'overlook',menu: 'promise', title: 'promise', bedroom: 'morning', village: 'morning',
   tree: 'lonely-minutes', healer: 'ash', shop: 'legend', meadow: 'meadow', ridge: 'meadow', trail: 'meadow',
   exterior: 'sanctuary', sequence: 'sanctuary', light: 'sanctuary', passage: 'sanctuary',
   arena: 'guardian', boss: 'guardian', night: 'promise', ending: 'promise', complete: 'promise'
@@ -204,7 +204,7 @@ async function playCurrentCue() {
 }
 
 function ambienceKind() {
-  if (['bedroom','village','tree','meadow','ridge','trail','healer','exterior','menu','title','dawn','ferrybank','arunika','arunikaHomes','arunikaWater','arunikaForge','arunikaDistrict','everwold','overlook','supplies','forge'].includes(location)) return 'outdoor';
+  if (['bedroom','village','tree','meadow','ridge','trail','healer','exterior','menu','title','dawn','ferrybank','arunika','arunikaHomes','arunikaWater','arunikaForge','arunikaDistrict','everwold','overlook','supplies','forge','heartwoodPath'].includes(location)) return 'outdoor';
   if (['night','ending','complete'].includes(location)) return 'night';
   if (location === 'shop') return 'shop';
   return 'cavern';
@@ -327,6 +327,11 @@ function fx(key = '') {
     case 'binding-break': noise(.15,.54,3400,600,.95);tone(940,570,.22,.14,'triangle');break;
     case 'crescent': noise(.23,.48,620,3600,.8);tone(380,165,.24,.12,'triangle');break;
     case 'stone': stoneKnock(0,.6);break;
+    // The rift beyond the Heartwood gate: the ground growls, the air tears open, it drags, it spits them out below.
+    case 'rumble': noise(1.5,.55,190,55,.7);tone(48,36,1.4,.32,'sine');break;
+    case 'portal-open': noise(1.1,.42,320,2600,.6);tone(110,230,1,.14,'triangle');tone(660,990,.8,.05,'sine','sfx',.3);break;
+    case 'portal-pull': noise(1.7,.5,600,3900,.5);tone(220,880,1.6,.1,'sine');tone(330,1320,1.2,.05,'triangle','sfx',.35);break;
+    case 'portal-out': noise(.6,.42,2600,380,.7);tone(880,300,.5,.09,'triangle');break;
     case 'blade-break':
       noise(.083,.57,4200,950,1.1);tone(2050,690,.16,.19,'triangle');
       tone(1310,1230,.4,.105,'sine','sfx',.046);tone(954,774,.21,.09,'triangle','sfx',.14);

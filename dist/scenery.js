@@ -29,7 +29,8 @@ Object.assign(scenes,{dawn:{...painted(),plate:'ch2/dawn'},ferrybank:{...painted
  cave1:{...painted('cave'),plate:'ch2/cave1'},cave2:{...painted('cave'),plate:'ch2/cave2'},cave3:{...painted('cave'),plate:'ch2/cave3'},supplies:{...painted('ruin'),plate:'ch2/supplies'},
  // The user's Arunika village paintings (tools/integrate_art.py).
  arunika:{...painted(),plate:'ch2/arunika'},arunikaHomes:{...painted(),plate:'ch2/arunikaHomes'},arunikaWater:{...painted(),plate:'ch2/arunikaWater'},
- arunikaForge:{...painted(),plate:'ch2/arunikaForge'},arunikaDistrict:{...painted('ruin'),plate:'ch2/arunikaDistrict'}})
+ arunikaForge:{...painted(),plate:'ch2/arunikaForge'},arunikaDistrict:{...painted('ruin'),plate:'ch2/arunikaDistrict'},
+ heartwoodPath:{...painted(),plate:'ch2/heartwoodPath'}})
 const ledge=new Image()
 ledge.src=new URL('./assets/props/overlook-ledge.png',import.meta.url)
 const plates = new Map();

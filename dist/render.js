@@ -47,9 +47,11 @@ export class Renderer{
  constructor(g){this.g=g;this.ctx=$('world').getContext('2d');this.air=$('air').getContext('2d');this.cam=0;this.zoom=1;this.parts=[];this.lastTitle=0}
  burst(x,y,color='#e7c988',count=8){for(let i=0;i<count;i++){const a=Math.PI*2*i/count;this.parts.push({x,y,vx:Math.cos(a)*(30+i*4),vy:-40+Math.sin(a)*35,life:.3+i%4*.1,color})}}
  actor(kind,x,y,state='idle',face=1,extra={}){
-  const c=this.ctx,g=this.g
+  const c=this.ctx,g=this.g,w=g.forest.active&&g.forest.ride?.warp?.[kind];if(w&&w.alpha<=0)return
   c.fillStyle='#1018135e';c.beginPath();c.ellipse(Math.round(x),terrain(g.level,x)+1,kind==='wolf'||kind==='thornhound'?16:kind==='sporemoth'?6:kind==='rootling'?11:10,2,0,0,7);c.fill()
+  if(w){c.save();c.globalAlpha*=w.alpha??1;c.translate(Math.round(x),Math.round(y+(w.dy||0)));c.scale(w.sx??1,w.sy??1);c.translate(-Math.round(x),-Math.round(y))}
   drawActor(c,kind,x,y,{state,face,time:g.time,...extra})
+  if(w)c.restore()
  }
  boss(b){const c=this.ctx,g=this.g,sleep=b.state==='sleep',dead=b.hp<=0
   if(dead&&b.state!=='collapsing')return
@@ -193,5 +195,6 @@ export class Renderer{
   for(const part of this.parts){if(!g.ui.screen){const step=cine.running&&cine.mode==='block'&&cine.elapsed<1.25?dt*.27:dt;part.life-=step;part.x+=part.vx*step;part.y+=part.vy*step;part.vy+=120*step}c.fillStyle=part.color;c.fillRect(Math.round(part.x),Math.round(part.y),2,2)}
   this.parts=this.parts.filter(a=>a.life>0)
   c.translate(Math.round(this.cam),0);drawForeground(c,level.art,this.cam);c.restore()
+  if(g.forest.active)g.forest.ride?.over?.(c)
  }
 }

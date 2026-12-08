@@ -66,7 +66,9 @@ export const sequence=[
   [obj('classification',606,'Read the royal register on the lectern','Baca register kerajaan di mimbar',null,{script:'classification'})],
   [talk('harun',760,'Talk to the old man at the gate','Bicara dengan pak tua di gerbang','harun')],
   [obj('legend',820,'Examine the forbidden carving','Baca ukiran yang dilarang','mural',{script:'legend'})],
-  [talk('promise',858,'Head through the Heartwood gate','Masuk lewat gerbang Heartwood','abiyan',undefined,{runIn:true})]),
+  [talk('promise',858,'Head through the Heartwood gate','Masuk lewat gerbang Heartwood','abiyan',undefined,{runIn:true})],
+  // Harun's key opens the root seal across the arch (heartwood-gate.js).
+  [obj('unlock',880,'Unseal the Heartwood gate with Harun’s key','Buka segel gerbang Heartwood dengan kunci Pak Harun',null,{unseal:true,promptHeight:92})]),
  ...on('heartwood',
   [obj('hardened',220,'Cut the hardened roots · L','Potong akar keras · L','rootWall',{root:true})],
   [clue('riddle0',550,'I carry a forest within me, though I have neither branch nor leaf.','Aku menyimpan hutan, tapi aku tak berdaun atau bercabang.'),clue('riddle1',900,'I possess no roots, yet every root searches for me. I am neither born nor buried.','Aku tak berakar, tapi semua akar mencariku. Aku tak lahir ataupun dikubur.'),clue('riddle2',1210,'I consume what once stood tall. What remains of my feast returns to the earth.','Kulalap yang dulu berdiri tinggi. Sisa santapanku kembali ke tanah.')],
@@ -95,7 +97,7 @@ export const sequence=[
 // Map names as the objective hint gives them (English names are the maps' own).
 export const placeId={dawn:'Bukit Api Unggun — Pagi',ferrybank:'Gerbang Everwold',everwold:'Hutan Everwold',cave1:'Gua Everwold I',cave2:'Gua Everwold II',cave3:'Gua Everwold III',
  supplies:'Gudang Kerajaan Terbengkalai',arunika:'Gerbang Arunika',arunikaHomes:'Permukiman Arunika',arunikaWater:'Saluran Air Arunika',arunikaForge:'Bengkel Bayu',
- arunikaDistrict:'Kawasan Terbengkalai Arunika',heartwood:'Heartwood',chamber:'Ruang Heartwood',overlook:'Puncak Pandang Kerajaan'}
+ arunikaDistrict:'Kawasan Terbengkalai Arunika',heartwoodPath:'Di Balik Gerbang Heartwood',heartwood:'Heartwood',chamber:'Ruang Heartwood',overlook:'Puncak Pandang Kerajaan'}
 const map=(name,place,width,ground,links,extra={})=>({n:'II',name,place,width,ground,links,...extra})
 export const forestMaps={
  // Widths and foot lines follow the user's paintings (tools/integrate_art.py), drawn 1:1 on the stage.
@@ -112,7 +114,9 @@ export const forestMaps={
  arunikaHomes:map('Arunika Residential Area','Arunika Village',1688,318,[link('arunika',30,'Village Entrance','Gerbang desa',true),link('arunikaWater',1658,'Waterworks','Saluran air',true)],{combat:true}),
  arunikaWater:map('Arunika Waterworks','Arunika Village',1080,310,[link('arunikaHomes',30,'Residential Area','Permukiman',true),{...link('arunikaForge',1050,'Bayu’s Workshop','Bengkel Bayu',true),needs:'ii_buckets'}],{combat:true}),
  arunikaForge:map('Bayu’s Workshop','Arunika Village',1080,314,[link('arunikaWater',30,'Waterworks','Saluran air',true),link('arunikaDistrict',1050,'Abandoned District','Kawasan terbengkalai',true)],{combat:true}),
- arunikaDistrict:map('Arunika Abandoned District','Arunika Village',1080,315,[link('arunikaForge',30,'Bayu’s Workshop','Bengkel Bayu',true),link('heartwood',902,'Unlock Heartwood','Buka Heartwood')],{combat:true}),
+ arunikaDistrict:map('Arunika Abandoned District','Arunika Village',1080,315,[link('arunikaForge',30,'Bayu’s Workshop','Bengkel Bayu',true),link('heartwoodPath',880,'Enter Heartwood','Masuk ke Heartwood')],{combat:true}),
+ // Beyond the gate: the user's forest painting, one screen. Its only way on is the rift (portal.js), never an arrow.
+ heartwoodPath:map('Beyond the Heartwood Gate','Heartwood',640,291,[{...link('heartwood',452,'',''),cutscene:true}],{start:18}),
  heartwood:map('Heartwood','The sanctuary within',6500,301,[link('chamber',6420,'Enter the Heartwood Chamber','Masuk ke Ruang Heartwood')],{combat:true,enemies:[['bark',822],['wisp',1900],['bark',3590],['wolf',4680],['bark',5090]]}),
  chamber:map('Heartwood Chamber','Guardian of the First Seal',1350,301,[link('arunikaDistrict',1280,'Take the old road to Arunika','Kembali ke Arunika')],{combat:true}),
  overlook:map('Kingdom Overlook','The capital road',2120,300,[])
