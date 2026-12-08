@@ -27,6 +27,10 @@ export const capitalSequence=[
  // Balai Waras: the healer who has never asked where a fever goes, and the dial that says.
  ...on('capitalHealing',[obj('wisesa',420,'Talk to the healer','Bicara dengan tabib',null,{actor:'wisesa',script:'iiiWisesa'})],
   [obj('dial',540,'Read the dispatch dial','Baca piringan pengirim',null,{art:'dial',board:'dial',promptHeight:58})]),
+ // The Royal Archive: the archivist who believes in order, three shelves, a mother's line, and a name scraped off.
+ ...on('capitalArchive',[obj('pranata',860,'Talk to the archivist','Bicara dengan juru tulis',null,{actor:'pranata',script:'iiiPranata'})],
+  [obj('catalogue',640,'Find the three files in the catalogue','Cari tiga berkas di katalog',null,{art:'catalogue',board:'catalogue',promptHeight:44})],
+  [obj('ink',290,'Read the scraped blueprint','Baca cetak biru yang dikerok',null,{art:'lectern',board:'ink',promptHeight:42})]),
  ...on('capitalNight',[obj('end',540,'Rest outside the walls','Beristirahat di luar tembok',null,{script:'iiiEnd'})])
 ]
 export const capitalPlaces={royalroad:'Jalan Kerajaan Lama',sendang:'Desa Sendang',sendangSpring:'Mata Air Sendang',capitalGate:'Gerbang Puspakencana',capitalSquare:'Kota Atas',

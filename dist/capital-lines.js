@@ -172,6 +172,65 @@ export const capitalLines={
   ['Najwa','Somebody wrote all of this down. Somebody decided it.','Ada yang nyatat semua ini. Ada yang memutuskannya.'],
   ['Daffa','Then the decision is on paper somewhere. The Royal Archive keeps every register in the kingdom.','Berarti keputusannya ada di atas kertas. Arsip Kerajaan nyimpen semua register di kerajaan ini.']
  ],
+ iiiArchive:[
+  ['Najwa','Shelves all the way up to the windows.','Raknya sampai ke jendela.'],
+  ['Daffa','Every life in the kingdom, filed and dusted. Somebody in here knows where the fevers go.','Semua nyawa di kerajaan ini, diarsip rapi tanpa debu. Pasti ada yang tahu di sini demamnya dikirim ke mana.']
+ ],
+ iiiPranata:[
+  ['Archivist Pranata','Good day. Visitors stay behind the brass line, if you please. The ink is older than both of you.','Selamat siang. Tamu mohon di belakang garis kuningan, ya. Tintanya lebih tua dari kalian berdua.'],
+  ['Najwa','We’re looking for the records of the dispatch lines. 7-B, and 7-C.','Kami nyari berkas jalur kiriman. 7-B, sama 7-C.'],
+  ['Archivist Pranata','Line records? Most readers only want their grandmother’s birth entry.','Berkas jalur? Biasanya pembaca cuma nyari catatan kelahiran neneknya.'],
+  ['Archivist Pranata','Every soul in the realm is in this room. Born, registered, given a line. Nobody is ever lost here.','Semua jiwa di kerajaan ada di ruangan ini. Lahir, didaftar, diberi jalur. Nggak ada yang pernah hilang di sini.'],
+  ['Daffa','Given a line. For what?','Diberi jalur. Buat apa?'],
+  ['Archivist Pranata','For order, young man. Order is what keeps a city like this one well.','Biar tertib, Nak. Ketertiban itu yang bikin kota kayak gini tetap sehat.'],
+  ['Archivist Pranata','Line 7-B, then. Arunika and Teluknaga. It holds a survey, a designation, and the givers struck off for flight.','Jalur 7-B, ya. Arunika sama Teluknaga. Isinya ada survei, penetapan, dan para pemberi yang dicoret karena kabur.'],
+  ['Najwa','Givers?','Pemberi?'],
+  ['Archivist Pranata','Folk who meddled with what was not theirs to move. It is forbidden. It upsets the lines.','Orang-orang yang ikut campur memindahkan hal yang bukan hak mereka. Itu terlarang. Bikin jalurnya kacau.'],
+  ['Daffa','…Write that one too.','…Tulis yang itu juga.'],
+  ['Archivist Pranata','Three slips. I don’t refuse a reader. The catalogue will tell you the shelves, but the codes must be exact.','Tiga slip. Saya nggak pernah menolak pembaca. Katalog yang kasih tahu raknya, tapi kodenya harus persis.']
+ ],
+ iiiFiles:[
+  ['Najwa','“Survey of the Heartwood. Royal expedition. Local guide: Darma, woodcutter, Arunika.”','“Survei Heartwood. Ekspedisi kerajaan. Pemandu lokal: Darma, penebang kayu, Arunika.”'],
+  ['Najwa','Darma. Pak Harun’s friend.','Darma. Sahabatnya Pak Harun.'],
+  ['Najwa','“Instrument fitted to the guardian’s chest. Guide paid and sent home.”','“Alat dipasang di dada penjaga. Pemandu dibayar dan dipulangkan.”'],
+  ['Daffa','He watched them put it there.','Dia lihat sendiri mereka masang alat itu.'],
+  ['Najwa','Then he didn’t go back in for a sword. He went back to take it off.','Berarti dia masuk lagi bukan buat nyari pedang. Dia masuk lagi buat nyopot alat itu.'],
+  ['Najwa','Pak Harun has waited forty years for a friend he thought was reckless. He wasn’t reckless. He was sorry.','Pak Harun nunggu empat puluh tahun, ngira sahabatnya cuma nekat. Dia nggak nekat. Dia menyesal.'],
+  ['Daffa','Second file.','Berkas kedua.'],
+  ['Najwa','“Line 7-C, Sendang. Held in reserve since the year of the survey. Brought into service by order of the Crown, the ninth day after 7-B was severed.”','“Jalur 7-C, Sendang. Dicadangkan sejak tahun survei. Dinyalakan atas perintah Sang Mahkota, hari kesembilan setelah 7-B terputus.”'],
+  ['Najwa','Nine days. We’d barely left Arunika.','Sembilan hari. Kita baru aja ninggalin Arunika.'],
+  ['Najwa','We cut one thread, and they tied another round Sendang.','Kita motong satu benang, mereka langsung ngiket benang lain ke Sendang.'],
+  ['Najwa','…Daffa?','…Daffa?'],
+  ['Daffa','“Givers struck for flight. Line 7-B. Arunika. Giver, woman. Fled to Teluknaga with her infant son. Not recovered.”','“Pemberi yang dicoret karena kabur. Jalur 7-B. Arunika. Pemberi, perempuan. Melarikan diri ke Teluknaga bersama bayi laki-lakinya. Tidak ditemukan.”'],
+  ['Najwa','There’s no name.','Nggak ada namanya.'],
+  ['Daffa','There doesn’t need to be. I know who she is.','Nggak perlu. Aku tahu itu siapa.'],
+  ['Daffa','My mother. Teluknaga, a baby boy, twenty years ago. She never said where she came from. Except once.','Ibuku. Teluknaga, bayi laki-laki, dua puluh tahun lalu. Dia nggak pernah cerita asalnya. Kecuali sekali.'],
+  ['Daffa','Near the end she told me she was from Arunika. That she was a giver. That the cave in the hills “knows our blood”.','Menjelang akhir dia bilang dia orang Arunika. Bahwa dia seorang pemberi. Bahwa gua di bukit itu “kenal darah kita”.'],
+  ['Najwa','The cave. Three right gates in a row.','Gua itu. Tiga gerbang benar berturut-turut.'],
+  ['Daffa','I knew, Najwa. Since the cave. I let you walk in front, because walking in front meant telling you all of this.','Aku tahu, Najwa. Sejak di gua. Aku biarin kamu jalan di depan, karena jalan di depan berarti harus cerita semua ini.'],
+  ['Daffa','And then I told you I was lucky.','Terus aku bilang aku lagi hoki.'],
+  ['Najwa','…You lied to me.','…Kamu bohong sama aku.'],
+  ['Daffa','Half. The other half I just never said.','Setengah. Setengahnya lagi cuma nggak pernah aku omongin.'],
+  ['Najwa','If it were my mother on that page, I don’t know if I could have said it either.','Kalau yang ada di halaman itu ibuku, aku juga nggak tahu bisa ngomong atau nggak.'],
+  ['Najwa','But no more halves. Not between us.','Tapi jangan ada setengah-setengah lagi. Nggak di antara kita.'],
+  ['Daffa','No more halves.','Nggak ada setengah-setengah lagi.'],
+  ['Daffa','She’d have liked you, you know. She’d have told you to eat more.','Dia pasti suka sama kamu. Pasti nyuruh kamu makan lebih banyak.'],
+  ['Archivist Pranata','You found your shelves. Is there anything else?','Raknya ketemu. Ada lagi yang dicari?'],
+  ['Najwa','The order for 7-C is signed “for the Engine works”. What is the Engine?','Perintah 7-C ditandatangani “untuk karya Engine”. Engine itu apa?'],
+  ['Archivist Pranata','The old waterworks under the city. Very old, very fine. I keep its drawings, though the maker’s name was taken off them long before my time.','Saluran air tua di bawah kota. Sangat tua, sangat indah. Gambar-gambarnya saya simpan, walaupun nama pembuatnya udah dikerok jauh sebelum saya kerja di sini.'],
+  ['Archivist Pranata','Names are sometimes removed by order. The register keeps the work, not the hand.','Kadang nama dihapus atas perintah. Register menyimpan karyanya, bukan tangannya.'],
+  ['Najwa','May I read it?','Boleh saya baca?'],
+  ['Archivist Pranata','At the drafting lectern by the west window. Do keep my lamp on its rail.','Di meja gambar dekat jendela barat. Lampu saya jangan dikeluarin dari relnya, ya.']
+ ],
+ iiiInk:[
+  ['Najwa','“Maker: Empu Sangga.”','“Pembuat: Empu Sangga.”'],
+  ['Daffa','Empu. That’s a smith’s title. Someone who forges blades.','Empu. Itu gelar pandai pusaka. Orang yang menempa bilah.'],
+  ['Najwa','A blade-smith who drew the Engine. And somebody scraped him off his own page.','Pandai pusaka yang menggambar Engine. Terus ada yang ngerok namanya dari lembarannya sendiri.'],
+  ['Daffa','The inscription in the Hall of the Givers had no name under it either.','Inskripsi di Aula Para Pemberi juga nggak ada nama di bawahnya.'],
+  ['Najwa','Look at the channels on this sheet. They start right under this floor.','Lihat saluran di lembar ini. Mulainya persis di bawah lantai ini.'],
+  ['Daffa','There’s a service stair past the last shelf. I can hear water.','Ada tangga servis lewat rak terakhir. Aku bisa dengar suara air.'],
+  ['Najwa','Then we follow the water down.','Kalau gitu kita ikutin airnya ke bawah.']
+ ],
  iiiEnd:[
   ['Najwa','Look at it. All those lights, and nobody inside knows.','Lihat deh. Lampunya banyak banget, dan nggak ada satu pun di dalam sana yang tahu.'],
   ['Daffa','Maybe that’s how they sleep so well.','Mungkin karena itu mereka bisa tidur nyenyak.']
@@ -186,6 +245,7 @@ export const capitalAmbient={
  tarno:['Pak Tarno','The noon bell won’t wait for me.','Lonceng siang nggak bakal nungguin aku.'],
  ratna:['Bu Ratna','Take a mango for the road, Mbak. There’s always more tomorrow.','Bawa mangga buat di jalan, Mbak. Besok juga datang lagi.'],
  harsa:['Ki Harsa','Long live the Crown. Not that he needs us to wish it.','Panjang umur Sang Mahkota. Walaupun beliau nggak butuh didoakan.'],
- wisesa:['Tabib Wisesa','Come back if you ever feel poorly. You won’t stay that way long.','Datang lagi kalau nggak enak badan. Nggak bakal lama kok sakitnya.']
+ wisesa:['Tabib Wisesa','Come back if you ever feel poorly. You won’t stay that way long.','Datang lagi kalau nggak enak badan. Nggak bakal lama kok sakitnya.'],
+ pranata:['Archivist Pranata','Return the slips to the tray when you’re done, please. Everything in its place.','Slipnya dikembalikan ke baki kalau udah selesai, ya. Semua ada tempatnya.']
 }
-export const capitalNames={wiryo:['Pak Wiryo','Pak Wiryo'],gendis:'Gendis',sekar:'Mbok Sekar',guard:['the guard','penjaga'],tarno:'Pak Tarno',ratna:'Bu Ratna',harsa:'Ki Harsa',wisesa:'Tabib Wisesa'}
+export const capitalNames={wiryo:['Pak Wiryo','Pak Wiryo'],gendis:'Gendis',sekar:'Mbok Sekar',guard:['the guard','penjaga'],tarno:'Pak Tarno',ratna:'Bu Ratna',harsa:'Ki Harsa',wisesa:'Tabib Wisesa',pranata:['Archivist Pranata','Juru Tulis Pranata']}

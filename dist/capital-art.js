@@ -85,8 +85,26 @@ function cart(){return paint(60,26,(px)=>{
  px('#c8b48a',6,10,6,4);px('#e0d0a8',6,10,5,1)
  px('#b89a5a',7,7,31,1);px('#d8bc7a',14,7,1,1);px('#b89a5a',20,2,1,13);px('#d8bc7a',20,5,1,1)
 })}
-const makers={portraits,dial,cart,sheaf:()=>sheaf(),sheafTop:()=>sheaf('top'),sheafBottom:()=>sheaf('bottom'),plate7c:plate,crate7c:crate,receiver}
-const origin={portraits:[46,42],dial:[15,44],cart:[22,20],sheaf:[7,34],sheafTop:[7,17],sheafBottom:[7,34],plate7c:[8,30],crate7c:[11,17],receiver:[10,14]}
+// The Royal Archive's card catalogue: a walnut cabinet on turned legs, four rows of small drawers with cream label
+// cards and brass pulls, a brass rail along the top with the lily at its centre.
+function catalogue(){return paint(30,36,(px)=>{
+ px('#1e140e',1,4,28,26);px('#3e2a1c',2,5,26,24);px('#523826',2,5,26,1);px('#2e1f15',27,5,1,24)
+ px('#5a4218',0,2,30,3);px('#b08a3a',1,2,28,1);px('#c9a24a',12,0,6,3);px('#e0bd6a',14,0,2,1);px('#5a1c22',13,1,4,1)
+ for(let r=0;r<4;r++)for(let k=0;k<3;k++){const x=3+k*8,y=7+r*5.5|0;px('#2e1f15',x,y,8,5);px('#6a4a32',x+1,y,6,4);px('#7a5a3e',x+1,y,6,1)
+  px('#e8dcc0',x+2,y+1,4,1);px('#c9a24a',x+3,y+3,2,1)}
+ px('#2e1f15',3,30,2,6);px('#523826',3,30,1,5);px('#2e1f15',25,30,2,6);px('#523826',25,30,1,5);px('#1e140e',2,29,26,1)
+ px('#00000040',1,35,28,1)
+})}
+// A drafting lectern: a slanted oak top with a pinned blueprint, a brass reading lamp on a swing arm (its glow is drawn
+// live in capital.js), a stool's worth of height so the sheet sits at Najwa's eye.
+function lectern(){return paint(26,34,(px)=>{
+ px('#2e2017',11,16,4,17);px('#6a4a2e',12,16,2,16);px('#2e2017',6,31,14,3);px('#8a6540',7,31,12,1)
+ px('#2e2017',2,10,22,7);px('#6a4a2e',3,10,20,5);px('#8a6540',3,10,20,1);px('#4a3322',3,15,20,1)
+ px('#c8d6e0',5,5,15,7);px('#e2ecf0',5,5,15,1);px('#2a4a7a',7,7,9,1);px('#2a4a7a',9,7,1,4);px('#2a4a7a',13,9,5,1);px('#c4b08a',14,10,5,1)
+ px('#5a4218',21,3,2,9);px('#c9a24a',21,3,1,9);px('#5a4218',17,1,6,2);px('#b08a3a',15,1,4,3);px('#e0bd6a',16,1,2,1);px('#fff2c8',15,4,3,1)
+})}
+const makers={catalogue,lectern,portraits,dial,cart,sheaf:()=>sheaf(),sheafTop:()=>sheaf('top'),sheafBottom:()=>sheaf('bottom'),plate7c:plate,crate7c:crate,receiver}
+const origin={catalogue:[15,36],lectern:[13,34],portraits:[46,42],dial:[15,44],cart:[22,20],sheaf:[7,34],sheafTop:[7,17],sheafBottom:[7,34],plate7c:[8,30],crate7c:[11,17],receiver:[10,14]}
 export function drawCapitalProp(c,name,x,y,{rot=0,alpha=1,flash=0}={}){
  const img=cache[name]||(cache[name]=makers[name]());const [ox,oy]=origin[name]
  c.save();c.globalAlpha*=alpha;c.translate(Math.round(x),Math.round(y));if(rot)c.rotate(rot);c.drawImage(img,-ox,-oy)

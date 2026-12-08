@@ -90,7 +90,7 @@ function glint(c,x,y,t,still){
  c.globalAlpha=1
 }
 // A gold diamond with an exclamation, bobbing a pixel, over an NPC the objective names (heights by sprite).
-const MARK_LIFT={guard:46,tarno:42,ratna:40,harsa:38,wisesa:40,bayu:44,abiyan:32,nisa:32,gendis:32,sekar:40,trader:42}
+const MARK_LIFT={guard:46,tarno:42,ratna:40,harsa:38,wisesa:40,pranata:40,bayu:44,abiyan:32,nisa:32,gendis:32,sekar:40,trader:42}
 function questMark(c,x,y,t,still){
  x=Math.round(x);y=Math.round(y+(still?0:Math.round(Math.sin(t*3.2))))
  c.fillStyle='#2a2318';c.fillRect(x-3,y-6,7,9);c.fillRect(x-4,y-5,9,7);c.fillRect(x-1,y-8,3,13)
@@ -331,7 +331,7 @@ export class Forest{
   if(this.ride.kind==='runin')return this.runIn(dt)
   if(this.ride.kind==='arrive')return this.arrive(dt)
   if(this.ride.kind==='swing')return this.swing(dt)
-  if(['rift','drop','gone','cart'].includes(this.ride.kind)){if(this.ride.kind!=='gone')this.ride.tick(dt);this.g.s.x=this.g.p.x;return true}
+  if(['rift','drop','gone','cart','stage'].includes(this.ride.kind)){if(this.ride.kind!=='gone')this.ride.tick(dt);this.g.s.x=this.g.p.x;return true}
   if(this.ride.kind==='sealbreak'){this.ride.tick(dt);this.g.s.x=this.g.p.x;return true}
   if(this.ride.kind==='unseal'){this.ride.unseal.tick(dt);this.g.s.x=this.g.p.x;return true}
   if(this.caves.motion(dt))return true

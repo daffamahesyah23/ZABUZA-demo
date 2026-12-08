@@ -1,7 +1,7 @@
 // Chapter III runtime (CHAPTER_III.md), driven by Forest: the title, the lessons, rides and boards of the capital
 // arc, and its completion. Story data lives in capital-story.js and capital-lines.js.
 import {RushLesson} from './capital-lesson.js'
-import {SpringBoard,YardBoard,DialBoard} from './capital-boards.js'
+import {SpringBoard,YardBoard,DialBoard,CatalogueBoard,InkBoard} from './capital-boards.js'
 import {drawCapitalProp} from './capital-art.js'
 const $=id=>document.getElementById(id)
 // Pak Tarno's cart at the Puspakencana grain yard, where it stops for the guard, and where they climb out above.
@@ -20,7 +20,7 @@ export class Capital{
   if(s.scene==='royalroad'&&!s.flags.iii_open){g.keys.clear();g.p.face=1;g.d.face=1
    f.banner(f.tr('CHAPTER III','BAB III'),f.tr('The Unwilting Crown','Mahkota yang Tak Layu'),()=>f.say('iiiOpen',()=>g.flag('iii_open'),{focus:g.p.x+40}),{fade:true});return true}
   // first arrivals: a few words as they walk in
-  for(const [scene,flag,key,focus] of [['sendang','iii_sendang','iiiSendang',260],['sendangSpring','iii_spring','iiiSpring',420],['capitalGate','iii_gate','iiiGate',520],['capitalSquare','iii_square','iiiSquare',620],['capitalHealing','iii_healing','iiiHealing',300]])
+  for(const [scene,flag,key,focus] of [['sendang','iii_sendang','iiiSendang',260],['sendangSpring','iii_spring','iiiSpring',420],['capitalGate','iii_gate','iiiGate',520],['capitalSquare','iii_square','iiiSquare',620],['capitalHealing','iii_healing','iiiHealing',300],['capitalArchive','iii_archive','iiiArchive',900]])
    if(s.scene===scene&&!s.flags[flag]){g.keys.clear();f.say(key,()=>g.flag(flag),{focus});return true}
   return false}
  // true when Capital took the interaction
@@ -29,6 +29,8 @@ export class Capital{
   if(o.board==='spring'){new SpringBoard(g,o,()=>f.complete(o));return true}
   if(o.board==='yard'){new YardBoard(g,o,()=>{f.complete(o);f.say('iiiYardDone',()=>this.startCart(),{focus:CART.x})});return true}
   if(o.board==='dial'){new DialBoard(g,o,()=>{f.complete(o);f.say('iiiDial',null,{focus:o.x})});return true}
+  if(o.board==='catalogue'){new CatalogueBoard(g,o,()=>{f.complete(o);this.beside(()=>f.say('iiiFiles',null,{focus:g.p.x+10}))});return true}
+  if(o.board==='ink'){new InkBoard(g,o,()=>{f.complete(o);f.say('iiiInk',null,{focus:o.x-60})});return true}
   if(o.lesson){$('prompt').hidden=true;g.keys.clear();g.p.vx=0;f.say('iiiSpar',()=>{this.lesson=new RushLesson(this,o);this.lesson.begin()},{focus:g.d.x});return true}
   return false}
  tick(dt){const g=this.g,f=this.f,a=this.lesson;if(!a)return
@@ -40,6 +42,9 @@ export class Capital{
   for(const o of g.level.things){if(!o.art||Math.abs(o.x-g.render.cam-320)>360)continue
    if(o.art==='plate7c'){drawCapitalProp(c,'plate7c',o.x,gy-52);const k=Math.round(Math.sin(t*7+o.x)*1.2);c.fillStyle='#3a2a1c';c.fillRect(o.x-1+k,gy-57,1,2)}
    else if(o.art==='crate7c')drawCapitalProp(c,'crate7c',o.x,gy+1)
+   else if(o.art==='catalogue')drawCapitalProp(c,'catalogue',o.x,gy+1)
+   else if(o.art==='lectern'){drawCapitalProp(c,'lectern',o.x,gy+1);const k=.5+.15*Math.sin(t*9)+.08*Math.sin(t*23),gr=c.createRadialGradient(o.x+3,gy-30,1,o.x+3,gy-30,16)
+    gr.addColorStop(0,`rgba(255,220,150,${k})`);gr.addColorStop(1,'rgba(255,220,150,0)');c.fillStyle=gr;c.fillRect(o.x-14,gy-47,34,34)}
    else if(o.art==='portraits')drawCapitalProp(c,'portraits',o.x,gy-72)
    else if(o.art==='dial'){drawCapitalProp(c,'dial',o.x,gy+1);const a=.0+Math.sin(t*23)*.05,cx=o.x,cy=gy-23
     c.strokeStyle='#2a1c14';c.beginPath();c.moveTo(cx+.5,cy+.5);c.lineTo(Math.round(cx+Math.sin(a+.6)*5)+.5,Math.round(cy-Math.cos(a+.6)*5)+.5);c.stroke()
@@ -70,6 +75,12 @@ export class Capital{
    if(r.phase==='through'&&r.cx>1040&&!r.gone){r.gone=true;f.go('capitalSquare',CART.square)}}
   if(r.phase!=='board'&&r.phase!=='climb'){p.x=Math.min(1060,r.cx);d.x=p.x-1}
   p.y=gy;d.y=gy}
+ // Before a close conversation: Daffa walks up to stand at Najwa's side, and they turn to each other.
+ beside(then){const g=this.g,f=this.f,p=g.p,d=g.d,gy=g.level.ground;g.keys.clear();p.vx=d.vx=0
+  const to=p.x+(p.x>g.level.width-60?-30:30)
+  f.ride={kind:'stage',t:0,tick:dt=>{const r=f.ride;r.t+=dt;p.vx=d.vx=0;p.y=d.y=gy;const k=Math.sign(to-d.x)
+   if(Math.abs(to-d.x)>1.5&&r.t<2.5){d.x+=k*72*dt;d.face=k;d.state='walk';d.distance=(d.distance||0)+72*dt;p.face=Math.sign(d.x-p.x)||1;p.state='idle';return}
+   d.x=to;d.state='idle';d.face=Math.sign(p.x-d.x)||-1;p.face=-d.face;f.ride=null;then()}}}
  complete(o){const g=this.g,s=this.s,f=this.f,id=o.id.slice(4)
   if(id==='end'){s.complete=true;s.chapter3Complete=true;s.x=Math.round(g.p.x);f.banner(f.tr('CHAPTER 3 COMPLETED','BAB 3 SELESAI'),'')}}
 }

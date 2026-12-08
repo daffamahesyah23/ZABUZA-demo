@@ -5,6 +5,7 @@ Chapter II|Bab II
 CHAPTER II|BAB II
 Merchant|Pedagang
 Guard|Penjaga
+Archivist Pranata|Juru Tulis Pranata
 Old Harun|Pak Harun
 Sari|Bu Sari
 Danu|Pak Danu

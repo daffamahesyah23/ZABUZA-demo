@@ -356,3 +356,13 @@ Next three steps:
 1. A6 Royal Archive: Juru Tulis Pranata (new atlas), the Register Catalogue board (shelf-code deduction with an exhaustive validator), Daffa's admission about his mother's register, then the Erased Ink board (lenses and a lamp read *Empu Sangga*) and the service stair.
 2. A7 Engine: Lily Warden and Ash Shade creature atlases, the Threads of the Flow board, the Second Seal evidence board (2/3).
 3. Road creatures for Dawn Rush on the royal road; keep each map inside its time budget (`CHAPTER_III.md` §3).
+
+## 2026-12-08 — Chapter III A6 implemented (Claude Code)
+A6 is in (see `CHAPTER_III.md` Part A). The archive runs: Pranata (x 860) → the catalogue cabinet (x 640, three slips) → the files and Daffa's admission → the drafting lectern (x 290, Erased Ink) → the service stair at x 30 to the Engine.
+- Catalogue rules: LINE is the village's dispatch line (Heartwood goes under Arunika); the year is the realm's count, 412 now. Answers: 7-B·survey·372, 7-C·designation·412, 7-B·givers·392.
+- Daffa's admission follows `STORY_OUTLINE.md` 8h: his mother told him she was an Arunika giver and that the cave "knows our blood"; he knew since the cave; "no more halves". It does not reveal how she died; that stays for later.
+- Pranata asks for no slip on the givers: Daffa does ("…Write that one too.").
+Next three steps:
+1. A7 Engine: Lily Warden and Ash Shade creature atlases and combat in `engineChannels`/`engineThreads`.
+2. The Threads of the Flow board (unique solution, Inheritance revealed in full) and the Second Seal evidence board (2/3).
+3. Road creatures for Dawn Rush on the royal road; keep each map inside its time budget (`CHAPTER_III.md` §3).

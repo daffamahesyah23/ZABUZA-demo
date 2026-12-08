@@ -185,3 +185,10 @@
 - Dispatch dial viewer (`DialBoard`), the Crown's portraits, the dial device and the handcart as procedural props.
 - New NPCs: gate guard (two at the gate), Pak Tarno, Ki Harsa, Bu Ratna, Tabib Wisesa (atlases, portraits, voices, markers, Indonesian speaker name for the guard).
 - `tests/capital.py` drags the yard's carts, rides the cart, reads the dial, and stands beside NPCs for its captures.
+
+## 2026-12-08 — Chapter III: the Royal Archive (branch only)
+- `capitalArchive` objective groups: Archivist Pranata, the Register Catalogue, the scraped blueprint; lines `iiiArchive`, `iiiPranata`, `iiiFiles` (Darma, 7-C, the givers' register, Daffa's admission), `iiiInk` (Empu Sangga), Pranata's ambient line.
+- `CatalogueBoard` and `InkBoard` in `capital-boards.js`; rules `CATALOGUE`/`shelfFor`/`catalogueFits` and `INK`/`inkLight`/`inkSearch` in `capital-puzzles.js`; validators in `tests/capital-rules.mjs`.
+- `Capital.beside()`: a short `stage` ride that walks Daffa to Najwa's side before a close conversation.
+- New NPC Pranata (atlas, portrait, voice, marker, Indonesian speaker name); catalogue cabinet and drafting lectern props.
+- `tests/capital.py` pulls two wrong drawers, solves the three slips, checks Daffa's staging, and lights the blueprint.

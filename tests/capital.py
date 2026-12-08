@@ -31,6 +31,7 @@ def run(browser):
      save(s);localStorage.setItem('zabuza.settings.v1',JSON.stringify({instant:true,reduced:true,mute:true,language:lang}))}""",lang)
     def shot(name):
         page.evaluate('observer.render.frame(.1)');page.screenshot(path=str(OUT/(name+'.jpg')),quality=84)
+    def shot_board(name):page.screenshot(path=str(OUT/(name+'.jpg')),quality=84)
     def settle():
         page.wait_for_function('observer.p&&!observer.busy',timeout=30000)
     def talk_through():
@@ -121,14 +122,42 @@ def run(browser):
     def play_dial():
         page.wait_for_selector('.capitalBoard.dial canvas');page.wait_for_timeout(3600);page.screenshot(path=str(OUT/'06d-dial.jpg'),quality=84)
         page.locator('.capitalBoard.dial canvas').click();page.wait_for_function("observer.ui.screen!=='forestBoard'",timeout=6000)
-    SHOTS={'iii_keeper':'03','iii_gendis':'03','iii_sekar':'03','iii_plate':'03','iii_crate':'03','iii_receiver':'03','iii_guards':'05','iii_tarno':'05','iii_ratna':'06','iii_harsa':'06','iii_portraits':'06','iii_wisesa':'06'}
-    TALK=('iii_keeper','iii_receiver','iii_guards','iii_tarno','iii_harsa','iii_portraits','iii_wisesa')
+    def board_tap(kind,x,y):
+        box=page.locator(f'.capitalBoard.{kind} canvas').bounding_box();page.mouse.click(box['x']+x*box['width']/320,box['y']+y*box['height']/204);page.wait_for_timeout(50)
+    def play_catalogue():
+        # The Register Catalogue: two wrong pulls (the tabs appear), then each slip's shelf worked out from the rules.
+        page.wait_for_selector('.capitalBoard.catalogue canvas');page.wait_for_timeout(300)
+        sol=page.evaluate("import('/capital-puzzles.js').then(m=>[0,1,2].map(i=>{const s=m.shelfFor(i),K=m.CATALOGUE;return [K.lines.indexOf(s.line),K.classes.indexOf(s.class),K.years.indexOf(s.year)]}))")
+        board_tap('catalogue',240,150);page.wait_for_timeout(700);board_tap('catalogue',240,150);page.wait_for_timeout(700)
+        assert page.evaluate("observer.ui.screen==='forestBoard'");shot_board('06f-catalogue-wrong')
+        wheels=[(166,44),(214,50),(268,44)];K=page.evaluate("import('/capital-puzzles.js').then(m=>({start:m.CATALOGUE.start,n:[m.CATALOGUE.lines.length,m.CATALOGUE.classes.length,m.CATALOGUE.years.length]}))")
+        cur=K['start'][:]  # the wheels are shared by the slips; each tap on the lower arrow turns one step on
+        for i,want in enumerate(sol):
+            board_tap('catalogue',8+i*46+20,14)
+            for w,(x,ww) in enumerate(wheels):
+                while cur[w]!=want[w]:board_tap('catalogue',x+ww/2,100);cur[w]=(cur[w]+1)%K['n'][w]
+            board_tap('catalogue',240,150);page.wait_for_timeout(500)
+            if i==0:shot_board('06g-catalogue-found')
+            page.wait_for_timeout(1100)
+        page.wait_for_function("observer.ui.screen!=='forestBoard'",timeout=8000)
+    def play_ink():
+        page.wait_for_selector('.capitalBoard.ink canvas');page.wait_for_timeout(300)
+        info=page.evaluate("async()=>{const m=await import('/capital-puzzles.js'),b=await import('/capital-boards.js');return {s:m.inkSearch().solutions[0],L:m.INK.lenses,start:m.INK.start,V:b.INK_VIEW}}")
+        V=info['V'];cell=lambda a,b:(V['x']+(a+.5)*V['cell'],V['y']+(b+.5)*V['cell'])
+        board_tap('ink',V['x']-14,cell(0,info['s']['lamp'])[1])
+        for i,t in enumerate(info['s']['turns']):
+            if t!=info['start']['turns'][i]:board_tap('ink',*cell(*info['L'][i]))
+            if i==2:page.wait_for_timeout(200);shot_board('06h-ink-turning')
+        page.wait_for_timeout(1500);shot_board('06i-ink-read')
+        page.wait_for_function("observer.ui.screen!=='forestBoard'",timeout=8000)
+    SHOTS={'iii_keeper':'03','iii_gendis':'03','iii_sekar':'03','iii_plate':'03','iii_crate':'03','iii_receiver':'03','iii_guards':'05','iii_tarno':'05','iii_ratna':'06','iii_harsa':'06','iii_portraits':'06','iii_wisesa':'06','iii_pranata':'06','iii_catalogue':'06','iii_ink':'06'}
+    TALK=('iii_keeper','iii_receiver','iii_guards','iii_tarno','iii_harsa','iii_portraits','iii_wisesa','iii_pranata')
     # Visit every map in story order and finish each objective group.
     seen=[];state=[]
     info_carts=lambda:page.evaluate("import('/capital-puzzles.js').then(m=>m.YARD.carts)")
     for step in range(80):
         nxt=page.evaluate("""async()=>{const {pending,routeLink,targetMap}=await import('/forest-story.js');const s=observer.s
-         const p=pending(s);if(p.length)return {act:'do',id:p[0].id,x:p[0].actor?p[0].x-22:p[0].x}
+         const p=pending(s);if(p.length)return {act:'do',id:p[0].id,x:p[0].actor?p[0].x-22:p[0].board==='catalogue'||p[0].board==='ink'?p[0].x+26:p[0].x}
          const l=routeLink(s);return l?{act:'go',to:l.to,x:l.x}:{act:'none',goal:targetMap(s)}}""")
         if nxt['act']=='none':break
         page.evaluate(f"observer.p.x={nxt['x']};observer.s.x={nxt['x']}");page.wait_for_timeout(80)
@@ -147,6 +176,16 @@ def run(browser):
             if nxt['id']=='iii_pools':play_spring();talk_through()
             if nxt['id']=='iii_yard':state[:]=info_carts();play_yard();ride_cart()
             if nxt['id']=='iii_dial':play_dial();page.wait_for_timeout(200);shot('06e-dial-talk');talk_through()
+            if nxt['id']=='iii_catalogue':
+                play_catalogue();page.wait_for_function('observer.cine.running&&!observer.forest.ride',timeout=8000)
+                assert abs(page.evaluate('observer.d.x-observer.p.x'))<=32,'Daffa comes to stand beside Najwa'
+                for n in range(40):
+                    if not page.evaluate('observer.cine.running'):break
+                    if n==14:shot('06j-files-register')
+                    if n==19:shot('06k-files-admission')
+                    page.keyboard.press('KeyE');page.wait_for_timeout(60)
+                talk_through()
+            if nxt['id']=='iii_ink':play_ink();page.wait_for_timeout(200);shot('06l-ink-talk');talk_through()
             assert page.evaluate(f"observer.s.flags['{nxt['id']}']"),nxt
         if page.evaluate('observer.s.complete'):break
     page.wait_for_timeout(400);talk_through();shot('99-complete')

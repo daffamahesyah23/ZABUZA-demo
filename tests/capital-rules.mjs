@@ -22,3 +22,27 @@ import {YARD,yardGrid,reach,slide,yardSolved,yardSearch} from '../dist/capital-p
  assert.ok(yardSolved(cs));assert.ok(path.length>=10,'at least ten moves: '+path.length)
  assert.equal(slide(YARD.carts,0,1),null,'a blocked cart does not move');assert.deepEqual(reach(YARD.carts,0),[0,0])
  console.log('PASS Grain Yard: '+states+' states explored, shortest solution '+path.length+' moves')}
+// Register Catalogue: each slip leads to exactly one shelf on the wheels, the shelves are the ones the story needs,
+// and a wrong wheel never answers a slip.
+import {CATALOGUE,shelfFor,catalogueFits} from '../dist/capital-puzzles.js'
+{const K=CATALOGUE,want=[['7-B','survey',372],['7-C','designation',412],['7-B','register',392]]
+ K.slips.forEach((_,i)=>{let hits=[]
+  for(let a=0;a<K.lines.length;a++)for(let b=0;b<K.classes.length;b++)for(let c=0;c<K.years.length;c++)if(catalogueFits(i,[a,b,c]).every(Boolean))hits.push([a,b,c])
+  assert.equal(hits.length,1,'slip '+(i+1)+' fits exactly one shelf');const s=shelfFor(i)
+  assert.deepEqual([s.line,s.class,s.year],want[i],'slip '+(i+1)+' shelf')
+  assert.ok(!catalogueFits(i,K.start).every(Boolean),'the wheels do not start on slip '+(i+1)+'’s shelf')})
+ assert.equal(shelfFor(0).year,K.now-40,'the survey is forty years old');assert.ok(shelfFor(1).year>shelfFor(0).year)
+ console.log('PASS Register Catalogue: 3 slips, each one shelf out of '+K.lines.length*K.classes.length*K.years.length)}
+// Erased Ink: of every lamp position and lens setting, only one route of light reads the name; the start does not,
+// and the route turns on every lens.
+import {INK,inkLight,inkSolved,inkSearch,onPage} from '../dist/capital-puzzles.js'
+{const {configs,solutions,routes}=inkSearch()
+ assert.equal(routes,1,'one route of light reads the name');assert.ok(solutions.length>=1)
+ assert.ok(!inkSolved(INK.start.lamp,INK.start.turns),'the desk does not start solved')
+ const {lamp,turns}=solutions[0],path=inkLight(lamp,turns).path
+ assert.equal(INK.lenses.filter(([x,y])=>path.some(([a,b])=>a===x&&b===y)).length,INK.lenses.length,'the light passes every lens')
+ const moves=(lamp!==INK.start.lamp)+turns.filter((t,i)=>t!==INK.start.turns[i]).length
+ assert.ok(moves>=4,'at least four changes from the start: '+moves)
+ assert.ok(INK.blocks.every(([x,y])=>!onPage(x,y))&&INK.lenses.every(([x,y])=>!onPage(x,y)),'nothing stands on the page')
+ const glare=inkLight(lamp,turns.map((t,i)=>i===1?1-t:t));assert.notEqual(glare.end,'name')
+ console.log('PASS Erased Ink: '+configs+' desk settings, '+solutions.length+' read the name, by one route of '+path.length+' squares in '+moves+' changes')}

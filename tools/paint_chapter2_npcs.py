@@ -22,7 +22,7 @@ import paint_actors as pa
 from paint_actors import Painter, legs, blade, NAJWA, DAFFA, CW, CH, AX, AY, STATES
 ROOT=Path(__file__).resolve().parents[1]
 CHAR=ROOT/'dist'/'assets'/'characters'
-PEOPLE=['najwa','daffa','healer','edrin','girl','villager','mina','rani','suri','fatih','nada','bayu','abiyan','trader','harun','ilham','sari','danu','nisa','sekar','gendis','wiryo','guard','tarno','harsa','ratna','wisesa']
+PEOPLE=['najwa','daffa','healer','edrin','girl','villager','mina','rani','suri','fatih','nada','bayu','abiyan','trader','harun','ilham','sari','danu','nisa','sekar','gendis','wiryo','guard','tarno','harsa','ratna','wisesa','pranata']
 
 # Palettes keep the Chapter I key names so legs() and blade() read them unchanged.
 TRADER=DAFFA|dict(ink='#2a2422',dark='#241f21',hair='#332b2b',mid='#463a37',light='#5c4c45',glint='#76625a',
@@ -118,7 +118,13 @@ WISESA=DAFFA|dict(ink='#221e20',dark='#1e1b1d',hair='#2e2a2c',mid='#5a5658',ligh
  skinDark='#96603f',skin='#c2845e',skinLight='#d89c74',
  coat='#ece6da',coatDark='#c8c0b0',trim='#c9a45c',ivory='#f4f0e6',ivoryMid='#d8d0c0',ivoryDark='#b0a898',
  lower='#e2dccf',lowDark='#bcb4a4',lowLight='#f2eee4',boot='#5a4434',bootLight='#7a5c48')
-PALETTES=dict(guard=GUARD,tarno=TARNO,harsa=HARSA,ratna=RATNA,wisesa=WISESA,sekar=SEKAR,gendis=GENDIS,wiryo=WIRYO,fatih=FATIH,nada=NADA,bayu=BAYU,abiyan=ABIYAN,trader=TRADER,harun=HARUN,ilham=ILHAM,sari=SARI,danu=DANU,nisa=NISA)
+# Juru Tulis Pranata: the old archivist of the Royal Archive. Thin and a little stooped; white hair combed round a bald crown,
+# half-moon spectacles, a quill behind the ear, a long slate-green archive coat with a gold lily pin, a ledger under the arm.
+PRANATA=DAFFA|dict(ink='#1f1e22',dark='#9a968e',hair='#d8d4cc',mid='#e6e2da',light='#f4f0e8',glint='#fbf8f2',
+ skinDark='#9e6a4c',skin='#c88f68',skinLight='#dca67e',
+ coat='#4a5a4c',coatDark='#344236',trim='#c9a45c',ivory='#e8e0cc',ivoryMid='#c8bea6',ivoryDark='#a09680',
+ lower='#2e2c30',lowDark='#1e1c20',lowLight='#424046',boot='#2a2220',bootLight='#46383a')
+PALETTES=dict(pranata=PRANATA,guard=GUARD,tarno=TARNO,harsa=HARSA,ratna=RATNA,wisesa=WISESA,sekar=SEKAR,gendis=GENDIS,wiryo=WIRYO,fatih=FATIH,nada=NADA,bayu=BAYU,abiyan=ABIYAN,trader=TRADER,harun=HARUN,ilham=ILHAM,sari=SARI,danu=DANU,nisa=NISA)
 CHILD=('abiyan','nisa','gendis')
 
 def sleeve_arm(p,c,shoulder,elbow,hand,far,upper,fore=None):
@@ -364,7 +370,19 @@ def wisesa_head(p,c):
     L('#b08a3a',(1,-29),(4,-29));L('#b08a3a',(5,-28),(7,-28))  # thin brass spectacle rim and arm
     P(c['mid'],(2,-22),(4,-22),(3,-19));D(c['light'],3,-21)  # a neat grey goatee
 
-HEADS=dict(guard=guard_head,tarno=tarno_head,harsa=harsa_head,ratna=ratna_head,wisesa=wisesa_head,sekar=sekar_head,gendis=gendis_head,wiryo=wiryo_head,trader=trader_head,fatih=fatih_head,nada=nada_head,bayu=bayu_head,abiyan=abiyan_head,harun=harun_head,ilham=ilham_head,sari=sari_head,danu=danu_head,nisa=nisa_head)
+def pranata_head(p,c):
+    P,L,D=p.poly,p.line,p.pixel
+    # A bald crown with a neat rim of white hair, half-moon spectacles low on the nose, a quill tucked behind the ear.
+    P(c['ink'],(-8,-30),(-8,-34),(-5,-37),(0,-38),(5,-37),(8,-34),(8,-31))
+    P(c['skinDark'],(-7,-31),(-7,-34),(-5,-36),(0,-37),(5,-36),(7,-34),(7,-31))
+    P(c['skin'],(-5,-32),(-5,-34),(-3,-35),(2,-36),(5,-35),(6,-33),(6,-31))
+    L(c['skinLight'],(0,-35),(3,-35));D('#f0c098',1,-34)
+    P(c['dark'],(-8,-27),(-8,-32),(-6,-33),(-5,-29),(-6,-26));L(c['hair'],(-7,-32),(-7,-28));D(c['light'],-6,-31)
+    L('#c8bea6',(-7,-33),(-11,-38));L('#f2ecdc',(-6,-34),(-10,-39));D('#2a2224',-6,-33)  # the quill
+    L(c['hair'],(1,-30),(3,-30))  # white brow
+    L('#b08a3a',(1,-27),(4,-27));D('#dfe9e4',2,-28);D('#cfe0dc',3,-28);L('#b08a3a',(5,-28),(7,-29))  # half-moon spectacles
+
+HEADS=dict(pranata=pranata_head,guard=guard_head,tarno=tarno_head,harsa=harsa_head,ratna=ratna_head,wisesa=wisesa_head,sekar=sekar_head,gendis=gendis_head,wiryo=wiryo_head,trader=trader_head,fatih=fatih_head,nada=nada_head,bayu=bayu_head,abiyan=abiyan_head,harun=harun_head,ilham=ilham_head,sari=sari_head,danu=danu_head,nisa=nisa_head)
 
 def npc(kind,state,f,n,portrait_scale=False):
     p=Painter();c=PALETTES[kind]
@@ -384,7 +402,7 @@ def npc(kind,state,f,n,portrait_scale=False):
     if cower:bob=6;lean=f%2
     if state=='dodge':bob=[1,2,3,4,4,3,2,1][f];lean=[1,2,3,4,4,3,2,1][f]
     if state=='defeat':bob=[0,1,3,5,8,10,12,12][f];lean=[-1,-2,-2,-3,-4,-5,-6,-6][f]
-    stoop=1 if kind in ('nada','harun','harsa') else 0
+    stoop=1 if kind in ('nada','harun','harsa','pranata') else 0
     if kind in ('nada','harun','harsa') and walk:bob=int(abs(phaseSin)>.7)  # a slower, shorter step
     def gait(side):
         base=-3 if side==1 else 3;v=phaseSin*side
@@ -436,7 +454,7 @@ def npc(kind,state,f,n,portrait_scale=False):
               bayu=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),abiyan=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),harun=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),
               ilham=((c['coat'],c['coatDark']),None),sari=((c['coat'],c['coatDark']),None),danu=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),nisa=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),
               sekar=((c['coat'],c['coatDark']),None),gendis=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),wiryo=((c['coat'],c['coatDark']),None),
-              guard=((c['ivoryMid'],c['ivoryDark']),None),tarno=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),harsa=((c['coat'],c['coatDark']),None),ratna=((c['coat'],c['coatDark']),None),wisesa=((c['coat'],c['coatDark']),None))[kind]
+              guard=((c['ivoryMid'],c['ivoryDark']),None),tarno=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),harsa=((c['coat'],c['coatDark']),None),ratna=((c['coat'],c['coatDark']),None),wisesa=((c['coat'],c['coatDark']),None),pranata=((c['coat'],c['coatDark']),None))[kind]
     sleeve_arm(p,c,(4,-20),(6-opp,-16) if not cower else (8,-15),(5-opp,-12) if not cower else (7,-10),True,*back)
     # Torso, by character.
     if kind=='bayu':
@@ -580,6 +598,14 @@ def npc(kind,state,f,n,portrait_scale=False):
         p.line(c['trim'],(1,-22),(1,-3));p.line('#e0bd6a',(2,-22),(2,-3))
         for y in (-18,-9):p.pixel('#8a6a34',1,y);p.pixel('#e0bd6a',0,y);p.pixel('#e0bd6a',2,y)
         p.line('#b0a080',(-5,-13),(5,-13))
+    if kind=='pranata':
+        # The long archive coat to the shins over dark trousers, a row of cloth buttons, a gold lily pin at the breast.
+        p.poly(c['ink'],(-6,-13),(5,-13),(6,-5),(5,-3),(-5,-3),(-7,-5))
+        p.poly(c['coatDark'],(-5,-12),(4,-12),(5,-5),(4,-4),(-4,-4),(-6,-5))
+        p.poly(c['coat'],(-3,-12),(4,-12),(4,-5),(-2,-4))
+        p.line(c['coatDark'],(1,-22),(1,-4));[p.pixel('#24302a',2,y) for y in (-20,-17,-14,-11,-8)]
+        p.line(c['ivoryMid'],(-1,-22),(2,-22))
+        p.pixel(c['trim'],-2,-19);p.pixel('#e0bd6a',-2,-20);p.pixel(c['trim'],-3,-19);p.pixel(c['trim'],-1,-19)
     if kind=='abiyan':
         # An oversized cream shirt with a patched elbow and knee-length shorts.
         p.poly(c['ink'],(-6,-14),(6,-14),(7,-8),(6,-6),(-6,-6),(-7,-8))
@@ -608,6 +634,7 @@ def npc(kind,state,f,n,portrait_scale=False):
         if kind=='tarno':hx,hy=-1,-12;ex,ey=-5,-15
         if kind=='ratna':hx,hy=2,-16;ex,ey=-4,-15     # holds out a mango
         if kind=='wisesa':hx,hy=1,-15;ex,ey=-5,-15    # hands folded at the waist
+        if kind=='pranata':hx,hy=-4,-11;ex,ey=-6,-16  # the register carried at the hip
     if kind in ('nada','harun','harsa') and walk:hx,hy=4-opp*.3,-12;ex,ey=-1-opp*.3,-15
     if kind=='guard' and walk:hx,hy=8,-14;ex,ey=3,-17
     if sit:hx,hy=3,-10;ex,ey=-4,-12
@@ -629,7 +656,7 @@ def npc(kind,state,f,n,portrait_scale=False):
                bayu=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),abiyan=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),harun=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),
                ilham=((c['coat'],c['coatDark']),None),sari=((c['coat'],c['coatDark']),None),danu=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),nisa=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),
                sekar=((c['coat'],c['coatDark']),None),gendis=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),wiryo=((c['coat'],c['coatDark']),None),
-               guard=((c['ivory'],c['ivoryMid']),None),tarno=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),harsa=((c['coat'],c['coatDark']),None),ratna=((c['coat'],c['coatDark']),None),wisesa=((c['coat'],c['coatDark']),None))[kind]
+               guard=((c['ivory'],c['ivoryMid']),None),tarno=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),harsa=((c['coat'],c['coatDark']),None),ratna=((c['coat'],c['coatDark']),None),wisesa=((c['coat'],c['coatDark']),None),pranata=((c['coat'],c['coatDark']),None))[kind]
     calm=state in ['idle','talk','walk']
     if kind=='danu' and calm:
         # The hoe rides on his shoulder, blade behind him.
@@ -641,6 +668,11 @@ def npc(kind,state,f,n,portrait_scale=False):
         p.poly(c['ink'],(sx-2,-50),(sx,-57),(sx+2,-50),(sx,-48));p.poly('#b8bcc2',(sx-1,-50),(sx,-55),(sx+1,-50));p.pixel('#e8ecf0',sx,-54)
         p.pixel('#7a2a30',sx-1,-48);p.pixel('#7a2a30',sx-1,-47);p.pixel('#a8473b',sx-2,-46)
     sleeve_arm(p,c,(-4,-20),(ex,ey),(hx,hy),False,*front)
+    if kind=='pranata' and calm:
+        # A slim register bound in maroon, a gold lily on its spine, carried against the hip.
+        p.poly(c['ink'],(hx-3,hy-5),(hx+2,hy-5),(hx+2,hy+3),(hx-3,hy+3));p.poly('#6a1e26',(hx-2,hy-4),(hx+1,hy-4),(hx+1,hy+2),(hx-2,hy+2))
+        p.line('#e8e0cc',(hx+1,hy-4),(hx+1,hy+1));p.pixel('#e0bd6a',hx-1,hy-2);p.pixel('#c9a45c',hx-1,hy-1)
+        p.pixel(c['skin'],hx,hy-1);p.pixel(c['skin'],hx-1,hy)
     if kind=='ratna' and calm:
         p.ellipse(c['ink'],hx-2,hy-4,hx+2,hy);p.ellipse('#e8a030',hx-1,hy-3,hx+1,hy-1);p.pixel('#f8d060',hx-1,hy-3);p.pixel('#7a9a30',hx,hy-5)
     if kind=='sari' and calm:
