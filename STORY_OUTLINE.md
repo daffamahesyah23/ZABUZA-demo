@@ -523,3 +523,19 @@ Memberi vs mengambil.
 - **Nama yang bocor:** jangan sampai nama Empu Sangga muncul sebelum Bab 3.
 - **Najwa tidak boleh memakai Zabuza di Engine sebelum Daffa merebutnya.** Kalau Najwa bisa langsung ke Engine setelah mendapat Zabuza, pengkhianatan di Tanah Abu harus terjadi seketika. Itu sudah sesuai rencana.
 - **Pemicu Sendang (Bab 3) harus terasa sebagai akibat Bab 2.** Contohnya register 7-C bertanggal setelah Segel Pertama pecah.
+
+---
+
+## 2026-12-08 (lanjutan 8): keputusan user soal potongan Daffa dan akhir cerita
+
+### Disepakati
+- **Daffa terdaftar** di register 7-B (lahir di Arunika). Ayunan besarnya di jantung Engine ikut menghapus perasaannya sendiri. Itu memang tujuannya.
+- **Potongan pertama:** sebelum ke Engine, Daffa memakai Zabuza untuk **menghapus perasaannya kepada Najwa**, demi menghilangkan keraguan terhadap tujuannya.
+- **Najwa menggagalkan rencana Daffa.** Ini inti akhir cerita.
+
+### Usulan: cara Najwa menggagalkannya
+1. Pertarungan terakhir di jantung Engine. Najwa yang mendaratkan pukulan penentu (kanon `CLAUDE.md` §2).
+2. Cermin Bab 1: dulu Daffa menahan pukulan maut untuk Najwa sampai pedangnya patah. Di akhir, giliran Najwa yang menahan ayunan Daffa ke jantung Engine.
+3. Setelah merebut kembali Zabuza, Najwa memotong **benang-benang palsu Engine** (tujuannya sendiri): korban dipulihkan, penderitaan pulang ke pemiliknya, dan kematian raja yang tertunda pulang.
+4. Potongan terakhir Najwa: Zabuza **mengembalikan** apa yang Daffa potong dari dirinya sendiri, yaitu perasaannya kepada Najwa. Daffa merasakan semuanya lagi, termasuk apa yang sudah dia lakukan. Persahabatan yang tulus kembali, tepat di akhir.
+5. Terbuka: nasib Daffa setelah itu (hidup, menebus, atau mati) dan nasib Zabuza (disimpan, dipatahkan, atau dikembalikan ke Empu Sangga).
