@@ -15,7 +15,7 @@ const outHelped=[
 ]
 const outNormal=[
  ['Najwa','Daylight... We’re out.','Cahaya matahari... Kita keluar.'],
- ['Daffa','Next time, we ask someone from Arunika for directions first.','Lain kali kita tanya jalan dulu ke orang Arunika.'],
+ ['Daffa','So that’s what showing your resolve looks like. Mostly walking in circles.','Jadi begitu ya rasanya menunjukkan tekad. Kebanyakan sih jalan muter-muter.'],
  ['Najwa','Look over there. Those wagons carry the royal crest.','Lihat ke sana. Kereta-kereta itu berlambang kerajaan.']
 ]
 // Ambushes wait in Cave I, where a wrong gate always leads back; they stand between Najwa and the gates.

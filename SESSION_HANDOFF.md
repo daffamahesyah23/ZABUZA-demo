@@ -199,3 +199,4 @@ Next three steps:
 3. Push to `main` and the `/chapter2/` page only when the user asks.
 Tests in a scratch copy: mechanics, forest-rules, forest.py, forest-retry.py, caves.py, chapter.py, feedback.py and the offline display test all PASS.
 - Update: lore suggestions 1, 2, 3, 5, 6 and 7 applied (A.10). Suggestions 4 and 8 are waiting for the user's answer. caves.py and forest.py PASS.
+- Update: Bayu's seal guess and directions, Fatih→Nada, the records reaction and the cave oath lore are applied (A.10). Still open: whether to rename to "grassroot gate", and whether to delete the orphaned `backgrounds/arunika.webp`.

@@ -278,18 +278,28 @@ export const lines = {
  "bayu": [
   [
    "Bayu",
-   "Visitors. Abiyan said you’d come. What brings you this deep into Everwold?",
-   "Ada tamu. Abiyan sudah bilang kalian bakal datang. Ada urusan apa sampai sedalam ini ke Everwold?"
+   "Visitors. What brings you this deep into Everwold?",
+   "Ada tamu. Ada urusan apa sampai sedalam ini ke Everwold?"
   ],
   [
    "Najwa",
-   "We’re looking for a seal hidden somewhere in this forest.",
-   "Kami mencari segel yang tersembunyi di hutan ini."
+   "We’re looking for a seal. According to this map, the first one is somewhere in Everwold.",
+   "Kami mencari segel. Menurut peta ini, segel pertama ada di suatu tempat di Everwold."
   ],
   [
    "Bayu",
-   "A seal... If anything in this forest is sealed away, it’s behind the Heartwood gate, in the old district past this workshop.",
-   "Segel, ya... Kalau ada yang disegel di hutan ini, tempatnya di balik gerbang Heartwood, di kawasan lama di sebelah bengkel ini."
+   "A seal? I don’t know anything about seals. I’m only a blacksmith.",
+   "Segel? Aku nggak tahu apa-apa soal segel. Aku cuma pandai besi."
+  ],
+  [
+   "Bayu",
+   "But in all of Everwold there’s only one place anyone ever bothered to lock: the Heartwood gate, in the old district behind this workshop.",
+   "Tapi di seluruh Everwold, cuma ada satu tempat yang sengaja dikunci orang: gerbang Heartwood, di kawasan lama di belakang bengkel ini."
+  ],
+  [
+   "Bayu",
+   "The old folk say something is kept behind it. We were told to stay away from it as children.",
+   "Kata orang-orang tua, ada sesuatu yang dijaga di baliknya. Dari kecil kami dilarang mendekat."
   ],
   [
    "Bayu",
@@ -298,8 +308,8 @@ export const lines = {
   ],
   [
    "Bayu",
-   "That’s why the district was abandoned. The children are told to stay away.",
-   "Makanya kawasan itu ditinggalkan. Anak-anak dilarang main ke sana."
+   "That’s why the district was abandoned.",
+   "Makanya kawasan itu ditinggalkan."
   ],
   [
    "Daffa",
@@ -414,6 +424,71 @@ export const lines = {
    "Daffa",
    "I value my physical health.",
    "Aku masih sayang badanku."
+  ],
+  [
+   "Bayu",
+   "Now. Do you two still mean to go through that gate?",
+   "Nah. Kalian masih berniat lewat gerbang itu?"
+  ],
+  [
+   "Najwa",
+   "We have to. Our friend in Teluknaga gets worse every day. If the seal is in there, we’re going in.",
+   "Harus, Pak. Teman kami di Teluknaga makin parah tiap hari. Kalau segelnya ada di dalam, kami masuk."
+  ],
+  [
+   "Bayu",
+   "I thought as much. Then listen carefully.",
+   "Sudah kuduga. Kalau begitu dengarkan baik-baik."
+  ],
+  [
+   "Bayu",
+   "The old district is behind my yard. Go out the east side of the workshop and follow the path.",
+   "Kawasan lama ada di belakang halamanku. Keluar lewat sisi timur bengkel, ikuti jalan setapaknya."
+  ],
+  [
+   "Bayu",
+   "Before the road was closed, the royal workers kept an office there. The ones who came to install those measuring devices.",
+   "Sebelum jalan ditutup, petugas kerajaan berkantor di sana. Mereka yang datang memasang alat ukur itu."
+  ],
+  [
+   "Najwa",
+   "The devices Nek Nada told us about?",
+   "Alat ukur yang diceritakan Nek Nada?"
+  ],
+  [
+   "Bayu",
+   "The same. When the road closed, they left in a hurry. Their papers are still lying around.",
+   "Iya, yang itu. Waktu jalan ditutup, mereka pergi buru-buru. Kertas-kertas mereka masih berserakan sampai sekarang."
+  ],
+  [
+   "Bayu",
+   "I served the king long enough to know: royal clerks write everything down. Every order, every date.",
+   "Aku cukup lama mengabdi pada raja. Juru tulis kerajaan itu mencatat semuanya: tiap perintah, tiap tanggal."
+  ],
+  [
+   "Daffa",
+   "So if something happened here, there’ll be a record of it.",
+   "Berarti kalau ada yang terjadi di sini, pasti ada catatannya."
+  ],
+  [
+   "Bayu",
+   "If you can put the pages in the right order. Read them all before you go near the gate.",
+   "Kalau kalian bisa menyusun halamannya dengan benar. Baca dulu semuanya sebelum mendekati gerbang."
+  ],
+  [
+   "Najwa",
+   "Thank you, Pak Bayu.",
+   "Terima kasih, Pak Bayu."
+  ],
+  [
+   "Bayu",
+   "Don’t thank me yet. Thank me when you come back.",
+   "Jangan berterima kasih dulu. Nanti saja, waktu kalian sudah kembali."
+  ],
+  [
+   "Daffa",
+   "Deal. We’ll come back to thank you, with interest.",
+   "Siap. Nanti kami kembali buat berterima kasih, plus bunganya."
   ]
  ],
  "classification": [
@@ -859,8 +934,8 @@ export const lines = {
   ],
   [
    "Najwa",
-   "We’re looking for something hidden in this forest.",
-   "Kami lagi mencari sesuatu yang tersembunyi di hutan ini."
+   "We’re looking for something hidden in this forest. Something that might help everyone in Elaris who’s sick with the Ashening.",
+   "Kami mencari sesuatu yang tersembunyi di hutan ini. Sesuatu yang mungkin bisa menolong orang-orang di seluruh Elaris yang kena Ashening."
   ],
   [
    "Merchant",
@@ -879,23 +954,53 @@ export const lines = {
   ],
   [
    "Merchant",
-   "Three gates in every hall, and only one goes on. Nobody gets through except Arunika folk. They learn the way from their parents, and their parents learned it before them.",
-   "Tiap ruangan ada tiga gerbang, dan cuma satu yang benar. Nggak ada yang bisa lewat selain orang Arunika. Mereka hafal polanya turun-temurun dari orang tua mereka."
+   "Three gates in every hall, and only one goes on. Choose wrong, and the cave sends you back to the start.",
+   "Tiap ruangan ada tiga gerbang, dan cuma satu yang benar. Salah pilih, gua itu bakal mengembalikan kalian ke awal."
   ],
   [
    "Najwa",
-   "And you?",
-   "Kalau Bapak?"
+   "Do you know the way?",
+   "Bapak tahu jalannya?"
   ],
   [
    "Merchant",
-   "Me? I sell my wares here at the mouth and wait for them to come out. I’m not fool enough to go in.",
-   "Saya? Saya jualan di mulut gua ini, nunggu mereka keluar. Saya nggak senekat itu buat masuk."
+   "I was born in Arunika. Of course I know it.",
+   "Saya lahir di Arunika. Tentu saya tahu."
+  ],
+  [
+   "Merchant",
+   "But our elders swore an oath: the way through is never told to outsiders. That cave is the only thing keeping Arunika safe.",
+   "Tapi para tetua kami sudah bersumpah: jalan itu tak boleh diberitahukan ke orang luar. Cuma gua itu yang menjaga Arunika tetap aman."
   ],
   [
    "Daffa",
-   "Good thing we are.",
-   "Untung kami cukup nekat."
+   "Not even to the people who just saved you from becoming firewood?",
+   "Bahkan ke orang yang barusan menyelamatkan Bapak dari jadi kayu bakar?"
+  ],
+  [
+   "Merchant",
+   "Not even then. I’m sorry. An oath is an oath.",
+   "Tetap nggak bisa. Maaf, sumpah tetap sumpah."
+  ],
+  [
+   "Merchant",
+   "But the old folk also say the cave never stops anyone who refuses to give up.",
+   "Tapi kata orang tua kami, gua itu nggak pernah menahan orang yang pantang menyerah."
+  ],
+  [
+   "Merchant",
+   "If you’re truly serious about saving the people of Elaris, show your resolve in there.",
+   "Kalau kalian sungguh-sungguh ingin menyelamatkan orang-orang Elaris, tunjukkan tekad kalian di dalam sana."
+  ],
+  [
+   "Najwa",
+   "Then we’ll show it.",
+   "Kalau begitu akan kami tunjukkan."
+  ],
+  [
+   "Daffa",
+   "Good thing we’re both stubborn.",
+   "Untung kami berdua keras kepala."
   ]
  ],
  "abiyanAsk": [
@@ -1002,6 +1107,18 @@ export const lines = {
    "Old Harun",
    "Read the carving by the gate. The kingdom would rather it were forgotten.",
    "Baca ukiran di dekat gerbang. Kerajaan lebih suka cerita itu dilupakan."
+  ]
+ ],
+ "recordsDone": [
+  [
+   "Najwa",
+   "The medicine was sent two months before the first case. Why prepare medicine for an illness nobody had yet?",
+   "Obatnya sudah dikirim dua bulan sebelum kasus pertama. Kenapa mereka menyiapkan obat untuk penyakit yang belum ada?"
+  ],
+  [
+   "Daffa",
+   "Good question. Maybe the answer is somewhere here.",
+   "Pertanyaan bagus. Mungkin jawabannya ada di sini."
   ]
  ]
 }
