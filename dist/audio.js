@@ -306,7 +306,7 @@ function fx(key = '') {
   if (k.startsWith('talk') || k.startsWith('dialog')) {
     if (ctx.currentTime-lastTalk < .078) return;
     lastTalk = ctx.currentTime;
-    const f = k.includes('daffa')?168:k.includes('wiryo')?142:k.includes('sekar')?205:k.includes('gendis')?300:k.includes('edrin')?122:k.includes('healer')?185:235;
+    const f = k.includes('daffa')?168:k.includes('wiryo')?142:k.includes('guard')?128:k.includes('tarno')?150:k.includes('harsa')?132:k.includes('ratna')?228:k.includes('wisesa')?176:k.includes('sekar')?205:k.includes('gendis')?300:k.includes('edrin')?122:k.includes('healer')?185:235;
     tone(f*rand(.96,1.04),f*.91,.058,.072,'triangle','dialogue');
     return;
   }
@@ -349,6 +349,7 @@ function fx(key = '') {
     case 'otherworld': tone(61,58,3.2,.09,'sine','sfx',0,.6);tone(122,119,3.2,.04,'triangle','sfx',.2,.8);tone(1975,1940,2.4,.012,'sine','sfx',.4,.9);noise(3,.06,700,820,.95,'sfx',.3);break;
     case 'portal-flash': noise(.5,.3,1800,6000,.5);chime([86,93,98],'sfx',.07,.05);break;
     case 'whoosh': noise(.45,.36,500,3600,.6);tone(300,900,.35,.06,'sine');break;
+    case 'cart-roll': noise(.32,.22,380,160,.9);tone(70,58,.28,.12,'triangle');tone(410,520,.09,.025,'sawtooth','sfx',.16);break;
     case 'thud': noise(.2,.5,600,90,.8);tone(90,45,.2,.26,'triangle');break;
     case 'rustle': noise(.8,.15,2500,4200,.5);noise(.5,.1,3200,2200,.6,'sfx',.3);break;
     // Harun's key: the bit scraping into the lock, the wards giving, the root lattice creaking and burning away.

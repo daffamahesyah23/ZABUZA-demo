@@ -177,3 +177,11 @@
 - New NPCs Pak Wiryo, Mbok Sekar and Gendis (atlases, portraits, voices, quest markers).
 - Spring Pools board (`capital-boards.js`, rules in `capital-puzzles.js`, `tests/capital-rules.mjs`).
 - `tests/capital.py` solves the board by tapping the canvas and hardens the Dawn Rush lesson steps.
+
+## 2026-12-08 — Chapter III: Puspakencana gate, Upper City, Hall of Healing (branch only)
+- Objective groups for `capitalGate`, `capitalSquare`, `capitalHealing`; their lines and ambient lines in `capital-lines.js`.
+- Grain Yard board (`YardBoard`, drag carts along their shafts) with rules and `yardSearch` in `capital-puzzles.js`; validator in `tests/capital-rules.mjs`.
+- The cart ride (`Capital.startCart`, a `cart` ride in `forest.js`): they climb under the tarp, Pak Tarno pulls the cart to the gate, the guard waves him on, and the fade carries them into the Upper City.
+- Dispatch dial viewer (`DialBoard`), the Crown's portraits, the dial device and the handcart as procedural props.
+- New NPCs: gate guard (two at the gate), Pak Tarno, Ki Harsa, Bu Ratna, Tabib Wisesa (atlases, portraits, voices, markers, Indonesian speaker name for the guard).
+- `tests/capital.py` drags the yard's carts, rides the cart, reads the dial, and stands beside NPCs for its captures.

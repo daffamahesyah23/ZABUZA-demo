@@ -1,6 +1,6 @@
 // Chapter III boards (CHAPTER_III.md §5), painted procedurally on a 320×204 canvas in the shared board frame.
 // Rules live in capital-puzzles.js so tests/capital-rules.mjs can check them.
-import {SPRING,pour,springSolved} from './capital-puzzles.js'
+import {SPRING,pour,springSolved,YARD,reach,slide,yardSolved,cells} from './capital-puzzles.js'
 const W=320,H=204
 class CapitalBoard{
  constructor(game,o,done,k,title,help,place){
@@ -111,5 +111,126 @@ export class SpringBoard extends CapitalBoard{
   if(this.sel>=0){const p=POOLS[this.sel];c.fillStyle=`rgba(230,199,142,${.25+.2*Math.sin(t*6)})`;c.fillRect(p.x-5,p.top-10,p.w+10,2)}
   c.fillStyle='#d8ccae';c.font='8px Pixel';c.textAlign='left';c.fillText(this.tr('Pours: ','Tuangan: ')+this.pours,8,H-6)
   if(this.finishing){const k=Math.min(1,this.finishing.t/1.4),p=POOLS[0];c.fillStyle=`rgba(255,236,170,${.6*Math.sin(k*Math.PI)})`;c.fillRect(p.x+p.w/2-3,p.floor-6,6,3);c.fillRect(p.x+p.w/2-1,p.floor-9,2,9)}
+ }
+}
+
+// ── GRAIN YARD ──────────────────────────────────────────────────────────────
+// The loading yard inside Puspakencana's outer wall, seen from the granary roof. Carts roll only along their shafts:
+// drag one, it rolls until something stands in its way, and settles in the nearest bay. Pak Tarno's cart, under its
+// green tarp, has to roll out of the east gap to the inner gate.
+export const YARD_VIEW={x:70,y:16,cell:28}
+const SETT=['#4a443c','#57504a','#625a52','#6e665c'],WOOD=[['#4a3220','#6e4a2c','#8e6540','#a87c50'],['#3e2c22','#5e4433','#7e5e46','#9a7656'],['#4c3a24','#725634','#967246','#b08a58']]
+export class YardBoard extends CapitalBoard{
+ constructor(g,o,done){super(g,o,done,'yard',['The Grain Yard','Halaman Lumbung'],
+  ['The carts are jammed nose to tail. Drag a cart along its shafts: it rolls until something is in its way. Clear a path so Pak Tarno’s cart (green tarp) can roll out of the east gap to the inner gate.','Gerobak-gerobaknya macet saling tempel. Seret gerobak searah gagangnya: ia menggelinding sampai terhalang. Buka jalan supaya gerobak Pak Tarno (terpal hijau) bisa keluar lewat celah timur ke gerbang dalam.'],
+  ['Puspakencana Gate','Gerbang Puspakencana']);this.hold=2.4
+  const cv=this.canvas,end=e=>{if(this.drag&&e.isPrimary)this.drop()}
+  cv.addEventListener('pointermove',e=>{if(this.drag&&e.isPrimary){const [x,y]=this.point(e),d=this.drag,v=(d.h?x-d.x0:y-d.y0)/YARD_VIEW.cell;d.off=Math.max(d.lo,Math.min(d.hi,v))}})
+  cv.addEventListener('pointerdown',e=>{if(this.drag)try{cv.setPointerCapture(e.pointerId)}catch{}});cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end)}
+ reset(){this.carts=YARD.carts.map(c=>({...c}));this.drag=null;this.moves=0;this.roll=null}
+ at(x,y){const V=YARD_VIEW,r=Math.floor((y-V.y)/V.cell),cc=Math.floor((x-V.x)/V.cell)
+  return this.carts.findIndex(c=>{for(let k=0;k<c.len;k++){const [a,b]=cells(c,k);if(a===r&&b===cc)return true}return false})}
+ tap(x,y){if(this.roll)return;const i=this.at(x,y);if(i<0)return
+  const [lo,hi]=reach(this.carts,i);this.drag={i,h:this.carts[i].h,x0:x,y0:y,off:0,lo,hi};this.g.fx('pipe-turn')}
+ drop(){const d=this.drag;this.drag=null;const n=Math.round(d.off);if(!n){return}
+  this.carts=slide(this.carts,d.i,n);this.moves++;this.settle={i:d.i,from:d.off-n,t:0};this.g.fx('cart-roll')
+  if(yardSolved(this.carts)){this.roll={t:0};this.g.fx('door')}
+  else if(this.moves>=24&&this.moves%6===0)this.say(this.tr('Daffa: Work backwards. What has to leave the gate row first, and what is standing in its way?','Daffa: Pikir dari belakang. Apa yang harus minggir dari jalur gerbang dulu, dan apa yang menghalanginya?'))}
+ tick(dt){if(this.settle){this.settle.t+=dt;if(this.settle.t>.12)this.settle=null}
+  if(this.roll){this.roll.t+=dt;if(this.roll.t>1.1&&!this.finishing)this.win(['Pak Tarno’s cart rolls free of the jam and out to the inner gate, its axle squealing.','Gerobak Pak Tarno lepas dari kemacetan dan menggelinding ke gerbang dalam, porosnya berderit.'])}}
+ cart(c,i,x,y,len,h,lift){const V=YARD_VIEW,L=len*V.cell-4,Wd=V.cell-6,mine=i===0,wood=WOOD[i%3],seed=i*131+7
+  c.save();c.translate(Math.round(x),Math.round(y));if(!h){c.transform(0,1,-1,0,0,0);c.translate(0,-V.cell)}
+  if(mine){c.translate(L+2,0);c.scale(-1,1)}  // Tarno's shafts point at the gate
+  // along +x: the shafts at the front, the bed, one axle under the middle with a wheel each side
+  const bx=8,bw=L-10,by=4,bh=Wd-2
+  R(c,'rgba(0,0,0,.3)',bx+2,by+3,bw,bh)
+  R(c,wood[0],1,by+bh/2-4,bx+1,2);R(c,wood[0],1,by+bh/2+2,bx+1,2);R(c,wood[2],1,by+bh/2-4,bx,1);R(c,wood[2],1,by+bh/2+2,bx,1)
+  const ax=bx+bw/2-5;R(c,'#1e1a16',ax,by-2,10,3);R(c,'#1e1a16',ax,by+bh-1,10,3);R(c,'#5a4a38',ax+1,by-2,8,1);R(c,'#5a4a38',ax+1,by+bh+1,8,1)
+  R(c,wood[0],bx,by,bw,bh);R(c,wood[1],bx+1,by+1,bw-2,bh-2);for(let k=bx+4;k<bx+bw-2;k+=5)R(c,wood[0],k,by+1,1,bh-2);R(c,wood[3],bx+1,by+1,bw-2,1)
+  // the load: Tarno's sacks under a green tarp; the rest carry sacks, bales, barrels or lily crates
+  const kind=mine?0:1+Math.floor(hash(seed)*4)
+  if(mine){R(c,'#2f4a36',bx+3,by+3,bw-6,bh-6);R(c,'#4f7a5a',bx+4,by+3,bw-8,bh-8);R(c,'#6e9a74',bx+4,by+3,bw-8,1);for(let k=bx+8;k<bx+bw-6;k+=9)R(c,'#3a5a44',k,by+4,1,bh-9);R(c,'#d9c9a6',bx+bw-9,by+bh-6,5,3);R(c,'#8a6a3a',bx+bw-8,by+bh-5,3,1)}
+  else for(let k=0;k<Math.floor(bw/11);k++){const sx=bx+3+k*11,sy=by+3,f=hash(seed+k)
+   if(kind===1){R(c,'#8e7a58',sx,sy,9,bh-6);R(c,'#c8b48a',sx+1,sy,7,bh-8);R(c,'#e0d0a8',sx+1,sy,6,1);R(c,'#7a2a2e',sx+3,sy+4,2,2)}
+   else if(kind===2){R(c,'#9a8a3a',sx,sy,10,bh-6);R(c,'#c8b450',sx,sy,10,2);for(let q=1;q<bh-6;q+=3)R(c,'#7a6a2a',sx+1,sy+q,8,1)}
+   else if(kind===3){R(c,'#4a3220',sx,sy,9,bh-6);R(c,'#8a5a34',sx+1,sy+1,7,bh-8);R(c,'#3a3a3e',sx,sy+2,9,1);R(c,'#3a3a3e',sx,sy+bh-9,9,1);R(c,'#a87c50',sx+3,sy+1,2,1)}
+   else{R(c,'#5a2a2c',sx,sy,10,bh-6);R(c,'#7a3638',sx+1,sy+1,8,bh-8);R(c,'#c9a45c',sx+4,sy+3,2,bh-12);R(c,'#c9a45c',sx+3,sy+5,4,1)}
+   if(f>.7)R(c,'rgba(255,255,255,.12)',sx,sy,2,1)}
+  if(lift){c.strokeStyle='#e6c78e';c.lineWidth=1;c.strokeRect(.5,.5,L+1,V.cell-3)}
+  else if(mine){c.strokeStyle=`rgba(230,199,142,${.35+.25*Math.sin(this.t*4)})`;c.lineWidth=1;c.strokeRect(.5,.5,L+1,V.cell-3)}
+  c.restore()}
+ draw(c){const V=YARD_VIEW,t=this.t,N=YARD.size,S=N*V.cell
+  // the yard: worn granite setts, drains between the bays, the granary eaves along the north, the wall to the south
+  R(c,'#2a2622',0,0,W,H)
+  for(let y=V.y-8;y<V.y+S+8;y+=7)for(let x=V.x-((y/7)%2)*5;x<V.x+S+70;x+=10){const h=hash(x*13+y*7);R(c,SETT[Math.floor(h*4)],x,y,9,6);R(c,'rgba(255,240,210,.07)',x,y,9,1)}
+  for(let k=1;k<N;k++){R(c,'rgba(20,16,12,.35)',V.x+k*V.cell,V.y,1,S);R(c,'rgba(20,16,12,.35)',V.x,V.y+k*V.cell,S,1)}
+  R(c,'#d8ccae',V.x-14,0,S+28,V.y-4);R(c,'#b8a886',V.x-14,V.y-8,S+28,4);for(let x=V.x-14;x<V.x+S+14;x+=8){R(c,'#c9a45c',x,V.y-6,6,2);R(c,'#8a6a34',x,V.y-4,8,1)}
+  R(c,'#cfc2a2',V.x-14,V.y+S+6,S+28,H-V.y-S-6);R(c,'#a89a7c',V.x-14,V.y+S+6,S+28,2)
+  R(c,'#cfc2a2',V.x-14,V.y-4,10,S+10);R(c,'#a89a7c',V.x-6,V.y-4,2,S+10)
+  // the granary to the west: a whitewashed wall under a gold-tiled eave, its great door open on stacked sacks
+  R(c,'#e2d6b8',0,0,V.x-14,H);for(let y=10;y<H;y+=9)R(c,'#cfc2a2',0,y,V.x-14,1)
+  R(c,'#8a6a34',0,0,V.x-14,9);for(let x=0;x<V.x-14;x+=6){R(c,'#c9a45c',x,1,5,6);R(c,'#e0bd6a',x,1,5,1)}
+  const dy=V.y+S/2-34;R(c,'#5a4330',8,dy-3,V.x-30,70);R(c,'#1e1812',11,dy,V.x-36,64)
+  for(let k=0;k<9;k++){const sx=13+(k%3)*10,sy=dy+40-Math.floor(k/3)*11;R(c,'#8e7a58',sx,sy,9,10);R(c,'#c8b48a',sx+1,sy,7,8);R(c,'#e0d0a8',sx+1,sy,6,1);R(c,'#7a2a2e',sx+3,sy+4,2,2)}
+  R(c,'#5a1c22',V.x-30,dy-26,8,20);R(c,'#7a2a30',V.x-29,dy-26,6,18);R(c,'#c9a45c',V.x-27,dy-20,2,4);R(c,'#c9a45c',V.x-28,dy-18,4,1)
+  {const fl=.55+.15*Math.sin(t*7)+.1*Math.sin(t*13);R(c,'#3a2e22',6,dy-14,4,7);c.fillStyle=`rgba(255,210,120,${fl})`;c.fillRect(7,dy-13,2,4);c.fillStyle=`rgba(255,200,110,${fl*.18})`;c.fillRect(2,dy-18,12,14)}
+  // the east wall with its gap on the gate row; beyond it the road runs bright to the inner gate's lily banners
+  const gx=V.x+S,gy=V.y+YARD.row*V.cell
+  R(c,'#cfc2a2',gx+2,V.y-4,10,gy-V.y+4);R(c,'#cfc2a2',gx+2,gy+V.cell,10,V.y+S+6-gy-V.cell);R(c,'#a89a7c',gx+2,V.y-4,2,S+10)
+  R(c,'#e8dcc0',gx+2,gy-2,10,2);R(c,'#e8dcc0',gx+2,gy+V.cell,10,2)
+  for(let x=gx+12;x<W;x+=8)R(c,SETT[(x/8|0)%4],x,gy+2,7,V.cell-4)
+  // the inner gate: a tall white arch with a gold lily keystone, its maroon banners stirring
+  const ax=W-34,top=gy-62;R(c,'#bfb090',ax-3,top,36,gy-top+V.cell-1);R(c,'#e8dcc0',ax-2,top+1,34,gy-top+V.cell-3);R(c,'#f4ecd8',ax,top+3,30,4)
+  R(c,'#c9a45c',ax-2,top+8,34,2);R(c,'#2a2420',ax+6,top+18,18,gy-top+V.cell-19);R(c,'#3a322a',ax+6,top+18,18,3)
+  R(c,'#c9a45c',ax+14,top+10,2,6);R(c,'#c9a45c',ax+12,top+12,6,2);R(c,'#e0bd6a',ax+14,top+10,2,1)
+  for(const bx of [ax-2,ax+28]){const sw=Math.round(Math.sin(t*2+bx)*.6);R(c,'#5a1c22',bx+sw,top+14,5,24);R(c,'#7a2a30',bx+1+sw,top+14,3,22);R(c,'#c9a45c',bx+2+sw,top+22,1,4);R(c,'#c9a45c',bx+1+sw,top+23,3,1)}
+  for(let k=0;k<3;k++){const ph=(t*1.2+k/3)%1;c.fillStyle=`rgba(230,199,142,${.7*(1-ph)})`;const ax=gx+16+ph*24;c.fillRect(Math.round(ax),gy+V.cell/2-3,2,2);c.fillRect(Math.round(ax)+2,gy+V.cell/2-1,2,2);c.fillRect(Math.round(ax),gy+V.cell/2+1,2,2)}
+  // carts, the dragged one lifted on top
+  const pos=(cart,i)=>{let off=0;if(this.drag?.i===i)off=this.drag.off;else if(this.settle?.i===i)off=this.settle.from*(1-this.settle.t/.12)
+   if(i===0&&this.roll)off+=Math.min(1,this.roll.t/1.1)**2*4.2
+   return [V.x+(cart.c+(cart.h?off:0))*V.cell+2,V.y+(cart.r+(cart.h?0:off))*V.cell+2]}
+  this.carts.forEach((cart,i)=>{if(this.drag?.i!==i){const [x,y]=pos(cart,i);if(i===0&&this.roll){c.save();c.beginPath();c.rect(0,0,W-30,H);c.clip()}this.cart(c,i,x,y,cart.len,cart.h,false);if(i===0&&this.roll)c.restore()}})
+  if(this.drag){const d=this.drag,cart=this.carts[d.i],[x,y]=pos(cart,d.i);this.cart(c,d.i,x,y-1,cart.len,cart.h,true)}
+  c.fillStyle='#4a3a2a';c.font='8px Pixel';c.textAlign='left';c.fillText(this.tr('Moves: ','Langkah: ')+this.moves,V.x-6,H-4)
+  c.textAlign='right';c.fillStyle='#c9a45c';c.fillText(this.tr('INNER GATE','GERBANG DALAM'),W-3,gy+V.cell+11)
+ }
+}
+
+// ── DISPATCH DIAL (Balai Waras) ─────────────────────────────────────────────
+// Not a puzzle: a close look at the device in the healing hall's alcove. Its plates light one by one, the needle
+// settles on 7-C, and a tap steps back.
+export class DialBoard extends CapitalBoard{
+ constructor(g,o,done){super(g,o,done,'dial',['The Dispatch Dial','Piringan Pengirim'],
+  ['A brass drum under glass, the lily on its crest. Engraved plates run round the face, and a needle trembles over one of them.','Tabung kuningan di balik kaca, berlambang lili di puncaknya. Pelat-pelat berukir mengelilingi permukaannya, dan sebuah jarum bergetar di atas salah satunya.'],
+  ['Hall of Healing','Balai Waras']);this.hold=1.2;this.wrap.querySelector('footer button').hidden=true}
+ reset(){}
+ tap(){if(this.t<3.2){this.t=3.2;return}this.win(['The needle does not move from 7-C.','Jarumnya nggak bergeser dari 7-C.'])}
+ draw(c){const t=this.t,cx=96,cy=104
+  // marble wall and the alcove's shadow
+  R(c,'#d8ccb4',0,0,W,H);for(let y=0;y<H;y+=16)R(c,'#cbbfa6',0,y,W,1);R(c,'#b8a88c',0,0,W,6);c.fillStyle='rgba(60,40,20,.12)';c.fillRect(0,0,W,H)
+  // the drum: a brass ring, rivets, glass, sectors
+  c.fillStyle='#3a2a14';c.beginPath();c.arc(cx,cy,74,0,7);c.fill();c.fillStyle='#8a6a2a';c.beginPath();c.arc(cx,cy,72,0,7);c.fill()
+  c.fillStyle='#c9a24a';c.beginPath();c.arc(cx,cy,70,3.6,5.8);c.lineTo(cx,cy);c.fill();c.fillStyle='#b08a3a';c.beginPath();c.arc(cx,cy,66,0,7);c.fill()
+  for(let k=0;k<16;k++){const a=k/16*Math.PI*2;R(c,'#e0bd6a',cx+Math.cos(a)*69-1,cy+Math.sin(a)*69-1,2,2)}
+  c.fillStyle='#dfe9e4';c.beginPath();c.arc(cx,cy,58,0,7);c.fill();c.fillStyle='#eef5f1';c.beginPath();c.arc(cx-6,cy-8,44,3.4,4.6);c.lineTo(cx,cy);c.fill()
+  const SECT=[['6-D',-2.6],['7-A',-1.75],['7-B',-.9],['7-C',0],['8-A',.9],['8-B',1.75]]
+  c.font='8px Pixel';c.textAlign='center'
+  SECT.forEach(([name,a],i)=>{const shown=t>.4+i*.25;const x=cx+Math.sin(a)*44,y=cy-Math.cos(a)*44+3
+   c.strokeStyle='#8a8a84';c.beginPath();c.moveTo(cx+Math.sin(a-.45)*58,cy-Math.cos(a-.45)*58);c.lineTo(cx+Math.sin(a-.45)*50,cy-Math.cos(a-.45)*50);c.stroke()
+   c.fillStyle=!shown?'#b8c4c0':name==='7-B'?'#9a2a24':name==='7-C'?'#2e6a3a':name==='7-A'?'#7a7a76':'#4a5a56';c.fillText(name,x,y)
+   if(name==='7-B'&&t>2){c.strokeStyle='#c4483a';c.lineWidth=2;c.beginPath();c.moveTo(x-12,y-8);c.lineTo(x+12,y+2);c.stroke();c.lineWidth=1}})
+  // the needle: it swept off 7-B and lies on 7-C, trembling
+  const settle=Math.min(1,Math.max(0,(t-1)/1.4)),a=-.9+.9*(1-(1-settle)**3)+Math.sin(t*23)*.02
+  c.strokeStyle='#2a1c14';c.lineWidth=2;c.beginPath();c.moveTo(cx-Math.sin(a)*10,cy+Math.cos(a)*10);c.lineTo(cx+Math.sin(a)*52,cy-Math.cos(a)*52);c.stroke();c.lineWidth=1
+  c.fillStyle='#9a2a24';c.beginPath();c.arc(cx,cy,5,0,7);c.fill();R(c,'#e0bd6a',cx-1,cy-1,2,2)
+  // the crest
+  R(c,'#3a2a14',cx-12,cy-92,24,18);R(c,'#5a1c22',cx-11,cy-91,22,16);R(c,'#c9a45c',cx-2,cy-89,4,9);R(c,'#c9a45c',cx-7,cy-86,2,6);R(c,'#c9a45c',cx+5,cy-86,2,6);R(c,'#8a6a2a',cx-5,cy-80,10,2)
+  // the ledger plates beside it
+  const rows=[['7-A','',this.tr('SPENT','HABIS'),'#6a6a66'],['7-B','ARUNIKA · TELUKNAGA',this.tr('SEVERED','TERPUTUS'),'#9a2a24'],['','',this.tr('REROUTED TO','DIALIHKAN KE'),'#7a5a24'],['7-C','SENDANG',this.tr('ACTIVE','AKTIF'),'#2e6a3a']]
+  rows.forEach(([code,place,state,col],i)=>{const y=48+i*30,shown=t>1.6+i*.45;if(!shown)return
+   R(c,'#5a4218',184,y-14,128,24);R(c,'#c9a24a',185,y-13,126,22);R(c,'#e0bd6a',185,y-13,126,1)
+   c.textAlign='left';c.fillStyle='#3a2a14';c.fillText(code,190,y-2);c.fillText(place,212,y-2);c.fillStyle=col;c.fillText(state,190,y+8)
+   if(code==='7-C'){const on=Math.floor(t*2.5)%2===0;R(c,on?'#7ae08a':'#2e5a34',298,y-6,6,6);if(on){c.fillStyle='rgba(122,224,138,.3)';c.fillRect(295,y-9,12,12)}}})
+  if(t>3.2){c.textAlign='center';c.fillStyle=`rgba(58,42,20,${.5+.3*Math.sin(t*4)})`;c.fillText(this.tr('tap to step back','ketuk untuk mundur'),248,H-8)}
  }
 }

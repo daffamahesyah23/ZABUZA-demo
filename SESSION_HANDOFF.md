@@ -349,3 +349,10 @@ Next three steps:
 1. The Grain Yard rules, validator and board, plus the five NPC atlases.
 2. The gate objectives, the cart ride, and the square and healing-hall objectives with the dial viewer.
 3. Extend `tests/capital.py` through A5, run the regression with `reg.sh`, then docs, commit and push.
+
+## 2026-12-08 — Chapter III A5 implemented (Claude Code)
+A5 is in (see `CHAPTER_III.md` Part A). Everything in the "Paused at the start of A5" section above is now built as designed. Two differences: Tarno's cart carries Sendang grain in, rather than going out empty, and the dial viewer is read with a tap, not solved.
+Next three steps:
+1. A6 Royal Archive: Juru Tulis Pranata (new atlas), the Register Catalogue board (shelf-code deduction with an exhaustive validator), Daffa's admission about his mother's register, then the Erased Ink board (lenses and a lamp read *Empu Sangga*) and the service stair.
+2. A7 Engine: Lily Warden and Ash Shade creature atlases, the Threads of the Flow board, the Second Seal evidence board (2/3).
+3. Road creatures for Dawn Rush on the royal road; keep each map inside its time budget (`CHAPTER_III.md` §3).

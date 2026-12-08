@@ -4,6 +4,7 @@ const copy = `
 Chapter II|Bab II
 CHAPTER II|BAB II
 Merchant|Pedagang
+Guard|Penjaga
 Old Harun|Pak Harun
 Sari|Bu Sari
 Danu|Pak Danu

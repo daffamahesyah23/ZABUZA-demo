@@ -15,3 +15,23 @@ export function springSearch(){
  const path=[];for(let k=goal&&key(goal);k&&seen.get(k);k=seen.get(k)[0])path.unshift(seen.get(k).slice(1))
  return {states:seen.size,path,goal}
 }
+// 2. Grain Yard (Puspakencana Gate): carts stand on a 6×6 yard and roll only along their shafts. Slide them until
+//    Pak Tarno's cart (index 0, on the gate row) rolls out of the yard's east side to the inner gate.
+export const YARD={size:6,row:2,carts:[[2,1,2,1],[2,0,2,0],[0,2,2,0],[5,3,2,1],[4,0,3,1],[3,1,2,1],[1,4,2,1],[4,5,2,0],[2,3,2,0],[5,1,2,1],[4,3,2,1],[2,4,2,0]].map(([r,c,len,h])=>({r,c,len,h:!!h}))}
+export const cells=(c,k=0)=>c.h?[c.r,c.c+k]:[c.r+k,c.c]
+export function yardGrid(carts,size=YARD.size){const g=Array(size*size).fill(-1)
+ carts.forEach((c,i)=>{for(let k=0;k<c.len;k++){const [r,cc]=cells(c,k);g[r*size+cc]=i}});return g}
+// How far cart i can roll back (negative) and forward (positive).
+export function reach(carts,i,size=YARD.size){const g=yardGrid(carts,size),c=carts[i],at=c.h?c.c:c.r,free=p=>g[c.h?c.r*size+p:p*size+c.c]===-1
+ let lo=0,hi=0;while(at+lo-1>=0&&free(at+lo-1))lo--;while(at+c.len+hi<size&&free(at+c.len+hi))hi++;return [lo,hi]}
+export function slide(carts,i,d){const [lo,hi]=reach(carts,i);if(!d||d<lo||d>hi)return null
+ return carts.map((c,j)=>j!==i?c:c.h?{...c,c:c.c+d}:{...c,r:c.r+d})}
+export const yardSolved=(carts,size=YARD.size)=>carts[0].c+carts[0].len===size
+// Breadth-first, one move being one cart rolled any distance: the fewest moves and how many yard states there are.
+export function yardSearch(start=YARD.carts){
+ const key=cs=>cs.map(c=>c.h?c.c:c.r).join(),seen=new Map([[key(start),null]]);let q=[start],goal=null
+ while(q.length&&!goal){const next=[];for(const cs of q){if(yardSolved(cs)){goal=cs;break}
+  cs.forEach((_,i)=>{const [lo,hi]=reach(cs,i);for(let d=lo;d<=hi;d++){if(!d)continue;const n=slide(cs,i,d),k=key(n);if(!seen.has(k)){seen.set(k,[key(cs),i,d]);next.push(n)}}})}q=next}
+ const path=[];for(let k=goal&&key(goal);k&&seen.get(k);k=seen.get(k)[0])path.unshift(seen.get(k).slice(1))
+ return {states:seen.size,path,goal}
+}

@@ -43,8 +43,50 @@ function receiver(){return paint(20,14,(px)=>{
  px('#2a2018',0,8,4,3);px('#6a5028',0,9,4,1);px('#2a2018',16,8,4,3);px('#6a5028',16,9,4,1)
  lily(px,7,0);px('#9a2a24',12,8,3,3);px('#c4483a',12,8,2,1);stamp(px,'7-C',5,8,'#3a2a1c')
 })}
-const makers={sheaf:()=>sheaf(),sheafTop:()=>sheaf('top'),sheafBottom:()=>sheaf('bottom'),plate7c:plate,crate7c:crate,receiver}
-const origin={sheaf:[7,34],sheafTop:[7,17],sheafBottom:[7,34],plate7c:[8,30],crate7c:[11,17],receiver:[10,14]}
+// The Crown in three gilt frames on the colonnade wall: the same pale face, black hair, gold crown and lily-collared
+// maroon robe in each. Only the canvas ages: the left is cracked and yellowed, the middle dimmed, the right still wet.
+function portraits(){return paint(92,42,(px)=>{
+ // one face, painted three times: a dark green ground, the maroon robe with its gold lily collar, a high crown
+ const face=(x,T)=>{
+  px(T('#1e2a24'),x+3,3,22,28);px(T('#2a3a32'),x+3,3,22,6);px(T('#24322c'),x+3,24,22,7)
+  px(T('#4a161c'),x+4,22,20,9);px(T('#7a2a30'),x+6,21,16,10);px(T('#9a3a3e'),x+7,21,4,9);px(T('#c9a45c'),x+11,22,6,2);px(T('#c9a45c'),x+13,24,2,4);px(T('#e0bd6a'),x+13,22,2,1)
+  px(T('#e6c8a8'),x+12,19,4,3)
+  px(T('#1a1416'),x+8,7,12,9);px(T('#1a1416'),x+7,10,2,7);px(T('#1a1416'),x+19,10,2,7)
+  px(T('#d8b898'),x+9,10,10,10);px(T('#ecd2b4'),x+10,10,6,6);px(T('#c4a080'),x+17,11,2,8)
+  px(T('#2a1c1c'),x+11,14,2,1);px(T('#2a1c1c'),x+15,14,2,1);px(T('#1a1416'),x+11,13,2,1);px(T('#1a1416'),x+15,13,2,1)
+  px(T('#b88a6e'),x+13,16,2,1);px(T('#9a6a5a'),x+12,18,4,1)
+  px(T('#c9a45c'),x+8,6,12,3);px(T('#e6c76e'),x+8,6,12,1);for(const k of [8,11,14,17])px(T('#c9a45c'),x+k+(k===8?0:1),3,2,3);px(T('#9a2a24'),x+13,7,2,1);px(T('#e0bd6a'),x+14,2,1,1)}
+ const frame=(x)=>{px('#3a2a10',x,0,28,34);px('#8a6a2a',x+1,1,26,32);px('#c9a24a',x+1,1,26,1);px('#e0bd6a',x+1,1,1,32);px('#5a4218',x+26,2,1,31);px('#5a4218',x+2,32,25,1)
+  for(const [a,b] of [[1,1],[25,1],[1,31],[25,31]])px('#f2d888',x+a,b,2,2)}
+ const shift=(c,m,a)=>{const n=parseInt(c.slice(1),16);return 'rgb('+[n>>16,n>>8&255,n&255].map((v,i)=>Math.round(v*m[i]+a[i])).join(',')+')'}
+ const old=c=>shift(c,[.72,.68,.46],[52,44,16]),dim=c=>shift(c,[.86,.84,.74],[14,12,8])
+ frame(0);face(0,old);for(const [a,b,w,h] of [[6,6,1,9],[6,14,7,1],[17,4,1,6],[18,20,6,1],[21,9,1,8],[9,24,1,6],[14,27,5,1]])px('#3a2a18',a,b,w,h)
+ frame(32);face(32,dim);frame(64);face(64,c=>c);px('#ffffff',68,5,1,1);px('#ffffff',87,24,1,1);px('#fff4d0',75,11,1,1)
+ for(const x of [8,40,72]){px('#3a2a18',x,36,12,6);px('#b8923e',x+1,37,10,4);px('#e0bd6a',x+1,37,10,1);px('#7a5a24',x+3,39,6,1)}
+})}
+// The dispatch device in the healing hall's alcove: a stone pedestal, a brass drum with a glass dial, the lily crest,
+// and two brass conduits running down into the floor. Its needle and lamp are drawn live in capital.js.
+function dial(){return paint(30,44,(px)=>{
+ px('#5a5248',4,32,22,12);px('#cfc4ac',5,32,20,11);px('#e8dcc0',5,32,20,2);px('#a89c84',5,41,20,2);px('#c9a45c',5,36,20,1)
+ px('#5a4218',2,20,26,2);px('#8a6a2a',3,38,3,6);px('#c9a24a',3,38,1,6);px('#8a6a2a',24,38,3,6);px('#c9a24a',24,38,1,6)
+ px('#3a2a14',5,10,20,22);px('#8a6a2a',6,11,18,20);px('#c9a24a',6,11,18,3);px('#6a5020',6,29,18,2)
+ px('#2a2420',8,14,14,13);px('#d8e6e0',9,15,12,11);px('#eef6f2',9,15,12,2);for(const [a,b] of [[10,17],[19,17],[10,23],[19,23],[14,15]])px('#5a5a5a',a,b)
+ px('#9a2a24',13,26,4,2)
+ px('#3a2a14',10,2,10,9);px('#5a1c22',11,3,8,7);lily(px,12,3)
+})}
+// Pak Tarno's handcart, side on: a plank bed on one axle, two long shafts to hand height, Sendang's sacks under a
+// green tarp lashed with rope. The wheel turns, so capital.js draws it live over the axle at the origin.
+function cart(){return paint(60,26,(px)=>{
+ px('#2a1c12',4,15,36,5);px('#6a4a2e',5,16,34,3);px('#8a6540',5,16,34,1);for(const x of [10,18,26,34])px('#4a3322',x,16,1,3)
+ px('#2a1c12',38,14,22,2);px('#8a6540',38,14,21,1);px('#2a1c12',39,11,1,4)
+ px('#2a1c12',3,10,2,7);px('#6a4a2e',3,10,1,6);px('#2a1c12',38,11,2,5)
+ for(const [x,w] of [[6,10],[15,11],[25,10]]){px('#8e7a58',x,8,w,8);px('#c8b48a',x+1,8,w-2,6);px('#e0d0a8',x+1,8,w-3,1);px('#7a2a2e',x+4,11,2,2)}
+ px('#22382a',7,2,31,10);px('#4f7a5a',8,3,29,8);px('#6e9a74',9,3,27,1);px('#3a5a44',12,4,1,6);px('#3a5a44',22,3,1,7);px('#3a5a44',31,4,1,6)
+ px('#c8b48a',6,10,6,4);px('#e0d0a8',6,10,5,1)
+ px('#b89a5a',7,7,31,1);px('#d8bc7a',14,7,1,1);px('#b89a5a',20,2,1,13);px('#d8bc7a',20,5,1,1)
+})}
+const makers={portraits,dial,cart,sheaf:()=>sheaf(),sheafTop:()=>sheaf('top'),sheafBottom:()=>sheaf('bottom'),plate7c:plate,crate7c:crate,receiver}
+const origin={portraits:[46,42],dial:[15,44],cart:[22,20],sheaf:[7,34],sheafTop:[7,17],sheafBottom:[7,34],plate7c:[8,30],crate7c:[11,17],receiver:[10,14]}
 export function drawCapitalProp(c,name,x,y,{rot=0,alpha=1,flash=0}={}){
  const img=cache[name]||(cache[name]=makers[name]());const [ox,oy]=origin[name]
  c.save();c.globalAlpha*=alpha;c.translate(Math.round(x),Math.round(y));if(rot)c.rotate(rot);c.drawImage(img,-ox,-oy)

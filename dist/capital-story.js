@@ -16,6 +16,17 @@ export const capitalSequence=[
    obj('crate',872,'Look at the royal crate','Periksa peti kerajaan',null,{art:'crate7c',promptHeight:30,script:'iiiCrate'})]),
  ...on('sendangSpring',[obj('pools',648,'Lower the source pool','Turunkan air kolam sumber',null,{board:'spring',promptHeight:40})],
   [obj('receiver',282,'Look into the source pool','Lihat ke dasar kolam sumber',null,{art:'receiver',promptHeight:26,script:'iiiReceiver'})]),
+ // Puspakencana Gate: turned back as 7-B, then in under Pak Tarno's tarp once his cart is out of the jam.
+ ...on('capitalGate',[obj('guards',905,'Ask the guards to let you through','Minta izin lewat ke penjaga',null,{actor:'guard',script:'iiiGuards'})],
+  [obj('tarno',285,'Talk to the carter','Bicara dengan kusir gerobak',null,{actor:'tarno',script:'iiiTarno'})],
+  [obj('yard',150,'Untangle the grain yard','Urai kemacetan halaman lumbung',null,{board:'yard',promptHeight:44})]),
+ // The Upper City: abundance, a crown that never ages, and the people who are proud of both.
+ ...on('capitalSquare',[obj('ratna',165,'Talk to the fruit seller','Bicara dengan penjual buah',null,{actor:'ratna',script:'iiiRatna'}),
+   obj('harsa',880,'Talk to the old gentleman','Bicara dengan bapak tua',null,{actor:'harsa',script:'iiiHarsa'}),
+   obj('portraits',960,'Look at the portraits of the Crown','Lihat lukisan Sang Mahkota',null,{art:'portraits',promptHeight:126,script:'iiiPortraits'})]),
+ // Balai Waras: the healer who has never asked where a fever goes, and the dial that says.
+ ...on('capitalHealing',[obj('wisesa',420,'Talk to the healer','Bicara dengan tabib',null,{actor:'wisesa',script:'iiiWisesa'})],
+  [obj('dial',540,'Read the dispatch dial','Baca piringan pengirim',null,{art:'dial',board:'dial',promptHeight:58})]),
  ...on('capitalNight',[obj('end',540,'Rest outside the walls','Beristirahat di luar tembok',null,{script:'iiiEnd'})])
 ]
 export const capitalPlaces={royalroad:'Jalan Kerajaan Lama',sendang:'Desa Sendang',sendangSpring:'Mata Air Sendang',capitalGate:'Gerbang Puspakencana',capitalSquare:'Kota Atas',

@@ -90,15 +90,102 @@ export const capitalLines={
   ['Najwa','We go to where it starts. Whatever sends this, it’s in the capital.','Kita datangi sumbernya. Apa pun yang ngirim ini, adanya di ibu kota.'],
   ['Daffa','…Yeah. Puspakencana it is.','…Oke. Ke Puspakencana.']
  ],
+ iiiGate:[
+  ['Najwa','Look at the aqueduct. It’s running full to the brim.','Lihat salurannya. Penuh sampai mau tumpah.'],
+  ['Daffa','Sendang carries its water up in buckets. Here it spills over the top.','Di Sendang airnya diangkut pakai ember. Di sini sampai luber.'],
+  ['Najwa','And every cart on this road is going in. None of them are coming out.','Terus semua gerobak di jalan ini masuk. Nggak ada satu pun yang keluar.']
+ ],
+ iiiGuards:[
+  ['Guard','Halt. Road pass?','Berhenti. Surat jalan?'],
+  ['Daffa','We’re travellers. We came up the old royal road.','Kami pengembara. Lewat jalan kerajaan lama.'],
+  ['Guard','No pass, no gate. And there are orders from the palace: we’re looking for two travellers out of 7-B.','Nggak ada surat, nggak lewat. Lagian ada perintah dari istana: kami lagi nyari dua pengembara dari 7-B.'],
+  ['Guard','A girl with a sword, and a lad who talks too much.','Cewek bawa pedang, sama cowok yang kebanyakan ngomong.'],
+  ['Daffa','Lucky for us I’m the quiet type.','Untung aku tipe pendiam.'],
+  ['Guard','Move along. Only grain carts go through today.','Minggir. Hari ini cuma gerobak gandum yang boleh lewat.'],
+  ['Najwa','7-B. They know the line was cut, and they’re looking for whoever cut it.','7-B. Mereka tahu jalurnya putus, dan mereka lagi nyari siapa yang motong.'],
+  ['Daffa','Then let’s not knock on the front door. Those grain carts get waved straight through.','Ya udah, jangan lewat pintu depan. Gerobak gandum itu langsung disuruh lewat.']
+ ],
+ iiiTarno:[
+  ['Pak Tarno','Careful, Nduk, that’s my cart you’re looking at. Or it would be, if I could get to it.','Hati-hati, Nduk, itu gerobakku yang kamu lihat. Atau bakal jadi gerobakku, kalau bisa kujangkau.'],
+  ['Pak Tarno','Jammed nose to tail since dawn. If I’m not at the inner gate by the noon bell, the palace kitchens dock my pay.','Macet dari subuh. Kalau nggak sampai gerbang dalam sebelum lonceng siang, dapur istana motong upahku.'],
+  ['Najwa','Where is your grain from?','Gandumnya dari mana, Pak?'],
+  ['Pak Tarno','Sendang, this load. Funny, isn’t it. Half the village is coughing, and the harvest still comes up the hill every week.','Muatan ini dari Sendang. Lucu ya. Separuh desa batuk-batuk, tapi panennya tetap naik ke bukit tiap minggu.'],
+  ['Daffa','If we clear you a way out, is there room under that tarp for two?','Kalau kami bukain jalan, di bawah terpal itu muat dua orang nggak?'],
+  ['Pak Tarno','…I didn’t hear that. And at the gate, I won’t hear anything either.','…Aku nggak dengar apa-apa. Di gerbang nanti juga nggak bakal dengar apa-apa.']
+ ],
+ iiiYardDone:[
+  ['Pak Tarno','Ha! Free at last! Quick now, in you get. Mind the sacks.','Ha! Akhirnya lepas! Cepat, naik. Awas karungnya.'],
+  ['Daffa','They smell like Sendang.','Baunya kayak Sendang.']
+ ],
+ iiiCartCheck:[
+  ['Guard','Tarno. Late again.','Tarno. Telat lagi.'],
+  ['Pak Tarno','Sendang sacks, Pak. Heavy ones. The yard was in a knot.','Karung Sendang, Pak. Berat-berat. Halamannya macet total.'],
+  ['Guard','Go on, then. The kitchens are waiting.','Ya udah, jalan. Dapur udah nunggu.']
+ ],
+ iiiSquare:[
+  ['Najwa','…Daffa. Listen.','…Daffa. Dengerin deh.'],
+  ['Daffa','I don’t hear anything.','Nggak kedengeran apa-apa.'],
+  ['Najwa','That’s it. Nobody’s coughing.','Itu dia. Nggak ada yang batuk.'],
+  ['Daffa','Fountains, flowers, bread on every stall. They look like they’ve never been ill a day in their lives.','Air mancur, bunga, roti di tiap lapak. Kayak nggak pernah sakit sehari pun seumur hidup.']
+ ],
+ iiiRatna:[
+  ['Bu Ratna','Mangoes, Mbak? Sweet as honey. Up from the provinces this very morning.','Mangga, Mbak? Manis kayak madu. Baru datang dari provinsi tadi pagi.'],
+  ['Najwa','Everyone here looks so… well.','Semua orang di sini kelihatan… sehat banget.'],
+  ['Bu Ratna','That’s Puspakencana. Nobody goes hungry under the Crown, and nobody stays sick. The Hall of Healing sees to that.','Ya itulah Puspakencana. Di bawah Sang Mahkota nggak ada yang kelaparan, dan nggak ada yang sakit lama. Balai Waras yang ngurus.'],
+  ['Bu Ratna','My husband broke his arm at the mill last month. Two days later he was hauling sacks again.','Suamiku patah tangan di penggilingan bulan lalu. Dua hari kemudian udah ngangkat karung lagi.'],
+  ['Daffa','Two days.','Dua hari.'],
+  ['Bu Ratna','A blessing, isn’t it?','Berkah, kan?']
+ ],
+ iiiHarsa:[
+  ['Ki Harsa','You’re looking at him too. Everyone from outside does.','Kalian juga lagi lihatin beliau, ya. Orang luar selalu begitu.'],
+  ['Najwa','The portraits. They all have the same face.','Lukisannya. Wajahnya sama semua.'],
+  ['Ki Harsa','The left one was hung when my grandfather was a boy. The right one, last spring.','Yang kiri dipasang waktu kakekku masih kecil. Yang kanan, musim semi kemarin.'],
+  ['Ki Harsa','I’m eighty-one. My knees creak and my hair’s gone white. He hasn’t aged a day since I was in short trousers.','Umurku delapan puluh satu. Lututku bunyi, rambutku putih semua. Beliau nggak nambah tua sehari pun sejak aku masih pakai celana pendek.'],
+  ['Ki Harsa','The Unwilting Crown, we call him. Like the lily.','Mahkota yang Tak Layu, kami menyebutnya. Kayak bunga lili.'],
+  ['Daffa','And nobody finds that strange?','Dan nggak ada yang ngerasa itu aneh?'],
+  ['Ki Harsa','Strange? It’s a blessing, young man. Why would anyone question a blessing?','Aneh? Itu berkah, Nak. Ngapain berkah dipertanyakan?']
+ ],
+ iiiPortraits:[
+  ['Najwa','Three portraits. Cracked old canvas, older canvas, fresh paint. One face.','Tiga lukisan. Kanvas tua yang retak, kanvas yang lebih tua lagi, sama cat yang masih baru. Satu wajah.'],
+  ['Najwa','Everyone in this city grows old except him.','Semua orang di kota ini menua, kecuali dia.'],
+  ['Daffa','Everyone grows old, Najwa. If he doesn’t, his years are going somewhere.','Semua orang pasti menua, Najwa. Kalau dia nggak, berarti umurnya dibuang ke suatu tempat.']
+ ],
+ iiiHealing:[
+  ['Najwa','All these beds, and every one of them empty.','Ranjang sebanyak ini, dan kosong semua.'],
+  ['Daffa','In Arunika they were laying the sick on doors.','Di Arunika orang sakit sampai ditidurin di atas daun pintu.']
+ ],
+ iiiWisesa:[
+  ['Tabib Wisesa','Welcome to the Hall of Healing. Are you unwell? No? Then you’ve come to admire. Most visitors do.','Selamat datang di Balai Waras. Kalian sakit? Nggak? Berarti mau lihat-lihat. Kebanyakan tamu begitu.'],
+  ['Najwa','Where are your patients?','Pasiennya di mana?'],
+  ['Tabib Wisesa','At home, I should think. They come in sick and walk out well. Some before their tea has gone cold.','Di rumah, mungkin. Datang sakit, pulang sehat. Ada yang sembuh sebelum tehnya dingin.'],
+  ['Najwa','How?','Gimana caranya?'],
+  ['Tabib Wisesa','The patient lies down, the device is tuned to the fever, and the fever simply… leaves.','Pasien berbaring, alatnya disetel ke demamnya, dan demamnya… pergi begitu aja.'],
+  ['Daffa','Leaves for where?','Perginya ke mana?'],
+  ['Tabib Wisesa','Where? It goes away, young man. That is what healing is.','Ke mana? Ya hilang, Nak. Itulah namanya menyembuhkan.'],
+  ['Tabib Wisesa','Do look at the dispatch dial, if you like. The finest brasswork in the city. I’ve never once needed to touch it.','Silakan lihat piringan pengirimnya. Kerajinan kuningan terbaik di kota. Aku sendiri nggak pernah sekali pun perlu menyentuhnya.']
+ ],
+ iiiDial:[
+  ['Najwa','“7-B: Arunika, Teluknaga. Severed.”','“7-B: Arunika, Teluknaga. Terputus.”'],
+  ['Najwa','“Rerouted to 7-C: Sendang. Active.”','“Dialihkan ke 7-C: Sendang. Aktif.”'],
+  ['Daffa','It’s a route. Like the post. A fever goes in here, and comes out there.','Ini rute. Kayak pos surat. Demam masuk di sini, keluarnya di sana.'],
+  ['Najwa','And “7-A: spent.” Spent, like a field nothing will grow in any more.','Terus “7-A: habis.” Habis, kayak ladang yang udah nggak bisa ditanami apa-apa.'],
+  ['Najwa','Somebody wrote all of this down. Somebody decided it.','Ada yang nyatat semua ini. Ada yang memutuskannya.'],
+  ['Daffa','Then the decision is on paper somewhere. The Royal Archive keeps every register in the kingdom.','Berarti keputusannya ada di atas kertas. Arsip Kerajaan nyimpen semua register di kerajaan ini.']
+ ],
  iiiEnd:[
   ['Najwa','Look at it. All those lights, and nobody inside knows.','Lihat deh. Lampunya banyak banget, dan nggak ada satu pun di dalam sana yang tahu.'],
   ['Daffa','Maybe that’s how they sleep so well.','Mungkin karena itu mereka bisa tidur nyenyak.']
  ]
 }
-// What Sendang's people say once their part is done.
+// What Chapter III's people say once their part is done.
 export const capitalAmbient={
  wiryo:['Pak Wiryo','If you write home, leave it with me. Sealed sacks or not, I still know the road.','Kalau mau kirim surat pulang, titip saya aja. Karung disegel atau nggak, jalannya saya tetap hafal.'],
  gendis:['Gendis','Mbok Sekar gave me the bitter one again. I didn’t even make a face.','Mbok Sekar ngasih jamu pahit lagi. Aku sampai nggak meringis.'],
- sekar:['Mbok Sekar','Mind the city, Nduk. Everyone up there looks so well.','Hati-hati di kota, Nduk. Orang-orang di atas sana kelihatannya sehat semua.']
+ sekar:['Mbok Sekar','Mind the city, Nduk. Everyone up there looks so well.','Hati-hati di kota, Nduk. Orang-orang di atas sana kelihatannya sehat semua.'],
+ guard:['Guard','Move along.','Minggir.'],
+ tarno:['Pak Tarno','The noon bell won’t wait for me.','Lonceng siang nggak bakal nungguin aku.'],
+ ratna:['Bu Ratna','Take a mango for the road, Mbak. There’s always more tomorrow.','Bawa mangga buat di jalan, Mbak. Besok juga datang lagi.'],
+ harsa:['Ki Harsa','Long live the Crown. Not that he needs us to wish it.','Panjang umur Sang Mahkota. Walaupun beliau nggak butuh didoakan.'],
+ wisesa:['Tabib Wisesa','Come back if you ever feel poorly. You won’t stay that way long.','Datang lagi kalau nggak enak badan. Nggak bakal lama kok sakitnya.']
 }
-export const capitalNames={wiryo:['Pak Wiryo','Pak Wiryo'],gendis:'Gendis',sekar:'Mbok Sekar'}
+export const capitalNames={wiryo:['Pak Wiryo','Pak Wiryo'],gendis:'Gendis',sekar:'Mbok Sekar',guard:['the guard','penjaga'],tarno:'Pak Tarno',ratna:'Bu Ratna',harsa:'Ki Harsa',wisesa:'Tabib Wisesa'}

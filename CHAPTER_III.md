@@ -112,7 +112,7 @@ The ground values are first estimates. They get measured in game.
 | A2 | Plumbing: maps, links, the Overlook arrow, chapter 3 state, title card, completion and free roam | [x] (2026-12-08, `tests/capital.py`) |
 | A3 | Dawn Rush and the sparring lesson | [~] (2026-12-08: `Player.rush`, area hit, `dawn-rush.js` VFX, K and the touch button, SFX, Daffa's three-stage lesson in `capital-lesson.js`; `mechanics.mjs` and `tests/capital.py` cover it; captured in `qa/capital/02a–02f`. Road enemies wait for the Chapter III creature atlases.) |
 | A4 | Sendang: letter, NPCs, Spring Pools | [~] (2026-12-08: Pak Wiryo, Mbok Sekar, Gendis atlases and portraits; Suri's reply; 7-C plate, crate and receiver props; Spring Pools board in `capital-boards.js`, rules in `capital-puzzles.js`, BFS validator `tests/capital-rules.mjs`; `tests/capital.py` plays it in EN and ID. Captured in `qa/capital/03*`.) |
-| A5 | Gate: Grain Yard; upper city; healing hall | [>] (2026-12-08: designed, not implemented; see SESSION_HANDOFF.md, last section) |
+| A5 | Gate: Grain Yard; upper city; healing hall | [~] (2026-12-08: gate guards, Pak Tarno, the Grain Yard board (13-move minimum; rules in `capital-puzzles.js`, BFS validator in `tests/capital-rules.mjs`), the cart ride through the inner gate; Bu Ratna, Ki Harsa and the unaging portraits; Tabib Wisesa and the dispatch dial viewer. Five new NPC atlases. `tests/capital.py` plays it in EN and ID; captured in `qa/capital/05*`–`06*`.) |
 | A6 | Archive: Pranata, Register Catalogue, Erased Ink, Daffa's admission | [ ] |
 | A7 | Engine: enemies, Threads, Second Seal | [ ] |
 | A8 | The Crown boss, prison, night ending | [ ] |

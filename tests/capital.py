@@ -92,11 +92,43 @@ def run(browser):
             tap(a);tap(b);page.wait_for_timeout(1500)
             if n==len(info['path'])-1:page.wait_for_timeout(500);page.screenshot(path=str(OUT/'03b-spring-solved.jpg'),quality=84)
         page.wait_for_function("observer.ui.screen!=='forestBoard'",timeout=8000)
+    def play_yard():
+        # The Grain Yard: drag each cart along the shortest solution, then ride the cart through the inner gate.
+        page.wait_for_selector('.capitalBoard.yard canvas');page.wait_for_timeout(300)
+        info=page.evaluate("async()=>{const m=await import('/capital-puzzles.js'),b=await import('/capital-boards.js');return {path:m.yardSearch().path,carts:m.YARD.carts,V:b.YARD_VIEW}}")
+        box=page.locator('.capitalBoard.yard canvas').bounding_box();sx,sy=box['width']/320,box['height']/204;V=info['V']
+        def drag(c,d):
+            cx=V['x']+(c['c']+.5)*V['cell'];cy=V['y']+(c['r']+.5)*V['cell'];dx,dy=(d*V['cell'],0) if c['h'] else (0,d*V['cell'])
+            page.mouse.move(box['x']+cx*sx,box['y']+cy*sy);page.mouse.down()
+            for k in range(1,6):page.mouse.move(box['x']+(cx+dx*k/5)*sx,box['y']+(cy+dy*k/5)*sy)
+            return lambda:(page.mouse.up(),page.wait_for_timeout(120))
+        # Tarno's cart is boxed in at the start: a drag moves nothing.
+        up=drag(info['carts'][0],2);up();assert page.evaluate("document.querySelector('.capitalBoard.yard .boardFeedback').textContent===''")
+        for n,(i,d) in enumerate(info['path']):
+            up=drag(state[i],d)
+            if n==4:page.wait_for_timeout(60);page.screenshot(path=str(OUT/'05a-yard-drag.jpg'),quality=84)
+            up();state[:]=page.evaluate("([cs,i,d])=>import('/capital-puzzles.js').then(m=>m.slide(cs,i,d))",[state,i,d])
+        page.wait_for_timeout(600);page.screenshot(path=str(OUT/'05b-yard-solved.jpg'),quality=84)
+        page.wait_for_function("observer.ui.screen!=='forestBoard'",timeout=8000)
+    def ride_cart():
+        talk_through()
+        try:page.wait_for_function("observer.forest.ride?.kind==='cart'&&observer.forest.ride.phase==='roll'",timeout=8000)
+        except Exception:raise AssertionError(page.evaluate("JSON.stringify({ride:observer.forest.ride&&{kind:observer.forest.ride.kind,phase:observer.forest.ride.phase,t:observer.forest.ride.t},p:observer.p.x,d:observer.d.x,cine:observer.cine.running,screen:observer.ui.screen,scene:observer.s.scene})"))
+        page.wait_for_timeout(1500);shot('05c-cart-roll')
+        page.wait_for_function("observer.cine.running||observer.s.scene==='capitalSquare'",timeout=20000);shot('05d-cart-check');talk_through()
+        page.wait_for_function("observer.s.scene==='capitalSquare'&&!observer.busy",timeout=20000);page.wait_for_timeout(500);shot('06-capitalSquare-arrive');talk_through()
+        seen.append('capitalSquare')
+    def play_dial():
+        page.wait_for_selector('.capitalBoard.dial canvas');page.wait_for_timeout(3600);page.screenshot(path=str(OUT/'06d-dial.jpg'),quality=84)
+        page.locator('.capitalBoard.dial canvas').click();page.wait_for_function("observer.ui.screen!=='forestBoard'",timeout=6000)
+    SHOTS={'iii_keeper':'03','iii_gendis':'03','iii_sekar':'03','iii_plate':'03','iii_crate':'03','iii_receiver':'03','iii_guards':'05','iii_tarno':'05','iii_ratna':'06','iii_harsa':'06','iii_portraits':'06','iii_wisesa':'06'}
+    TALK=('iii_keeper','iii_receiver','iii_guards','iii_tarno','iii_harsa','iii_portraits','iii_wisesa')
     # Visit every map in story order and finish each objective group.
-    seen=[]
+    seen=[];state=[]
+    info_carts=lambda:page.evaluate("import('/capital-puzzles.js').then(m=>m.YARD.carts)")
     for step in range(80):
         nxt=page.evaluate("""async()=>{const {pending,routeLink,targetMap}=await import('/forest-story.js');const s=observer.s
-         const p=pending(s);if(p.length)return {act:'do',id:p[0].id,x:p[0].x}
+         const p=pending(s);if(p.length)return {act:'do',id:p[0].id,x:p[0].actor?p[0].x-22:p[0].x}
          const l=routeLink(s);return l?{act:'go',to:l.to,x:l.x}:{act:'none',goal:targetMap(s)}}""")
         if nxt['act']=='none':break
         page.evaluate(f"observer.p.x={nxt['x']};observer.s.x={nxt['x']}");page.wait_for_timeout(80)
@@ -105,19 +137,21 @@ def run(browser):
             if scene not in seen:seen.append(scene);page.wait_for_timeout(200);shot(f'{len(seen)+2:02d}-{scene}')
             talk_through()
         else:
-            if nxt['id'] in ('iii_keeper','iii_gendis','iii_sekar','iii_plate','iii_crate','iii_receiver'):shot('03-'+nxt['id'][4:]+'-near')
+            if nxt['id'] in SHOTS:shot(SHOTS[nxt['id']]+'-'+nxt['id'][4:]+'-near')
             page.keyboard.press('KeyE');page.wait_for_timeout(150)
-            if nxt['id'] in ('iii_keeper','iii_receiver'):
+            if nxt['id'] in TALK:
                 for _ in range(4):page.keyboard.press('KeyE');page.wait_for_timeout(40)
-                shot('03-'+nxt['id'][4:]+'-talk')
+                shot(SHOTS[nxt['id']]+'-'+nxt['id'][4:]+'-talk')
             talk_through()
             if nxt['id']=='iii_rush':play_lesson()
             if nxt['id']=='iii_pools':play_spring();talk_through()
+            if nxt['id']=='iii_yard':state[:]=info_carts();play_yard();ride_cart()
+            if nxt['id']=='iii_dial':play_dial();page.wait_for_timeout(200);shot('06e-dial-talk');talk_through()
             assert page.evaluate(f"observer.s.flags['{nxt['id']}']"),nxt
         if page.evaluate('observer.s.complete'):break
     page.wait_for_timeout(400);talk_through();shot('99-complete')
     assert page.evaluate("observer.s.scene==='capitalNight'&&observer.s.complete&&observer.s.chapter3Complete&&observer.s.chapter===3")
-    assert {'sendang','sendangSpring','capitalGate','capitalSquare','capitalArchive','engineChannels','engineThreads','engineSeal','palaceThrone','palacePrison','capitalNight'}<=set(seen),seen
+    assert {'sendang','sendangSpring','capitalGate','capitalSquare','capitalHealing','capitalArchive','engineChannels','engineThreads','engineSeal','palaceThrone','palacePrison','capitalNight'}<=set(seen),seen
     # Saved free roam: reload resumes outside the walls and still walks.
     page.wait_for_function("!observer.ui.screen&&!observer.busy");page.reload();page.locator('[data-act=continue]').click();settle()
     assert page.evaluate("observer.s.scene==='capitalNight'&&observer.s.complete")

@@ -9,3 +9,16 @@ import {SPRING,pour,springSolved,springSearch} from '../dist/capital-puzzles.js'
  assert.equal(pour([8,0,0],1,0),null,'an empty pool pours nothing');assert.equal(pour([3,5,0],0,1),null,'a full pool takes nothing')
  assert.ok(!springSolved(SPRING.start))
  console.log('PASS Spring Pools: '+states+' reachable states, shortest solution '+path.length+' pours')}
+// Grain Yard: carts never overlap or leave the yard, Tarno's cart can reach the gate, and not in a handful of moves.
+import {YARD,yardGrid,reach,slide,yardSolved,yardSearch} from '../dist/capital-puzzles.js'
+{const n=YARD.size,used=yardGrid(YARD.carts).filter(x=>x>=0).length
+ assert.equal(used,YARD.carts.reduce((a,c)=>a+c.len,0),'no two carts share a cell')
+ assert.ok(YARD.carts[0].h&&YARD.carts[0].r===YARD.row,'Tarno’s cart stands on the gate row')
+ assert.ok(YARD.carts.slice(1).every(c=>!(c.h&&c.r===YARD.row)),'no other cart can roll out of the gate row')
+ const {states,path,goal}=yardSearch()
+ assert.ok(goal,'the yard can be cleared')
+ let cs=YARD.carts;for(const [i,d] of path){cs=slide(cs,i,d);assert.ok(cs,'each move is legal')
+  assert.equal(yardGrid(cs).filter(x=>x>=0).length,used);cs.forEach(c=>{assert.ok(c.r>=0&&c.c>=0&&(c.h?c.c+c.len:c.r+c.len)<=n)})}
+ assert.ok(yardSolved(cs));assert.ok(path.length>=10,'at least ten moves: '+path.length)
+ assert.equal(slide(YARD.carts,0,1),null,'a blocked cart does not move');assert.deepEqual(reach(YARD.carts,0),[0,0])
+ console.log('PASS Grain Yard: '+states+' states explored, shortest solution '+path.length+' moves')}
