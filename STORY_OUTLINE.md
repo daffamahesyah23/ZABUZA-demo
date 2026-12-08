@@ -319,3 +319,14 @@ Usulan:
 - Gua itu dijaga **sihir pemberian kuno** dari zaman Inheritance sukarela. Ia **menerima tekad yang diberikan**; setiap langkah salah yang tidak membuat orang menyerah adalah pemberian. Kalau sudah cukup, gua **memberi jalan balik**: gerbang yang benar membuka diri.
 - Momen "hoki" Daffa sebenarnya gua yang akhirnya mengalah pada tekad mereka, terutama tekad Najwa. Daffa cuma kebetulan berjalan paling depan. Jadi kemenangan itu tetap milik Najwa, sesuai kanon.
 - Ini konsisten dengan §2.1: di Elaris, jalan-jalan kuno dibuka dengan memberi, bukan dengan mengambil.
+
+### 8g. Daffa dan gua Arunika (menggantikan usulan 8f) [B]
+User ingin Daffa punya hubungan dengan gua itu. Usulan:
+- **Ibu Daffa orang Arunika**, dari garis keluarga penjaga Inheritance sukarela. Praktik itu dilarang kerajaan (8d), dan pemburu kerajaan mencari para pemberi. Waktu Daffa masih bayi, ibunya lari ke Teluknaga dan menyembunyikan asal-usulnya.
+- **Sumpah tetua Arunika** ("jalan itu tak boleh diberitahukan ke orang luar; cuma gua itu yang menjaga Arunika tetap aman", kanon Bab 2) sebenarnya melindungi para pemberi dari pemburu kerajaan, bukan sekadar menjaga dari orang asing.
+- **Gua mengenali pemberian.** Ia membuka jalan untuk darah para pemberi. Di dalam tubuh Daffa ada pemberian terakhir ibunya: sakit yang dia tanggung untuk Daffa. Jadi gua mengenali Daffa.
+- **Kenapa baru setelah 10 kali salah:** selama itu Najwa yang berjalan di depan dan Daffa mengikuti. Begitu Daffa berjalan paling depan, gua mengenalinya, dan tiga gerbang benar terbuka berturut-turut.
+- **Daffa tidak berbohong.** Waktu dia bilang tidak tahu jalannya, dia memang tidak tahu, dan dia sendiri heran ("Hari ini aku lagi hoki"). Nada: "Berarti gua itu melihat sesuatu dalam diri kalian." Ucapan itu baru berubah makna belakangan. Bab 1–2 tetap tanpa petunjuk.
+- **Terungkap di Bab 3**: di arsip kerajaan (yang sama dengan catatan Darma) ada register pemberi terlarang: "Arunika. Pemberi melarikan diri ke Teluknaga bersama bayi laki-lakinya." Daffa baru tahu asal-usul ibunya di sana.
+- **Ironi:** segel menolak Daffa karena niatnya mengambil, tapi gua meloloskannya karena pemberian ibunya. Satu-satunya "memberi" yang Daffa bawa adalah milik ibunya, dan justru pemberian itulah yang dia benci. Penemuan di arsip menguatkan kesimpulannya: ibunya memberi, dan dunia mengambil segalanya darinya.
+- Terbuka: nama ibu Daffa.
