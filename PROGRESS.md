@@ -133,3 +133,4 @@ Details: `CHAPTER_II_REVISION.md` A.10.
 - [~] Nine new Chapter II music cues: all decode in Chromium, and every cue mapping has a file. A listener review is still needed.
 - [ ] Lore review: suggestions are waiting for the user's decision.
 - [ ] Cleanup candidate: `dist/assets/backgrounds/arunika.webp` (the old legacy Arunika plate) is no longer referenced. Delete it only with the user's approval.
+- [x] Regression in a scratch copy (2026-12-08): mechanics, forest-rules, forest.py, forest-retry.py, caves.py, chapter.py, feedback.py and the offline display test all PASS.

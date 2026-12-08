@@ -1142,3 +1142,4 @@ The user's batch, sent with `arunika_2.zip`: a new Arunika Entrance painting; th
 - [x] The `arunikaForge` link from the waterworks needs `ii_buckets` (`link.needs` in `forest.js` `eligible`).
 - [x] Score: nine new cues in `score.py` (`hillside`, `everwold`, `caves`, `supplies`, `forge`, `heartwood`, `rootbound`, `first-seal`, `overlook`). `audio.js` maps every Chapter II scene to a Chapter II cue. After the King the chamber plays `first-seal` (scene key `sealed`) instead of Chapter I's `passage`.
 - [ ] Lore review: suggestions went to the user for a decision. Nothing applied.
+- Tests (scratch copy): every suite PASS, including the offline display test.

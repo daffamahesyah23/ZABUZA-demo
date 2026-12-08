@@ -197,3 +197,4 @@ Next three steps:
 1. The user decides on the lore-review suggestions (sent in chat). Apply only those they approve, in both languages.
 2. A listener review of the nine new cues. Re-render any cue with `python3 score.py <cue>` in `dist/assets/audio`.
 3. Push to `main` and the `/chapter2/` page only when the user asks.
+Tests in a scratch copy: mechanics, forest-rules, forest.py, forest-retry.py, caves.py, chapter.py, feedback.py and the offline display test all PASS.
