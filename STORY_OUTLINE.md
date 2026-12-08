@@ -152,3 +152,23 @@ Usulan Claude: 1 + 2 + 3. Nomor 2 sekaligus membuka kandidat tujuan Daffa: dia m
 
 ### Terbuka (diperbarui)
 - Tujuan Daffa memakai Zabuza. Kandidat yang tersisa: menguasai Engine (memilih sendiri siapa yang menanggung), atau menghidupkan kembali seseorang, atau tujuan baru dari user.
+
+---
+
+## 2026-12-08 (lanjutan 3): tujuan Daffa
+
+### Disepakati
+- User: tujuan Daffa memang **jahat sekali**, tapi lore dan filosofinya harus menarik.
+
+### Usulan (Claude merekomendasikan A)
+**A. Memotong hati manusia: "dunia yang hampa"**
+- Filosofi Daffa: penderitaan tidak bisa lenyap, cuma bisa dipindah. Selama orang bisa mencintai, kehilangan, dan takut, akan selalu ada penderitaan dan selalu ada yang memindahkannya ke orang lain. Engine cuma gejala; **akarnya adalah ikatan di dalam hati manusia**.
+- Zabuza bisa memotong "hukum yang mengikat sihir ke dunia" (`GAME_DESIGN.md` §7). Daffa mau memotong ikatan terakhir: **ikatan antara manusia dan perasaannya**. Tidak ada lagi sakit, duka, atau takut, tapi juga tidak ada lagi cinta. Seluruh Elaris jadi seperti Hollow Guardian: zirah kosong yang damai.
+- Cerminan Najwa: Najwa memegang "yang dipotong pengikatnya, bukan yang diikat". Daffa sampai pada kesimpulan sebaliknya: **yang diikat itulah pengikatnya.**
+- **Pengkhianatan tanpa foreshadowing:** persahabatan mereka tulus sampai detik terakhir. Supaya sanggup melawan Najwa, potongan pertama Daffa dengan Zabuza adalah **ikatannya sendiri dengan Najwa**. Dia memotong persahabatan itu dari hatinya. Pemain tidak dibohongi; Daffa memang sayang Najwa, sampai dia memotongnya.
+- Baris Bab 1 yang sudah ada, Daffa: "Maybe we could change everything" (`story.js` `night`), tetap terbaca polos di Bab 1 dan berubah makna di Bab 4. Tidak ada yang perlu diubah.
+- Luka asal Daffa (terbuka): seseorang yang dia cintai menderita karena Inheritance, dan dia menyimpulkan bahwa cintalah yang membuatnya hancur.
+
+**B. Menjadi Engine.** Daffa memotong Engine dari kerajaan lalu mengikatnya ke dirinya sendiri. Dia yang memutuskan siapa menanggung apa: "Kerajaan memilih berdasarkan harta. Aku akan memilih berdasarkan siapa yang pantas." Tiran yang merasa adil.
+
+**C. Membuat penderitaan bebas dipindah.** Daffa memotong hukum yang membuat Inheritance butuh Engine, sehingga siapa pun bisa memindahkan penderitaannya ke siapa pun. "Dunia memang sudah begini, kerajaan cuma menyembunyikannya. Aku membuatnya jujur." Yang kuat bertahan dengan terbuka menginjak yang lemah.
