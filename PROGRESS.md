@@ -158,3 +158,11 @@ Details: `CHAPTER_II_REVISION.md` A.12.
 Details: `CHAPTER_II_REVISION.md` A.13.
 - [~] Guardian bow, `device` dialogue, chamber rift and the path drop, the gathering with 4 new NPCs, the letter via Ilham, the capital arrow at the district's right. All suites PASS; captures checked.
 - [ ] Human playtest.
+
+### 2026-12-08 Revision batch: combo, markers, gates, boss, seal (branch, Claude Code)
+Details: `CHAPTER_II_REVISION.md` A.14.
+- [~] Swing in Bayu's request restored; three-step visual combo after training (animation only). Captured.
+- [~] Bayu arrow after Abiyan; gold markers over objective NPCs; Harun/lesson/Ilham/road lore lines (EN/ID). Captured.
+- [~] Heartwood: no seal during "unsealed"; hall arrows at the open gates; Gearworks gate at the far end, door painted out; gears drawn as gears. Captured.
+- [~] Rootbound King 1,000 HP with bigger, brighter telegraphs; First Seal cutscene; title cards dissolve. Captured.
+- [ ] Human playtest of the longer boss fight and the new cutscene.

@@ -26,7 +26,7 @@ ROOMS = {
  'works': dict(width=1440, pillars=[40, 460, 840, 1100], torches=[460, 840, 1100], arches=[],
   panels=[], roots=[[0, 60, 'wall'], [520, 100, 'hang'], [1200, 90, 'hang']],
   crystals=[[160, 297], [560, 297], [760, 297], [1020, 297]], rubble=[[1180, 50]], feature='works',
-  gears=[[180, 120, 44], [330, 150, 30], [940, 116, 52], [1040, 160, 24]], door=1392, nook=1260),
+  gears=[[180, 120, 44], [330, 150, 30], [940, 116, 52], [1040, 160, 24]], nook=1260),  # the door at 1392 was removed (user, 2026-12-08)
   # The Heartwood Chamber: the boss arena. The heart of the tree, a braid of colossal roots from vault to floor with a
   # glowing core, stands behind the fight; the First Seal is carved on the wall at the far end, the old road beyond it.
  'chamber': dict(width=1350, pillars=[40, 330, 1110, 1320], torches=[330, 1110], arches=[],

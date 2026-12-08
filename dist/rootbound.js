@@ -1,4 +1,4 @@
-// The Rootbound King (CHAPTER_II.md): 650 HP, three phases. Phase 1 strikes, slams, sweeps, thorn bursts and the Bark
+// The Rootbound King (CHAPTER_II.md): 1,000 HP (650 until 2026-12-08), three phases. Phase 1 strikes, slams, sweeps, thorn bursts and the Bark
 // Shield that only Crescent Break cracks. At 65 % two living roots feed it until Najwa splits them with Crescent Break;
 // Root Pursuit and a rain of seed pods join the pattern. At 20 % it sinks between attacks and three royal bindings on
 // its chest break only to Crescent Break during that recovery. Daffa helps in the first phase and never the last.
@@ -58,7 +58,7 @@ const REST={L:centre('armL_open'),R:centre('armR_open')}
 // the seal's place on the chest, local, and the floor spot where it comes to rest as the Royal Binding Device
 const SEAL_Y=-83,SEAL_REST=800,CRACKS=[[0,-1],[1,-2],[1,-3],[2,-4],[-1,0],[-2,1],[-3,1],[-4,2],[1,1],[2,2],[2,3],[3,4],[-1,-2],[-2,-3],[-2,-5]]
 export class Rootbound{
- constructor(g){this.g=g;this.max=650;this.hp=this.max;this.x=820;this.y=g.level.ground;this.phase=1;this.turn=0;this.roots=[];this.bindings=3;this.hazards=[];this.parts=[];this.mode=g.s.flags.ii_liberated?'peace':'approach';this.timer=1.1;this.warnTime=1;this.move='strike';this.shield=false;this.face=-1;this.poise=0;this.hurt=0;this.t=0;this.anim=0;this.walked=0;this.breaks=[];this.ring=0;this.handHurt={L:0,R:0}
+ constructor(g){this.g=g;this.max=1000;this.hp=this.max;this.x=820;this.y=g.level.ground;this.phase=1;this.turn=0;this.roots=[];this.bindings=3;this.hazards=[];this.parts=[];this.mode=g.s.flags.ii_liberated?'peace':'approach';this.timer=1.1;this.warnTime=1;this.move='strike';this.shield=false;this.face=-1;this.poise=0;this.hurt=0;this.t=0;this.anim=0;this.walked=0;this.breaks=[];this.ring=0;this.handHurt={L:0,R:0}
   const f=g.s.flags;this.seal={s:f.ii_liberated?(f.ii_device?'gone':'ground'):'on',t:0}
   const calm=this.aim()
   this.rig={b:[...calm.b],head:[...calm.head],L:[...calm.L],R:[...calm.R],eye:calm.eye}}
@@ -217,11 +217,18 @@ export class Rootbound{
   const g=this.g,peaceful=this.mode==='peace',y=this.y,R=this.rig,flash=this.hurt>0&&Math.floor(this.hurt*30)%2===0
   // the sap the living roots send along the floor to its body
   if(this.phase===2&&!peaceful)for(const r of this.roots)if(r.live){const from=Math.min(r.x,this.x),to=Math.max(r.x,this.x);for(let x=from;x<to;x+=3){const u=((x-r.x)/(this.x-r.x)+10)%1,pulse=((u-t*.6)%.25+.25)%.25<.04;c.fillStyle=pulse?SAP:'#7a5a2a';c.fillRect(Math.round(x),y-1,2,1)}}
+  // a red mark on the floor where something will land: a band and four corner brackets that close in and blink
+  const target=(x,w,k)=>{const X=Math.round(x),on=k>.75&&Math.floor(t*14)%2;c.fillStyle=`rgba(231,90,60,${.12+.25*k})`;c.fillRect(X-w,y-5,w*2,5);c.fillStyle=on?'#fff0c0':'#e78159'
+   for(const s of [-1,1]){c.fillRect(X+s*w-(s>0?2:0),y-8,2,8);c.fillRect(X+s*w-(s>0?5:0),y-8,5,2)}}
   // ground cracks that glow before a root breaks through, the shadow of what is about to fall or grasp
   for(const h of this.hazards){
-   if(h.kind==='root'&&h.age<0){const k=clamp(1+h.age/1.0,0,1),w=Math.round(6+16*k),blink=h.age>-.25&&Math.floor(t*20)%2;c.fillStyle=blink?'#ffe2a0':'#e78159';for(let i=-w;i<=w;i+=2){const j=Math.round(Math.sin(i*1.7+h.x)*1.5);c.fillRect(Math.round(h.x+i),y-2+j,2,1)}c.fillStyle='#2a1d14';c.fillRect(Math.round(h.x)-w,y-1,w*2,1)}
-   if((h.kind==='seed'||h.kind==='rock')&&h.age<0){const k=clamp(1+h.age/1.1,0,1),w=Math.round(4+10*k);c.fillStyle=`rgba(10,6,4,${.25+.35*k})`;c.fillRect(Math.round(h.x)-w,y-2,w*2,3);if(h.kind==='seed'&&h.age>-.3&&Math.floor(t*16)%2){c.fillStyle='#e78159';c.fillRect(Math.round(h.x)-1,y-8,2,4)}}
-   if(h.kind==='grasp'&&h.age<.1){const locked=h.age>=-h.lock,k=clamp(1+h.age/1.2,0,1),w=Math.round(8+10*k);c.fillStyle=`rgba(10,6,4,${.3+.4*k})`;c.fillRect(Math.round(h.x)-w,y-2,w*2,3)
+   if(h.kind==='root'&&h.age<0){const k=clamp(1+h.age/1.0,0,1),w=Math.round(8+14*k),blink=h.age>-.3&&Math.floor(t*16)%2,X=Math.round(h.x)
+    c.fillStyle=`rgba(231,90,60,${.14+.26*k})`;c.fillRect(X-w,y-6,w*2,6);c.fillStyle='#2a1d14';c.fillRect(X-w,y-1,w*2,2)
+    c.fillStyle=blink?'#fff0c0':'#e78159';for(let i=-w;i<=w;i+=2){const j=Math.round(Math.sin(i*1.7+h.x)*1.5);c.fillRect(X+i,y-2+j,2,2)}
+    for(let i=0;i<3;i++){const u=(Math.floor(t*8)/8+i/3+h.x*.01)%1;c.fillStyle=i%2?'#ffd27a':'#e78159';c.fillRect(X-6+i*5,y-4-Math.round(u*22*k),2,2)}
+    if(h.age>-.3){c.fillStyle=`rgba(255,226,160,${blink?.42:.22})`;c.fillRect(X-4,y-36,8,34)}}
+   if((h.kind==='seed'||h.kind==='rock')&&h.age<0){const k=clamp(1+h.age/1.1,0,1),w=Math.round(4+10*k);c.fillStyle=`rgba(10,6,4,${.25+.35*k})`;c.fillRect(Math.round(h.x)-w,y-2,w*2,3);target(h.x,w+4,k);if(h.kind==='seed'&&h.age>-.3&&Math.floor(t*16)%2){c.fillStyle='#e78159';c.fillRect(Math.round(h.x)-1,y-8,2,4)}}
+   if(h.kind==='grasp'&&h.age<.1){const locked=h.age>=-h.lock,k=clamp(1+h.age/1.2,0,1),w=Math.round(8+10*k);c.fillStyle=`rgba(10,6,4,${.3+.4*k})`;c.fillRect(Math.round(h.x)-w,y-2,w*2,3);target(h.x,w+6,locked?1:k)
     if(locked){c.fillStyle=Math.floor(t*20)%2?'#ffe2a0':'#e78159';for(const s of [-1,1]){c.fillRect(Math.round(h.x+s*(w+3))-1,y-3,2,2);c.fillRect(Math.round(h.x+s*(w+1))-(s>0?0:2),y-1,2,1)}}}
   }
   // its shadow on the floor: tighter as it sinks, wider as it rises
@@ -272,16 +279,20 @@ export class Rootbound{
    const label=this.mode==='stagger'?(g.language.enabled?'Goyah!':'Staggered!'):this.mode==='recover'?(g.language.enabled?'Celah':'Exposed'):names[this.move][+g.language.enabled]
    c.font='11px Pixel';c.textAlign='center';const width=c.measureText(label).width;c.fillStyle='#1d1c17ee';c.fillRect(Math.round(this.x-width/2-6),top-15,Math.round(width+12),15);c.fillStyle=this.mode==='stagger'||this.mode==='recover'?'#fff0a1':this.mode==='guard'?'#cfe0a0':'#f0b08b';c.fillRect(Math.round(this.x-width/2-6),top-1,Math.round(width+12),1);c.fillStyle='#f0d89b';c.fillText(label,this.x,top-4)
    if(this.mode==='guard'){c.font='9px Pixel';c.fillStyle=Math.floor(t*4)%2?'#fff0a1':'#c8a568';c.fillText(g.language.enabled?'Tebas sabit · L':'Crescent Break · L',this.x,top+22)}
-   if(this.mode==='warn'&&['slam','sweep','burst'].includes(this.move)){const reach=this.move==='slam'?84:this.move==='sweep'?118:115,x=this.x+(this.face<0?-reach:0),k=clamp(this.anim/(this.warnTime),0,1);c.fillStyle=`rgba(220,120,90,${.25+.35*k})`;c.fillRect(Math.round(x),y-4,reach,3);c.fillStyle='#ffd49d';c.fillRect(Math.round(this.face<0?this.x-reach*k:this.x+reach*k)-1,y-5,2,5)}
+   if(this.mode==='warn'&&['slam','sweep','burst'].includes(this.move)){const reach=this.move==='slam'?84:this.move==='sweep'?118:115,x=this.x+(this.face<0?-reach:0),k=clamp(this.anim/(this.warnTime),0,1);c.fillStyle=`rgba(231,90,60,${.18+.3*k})`;c.fillRect(Math.round(x),y-7,reach,7);c.fillStyle='#2a1d14';c.fillRect(Math.round(x),y-1,reach,1);c.fillStyle='#ffd49d';c.fillRect(Math.round(this.face<0?this.x-reach*k:this.x+reach*k)-1,y-10,2,10)
+    c.fillStyle=Math.floor(t*12)%2?'#fff0c0':'#e78159';for(const e of [x,x+reach-2])c.fillRect(Math.round(e),y-12,2,12)}
   }
   for(const h of this.hazards){
-   if(h.kind==='root'){if(h.age>=0){const k=h.age<.08?ease(h.age/.08):h.age>h.life-.12?1-ease((h.age-(h.life-.12))/.12):1;drawRoots(c,h.x,y,34*k,t)}}
-   else if(h.kind==='slam'){const k=h.age/h.life;c.strokeStyle=`rgba(232,200,150,${1-k})`;c.lineWidth=2;c.beginPath();c.ellipse(Math.round(h.x),y-1,20+50*k,4+3*k,0,0,Math.PI*2);c.stroke();c.lineWidth=1}
-   else if(h.kind==='wave'){const x=Math.round(h.x),d=Math.sign(h.v);c.fillStyle='#120d0b';c.fillRect(d>0?x-12:x-1,y-11,14,11);for(let i=0;i<6;i++){const hh=[3,7,10,8,5,2][i];c.fillStyle=i===2?'#d8c098':'#8d7a60';c.fillRect(x-d*i*2,y-hh,2,hh)}c.fillStyle='#5a4a38';c.fillRect(d>0?x-14:x,y-2,14,2)}
-   else if(h.kind==='sweep'&&!h.back){const x=Math.round(h.x),d=Math.sign(h.v);for(let i=1;i<6;i++){c.fillStyle=`rgba(216,192,152,${.5-i*.08})`;c.fillRect(x-d*(10+i*5),y-14+i,4,1)}c.fillStyle='#8d7a60';c.fillRect(x-d*8-2,y-3,6,2)}
-   else if(h.kind==='thorn'){const x=Math.round(h.x),yy=Math.round(y-(h.height||7)),d=Math.sign(h.v),spin=Math.floor(t*24)%2;c.fillStyle='rgba(212,186,134,.35)';c.fillRect(x-d*14,yy,12,1);c.fillStyle='#120d0b';c.fillRect(x-6,yy-2,12,5);c.fillStyle='#d4ba86';c.fillRect(x-5,yy-1,10,3);c.fillStyle='#6e5034';c.fillRect(x-2,yy-(spin?4:1),4,spin?8:2);c.fillStyle='#fff0c0';c.fillRect(x+d*4,yy,2,1)}
+   if(h.kind==='root'){if(h.age>=0){const k=h.age<.08?ease(h.age/.08):h.age>h.life-.12?1-ease((h.age-(h.life-.12))/.12):1;drawRoots(c,h.x,y,46*k,t)
+    if(h.age<.12){c.fillStyle=`rgba(255,232,170,${.55*(1-h.age/.12)})`;c.fillRect(Math.round(h.x)-12,y-54,24,54)}}}
+   else if(h.kind==='slam'){const k=h.age/h.life;if(k<.35){c.fillStyle=`rgba(255,226,160,${.45*(1-k/.35)})`;c.fillRect(Math.round(h.x)-64,y-10,128,10)}
+    c.lineWidth=3;for(const [r,a] of [[1,1],[.6,.7]]){c.strokeStyle=`rgba(255,${a>.9?214:180},${a>.9?150:110},${(1-k)*a})`;c.beginPath();c.ellipse(Math.round(h.x),y-2,(20+50*k)*r+4,(5+4*k)*r,0,0,Math.PI*2);c.stroke()}c.lineWidth=1}
+   else if(h.kind==='wave'){const x=Math.round(h.x),d=Math.sign(h.v);c.fillStyle='rgba(231,90,60,.22)';c.fillRect(d>0?x-26:x,y-5,26,5);c.fillStyle='#120d0b';c.fillRect(d>0?x-17:x-1,y-19,19,19)
+    for(let i=0;i<8;i++){const hh=[5,11,17,15,12,8,5,2][i];c.fillStyle=i===2?'#f0d8a8':i<2?'#c8a568':'#8d7a60';c.fillRect(x-d*i*2,y-hh,2,hh)}c.fillStyle='#ffd27a';c.fillRect(x-d*4-(d>0?0:2),y-18,3,2);c.fillStyle='#5a4a38';c.fillRect(d>0?x-18:x,y-2,18,2)}
+   else if(h.kind==='sweep'&&!h.back){const x=Math.round(h.x),d=Math.sign(h.v);for(let i=1;i<9;i++){c.fillStyle=`rgba(232,200,150,${.75-i*.08})`;c.fillRect(x-d*(8+i*6)-(d>0?0:5),y-22+i*2,6,2);c.fillRect(x-d*(8+i*6)-(d>0?0:5),y-8+(i%3),6,2)}c.fillStyle='rgba(231,90,60,.25)';c.fillRect(d>0?x-50:x,y-5,50,5);c.fillStyle='#8d7a60';c.fillRect(x-d*8-3,y-3,8,3)}
+   else if(h.kind==='thorn'){const x=Math.round(h.x),yy=Math.round(y-(h.height||7)),d=Math.sign(h.v),spin=Math.floor(t*24)%2;for(let i=1;i<4;i++){c.fillStyle=`rgba(255,214,150,${.55-i*.14})`;c.fillRect(x-d*(6+i*8)-(d>0?0:8),yy-1+(i%2),8,2)}c.fillStyle='#120d0b';c.fillRect(x-9,yy-4,18,9);c.fillStyle='#d4ba86';c.fillRect(x-8,yy-3,16,7);c.fillStyle='#6e5034';c.fillRect(x-2,yy-(spin?7:2),4,spin?14:4);c.fillRect(x-(spin?2:7),yy-2,spin?4:14,4);c.fillStyle='#fff0c0';c.fillRect(x+d*6-(d>0?0:2),yy-1,3,2)}
    else if(h.kind==='seed'||h.kind==='rock'){
-    if(h.age<0){const k=clamp(1+h.age/.55,0,1);if(k>0){const yy=Math.round(y-260*(1-k*k));c.fillStyle='#120d0b';c.fillRect(Math.round(h.x)-4,yy-5,8,10);c.fillStyle=h.kind==='seed'?'#8a6a2a':'#6f6a60';c.fillRect(Math.round(h.x)-3,yy-4,6,8);c.fillStyle=h.kind==='seed'?SAP:'#9f988a';c.fillRect(Math.round(h.x)-1,yy-3,2,2)}}
+    if(h.age<0){const k=clamp(1+h.age/.55,0,1);if(k>0){const yy=Math.round(y-260*(1-k*k)),X=Math.round(h.x);c.fillStyle='rgba(255,226,160,.3)';c.fillRect(X-2,yy-30,4,24);c.fillStyle='#120d0b';c.fillRect(X-6,yy-7,12,14);c.fillStyle=h.kind==='seed'?'#8a6a2a':'#6f6a60';c.fillRect(X-5,yy-6,10,12);c.fillStyle=h.kind==='seed'?SAP:'#9f988a';c.fillRect(X-3,yy-5,4,3)}}
     else if(h.kind==='seed'&&h.age<.35){c.fillStyle=`rgba(255,210,122,${.7-h.age*2})`;for(let i=-3;i<=3;i++)c.fillRect(Math.round(h.x)+i*5,y-2-Math.round((3-Math.abs(i))*4*(1-h.age/.35)),2,3)}}
   }
   // the seal in flight, and at rest on the floor as the Royal Binding Device, softly lit until Najwa takes it

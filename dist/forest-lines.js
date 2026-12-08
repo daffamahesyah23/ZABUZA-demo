@@ -410,8 +410,8 @@ export const lines = {
   ],
   [
    "Bayu",
-   "So I’ll teach you something new: a short, rising cut that breaks a guard open. Crescent Break.",
-   "Jadi akan kuajari gerakan baru: tebasan pendek melengkung ke atas yang membongkar pertahanan. Tebas Sabit."
+   "So I’ll teach you something new: a crescent cut, from high over your shoulder straight down through the guard. Crescent Break.",
+   "Jadi akan kuajari sesuatu yang baru: tebasan sabit, dari atas bahu langsung turun menembus pertahanan. Tebas Sabit."
   ],
   [
    "Bayu",
@@ -1537,8 +1537,8 @@ export const lines = {
   ],
   [
    "Ilham",
-   "I'm Ilham. I bring cloth and salt up the medicine road. As it happens, Teluknaga is where I'm trading next.",
-   "Saya Ilham. Saya bawa kain dan garam lewat jalur obat. Kebetulan, tujuan dagang saya berikutnya Teluknaga."
+   "I'm Ilham. I carry Arunika's woven cloth out through the caves and sell it beyond the forest. Teluknaga is where I'm headed next.",
+   "Saya Ilham. Saya bawa kain tenun Arunika lewat gua, lalu menjualnya di luar hutan. Tujuan saya berikutnya Teluknaga."
   ],
   [
    "Najwa",
@@ -1547,8 +1547,8 @@ export const lines = {
   ],
   [
    "Ilham",
-   "Gladly. Write it now. My cart won't be loaded before noon.",
-   "Dengan senang hati. Tulis saja sekarang. Gerobak saya belum selesai dimuat sampai siang."
+   "Gladly. Write it now. My pack won't be ready before noon.",
+   "Dengan senang hati. Tulis saja sekarang. Barang bawaan saya belum siap sampai siang."
   ],
   [
    "Daffa",
@@ -1589,8 +1589,18 @@ export const lines = {
   ],
   [
    "Old Harun",
-   "Straight on, past the end of the district. It's a long way, but you only have to keep going straight.",
-   "Lurus saja, lewat ujung kawasan ini. Agak jauh, tapi tinggal lurus saja."
+   "Past the end of the district the old royal road begins. Straight on. It's a long way, but you only have to keep going straight.",
+   "Di ujung kawasan ini ada jalan kerajaan yang lama. Lurus saja. Agak jauh, tapi tinggal lurus saja."
+  ],
+  [
+   "Daffa",
+   "Isn't that the road they closed?",
+   "Bukannya jalan itu sudah ditutup?"
+  ],
+  [
+   "Old Harun",
+   "Closed to wagons. Not to two stubborn travellers on foot.",
+   "Ditutup buat kereta. Bukan buat dua pengelana keras kepala yang jalan kaki."
   ],
   [
    "Daffa",

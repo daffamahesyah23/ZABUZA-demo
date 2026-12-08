@@ -235,3 +235,16 @@ Next three steps:
 1. The user's next revision list (same day): Najwa's swing animation, a 3-hit idle attack animation after training, Bayu's-workshop arrow only after Abiyan, objective markers over NPCs, Harun's lore, the gate still drawn sealed after unlocking, Heartwood arrows in front of open gates, gear pickups drawn as gears, the door shape in the Gearworks, boss HP, a seal cutscene, a dialogue review, bigger boss effects, a fade after title cards.
 2. Push to `main` only when the user asks.
 3. Ask before deleting the orphaned assets.
+
+## 2026-12-08 — Revision batch: combo, markers, Heartwood gates, boss, seal (branch `claude/nice-babbage-5l0sq3`)
+Done (A.14):
+- `movement.js` `combo` + `crescent-fx.js` `comboPose`/`drawCombo`: a visual 3-step chain after `ii_training`. The swing ride keeps `p.action`.
+- `questMark()` in `forest.js` draws gold markers over NPCs holding a pending objective. The waterworks→forge link `needs:'ii_abiyan'`.
+- `eligible()` hides a hall's forward link until every gate in `HALL_GATES` for that scene is open and has stopped moving. Links sit at the gates (heartwood and shrine at 1000; scales keeps 1050 after its mid-hall gate). The Gearworks gate and the chamber link are at 1384. Arrows (`marks`) are drawn after `forest.draw` in `render.js`.
+- The door is painted out of `heartwoodWorks.webp` (wall courses copied down, base band from x 600). `rooms.py` no longer has `door=1392`.
+- `rootbound.js`: `max=1000`; larger telegraphs and effects (draw only; hitboxes unchanged).
+- `seal-break.js`: `SealBreak` ride (`kind:'sealbreak'`) and `drawBrokenSeal`. `banner()` always dissolves.
+Next three steps:
+1. The user playtests the boss length and the seal cutscene.
+2. Push to `main` only when the user asks; regenerate the ZIP as the last release step.
+3. Ask before deleting the orphaned assets (`bosses/rootbound.png`, `backgrounds/heartwood.webp`, `backgrounds/chamber.webp`).

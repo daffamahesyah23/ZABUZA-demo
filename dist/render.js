@@ -1,5 +1,5 @@
 import {drawActor} from './actors.js'
-import {drawCrescent,crescentGhosts} from './crescent-fx.js'
+import {drawCrescent,crescentGhosts,comboPose,drawCombo} from './crescent-fx.js'
 import {terrain} from './movement.js'
 import {drawScenery,drawTitleAir,drawForeground} from './scenery.js'
 import {drawProp} from './props.js'
@@ -136,12 +136,12 @@ export class Renderer{
 
   for(const [x,dy] of level.platforms||[])drawProp(c,'platform',x,gy+dy+10,{time:t})
   this.light=s.scene==='light'?lightPath(level,g.sanctuary.turns):null
-  const objects=g.backtrack?[...level.things,g.backtrack]:level.things
+  const objects=g.backtrack?[...level.things,g.backtrack]:level.things,marks=[]
   for(const o of objects){
    if(o.id==='onward'&&!s.complete||g.forest.active&&!g.forest.visible(o))continue
    if(o.x<this.cam-90||o.x>this.cam+740||o.id==='tree'&&s.flags.tree||o.once&&s.flags[o.id]||o.id==='reward'&&(!s.flags.guardian||s.flags.reward))continue
    const y=(level.profile?terrain(level,o.x):gy)+(o.artY??o.dy??0)
-   if((unmarked(o)||o.marker)&&!cine.running&&!g.encounter.stage&&g.eligible(o)&&!(g.forest.active&&g.forest.reread(o))&&!(o.id==='exit'&&g.boss&&!s.flags.reward))drawProp(c,o.marker??(['exit','back'].includes(o.id)?'travelArrow':'friezeMark'),o.x,y-43,{time:g.config.reduced?0:t,variant:o.id==='back'||o.link&&o.x<level.width/2?1:0})
+   if((unmarked(o)||o.marker)&&!cine.running&&!g.encounter.stage&&g.eligible(o)&&!(g.forest.active&&g.forest.reread(o))&&!(o.id==='exit'&&g.boss&&!s.flags.reward))marks.push([o.marker??(['exit','back'].includes(o.id)?'travelArrow':'friezeMark'),o.x,y-43,{time:g.config.reduced?0:t,variant:o.id==='back'||o.link&&o.x<level.width/2?1:0}])
    const ax=g.forest.active?g.forest.actorX(o):o.x,dash=g.forest.ride?.kind==='runin'&&g.forest.ride.o===o
    if(o.actor)this.actor(o.actor,ax,y,dash?'run':cine.running&&cine.who===({trader:'Merchant',harun:'Old Harun',ilham:'Ilham',sari:'Sari',danu:'Danu',nisa:'Nisa',fatih:'Fatih',bayu:'Bayu',abiyan:'Abiyan',nada:'Nada',edrin:'Raihan',healer:'Healer',daffa:'Daffa',suri:'Suri',mina:'Tsuraya',rani:'Rani'}[o.actor])?'talk':o.actor==='suri'?'sit':o.actor==='trader'&&s.scene==='everwold'&&g.enemies.some(e=>e.hp>0)?'cower':'idle',dash?1:direction(ax,p.x))
    if(o.prop&&o.prop!=='rootWall'){
@@ -157,6 +157,8 @@ export class Renderer{
    if(g.near===o&&!unmarked(o)&&o.promptHeight===undefined&&!cine.running&&!g.ui.screen){let by=y-(o.actor?52:35)+Math.sin(t*3)*2;c.fillStyle='#2a3023';c.fillRect(ax-2,by-2,5,5);c.fillStyle='#e2bf77';c.fillRect(ax,by-2,1,5);c.fillRect(ax-2,by,5,1)}
   }
   if(g.forest.active)g.forest.draw(c,t)
+  // exit arrows and marks sit over the forest's gates and rides
+  for(const m of marks)drawProp(c,...m)
   if(s.scene==='light')this.beam()
   if(s.scene==='night')drawProp(c,'campfire',335,gy+3,{time:t,active:true})
   for(const e of g.enemies){if(e.hp<=0)continue;const state=e.flash>0?'hurt':e.state==='strike'||e.state==='charge'?'attack':['run','backhop','glide'].includes(e.state)?'run':'idle';this.actor(g.forest.active?FOREST_LOOK[e.kind]||e.kind:e.kind==='bark'?'slime':e.kind,e.x,e.y,state,e.face,e.state==='strike'?{progress:1-Math.max(0,e.timer)/.19}:{})
@@ -176,8 +178,9 @@ export class Renderer{
   if(p.invincible>.25&&p.action!=='dodge'&&!cine.running)c.globalAlpha=.72
   if(cine.running&&cine.mode==='opening'&&cine.elapsed<3.35)wakingSprite(c,cine.elapsed,p.x,p.y,s.equipped)
   else if(!sleeping){if(!cine.running&&!g.config.reduced)for(const gh of crescentGhosts(p)){c.globalAlpha=gh.alpha;this.actor('najwa',p.x+gh.dx,p.y,'heavy',face,{weapon:s.equipped,progress:gh.progress})}c.globalAlpha=p.invincible>.25&&p.action!=='dodge'&&!cine.running?.72:1}
-  if(!sleeping&&!(cine.running&&cine.mode==='opening'&&cine.elapsed<3.35))this.actor('najwa',p.x,p.y,pose,face,{weapon:s.equipped,progress:g.encounter.stage==='core'&&g.encounter.pulse>0?1-g.encounter.pulse/.27:!g.encounter.stage&&!cine.running&&p.action?Math.min(1,p.actionTime/p.duration):undefined});c.globalAlpha=1
-  if(!cine.running)drawCrescent(c,p)
+  const cut=!cine.running&&!g.encounter.stage&&pose==='light'?comboPose(p):null;p.comboShow=pose==='light'&&!cine.running&&!g.encounter.stage&&!!g.forest.active&&!!s.flags.ii_training
+  if(!sleeping&&!(cine.running&&cine.mode==='opening'&&cine.elapsed<3.35))this.actor('najwa',p.x+(cut?.dx||0),p.y,pose,face,{weapon:s.equipped,progress:cut?cut.progress:g.encounter.stage==='core'&&g.encounter.pulse>0?1-g.encounter.pulse/.27:!g.encounter.stage&&!cine.running&&p.action?Math.min(1,p.actionTime/p.duration):undefined});c.globalAlpha=1
+  if(!cine.running){drawCrescent(c,p);drawCombo(c,p)}
   if(cine.mode==='tablet'&&cine.running&&cine.index>=2&&cine.index<=5){c.save();c.translate(350,204);c.scale(1.8,1.8);drawProp(c,'unknownSword',0,0,{time:t,active:true});c.restore()}
   if(cine.running&&cine.mode==='throne'&&cine.index>=2&&cine.index<=5){
    c.save();c.translate(403,gy-26);c.scale(1.85,1.85)

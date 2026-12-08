@@ -136,7 +136,7 @@ The full spec is in `CHAPTER_II.md`. The reference solutions are in `GAME_DESIGN
   - The Heartwood chest gives +3 once (`ii_stock`) and sets `forestReserve = max(5, count)`.
   - Checkpoint, entry and retry apply `count = max(5, forestReserve, count)`, never adding.
   - Must hold for 0/1/2/4/8 carried tonics, repeated deaths, reloads and chest revisits.
-- **Rootbound King** (650 HP):
+- **Rootbound King** (1,000 HP since 2026-12-08; was 650):
   - **Phase 1:** Root Strike, Heavy Slam, Low Sweep, Thorn Burst, Bark Shield. Crescent Break breaks the shield.
   - **Phase 2 (65 %):** two regenerating roots that Najwa must cut with Crescent Break, plus Root Pursuit.
   - **Phase 3 (20 %):** three bindings, breakable only by Crescent Break during recovery. Normal attacks and Daffa cannot bypass them.
@@ -173,7 +173,8 @@ The game is buildless and static. `dist/` holds all runtime code and assets. It 
 | `forest-puzzles.js` | `Workshop` DOM boards plus the validators `flow`, `gearTrain` and `evaluate`. |
 | `rootbound.js` | The `Rootbound` boss and `drawRoots`. |
 | `forest-art.js` | Chapter II pixel props, `propFor`, `dock`. |
-| `heartwood-boards.js`, `hall-gate.js`, `heart-core.js` | Heartwood trial boards; the per-hall portcullis gates (`HALL_GATES`: which trial flags open which gate); the chamber's animated golden core. |
+| `heartwood-boards.js`, `hall-gate.js`, `heart-core.js` | Heartwood trial boards; the per-hall portcullis gates (`HALL_GATES`: which trial flags open which gate); the chamber's animated golden core. A hall's forward exit stands at its last gate and shows only once that gate is open. |
+| `seal-break.js` | The First Seal cutscene (`SealBreak` ride) and the broken disc drawn afterwards. |
 | `keepsakes.js` | **Unused legacy** (removed optional studies). |
 
 **Save shape.**

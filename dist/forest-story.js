@@ -80,8 +80,8 @@ export const sequence=[
   [take('seed',130,'Seed','Benih','herb'),take('coin',230,'Coin','Koin','fragment'),take('waterJar',330,'Water','Air','basket'),take('feather',430,'Feather','Bulu','flower'),take('flame',530,'Flame','Api','lantern'),take('pebble',630,'Stone','Batu','tablet')],
   [board('offerings',800,'Fill the three stone bowls','Isi tiga mangkuk batu','offeringSign')]),
  ...on('heartwoodScales',[board('balance',420,'Balance the stone platforms','Seimbangkan dua pelataran','mechanism')]),
- [...on('heartwoodScales',[take('gear0',700,'Search the equipment locker','Periksa lemari mesin','chest'),take('gear1',880,'Recover the buried gear','Ambil roda yang tertimbun','mechanism')])[0],
-  ...on('heartwoodWorks',[obj('gear2',160,'Split the roots around the gear · L','Belah akar di roda · L','rootWall',{root:true}),take('gear3',380,'Recover the sentry’s gear','Ambil roda di pos jaga','chest'),take('gear4',580,'Release the ratchet','Lepas pengunci roda','mechanism'),take('gear5',760,'Empty the tool bin','Periksa kotak alat','chest')])[0]],
+ [...on('heartwoodScales',[take('gear0',700,'Pick up the fallen gear','Ambil roda yang terjatuh','chest'),take('gear1',880,'Recover the buried gear','Ambil roda yang tertimbun','mechanism')])[0],
+  ...on('heartwoodWorks',[obj('gear2',160,'Split the roots around the gear · L','Belah akar di roda · L','rootWall',{root:true}),take('gear3',380,'Recover the sentry’s gear','Ambil roda di pos jaga','chest'),take('gear4',580,'Free the gear from its ratchet','Lepas roda dari pengancingnya','mechanism'),take('gear5',760,'Pick up the cracked gear','Ambil roda yang retak','chest')])[0]],
  ...on('heartwoodWorks',
   [board('gears',960,'Engage the mechanical gate','Aktifkan gerbang mekanis','mechanism')],
   [obj('stock',1180,'Open the checkpoint chest','Buka peti perbekalan','chest')],
@@ -118,16 +118,16 @@ export const forestMaps={
  // The user's entrance painting is one screen wide: the village gate in the middle, the residential road to the right.
  arunika:map('Arunika Entrance','Arunika Village',640,306,[link('arunikaHomes',612,'Residential Area','Permukiman',true)],{combat:true,start:48}),
  arunikaHomes:map('Arunika Residential Area','Arunika Village',1688,318,[link('arunika',30,'Village Entrance','Gerbang desa',true),link('arunikaWater',1658,'Waterworks','Saluran air',true)],{combat:true}),
- arunikaWater:map('Arunika Waterworks','Arunika Village',1080,310,[link('arunikaHomes',30,'Residential Area','Permukiman',true),{...link('arunikaForge',1050,'Bayu’s Workshop','Bengkel Bayu',true),needs:'ii_buckets'}],{combat:true}),
+ arunikaWater:map('Arunika Waterworks','Arunika Village',1080,310,[link('arunikaHomes',30,'Residential Area','Permukiman',true),{...link('arunikaForge',1050,'Bayu’s Workshop','Bengkel Bayu',true),needs:'ii_abiyan'}],{combat:true}),
  arunikaForge:map('Bayu’s Workshop','Arunika Village',1080,314,[link('arunikaWater',30,'Waterworks','Saluran air',true),link('arunikaDistrict',1050,'Abandoned District','Kawasan terbengkalai',true)],{combat:true}),
  arunikaDistrict:map('Arunika Abandoned District','Arunika Village',1080,315,[link('arunikaForge',30,'Bayu’s Workshop','Bengkel Bayu',true),link('heartwoodPath',880,'Enter Heartwood','Masuk ke Heartwood'),link('overlook',1050,'To the capital','Ke ibu kota')],{combat:true}),
  // Beyond the gate: the user's forest painting, one screen. Its only way on is the rift (portal.js), never an arrow;
  // on the way home the arrow back to the gate is its only way out.
  heartwoodPath:map('Beyond the Heartwood Gate','Heartwood',640,291,[{...link('heartwood',452,'',''),cutscene:true},link('arunikaDistrict',22,'Return to the Heartwood gate','Kembali ke gerbang Heartwood')],{start:18}),
- heartwood:map('Heartwood Hollow','Heartwood',1080,300,[link('heartwoodShrine',1050,'Hall of Offerings','Balai Persembahan',true)],{combat:true,start:150,enemies:[['bark',580],['wisp',780]]}),
- heartwoodShrine:map('Hall of Offerings','Heartwood',1080,300,[link('heartwood',30,'Heartwood Hollow','Rongga Heartwood',true),link('heartwoodScales',1050,'Hall of Scales','Balai Timbangan',true)],{combat:true,enemies:[['bark',700]]}),
+ heartwood:map('Heartwood Hollow','Heartwood',1080,300,[link('heartwoodShrine',1000,'Hall of Offerings','Balai Persembahan',true)],{combat:true,start:150,enemies:[['bark',580],['wisp',780]]}),
+ heartwoodShrine:map('Hall of Offerings','Heartwood',1080,300,[link('heartwood',30,'Heartwood Hollow','Rongga Heartwood',true),link('heartwoodScales',1000,'Hall of Scales','Balai Timbangan',true)],{combat:true,enemies:[['bark',700]]}),
  heartwoodScales:map('Hall of Scales','Heartwood',1080,300,[link('heartwoodShrine',30,'Hall of Offerings','Balai Persembahan',true),link('heartwoodWorks',1050,'The Gearworks','Ruang Mesin',true)],{combat:true,enemies:[['wolf',860]]}),
- heartwoodWorks:map('The Gearworks','Heartwood',1440,300,[link('heartwoodScales',30,'Hall of Scales','Balai Timbangan',true),link('chamber',1410,'Enter the Heartwood Chamber','Masuk ke Ruang Heartwood')],{combat:true,enemies:[['wolf',380],['bark',620]]}),
+ heartwoodWorks:map('The Gearworks','Heartwood',1440,300,[link('heartwoodScales',30,'Hall of Scales','Balai Timbangan',true),link('chamber',1384,'Enter the Heartwood Chamber','Masuk ke Ruang Heartwood')],{combat:true,enemies:[['wolf',380],['bark',620]]}),
  chamber:map('Heartwood Chamber','Guardian of the First Seal',1350,300,[],{combat:true}),
  overlook:map('Kingdom Overlook','The capital road',2120,300,[])
 }

@@ -65,6 +65,16 @@ Root cause of the Nada bug (§15): `Forest.visible()` (`dist/forest.js`) shows o
 - [~] Chamber rift → path beyond the gate → walk left → the gathering at the gate (`gather`), Write to Suri, Give Ilham the letter, the capital arrow on the district's right. forest.py and forest-retry.py PASS; old-save migration covered in forest-rules.
 - [ ] Human playtest and a dialogue read-through.
 
+### A.14 Session log 2026-12-08 (Claude Code, revision batch: combo, markers, gates, boss, seal)
+- [~] Najwa's swing restored in Bayu's swing request; three-step visual combo after training (animation only). Captured.
+- [~] The Bayu arrow waits for Abiyan's objective; gold markers over objective NPCs. Captured.
+- [~] Harun's lore (no knowledge of the seal or of what lies beyond the gate), lesson, Ilham and road lines revised.
+- [~] Heartwood: seal hidden during "unsealed"; hall arrows at the open gates; Gearworks gate at the old door; door painted out; gear pickups drawn as gears. Captured.
+- [~] Rootbound King 1,000 HP; larger, brighter telegraphs and effects. Captured.
+- [~] First Seal cutscene (`seal-break.js`). Captured.
+- [~] Title cards dissolve into the scene. Captured.
+- [ ] Human playtest of the longer boss fight and the new cutscene.
+
 ## Part B — The user's instructions, verbatim
 
 ZABUZA — REVISI BESAR CHAPTER II

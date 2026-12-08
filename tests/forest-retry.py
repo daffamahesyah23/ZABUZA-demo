@@ -28,7 +28,7 @@ def run(page):
     walk(1180);touch();chat();assert page.evaluate("observer.s.inventory['Field tonic']===5")
     walk(1290);touch();chat();start()
     for attempt in range(3):
-        walk(1410);touch();page.wait_for_function("observer.s.scene==='chamber'&&!observer.busy")
+        walk(1384);touch();page.wait_for_function("observer.s.scene==='chamber'&&!observer.busy")
         chat();page.wait_for_function("!observer.cine.running&&!observer.ui.screen")
         assert page.evaluate("observer.s.inventory['Field tonic']===5 && observer.forest.king.phase===1 && observer.forest.king.bindings===3")
         assert page.locator('#crescent').is_visible()

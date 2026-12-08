@@ -18,6 +18,7 @@ import {drawSprite} from './arunika-art.js'
 import {Unseal,drawSeal} from './heartwood-gate.js'
 import {PathRift,Drop,DROP,BACK} from './portal.js'
 import {HALL_GATES,gateOpen,drawHallGate} from './hall-gate.js'
+import {SealBreak,drawBrokenSeal,DISC} from './seal-break.js'
 import {drawCore} from './heart-core.js'
 const $=id=>document.getElementById(id)
 const extra={
@@ -34,8 +35,12 @@ const additions={
   ['Old Harun','Then they gave the key to me, since I was the one who kept coming back. I’ve carried it forty years.','Lalu kuncinya dititipkan padaku, karena aku yang selalu kembali ke sini. Sudah empat puluh tahun kubawa.'],
   ['Najwa','And you never opened it?','Dan Bapak nggak pernah membukanya?'],
   ['Old Harun','Every morning I thought about it. Every morning I went home.','Tiap pagi aku memikirkannya. Tiap pagi juga aku pulang.'],
-  ['Old Harun','The first seal rests inside Heartwood. You came through the cave and you read the carving instead of laughing at it.','Segel pertama ada di dalam Heartwood. Kalian lolos dari gua, dan kalian membaca ukiran itu, bukan menertawakannya.'],
-  ['Old Harun','Here. Put it in the lock stone and turn it. The roots will remember who they were waiting for.','Ini. Masukkan ke batu kunci itu, lalu putar. Akar-akarnya akan ingat siapa yang mereka tunggu.'],
+  ['Najwa','Pak, what is behind the gate?','Pak, di balik gerbang itu ada apa?'],
+  ['Old Harun','...I don’t remember anymore. Darma told me once, the night before he went in. Forty years wears a story thin.','...Bapak sudah tidak ingat. Darma pernah cerita, malam sebelum dia masuk. Empat puluh tahun membuat cerita itu pudar.'],
+  ['Najwa','Our map marks the first seal somewhere past this gate. We have to go in.','Peta kami menandai segel pertama di balik gerbang ini. Kami harus masuk.'],
+  ['Old Harun','I know nothing about seals. But I know that look. Darma had it too.','Bapak tidak tahu apa-apa soal segel. Tapi Bapak kenal tatapan itu. Darma juga punya.'],
+  ['Old Harun','You came through the cave, and you read the carving instead of laughing at it. If anyone should walk through there, it’s you two.','Kalian lolos dari gua, dan kalian membaca ukiran itu, bukan menertawakannya. Kalau ada yang pantas lewat sana, itu kalian berdua.'],
+  ['Old Harun','Here. Put it in the lock stone and turn it.','Ini. Masukkan ke batu kunci itu, lalu putar.'],
   ['Daffa','We’ll bring it back. The key, I mean. And ourselves.','Nanti kami kembalikan. Kuncinya, maksudku. Sama kami juga.'],
   ['Old Harun','Walk out again, both of you. That’s all I ask.','Keluarlah lagi, kalian berdua. Cuma itu permintaanku.']],
  unsealed:[['Daffa','Huh. I expected it to at least creak.','Hah. Kukira paling nggak bakal berderit.'],['Najwa','The path is open. Come on.','Jalannya sudah terbuka. Ayo.']]
@@ -58,7 +63,7 @@ const parting={
  sari:['Sari','Take some greens for the road. Go on, take them.','Bawa sayurnya buat bekal. Ambil saja, nggak apa-apa.'],
  danu:['Danu','My dog really is nicer now. Mostly.','Anjingku sekarang beneran sudah jinak. Kebanyakan.'],
  nisa:['Nisa','Next time, bring me a bracelet too.','Lain kali, bawain aku gelang juga, ya.'],
- ilham:['Ilham','Take your time with the letter. The cart isn’t going anywhere yet.','Santai saja menulis suratnya. Gerobaknya belum berangkat.']
+ ilham:['Ilham','Take your time with the letter. My pack isn’t ready yet.','Santai saja menulis suratnya. Barang bawaan saya belum siap.']
 }
 const sent=['Ilham','Suri, Teluknaga. I won’t forget.','Suri, Teluknaga. Saya tidak akan lupa.']
 const names={trader:['Merchant','Pedagang'],harun:['Old Harun','Pak Harun'],fatih:'Fatih',nada:'Nada',bayu:'Bayu',abiyan:'Abiyan',ilham:'Ilham',sari:['Sari','Bu Sari'],danu:['Danu','Pak Danu'],nisa:'Nisa'}
@@ -78,6 +83,15 @@ function glint(c,x,y,t,still){
  if(!still&&phase<.22){const k=phase/.22,size=Math.round(Math.sin(k*Math.PI)*3),sx=Math.round(x-6+k*12),sy=y-16+Math.round(k*4)
   c.globalAlpha=.95;c.fillStyle='#fff6d6';c.fillRect(sx,sy-size,1,size*2+1);c.fillRect(sx-size,sy,size*2+1,1);c.fillStyle='#ffd98a';c.fillRect(sx,sy,1,1)}
  c.globalAlpha=1
+}
+// A gold diamond with an exclamation, bobbing a pixel, over an NPC the objective names (heights by sprite).
+const MARK_LIFT={bayu:44,abiyan:32,nisa:32,trader:42}
+function questMark(c,x,y,t,still){
+ x=Math.round(x);y=Math.round(y+(still?0:Math.round(Math.sin(t*3.2))))
+ c.fillStyle='#2a2318';c.fillRect(x-3,y-6,7,9);c.fillRect(x-4,y-5,9,7);c.fillRect(x-1,y-8,3,13)
+ c.fillStyle='#e2bf77';c.fillRect(x-2,y-5,5,7);c.fillRect(x-3,y-4,7,5);c.fillRect(x,y-7,1,11)
+ c.fillStyle='#fff1c8';c.fillRect(x-1,y-5,1,2)
+ c.fillStyle='#2a2318';c.fillRect(x,y-5,1,4);c.fillRect(x,y,1,1)
 }
 export function guarantee(s,chest=false){
  if(chest&&!s.flags.ii_stock){s.inventory[tonic]=count(s,tonic)+3;s.flags.ii_stock=true;s.forestReserve=Math.max(5,count(s,tonic))}
@@ -106,7 +120,9 @@ export class Forest{
   if(this.training||this.ride||o.virtual||o.fight)return false
   if(o.gate!==undefined||o.caveTablet)return this.caves.eligible(o)
   if(o.cutscene)return false
-  if(o.link)return o.always&&(!o.needs||!!this.g.s.flags[o.needs])||routeLink(this.g.s)===o
+  // a hall's way on stands at its last gate and shows only once that gate is open
+  if(o.link){const gates=dungeonGates[this.g.s.scene];if(gates&&o.x>gates.at(-1)[1]-60&&(this.gateMotion||!gates.every(([k])=>gateOpen(this.g.s.flags,k))))return false
+   return o.always&&(!o.needs||!!this.g.s.flags[o.needs])||routeLink(this.g.s)===o}
   if(this.idle(o))return true
   // A clue once read stays readable, also while its puzzle is under way.
   if(this.reread(o))return true
@@ -134,7 +150,7 @@ export class Forest{
   this.speak([...pre,...src,...(additions[key]||[])],done,opts)
  }
  speak(rows,done,opts={}){const g=this.g;g.cine.begin(rows.map(([speaker,en,id])=>[g.language.enabled&&speaker==='Letter to Suri'?'Surat untuk Suri':speaker,this.tr(en,id)]),done,opts)}
- enter(){
+ enter(){this.sealDone=false
   const g=this.g,s=g.s;this.training=null;this.yard=null;this.ride=null;this.king=null;this.gateMotion=null;this.spot={}
   if(s.scene==='chamber'){if(!s.flags.ii_liberated)guarantee(s);this.king=new Rootbound(g);if(s.flags.ii_liberated){this.king.x=s.forestKingX||820;sound.scene('sealed')}}
   if(s.scene==='heartwoodWorks'&&s.flags.ii_stock&&!s.flags.ii_liberated&&s.x>=1150)guarantee(s)
@@ -167,9 +183,9 @@ export class Forest{
   const g=this.g;g.ui.screen='forestTitle';g.keys.clear();const host=$('center');host.hidden=false;host.className='forestTitle';host.replaceChildren()
   const box=document.createElement('div');box.className='forestTitleCard';const title=document.createElement('strong');title.textContent=a;const subtitle=document.createElement('p');subtitle.textContent=b;box.append(title,subtitle);host.append(box)
   const close=()=>{if(g.ui.screen==='forestTitle'){g.ui.close();done?.()}},hold=g.config.reduced?850:fade?3000:2400
-  // `fade`: an opaque title over the scene, which then dissolves to reveal it.
-  if(fade){host.classList.add('opening');setTimeout(()=>{if(g.ui.screen==='forestTitle')host.classList.add('fading')},hold);setTimeout(close,hold+(g.config.reduced?0:1100))}
-  else setTimeout(close,hold)
+  // every title card dissolves to reveal the scene; `fade` makes it an opaque black title that dissolves more slowly
+  if(fade)host.classList.add('opening')
+  setTimeout(()=>{if(g.ui.screen==='forestTitle')host.classList.add('fading')},hold);setTimeout(close,hold+(g.config.reduced?0:fade?1100:900))
  }
  updateHud(){
   const g=this.g,b=this.king,show=this.active&&b&&b.mode!=='peace'&&!g.cine.running&&!g.ui.screen&&!g.busy
@@ -193,11 +209,13 @@ export class Forest{
   if(o.training){$('prompt').hidden=true;g.keys.clear();this.training=new Training(this,o);this.training.intro=true;return}
   if(o.id==='ii_stock'){g.fx('pickup');this.speak([['','Three field tonics, wrapped in dry moss.','Tiga tonik tersimpan dalam lumut kering.']],done,{focus:o.x,lead:.36});return}
   if(o.id==='ii_cross'){this.startCrossing(o);return}
-  if(o.unseal){g.keys.clear();$('prompt').hidden=true;this.ride={kind:'unseal',o,unseal:new Unseal(g,()=>{this.ride=null;this.say('unsealed',done,{focus:o.x})})};return}
+  if(o.unseal){g.keys.clear();$('prompt').hidden=true;this.ride={kind:'unseal',o,unseal:new Unseal(g,()=>{this.ride=null;done();this.say('unsealed',null,{focus:o.x})})};return}
   if(o.note){this.speak([['',...o.note]],this.reread(o)?null:done,{focus:o.x});return}
   // Bayu asks for a swing: Najwa shows him three cuts between his two lines, then the lesson goes on.
   if(o.id==='ii_lesson'){this.say('swingAsk',()=>this.startSwing(()=>this.say('lesson',done,{focus:o.x}),o.x),{focus:o.x});return}
   // The device is in her hand before they look at it.
+  // the First Seal: Najwa breaks it (seal-break.js), then they read what changed on the map
+  if(o.id==='ii_seal'){g.keys.clear();$('prompt').hidden=true;g.p.vx=0;this.ride=Object.assign(new SealBreak(g,()=>{this.ride=null;this.sealDone=true;this.say('seal',done,{focus:DISC.x-40})}),{kind:'sealbreak'});return}
   if(o.pickup&&o.script){done();this.say(o.script,null,{focus:o.x});return}
   if(o.script){this.say(o.script,done,{focus:o.x,lead:o.script==='capital'?.8:0,mode:o.script==='capital'?'overlook':'dialogue'});return}
   done()
@@ -220,7 +238,7 @@ export class Forest{
  startSwing(done,from){const g=this.g;g.keys.clear();$('prompt').hidden=true;g.p.vx=0;this.ride={kind:'swing',t:0,n:0,to:Math.max(g.p.x,from+30),done}}
  swing(dt){const g=this.g,r=this.ride,p=g.p;p.vx=0;g.d.vx=0;g.d.state='idle'
   if(Math.abs(p.x-r.to)>1){p.face=Math.sign(r.to-p.x);p.x+=Math.sign(r.to-p.x)*Math.min(Math.abs(r.to-p.x),84*dt);p.state='walk';return true}
-  r.t+=dt;p.face=1;p.actionTime+=dt;if(p.action&&p.actionTime>=p.duration)p.action='';p.state='idle'
+  r.t+=dt;p.face=1;p.actionTime+=dt;if(p.action&&p.actionTime>=p.duration)p.action='';p.state=p.action||'idle'
   if(r.n<3&&r.t>=[.25,.73,1.27][r.n]){p.start('light',.35);g.fx('light');r.n++}
   if(r.t>=1.95){p.action='';this.ride=null;r.done()}
   return true}
@@ -292,6 +310,7 @@ export class Forest{
   if(this.ride.kind==='runin')return this.runIn(dt)
   if(this.ride.kind==='swing')return this.swing(dt)
   if(['rift','drop','gone'].includes(this.ride.kind)){if(this.ride.kind!=='gone')this.ride.tick(dt);this.g.s.x=this.g.p.x;return true}
+  if(this.ride.kind==='sealbreak'){this.ride.tick(dt);this.g.s.x=this.g.p.x;return true}
   if(this.ride.kind==='unseal'){this.ride.unseal.tick(dt);this.g.s.x=this.g.p.x;return true}
   if(this.caves.motion(dt))return true
   if(this.ride.kind==='cross')return this.crossing(dt)
@@ -327,17 +346,20 @@ export class Forest{
   if(g.s.scene==='arunikaDistrict'){if(this.ride?.kind==='unseal')this.ride.unseal.draw(c);else if(!g.s.flags.ii_unlock||g.s.flags.ii_back)drawSeal(c,t,g.config.reduced)}
   if(this.ride?.kind==='rift'||this.ride?.kind==='drop'||this.ride?.kind==='gone')this.ride.draw?.(c)
   if(g.s.scene==='dawn'){drawCamp(c,g,t);if(this.ride?.kind==='wake')this.ride.wake.draw(c,g,t)}
-  for(const o of pending(g.s))if(o.root)drawRoots(c,o.x,gy,53,t)
+  // the gear the roots hold shows through them until Crescent Break frees it
+  for(const o of pending(g.s))if(o.root){if(o.id==='ii_gear2')drawProp(c,'driveGear',o.x,gy,{time:t});drawRoots(c,o.x,gy,53,t)}
   if(g.s.scene==='ferrybank'){
    const r=this.ride?.kind==='cross'?this.ride:null,x=r?r.crossing.x:g.s.flags.ii_cross?RAFT.landed:RAFT.moored,still=g.config.reduced
    drawWater(c,g.render.cam,t,still);drawJetty(c);drawLanding(c);drawPosts(c);drawRope(c)
    r?.crossing.wake.draw(c)
    drawRaft(c,x,RIVER.water+(r?.phase==='cross'?r.crossing.bob(g.time):Math.round(Math.sin(t*1.6))),t,{moving:r?.phase==='cross'?1:0,wheel:(x-RAFT.moored)/4})
   }
-  if(g.s.scene==='chamber'&&g.s.firstSeal){c.strokeStyle='#e8d799';c.beginPath();c.moveTo(1066,gy-30);c.lineTo(1071,gy-23);c.lineTo(1067,gy-15);c.stroke()}
+  if(g.s.scene==='chamber'){if(this.ride?.kind==='sealbreak')this.ride.draw(c);else if(g.s.firstSeal||this.sealDone)drawBrokenSeal(c)}
   if(g.s.scene==='arunikaForge'){const o=g.level.things.find(o=>o.training);if(this.training)this.training.draw(c,t);else if(this.yard&&g.s.flags.ii_training)this.yard.draw(c,t);else if(o)drawSprite(c,'dummyR0',o.x,gy)}
   // Quest items catch the light now and then, so they read apart from the painting (§7).
   if(!g.cine.running)for(const o of pending(g.s))if(o.pickup&&Math.abs(o.x-g.render.cam-320)<360)glint(c,o.x,(g.level.profile?terrain(g.level,o.x):gy)+(o.dy||0),t,g.config.reduced)
   this.caves.draw(c,t);this.king?.draw(c,t)
+  // Whoever the current objective asks Najwa to speak to wears a small gold marker over the head.
+  if(!g.cine.running&&!g.ui.screen&&!this.ride)for(const o of pending(g.s))if(o.actor&&!o.runIn&&g.near!==o&&this.visible(o))questMark(c,this.actorX(o),gy-(MARK_LIFT[o.actor]||38),t,g.config.reduced)
  }
 }

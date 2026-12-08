@@ -8,7 +8,7 @@ export const HALL_GATES={
  heartwood:[[['ii_riddle0','ii_riddle1','ii_riddle2'],1000]],
  heartwoodShrine:[[['ii_offerings'],1000]],
  heartwoodScales:[[['ii_balance'],560]],
- heartwoodWorks:[[['ii_gears'],1060]]
+ heartwoodWorks:[[['ii_gears'],1384]]
 }
 export const gateOpen=(flags,keys)=>keys.every(k=>flags[k])
 const ease=t=>t<.5?2*t*t:1-(-2*t+2)**2/2

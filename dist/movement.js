@@ -16,7 +16,9 @@ export class Player{
   if(code==='Space'){this.buffer=.14;return}
   if(this.action)return
   if(code==='ShiftLeft'&&this.onGround&&this.dashCooldown<=0&&s.stamina>=18){this.dashCooldown=2;this.start('dodge',.32);s.stamina-=18;this.invincible=.34;fx('dodge')}
-  if(combat&&code==='KeyJ'&&this.attackCooldown<=0&&s.stamina>=10){this.attackCooldown=basicAttackCooldown;this.start('light',basicAttackCooldown);s.stamina-=10;fx('light')}
+  if(combat&&code==='KeyJ'&&this.attackCooldown<=0&&s.stamina>=10){this.attackCooldown=basicAttackCooldown;this.start('light',basicAttackCooldown);s.stamina-=10;fx('light')
+   // After Bayu's lesson the plain attack looks like a three-cut string (crescent-fx.js `comboPose`); damage, reach and timing are unchanged.
+   this.combo=s.chapter===2&&s.flags?.ii_training&&this.sinceLight<1.1?((this.combo||0)+1)%3:0;this.sinceLight=0}
  }
  crescent(s,fx){
   if(this.action||this.crescentCool>0||s.stamina<25)return false
@@ -24,6 +26,7 @@ export class Player{
  }
  update(dt,keys,s,level,fx){
   this.crescentCool=Math.max(0,(this.crescentCool||0)-dt)
+  this.sinceLight=(this.sinceLight??9)+dt
   this.attackCooldown=this.attackCooldown<=dt+1e-9?0:this.attackCooldown-dt;this.dashCooldown=Math.max(0,this.dashCooldown-dt);this.actionTime+=dt;this.invincible=Math.max(0,this.invincible-dt);this.land-=dt
   if(this.actionTime+1e-9>=this.duration)this.action=''
   const axis=+(keys.has('KeyD')||keys.has('ArrowRight'))-+(keys.has('KeyA')||keys.has('ArrowLeft'))
