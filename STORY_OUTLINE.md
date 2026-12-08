@@ -761,3 +761,6 @@ Pegangan utama sebelum cerita dipecah per bab. Kalau ada yang bertentangan denga
 5. **Engine di bawah ibu kota**: ujian kebenaran. Inheritance terungkap. Segel 2 pecah (2/3).
 6. **Boss: raja**, di ruang takhta. Dia dikalahkan dan dikurung.
 7. Peta menunjuk Tanah Abu. Surat untuk Harun soal Darma. "CHAPTER 3 COMPLETED".
+
+### Penegasan user (2026-12-08): keadaan Suri
+- Di awal Bab 3, Suri **berhenti memburuk, tapi Ashening-nya masih ada**: bekas abu di tubuhnya tetap, dan ia belum sembuh. Ini menggantikan "sedikit membaik" di §2.6 dan v2 D.6. Cuma Zabuza yang menyembuhkan, di ending Bab 4.
