@@ -602,3 +602,122 @@ Menjawab poin "perlu disambungkan" di lanjutan 10.
 
 ### Masih terbuka
 - Ke mana Empu Sangga antara segel ketiga dibuka di Tanah Abu dan ending.
+
+---
+
+## 2026-12-08 (lanjutan 12): RANGKUMAN LORE LENGKAP v4 (menggantikan v3 dan lanjutan 8–11)
+
+Pegangan utama sebelum cerita dipecah per bab. Kalau ada yang bertentangan dengan bagian lain, ikuti bagian ini. Penanda: **[S]** disepakati user; **[U]** usulan Claude, belum dikonfirmasi.
+
+### A. Inheritance dan Ashening
+- [S] Inheritance memindahkan penderitaan antara dua orang yang saling terikat. Penderitaan tidak bisa lenyap, cuma pindah.
+- [S] Aslinya ia **pemberian sukarela**. Hall of the Givers (Bab 1) adalah kuilnya: "Apa yang diberikan dengan tulus harus diterima dengan tangan terbuka." Praktik ini masih hidup diam-diam di desa-desa dan **dilarang kerajaan**.
+- [S] **Ashening = menanggung kematian yang bukan milikmu.**
+  - Sudah ada ratusan tahun di Tanah Abu, dan baru beberapa tahun terakhir muncul di Teluknaga dan Arunika.
+  - Tidak bisa sembuh kecuali dengan Zabuza. Nada hidup dengannya.
+
+### B. Empu Sangga dan Zabuza
+- [S] Perajin kerajaan, ratusan tahun lalu. Dia membangun **Inheritance Engine** untuk berbagi pemberian, lalu mahkota membelokkannya menjadi perampasan.
+- [S] Dia menempa **Zabuza**, pedang yang memotong hal tak berwujud (kutukan, kontrak, ikatan) dan **mengembalikan** apa yang dipotongnya. Melawan tubuh, Zabuza cuma sebilah pedang biasa.
+- [S] Sebelum kabur, dia menanam **segel 2 di dalam Engine**.
+- [S] Dia menjadi buronan dan **penderita Ashening pertama**. Dia lari ke **Tanah Abu** dan **menyegel dirinya** bersama Zabuza sebagai **segel 3**. Dia tidak mati.
+  - Hollow Guardian adalah zirahnya, yang digerakkan oleh kehendaknya.
+- [S] Dia menunggu **seorang pemberi yang bertekad, yang berhasil menyelamatkan Elaris dari kerajaan**.
+- [S] Namanya tidak ada di inskripsi, karena pemberi tidak menandatangani pemberiannya. Kerajaan menghapusnya dari catatan mereka.
+- [S] Setelah segel 3 dibuka, dia **mengikuti Najwa dan Daffa diam-diam**, karena keduanya menarik baginya.
+- [U] Tubuhnya nyaris abu dan kekuatannya habis setelah ratusan tahun menahan segel. Dia tidak sanggup bertarung, jadi cuma bisa menyaksikan, termasuk saat Daffa mengambil Zabuza. Dia baru muncul di ending.
+
+### C. Kerajaan
+- [S] **Raja dan lingkaran intinya** membuang **kematian** mereka dan hidup ratusan tahun.
+  - Raja tidak bisa mati dan sulit terluka.
+  - [U] Rakyat menyebutnya "Mahkota yang Tak Layu"; lili adalah bunga yang tidak pernah layu. Lukisan raja di ibu kota tidak pernah menua.
+- [S] **Rakyat ibu kota** cuma membuang sakit, luka, dan dampak sihir. Mereka tetap menua dan mati wajar, dan mengira kesehatan mereka hasil "fasilitas medis yang maju".
+- [S] **Kejahatan yang dikelola:** register, klasifikasi (7-B, 7-C), alat pengukur, obat dikirim lebih dulu, jalan ditutup. Rakyat ibu kota tidak tahu; mereka penerima manfaat, bukan penjahat.
+- [S] Lingkaran pemerintahan tidak punya satu pun pemberi, jadi tidak ada yang bisa lolos segel. Strategi mereka: merusak ujian dan menutup jalan supaya Zabuza tidak pernah ditemukan. Legenda Zabuza dihapus.
+
+### D. Jalur penerima
+- [S] Semua warga terdaftar ke Engine sejak lahir. Alirannya mengikuti air dan akar.
+- [S] Urutan penerima:
+  1. **Tanah Abu**: penerima pertama, sekarang habis.
+  2. **7-B** (Arunika dan Teluknaga): simpulnya guardian Heartwood, yang diikat lewat "ekspedisi survei" lebih dari 40 tahun lalu. Pemandunya Darma; dia kembali sendirian untuk melepas alat itu dan tewas. Tetua mengunci gerbang, dan Harun memegang kuncinya 40 tahun.
+  3. **Sendang (7-C)**: desa mata air di jalan kerajaan lama, setelah Najwa mematahkan alatnya di Bab 2.
+- [S] Najwa mematahkan alat di Bab 2 dengan pedang biasa. Aliran baru berhenti, tapi korban tidak sembuh.
+
+### E. Arunika dan guanya
+- [S] Gua mengenali **darah Arunika**. Warga lewat dengan mudah; orang luar harus menunjukkan tekad.
+- [S] Sumpah tetua dibuat sejak jalan ditutup, untuk menjaga Arunika dari orang luar.
+
+### F. Segel
+| Segel | Tempat | Ujian |
+|---|---|---|
+| Pintu | Hall of the Givers (Bab 1) | Memberi |
+| Segel 1 | Heartwood (Bab 2) | Belas kasih |
+| Segel 2 | Di dalam Engine, di bawah ibu kota (Bab 3) | Kebenaran |
+| Segel 3 | Tanah Abu (Bab 4), Empu Sangga sendiri | Melepaskan |
+
+- [S] Segel menguji orang yang memecahkannya. Peta hidup cuma bicara ke pemecah segel.
+- [S] Tanah Abu menolak siapa pun yang pernah membuang penderitaan. Penerima dan pemberi bisa masuk.
+
+### G. Daffa
+- [S] **Asal-usul:**
+  - Lahir di Arunika dan terdaftar di 7-B.
+  - Ibunya (tanpa nama) seorang pemberi yang diburu kerajaan. Dia pindah ke Teluknaga lewat jalan utama waktu Daffa masih bayi.
+  - Waktu Daffa kecil, ibunya menanggung kematiannya dan jadi abu. Sebelum meninggal dia bercerita, termasuk bahwa gua Arunika "mengenali darah kami".
+- [S] **Sebelum Bab 1:**
+  - Remaja: pintu Hall of the Givers menolaknya.
+  - Dia memakai tablet temuan Raihan untuk mengajak Najwa.
+- [S] **Gua (petunjuk kecil yang disetujui):** dia tahu gua akan mengenalinya, menyembunyikannya, lalu bilang "lagi hoki".
+- [S] **Tujuan:** dari jantung Engine, mengayunkan Zabuza untuk memotong ikatan semua orang yang terdaftar dengan perasaannya, termasuk dirinya sendiri.
+- [S] **Kenapa dia menolak cara Najwa:**
+  - lingkaran yang tidak putus: mereka akan menenun Engine baru;
+  - memberi membunuh ibunya;
+  - Sendang;
+  - dia ingin Najwa tidak pernah menangis lagi.
+- [S] **Kenapa dia butuh Najwa:**
+  - membuka segel;
+  - membaca peta;
+  - melepaskan Empu Sangga;
+  - membuka jalan ke jantung Engine.
+- [S] **Pengkhianatan:** setelah segel 3 dibuka di Tanah Abu, Daffa mengambil Zabuza. **Potongan pertamanya menghapus perasaannya kepada Najwa**, demi menghilangkan keraguan.
+
+### H. Garis besar akhir cerita
+1. [S] **Bab 3:** raja dikalahkan. Dia tidak bisa mati dan sulit terluka, jadi Najwa dan Daffa **mengurungnya**. Pertarungan ini terpisah dari final fight dan terjadi lebih awal.
+2. [S] **Final fight, Daffa vs Najwa, di jantung Engine:**
+   - Daffa memakai Zabuza sebagai pedang biasa dan menebas Najwa berkali-kali. **Perasaan Najwa terlalu kuat dan tidak terhapus.** Itulah kenapa dia yang terpilih.
+   - Kontras inti: Daffa menghapus perasaannya kepada Najwa dengan mudah, sedangkan perasaan Najwa kepada Daffa tidak bisa dihapus.
+   - Mereka beradu pedang dan saling mendorong. Najwa menang.
+   - Zabuza terlempar ke arah Daffa. Tebasannya menyentuh Daffa dan **mengembalikan perasaannya**. Saat itu Daffa sudah sekarat. **Daffa mati.**
+3. [S] **Ending:**
+   - Zabuza menebas Engine dan memutus aliran penderitaan.
+   - Empu Sangga memakai **kekuatan terakhir** Zabuza untuk **menyembuhkan semua korban Ashening**. Pedangnya **lenyap**, dilenyapkan oleh penempanya sendiri.
+   - Tidak dilakukan lebih awal karena selama Engine masih bekerja, penyembuhan sia-sia; penderitaan akan dialirkan lagi.
+
+**Usulan untuk H:**
+- [U] Daffa sekarat karena luka dari duel dengan Najwa. Tebasan Zabuza tidak melukai tubuhnya, cuma mengembalikan perasaannya.
+- [U] Yang menebas Engine adalah **Najwa**, dengan Zabuza yang diambil dari sisi Daffa. Ini sesuai kanon bahwa Najwa menuntaskan setiap kemenangan besar.
+- [U] Setelah Engine putus, kematian-kematian yang dibuang raja pulang kepadanya. Dia menua dan menjadi abu di kurungannya, tanpa pertarungan kedua.
+
+### I. Tema
+- Memberi vs mengambil:
+  - Inheritance aslinya pemberian; kerajaan menjadikannya perampasan.
+  - Zabuza mengembalikan.
+  - Najwa memberi dan tidak mau melepas.
+  - Daffa, anak dari pemberian terbesar, ingin mengambil hal terakhir dari manusia: hatinya.
+- Akhirnya, pedang yang mengembalikan itu sendiri juga diberikan habis.
+
+### Analisis v4
+**Bersih:**
+- Semua poin v3.
+- Ibu Daffa tanpa nama.
+- Raja dikurung, bukan dibunuh, sesuai kemampuan "tidak bisa mati".
+- Zabuza dilenyapkan setelah Engine putus.
+- Daffa memakai Zabuza sebagai pedang biasa, sesuai sifatnya yang cuma memotong hal tak berwujud.
+
+**Dijaga saat memecah bab:**
+- Kalau raja dikurung di Bab 3, Engine tetap berjalan (dikelola lingkaran intinya), dan kerajaan masih memburu Najwa di Bab 4.
+- Empu Sangga yang "mengikuti diam-diam" tidak boleh terlihat sebelum ending, atau cukup sekilas yang bisa disangkal.
+- Najwa yang berjalan sendirian setelah pengkhianatan: pertama kalinya tanpa Daffa.
+- Teks Bab 1–2 tetap tanpa isi dokumen ini.
+
+### Masih terbuka
+- Apakah Empu Sangga sendiri ikut sembuh di ending, atau habis bersama pedangnya.
