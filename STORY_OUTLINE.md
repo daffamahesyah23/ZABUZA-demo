@@ -539,3 +539,6 @@ Memberi vs mengambil.
 3. Setelah merebut kembali Zabuza, Najwa memotong **benang-benang palsu Engine** (tujuannya sendiri): korban dipulihkan, penderitaan pulang ke pemiliknya, dan kematian raja yang tertunda pulang.
 4. Potongan terakhir Najwa: Zabuza **mengembalikan** apa yang Daffa potong dari dirinya sendiri, yaitu perasaannya kepada Najwa. Daffa merasakan semuanya lagi, termasuk apa yang sudah dia lakukan. Persahabatan yang tulus kembali, tepat di akhir.
 5. Terbuka: nasib Daffa setelah itu (hidup, menebus, atau mati) dan nasib Zabuza (disimpan, dipatahkan, atau dikembalikan ke Empu Sangga).
+
+### Penegasan user (2026-12-08)
+- Yang digagalkan Najwa adalah **rencana Daffa mengayunkan Zabuza ke jantung Engine**, yaitu ayunan besar yang memotong ikatan perasaan semua orang yang terdaftar. Ayunan itu tidak pernah mendarat.
