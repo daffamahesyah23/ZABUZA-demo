@@ -127,3 +127,28 @@ Tema: Inheritance adalah sihir **mengambil**, Zabuza pedang **mengembalikan**. S
 4. **Kalah oleh pengkhianatan.** Murid atau sahabatnya membuka persembunyiannya ke kerajaan. Ini cermin Najwa–Daffa, tapi berisiko terasa seperti foreshadowing; kalau dipakai, cukup diungkap setelah Bab 4.
 
 Usulan Claude: 1 + 2 + 3. Nomor 2 sekaligus membuka kandidat tujuan Daffa: dia mau memotong Engine **dengan harga yang ditolak si penempa**. Di matanya itu keadilan untuk Teluknaga dan Arunika; buat Najwa itu pembantaian. Pengkhianatannya lahir dari luka yang sama, bukan dari kejahatan.
+
+---
+
+## 2026-12-08 (lanjutan 2)
+
+### Disepakati
+- **Zabuza bisa memotong Inheritance kerajaan dengan bersih.** Usulan "dilema harga" (nomor 2 di bagian sebelumnya, juga kandidat tujuan Daffa yang berasal dari situ) **ditolak user**.
+
+### Usulan: cara kerja potongan Zabuza
+- Zabuza tidak melenyapkan penderitaan (`GAME_DESIGN.md` §7 tetap berlaku). Ia **mengembalikan**: korban dipulihkan, dan tiap penderitaan pulang ke pemilik aslinya dalam ukuran wajarnya. Tidak ada gelombang bencana.
+- Buat rakyat biasa ibu kota, artinya mereka bisa sakit dan lelah lagi seperti orang lain: berat, tapi bisa ditanggung.
+- Buat orang-orang yang selama ini memindahkan **kematiannya sendiri** (raja dan lingkarannya), artinya kematian yang tertunda pulang.
+
+### Usulan: kenapa kerajaan menganggap Zabuza ancaman
+1. **Raja yang tidak pernah mati.** Raja dan bangsawan inti hidup jauh melewati umurnya karena kematian mereka dipindahkan ke desa-desa. Rakyat memujanya sebagai raja yang diberkati. Zabuza mengembalikan kematian itu: ancaman langsung terhadap nyawa mereka.
+2. **Kerajaan berdiri di atas ikatan.** Sumpah setia ksatria (lili di bahu Bayu 12 tahun), Binding Device, kontrak dengan provinsi, Engine itu sendiri: semuanya ikatan. Zabuza bisa memotong semuanya, jadi ia bukan cuma ancaman bagi Engine, tapi bagi seluruh cara kerajaan memerintah.
+3. **Bukti hidup.** Begitu satu jalur dipotong, korbannya sembuh di depan mata orang. Rakyat tahu kemakmuran itu curian, dan legitimasi kerajaan runtuh. Karena itu legenda Zabuza dihapus.
+
+### Usulan: kenapa penempa tetap kalah dan lari
+- Zabuza harus **menyentuh** ikatan yang dipotongnya. Jantung Engine ada di bawah ibu kota, dijaga pasukan dan lapisan ikatan. Satu orang tidak bisa menembusnya.
+- Kerajaan memburu dan melukainya, termasuk menandainya dengan Inheritance (Ashening pertama). Dia lari.
+- Sebelum menghilang, dia sengaja menaruh **segel kedua di bawah ibu kota, dekat jantung Engine**. Jalan menuju Zabuza memaksa pemegangnya berjalan masuk ke jantung Engine, menyaksikannya sendiri (ujian "kebenaran"), sebelum pantas memegang pedangnya.
+
+### Terbuka (diperbarui)
+- Tujuan Daffa memakai Zabuza. Kandidat yang tersisa: menguasai Engine (memilih sendiri siapa yang menanggung), atau menghidupkan kembali seseorang, atau tujuan baru dari user.
