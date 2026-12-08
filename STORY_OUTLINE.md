@@ -764,3 +764,110 @@ Pegangan utama sebelum cerita dipecah per bab. Kalau ada yang bertentangan denga
 
 ### Penegasan user (2026-12-08): keadaan Suri
 - Di awal Bab 3, Suri **berhenti memburuk, tapi Ashening-nya masih ada**: bekas abu di tubuhnya tetap, dan ia belum sembuh. Ini menggantikan "sedikit membaik" di §2.6 dan v2 D.6. Cuma Zabuza yang menyembuhkan, di ending Bab 4.
+
+---
+
+## 2026-12-08 (lanjutan 14): Bab 3 *Mahkota yang Tak Layu*, pecahan detail (draf 2, usulan)
+
+Semua di bagian ini **[U]**, menunggu koreksi user. Polanya mengikuti Bab 2:
+- map berisi kelompok objektif berurutan;
+- puzzle wajib yang visual dan interaktif (drag/klik/touch), masing-masing dengan validator di `tests/`;
+- tanpa side quest, map screen, atau mimpi;
+- Najwa menuntaskan semua objektif, Daffa membantu.
+
+Tidak ada NPC Bab 1–2 yang muncul; Suri dan Harun cuma lewat surat.
+
+### Nama tempat (usulan)
+- Ibu kota: **Puspakencana** ("bunga emas", sesuai lili emas kerajaan).
+- Raja: tanpa nama pribadi. Rakyat menyebutnya **Sang Mahkota** / "Mahkota yang Tak Layu".
+
+### Map dan alur
+
+**1. Jalan Kerajaan Lama**: pagi, turun dari Kingdom Overlook.
+- Jalan berbatu yang lama tak dirawat: patok jarak berlili, pos jaga kosong, gerobak gandum yang lewat ke arah ibu kota (gerobak yang di Bab 1 pulang kosong, kanon buku kas Raihan).
+- Pertarungan biasa dengan makhluk liar di jalan.
+- Tanpa puzzle. Map pemanasan.
+
+**2. Sendang (7-C)**: desa mata air di tepi jalan kerajaan.
+- **Pos Singgah**: penjaga pos (NPC baru) menyimpan **balasan surat Suri**. Suri berhenti memburuk, tapi Ashening-nya masih ada. Najwa lega sekaligus sadar perjalanan belum selesai.
+- **NPC baru:**
+  - **Mbok Sekar**: tabib jamu desa. Bingung karena penyakit ini muncul tiba-tiba "beberapa minggu lalu".
+  - **Gendis**: anak perempuan dengan bekas Ashening pertama. Cermin Suri dan Abiyan.
+- Bukti yang sudah Najwa kenal dari Arunika: obat kerajaan dikirim lebih dulu, alat pengukur baru dipasang, rumah bercap **7-C**.
+- **Puzzle 1, Kolam Mata Air (takar air):** tiga kolam bertingkat dengan pintu air. Najwa mengatur aliran antar-kolam supaya kolam sumber surut ke takaran tertentu, lalu dasar mata air terlihat.
+  - Di dasarnya ada **alat penerima berlili, cap 7-C, bertanggal sesudah Segel Pertama pecah**.
+  - Solver: BFS atas keadaan volume.
+- Momen Daffa (jujur, bukan petunjuk): "Kita menyelamatkan Arunika... dan sekarang mereka yang membayar." Najwa tidak punya jawaban.
+- Najwa **tidak** mematahkan alat Sendang. Dia sudah tahu dari Bab 2 bahwa beban cuma akan dialihkan lagi, jadi harus ke sumbernya.
+
+**3. Gerbang Puspakencana**
+- Gerbang dijaga. Orang luar wilayah butuh surat jalan, dan kerajaan sedang mencari "dua pengembara dari 7-B".
+- Mereka masuk bersama **gerobak gandum**.
+- **Puzzle 2, Lumbung Gerobak (geser blok):** halaman muat yang penuh gerobak dan karung. Najwa menggeser gerobak supaya gerobak kosong bisa keluar menuju gerbang dalam.
+  - Validator: semua keadaan papan dijelajahi, dengan jumlah langkah minimum.
+
+**4. Puspakencana (kota atas)**: alun-alun, pasar, dan **Balai Waras** (balai medis).
+- Kota yang makmur: warga sehat, makanan berlimpah. Di alun-alun ada **lukisan Sang Mahkota yang tidak pernah menua** (lukisan lama dan baru berdampingan, wajahnya sama).
+- **Balai Waras**: orang masuk sakit dan keluar sembuh dalam sekejap. Di ruang perawatan ada alat pengirim berlili dengan **piringan tujuan**: "7-B: TERPUTUS → dialihkan 7-C".
+- **NPC baru:**
+  - **Tabib Balai**: percaya dirinya penyembuh hebat. Tidak tahu apa-apa.
+  - Warga kota yang ramah dan bangga pada rajanya.
+- Kejahatan yang dikelola: tidak ada yang kejam di sini, semua orang cuma tidak pernah melihat.
+
+**5. Arsip Kerajaan**
+- **NPC baru: Juru Tulis Pranata**, pengarsip tua yang teliti dan sopan. Dia percaya register itu "ketertiban", lalu membiarkan Najwa masuk ke ruang baca.
+- **Puzzle 3, Katalog Register (deduksi kode rak):** kode klasifikasi kerajaan (wilayah, kelas, tahun). Dari aturan katalog, Najwa menyimpulkan rak tiga berkas:
+  1. ekspedisi survei Heartwood, yang menyebut **"pemandu lokal: Darma, penebang kayu, Arunika"**;
+  2. penetapan **7-C**, bertanggal sesudah Segel Pertama;
+  3. **register pemberi terlarang**: "Arunika. Pemberi, perempuan. Melarikan diri ke Teluknaga bersama bayi laki-lakinya." Ibu Daffa, tanpa nama.
+- **Puzzle 4, Tinta yang Dihapus (cahaya):** halaman cetak biru Engine yang namanya dikerok. Najwa memutar lensa dan lampu supaya bekas goresan terbaca miring.
+  - Hasilnya nama **Empu Sangga**, perajin Engine.
+  - Validator: jalur cahaya, memakai ulang logika optik sanctuary Bab 1.
+- **Adegan Daffa:** dia membaca register ibunya dan mengaku dia sudah tahu sejak di gua. Najwa terluka tapi mengerti, dan persahabatan mereka justru makin dalam. Adegan ini yang membuat pengkhianatan di Bab 4 menyakitkan.
+
+**6. Engine** (di bawah ibu kota): dungeon berlapis, seperti aula Heartwood.
+- Saluran air, benang-benang bercahaya, stempel register raksasa, katup berlili.
+- **Musuh baru:**
+  - **Penjaga Lili**: konstruksi mesin bertameng lili. Crescent Break mematahkan tamengnya.
+  - **Bayang Abu**: sisa kematian yang dibuang, merayap di saluran.
+- **Puzzle 5, Benang Aliran:** Najwa menelusuri dan menyambungkan benang dari simpul ibu kota ke wilayah penerima, mengikuti aliran air: siapa membuang apa ke mana.
+  - Dari sini **Inheritance terungkap penuh**.
+  - Validator: semua sambungan dicek, dengan satu solusi.
+- **Puzzle 6, Segel Kedua (ujian kebenaran):** segel bertanya: *Siapa yang menanggung? Siapa yang menerima? Siapa yang tahu? Apa harganya?* Najwa menaruh bukti yang dia kumpulkan sepanjang bab ke tiap pertanyaan:
+  - alat 7-C dari Sendang;
+  - piringan Balai Waras;
+  - berkas arsip;
+  - peta benang Engine.
+  - Kebenaran harus dilihat utuh. **Segel 2 pecah (2/3).** Jalan ke bagian Engine yang lebih dalam terbuka (dipakai di Bab 4).
+
+**7. Ruang Takhta**: boss **Sang Mahkota**.
+- Pecahnya segel 2 terasa sampai istana, dan raja turun tangan sendiri.
+- **Mekanik inti: luka tidak menempel.**
+  - **Fase 1.** Setiap pukulan Najwa mengalir lewat saluran berlili di takhta dan dibuang ke **7-C**. Teksnya muncul di layar ("→ 7-C"), dan raja pulih. Daffa: "Berhenti! Setiap pukulanmu... Sendang yang menanggung." Pemain belajar bahwa memukul raja menyakiti desa.
+  - **Fase 2.** Najwa memutus **saluran-saluran lili** di ruang takhta dengan Crescent Break, sambil menghindari serangan raja:
+    - tetesan stempel register berbentuk lingkaran merah;
+    - tebasan tongkat lili;
+    - panggilan Penjaga Lili.
+  - **Fase 3.** Luka sekarang menempel, tapi raja tetap tidak bisa mati, karena kematiannya masih dibuang lewat jantung Engine. Najwa menjatuhkannya (pukulan penentu Najwa).
+- **Dikurung** di **penjara para pemberi terlarang**, dengan belenggu yang dulu dipakai untuk orang seperti ibu Daffa. Daffa terdiam.
+
+**8. Penutup**
+- Peta hidup menunjuk **Tanah Abu**.
+- Najwa menulis surat untuk **Harun** soal Darma: "Dia tidak nekat. Dia kembali untuk memperbaiki kesalahannya." Surat dikirim lewat pos singgah.
+- Malam di luar kota. "CHAPTER 3 COMPLETED". Free roam.
+
+### Ringkasan puzzle wajib Bab 3
+| # | Puzzle | Map | Mekanik | Validator |
+|---|---|---|---|---|
+| 1 | Kolam Mata Air | Sendang | Takar air antar-kolam | BFS keadaan |
+| 2 | Lumbung Gerobak | Gerbang | Geser blok | BFS, langkah minimum |
+| 3 | Katalog Register | Arsip | Deduksi kode rak | Enumerasi aturan |
+| 4 | Tinta yang Dihapus | Arsip | Lensa dan cahaya | Jalur optik |
+| 5 | Benang Aliran | Engine | Sambung jalur | Enumerasi sambungan |
+| 6 | Segel Kedua | Engine | Bukti → pertanyaan | Satu pemetaan benar |
+
+### Yang perlu diputuskan user
+- Nama ibu kota (Puspakencana?) dan apakah raja tanpa nama pribadi.
+- Mekanik boss raja: "luka dibuang ke Sendang".
+- Jumlah puzzle (6) dan jenisnya.
+- Kemampuan baru Najwa di Bab 3, seperti Crescent Break di Bab 2, atau tidak ada.
