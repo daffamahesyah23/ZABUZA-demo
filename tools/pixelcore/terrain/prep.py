@@ -35,7 +35,7 @@ SPEC = {
  'night': dict(top=266, use=['grass'], greenSat=0.05, greenTo=200, key=(60, 50, '#9fb8e8')),
  'dawn': dict(top=276, use=['grass', 'dirt'], keep=[[0, 276, 80, 360], [800, 276, 900, 360], [90, 345, 200, 360]], key=(30, 35, '#ffe2b0')),
  'ferrybank': dict(water=True, top=286, use=['grass', 'dirt'], keep=[[0, 286, 130, 300], [270, 300, 380, 360], [0, 320, 110, 360], [770, 300, 900, 345]], key=(60, 50, '#fff1d0')),
- 'everwold': dict(top=280, use=['grass', 'dirt'], keep=[[0, 300, 130, 360], [960, 290, 1080, 360], [0, 270, 70, 300]], key=(60, 55, '#fff0c8')),
+ 'everwold': dict(top=280, use=['grass', 'dirt'], keep=[[0, 300, 130, 360], [960, 290, 1080, 360], [0, 270, 70, 300]], hard=[[755, 268, 912, 298]], key=(60, 55, '#fff0c8')),
  'cave1': dict(greenSat=0.25, top=286, use=['dirt', 'grass', 'stone'], keep=[[0, 270, 130, 360], [960, 270, 1080, 360]], key=(90, 60, '#b8d0d8')),
  'cave2': dict(greenSat=0.25, top=286, use=['dirt', 'grass', 'stone'], keep=[[0, 270, 130, 360], [960, 270, 1080, 360]], key=(90, 60, '#b8d0d8')),
  'cave3': dict(greenSat=0.25, top=286, use=['dirt', 'grass', 'stone'], keep=[[0, 270, 130, 360], [960, 270, 1080, 360]], key=(90, 60, '#b8d0d8')),
