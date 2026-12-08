@@ -8,6 +8,14 @@ const map=(name,place,ground,links,extra={})=>({n:'III',name,place,width:1080,gr
 export const ONWARD={id:'onward',x:2084,label:'Continue Journey',indo:'Lanjutkan perjalanan',marker:'travelArrow',chapter:2}
 export const capitalSequence=[
  ...on('royalroad',[obj('rush',300,'Spar with Daffa','Latihan tanding sama Daffa',null,{lesson:true})],[obj('road',922,'Read the lily milestone','Baca patok jarak berlambang lili',null,{script:'iiiRoad'})]),
+ // Sendang (7-C): Suri's reply at the waystation, then the village's new sickness, then what lies in its spring.
+ ...on('sendang',[obj('keeper',178,'Ask at the waystation for letters','Tanya surat di pos singgah',null,{actor:'wiryo',script:'iiiKeeper'})],
+  [obj('gendis',640,'Talk to the girl by the washing lines','Bicara dengan anak di dekat jemuran',null,{actor:'gendis',script:'iiiGendis'}),
+   obj('sekar',948,'Talk to the jamu seller','Bicara dengan penjual jamu',null,{actor:'sekar',script:'iiiSekar'}),
+   obj('plate',500,'Read the plate by the door','Baca pelat di samping pintu',null,{art:'plate7c',promptHeight:86,script:'iiiPlate'}),
+   obj('crate',872,'Look at the royal crate','Periksa peti kerajaan',null,{art:'crate7c',promptHeight:30,script:'iiiCrate'})]),
+ ...on('sendangSpring',[obj('pools',648,'Lower the source pool','Turunkan air kolam sumber',null,{board:'spring',promptHeight:40})],
+  [obj('receiver',282,'Look into the source pool','Lihat ke dasar kolam sumber',null,{art:'receiver',promptHeight:26,script:'iiiReceiver'})]),
  ...on('capitalNight',[obj('end',540,'Rest outside the walls','Beristirahat di luar tembok',null,{script:'iiiEnd'})])
 ]
 export const capitalPlaces={royalroad:'Jalan Kerajaan Lama',sendang:'Desa Sendang',sendangSpring:'Mata Air Sendang',capitalGate:'Gerbang Puspakencana',capitalSquare:'Kota Atas',

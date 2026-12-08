@@ -21,7 +21,7 @@ import {HALL_GATES,gateOpen,drawHallGate} from './hall-gate.js'
 import {SealBreak,drawBrokenSeal,DISC} from './seal-break.js'
 import {drawCore} from './heart-core.js'
 import {Capital} from './capital.js'
-import {capitalLines} from './capital-lines.js'
+import {capitalLines,capitalAmbient,capitalNames} from './capital-lines.js'
 const $=id=>document.getElementById(id)
 const extra={
  arrive:[['Fatih','Hold on. Strangers? Nobody comes to Arunika anymore. How did you two get here?','Eh, tunggu. Orang asing? Udah lama nggak ada yang datang ke Arunika. Kalian sampai sini lewat mana?'],['Najwa','We crossed the river from Campfire Hill, went through Everwold, then through the caves.','Kami nyebrang sungai dari Campfire Hill, lewat Hutan Everwold, terus tembus gua.'],['Daffa','With a little luck.','Modal sedikit untung.'],['Fatih','Through the caves? Without anyone showing you the way? That cave doesn’t let just anyone through.','Lewat gua? Tanpa ada yang nunjukin jalan? Gua itu nggak sembarangan ngebiarin orang lewat.'],['Fatih','Well, welcome to Arunika. I’m Fatih.','Ya udah, selamat datang di Arunika. Aku Fatih.'],['Fatih','It’s a small village. Farmers and woodcutters, mostly. The spring under the hill used to keep every field green.','Desanya kecil. Kebanyakan petani sama penebang kayu. Dulu mata air di bawah bukit bikin semua ladang hijau.'],['Fatih','Now the water barely runs, and more of us fall sick every season. There are fewer lamps than there used to be.','Sekarang airnya hampir nggak ngalir, dan tiap musim makin banyak yang sakit. Lampunya nggak sebanyak dulu.'],['Najwa','We’re looking for a seal hidden in this forest. And a friend of ours in Teluknaga is sick with the Ashening.','Kami lagi nyari segel yang tersembunyi di hutan ini. Teman kami di Teluknaga juga lagi sakit Ashening.'],['Fatih','The Ashening...? Then go and see Nek Nada. She’s the oldest one here, and she has it too. Past the gate, among the houses.','Ashening...? Temui Nek Nada. Dia yang paling tua di sini, dan dia juga kena penyakit itu. Lewat gerbang, di antara rumah-rumah.']],
@@ -69,7 +69,9 @@ const parting={
  ilham:['Ilham','Take your time with the letter. My pack isn’t ready yet.','Santai saja menulis suratnya. Barang bawaan saya belum siap.']
 }
 const sent=['Ilham','Suri, Teluknaga. I won’t forget.','Suri, Teluknaga. Saya tidak akan lupa.']
+Object.assign(ambient,capitalAmbient)
 const names={trader:['Merchant','Pedagang'],harun:['Old Harun','Pak Harun'],fatih:'Fatih',nada:'Nada',bayu:'Bayu',abiyan:'Abiyan',ilham:'Ilham',sari:['Sari','Bu Sari'],danu:['Danu','Pak Danu'],nisa:'Nisa'}
+Object.assign(names,capitalNames)
 const pickups={bread:'Travel bread',broken:'Broken sword',abiyan:'Grass bracelet',shipment:'Royal shipment document',legend:'Heartwood key',write:'Letter to Suri',device:'Royal Binding Device'}
 const components={
  drive:'Drive gear',transmit:'Transmission gear',rope:'Spare rope',pin:'Locking pin',brake:'Brake lever',
@@ -88,7 +90,7 @@ function glint(c,x,y,t,still){
  c.globalAlpha=1
 }
 // A gold diamond with an exclamation, bobbing a pixel, over an NPC the objective names (heights by sprite).
-const MARK_LIFT={bayu:44,abiyan:32,nisa:32,trader:42}
+const MARK_LIFT={bayu:44,abiyan:32,nisa:32,gendis:32,sekar:40,trader:42}
 function questMark(c,x,y,t,still){
  x=Math.round(x);y=Math.round(y+(still?0:Math.round(Math.sin(t*3.2))))
  c.fillStyle='#2a2318';c.fillRect(x-3,y-6,7,9);c.fillRect(x-4,y-5,9,7);c.fillRect(x-1,y-8,3,13)

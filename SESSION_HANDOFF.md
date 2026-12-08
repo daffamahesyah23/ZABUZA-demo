@@ -302,3 +302,10 @@ Next three steps:
 1. A4 Sendang: the waystation letter from Suri, new NPCs (Mbok Sekar, Gendis, the waystation keeper) with new atlases, the 7-C plate and crate, the Spring Pools board with a validator in `tests/`.
 2. Chapter III creature atlases (road and Sendang first), then enemies on the royal road so Dawn Rush gets used outside the lesson.
 3. Keep `tests/capital.py` walking the whole chapter; run every suite in a scratch copy before any push to `main`.
+
+## 2026-12-08 — Chapter III A4 Sendang (Claude Code)
+Branch only; `main` stays at Chapter II. The user wants Chapter III finishable in about one hour; keep each map inside its budget in `CHAPTER_III.md` §3.
+Next three steps:
+1. A5 gate: guards turning back "anyone from 7-B", the Grain Yard sliding-cart board (BFS validator), the ride in on the empty cart.
+2. A5 upper city and Hall of Healing: unaging portraits, townsfolk, the dispatch dial "7-B: SEVERED → rerouted 7-C", a healer NPC (new atlases).
+3. Chapter III creatures for the road, then the Engine.

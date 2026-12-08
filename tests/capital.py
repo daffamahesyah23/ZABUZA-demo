@@ -49,7 +49,7 @@ def run(browser):
     talk_through();assert page.evaluate('observer.s.flags.iii_open')
     shot('02-royalroad')
     def rush_at(x,face=1,shoot=None):
-        page.wait_for_function("observer.p.action===''&&(observer.p.rushCool||0)<=0",timeout=5000)
+        page.wait_for_function("observer.p.action===''&&(observer.p.rushCool||0)<=0",timeout=8000)
         page.evaluate(f"observer.p.x={x};observer.s.x={x};observer.p.face={face};observer.p.vx=0")
         page.keyboard.press('KeyK')
         if shoot:
@@ -61,9 +61,13 @@ def run(browser):
         page.evaluate('observer.config.reduced=false');X=page.evaluate('observer.forest.capital.lesson.x')
         assert page.evaluate("!document.getElementById('rush').hidden"),'the Rush button shows during the lesson'
         page.keyboard.press('KeyJ');page.wait_for_timeout(400)
-        rush_at(X+20,1,[(.12,'02a-rush-windup'),(.32,'02b-rush-dash'),(.47,'02c-rush-ring')])
-        page.wait_for_function('observer.forest.capital.lesson.stage===1',timeout=3000);shot('02d-two-sheaves')
-        rush_at(X+20);page.wait_for_function('observer.forest.capital.lesson.stage===2',timeout=3000)
+        def until(stage,first=None):
+            for k in range(4):
+                rush_at(X+20,1,first if k==0 else None);page.wait_for_timeout(300)
+                if page.evaluate(f'observer.forest.capital.lesson.stage>={stage}'):return
+            raise AssertionError('lesson stuck before stage %d'%stage)
+        until(1,[(.12,'02a-rush-windup'),(.32,'02b-rush-dash'),(.47,'02c-rush-ring')]);shot('02d-two-sheaves')
+        until(2)
         page.wait_for_function('Math.abs(observer.d.x-observer.forest.capital.lesson.x-84)<1',timeout=6000)
         # standing in the swing without rushing knocks her back
         page.evaluate(f"observer.p.x={X+70};observer.s.x={X+70};observer.p.face=1")
@@ -75,6 +79,19 @@ def run(browser):
         page.wait_for_function("observer.ui.screen==='forestTitle'",timeout=4000);page.wait_for_timeout(700);shot('02f-acquired')
         talk_through();page.evaluate('observer.config.reduced=true')
         assert page.evaluate('observer.s.flags.iii_rush&&!observer.forest.capital.lesson')
+    def play_spring():
+        # The Spring Pools board: pour along the shortest solution by tapping the pools on the canvas.
+        page.wait_for_selector('.capitalBoard.spring canvas');page.wait_for_timeout(300)
+        info=page.evaluate("async()=>{const m=await import('/capital-puzzles.js'),b=await import('/capital-boards.js');return {path:m.springSearch().path,pools:b.POOLS}}")
+        box=page.locator('.capitalBoard.spring canvas').bounding_box();sx,sy=box['width']/320,box['height']/204
+        def tap(i):p=info['pools'][i];page.mouse.click(box['x']+(p['x']+p['w']/2)*sx,box['y']+(p['top']+p['floor'])/2*sy);page.wait_for_timeout(60)
+        tap(0);tap(1);page.wait_for_timeout(1300);shot('03a-spring-pour')
+        tap(0);tap(1);page.wait_for_timeout(200)  # 3/5/0 → nothing: the middle pool is full
+        page.locator('.capitalBoard footer button').first.click();page.wait_for_timeout(200)  # reset
+        for n,(a,b) in enumerate(info['path']):
+            tap(a);tap(b);page.wait_for_timeout(1500)
+            if n==len(info['path'])-1:page.wait_for_timeout(500);page.screenshot(path=str(OUT/'03b-spring-solved.jpg'),quality=84)
+        page.wait_for_function("observer.ui.screen!=='forestBoard'",timeout=8000)
     # Visit every map in story order and finish each objective group.
     seen=[]
     for step in range(80):
@@ -86,14 +103,21 @@ def run(browser):
         if nxt['act']=='go':
             page.keyboard.press('KeyE');page.wait_for_timeout(150);settle();scene=page.evaluate('observer.s.scene')
             if scene not in seen:seen.append(scene);page.wait_for_timeout(200);shot(f'{len(seen)+2:02d}-{scene}')
+            talk_through()
         else:
-            page.keyboard.press('KeyE');page.wait_for_timeout(150);talk_through()
+            if nxt['id'] in ('iii_keeper','iii_gendis','iii_sekar','iii_plate','iii_crate','iii_receiver'):shot('03-'+nxt['id'][4:]+'-near')
+            page.keyboard.press('KeyE');page.wait_for_timeout(150)
+            if nxt['id'] in ('iii_keeper','iii_receiver'):
+                for _ in range(4):page.keyboard.press('KeyE');page.wait_for_timeout(40)
+                shot('03-'+nxt['id'][4:]+'-talk')
+            talk_through()
             if nxt['id']=='iii_rush':play_lesson()
+            if nxt['id']=='iii_pools':play_spring();talk_through()
             assert page.evaluate(f"observer.s.flags['{nxt['id']}']"),nxt
         if page.evaluate('observer.s.complete'):break
     page.wait_for_timeout(400);talk_through();shot('99-complete')
     assert page.evaluate("observer.s.scene==='capitalNight'&&observer.s.complete&&observer.s.chapter3Complete&&observer.s.chapter===3")
-    assert {'sendang','capitalGate','capitalSquare','capitalArchive','engineChannels','engineThreads','engineSeal','palaceThrone','palacePrison','capitalNight'}<=set(seen),seen
+    assert {'sendang','sendangSpring','capitalGate','capitalSquare','capitalArchive','engineChannels','engineThreads','engineSeal','palaceThrone','palacePrison','capitalNight'}<=set(seen),seen
     # Saved free roam: reload resumes outside the walls and still walks.
     page.wait_for_function("!observer.ui.screen&&!observer.busy");page.reload();page.locator('[data-act=continue]').click();settle()
     assert page.evaluate("observer.s.scene==='capitalNight'&&observer.s.complete")

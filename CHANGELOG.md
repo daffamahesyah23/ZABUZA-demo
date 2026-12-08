@@ -171,3 +171,9 @@
 - Dawn Rush (K, after the lesson): `Player.rush` and `RUSH` timing in `movement.js`, the area hit in `combat.js`, the pose and procedural sunrise VFX in `dawn-rush.js`, the `#rush` touch button, `rush-charge`/`rush` SFX.
 - Daffa's sparring lesson on the old royal road (`capital-lesson.js`, reed-sheaf props in `capital-art.js`); the lily milestone objective uses the pillar painted in the royal road background.
 - Tests: `mechanics.mjs` covers the rush; `tests/capital.py` plays the lesson. All Chapter I–II suites PASS.
+
+## 2026-12-08 — Chapter III: Sendang (branch only)
+- Sendang objective groups in `capital-story.js`; lines in `capital-lines.js` (Suri's reply, Gendis, Mbok Sekar, the 7-C plate, the crate, the spring, the receiver), ambient lines once each part is done.
+- New NPCs Pak Wiryo, Mbok Sekar and Gendis (atlases, portraits, voices, quest markers).
+- Spring Pools board (`capital-boards.js`, rules in `capital-puzzles.js`, `tests/capital-rules.mjs`).
+- `tests/capital.py` solves the board by tapping the canvas and hardens the Dawn Rush lesson steps.

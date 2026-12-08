@@ -10,6 +10,7 @@ Danu|Pak Danu
 The Forest That Remembers|Hutan yang Mengingat
 The Unwilting Crown|Mahkota yang Tak Layu
 Chapter III|Bab III
+Letter from Suri|Surat dari Suri
 CHAPTER III|BAB III
 The Old Royal Road|Jalan Kerajaan Lama
 Toward Puspakencana|Menuju Puspakencana

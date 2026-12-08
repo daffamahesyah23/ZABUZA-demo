@@ -306,7 +306,7 @@ function fx(key = '') {
   if (k.startsWith('talk') || k.startsWith('dialog')) {
     if (ctx.currentTime-lastTalk < .078) return;
     lastTalk = ctx.currentTime;
-    const f = k.includes('daffa')?168:k.includes('edrin')?122:k.includes('healer')?185:235;
+    const f = k.includes('daffa')?168:k.includes('wiryo')?142:k.includes('sekar')?205:k.includes('gendis')?300:k.includes('edrin')?122:k.includes('healer')?185:235;
     tone(f*rand(.96,1.04),f*.91,.058,.072,'triangle','dialogue');
     return;
   }

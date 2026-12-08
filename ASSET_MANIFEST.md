@@ -107,3 +107,9 @@ Chapter II reuses the existing original score. New synthesized foley covers valv
 ## 2026-12-08 — Chapter III backgrounds (user)
 - `art-inbox/latar_bab3/*.png` (13 files, 2172×724, RGB): the user's Chapter III paintings, generated from `ART_BRIEF_CHAPTER_III.md`. Kept unmodified as sources (not shipped): `royalroad`, `sendang`, `sendang-spring`, `capital-gate`, `capital-square`, `capital-healing`, `capital-archive`, `engine-channels`, `engine-threads`, `engine-seal`, `palace-throne`, `palace-prison`, `capital-night`.
 - `dist/assets/backgrounds/ch3/<key>.webp` (13 files, 1080×360): the same paintings fitted to stage density by `tools/integrate_art.py art-inbox/latar_bab3` (`PLAN3`). Keys: `royalroad`, `sendang`, `sendangSpring`, `capitalGate`, `capitalSquare`, `capitalHealing`, `capitalArchive`, `engineChannels`, `engineThreads`, `engineSeal`, `palaceThrone`, `palacePrison`, `capitalNight`. Never redraw them; ground fixes go in a terrain overlay.
+
+## 2026-12-08 — Chapter III (Claude Code)
+- `dist/assets/characters/sekar.png`, `gendis.png`, `wiryo.png` (800×784): Sendang's jamu healer Mbok Sekar, the girl Gendis (child scale, first Ashening marks) and the waystation keeper Pak Wiryo, from `tools/paint_chapter2_npcs.py --write --only sekar,gendis,wiryo` (same construction as the Chapter II NPCs). `portraits.png` widened to 550×50 (three new last columns; earlier columns unchanged). Original, code-drawn.
+- Procedural Chapter III props in `dist/capital-art.js` (no image files): reed practice sheaves, the 7-C registry plate with its water-measure, the royal medicine crate, the 7-C receiver. Original.
+- Dawn Rush VFX (`dist/dawn-rush.js`) and the Spring Pools board (`dist/capital-boards.js`) are drawn in code each frame. Original.
+- The lily milestone on the royal road and Sendang's pools are the user's paintings (`backgrounds/ch3/`), used as they are.

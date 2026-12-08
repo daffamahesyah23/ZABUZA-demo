@@ -111,7 +111,7 @@ The ground values are first estimates. They get measured in game.
 | A1 | Backgrounds fitted (`integrate_art.py` `PLAN3`) | [x] |
 | A2 | Plumbing: maps, links, the Overlook arrow, chapter 3 state, title card, completion and free roam | [x] (2026-12-08, `tests/capital.py`) |
 | A3 | Dawn Rush and the sparring lesson | [~] (2026-12-08: `Player.rush`, area hit, `dawn-rush.js` VFX, K and the touch button, SFX, Daffa's three-stage lesson in `capital-lesson.js`; `mechanics.mjs` and `tests/capital.py` cover it; captured in `qa/capital/02a–02f`. Road enemies wait for the Chapter III creature atlases.) |
-| A4 | Sendang: letter, NPCs, Spring Pools | [ ] |
+| A4 | Sendang: letter, NPCs, Spring Pools | [~] (2026-12-08: Pak Wiryo, Mbok Sekar, Gendis atlases and portraits; Suri's reply; 7-C plate, crate and receiver props; Spring Pools board in `capital-boards.js`, rules in `capital-puzzles.js`, BFS validator `tests/capital-rules.mjs`; `tests/capital.py` plays it in EN and ID. Captured in `qa/capital/03*`.) |
 | A5 | Gate: Grain Yard; upper city; healing hall | [ ] |
 | A6 | Archive: Pranata, Register Catalogue, Erased Ink, Daffa's admission | [ ] |
 | A7 | Engine: enemies, Threads, Second Seal | [ ] |
