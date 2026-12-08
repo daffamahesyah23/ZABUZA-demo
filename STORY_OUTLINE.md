@@ -721,3 +721,43 @@ Pegangan utama sebelum cerita dipecah per bab. Kalau ada yang bertentangan denga
 
 ### Masih terbuka
 - Apakah Empu Sangga sendiri ikut sembuh di ending, atau habis bersama pedangnya.
+
+---
+
+## 2026-12-08 (lanjutan 13): Empu Sangga habis bersama pedangnya, dan pecahan bab (draf 1)
+
+### Disepakati
+- **Empu Sangga habis bersama pedangnya**, karena dia pemilik Zabuza.
+- **Najwa yang menebas Engine.**
+- **Raja menjadi abu** di kurungannya setelah Engine putus.
+- **Tidak ada NPC Bab 1–2 yang kembali** sebagai karakter di Bab 3.
+- **Judul Bab 3:** *Mahkota yang Tak Layu* (EN usulan: *The Unwilting Crown*).
+- **Judul Bab 4:** *Najwa dan Daffa* (EN: *Najwa and Daffa*).
+- Detail Bab 4 setelah pengkhianatan (Najwa sendirian, epilog) diputuskan nanti saat mengerjakan Bab 4.
+
+### Usulan: kenapa Empu Sangga hidup ratusan tahun (tanpa plot hole)
+- **Hidupnya diberikan ke pedang.** Saat menyegel diri, dia menambatkan sisa hidupnya ke Zabuza. Selama segel berdiri, waktu di tubuhnya **berhenti**, termasuk Ashening-nya. Itu sebabnya dia tidak mati, dan kehendaknya masih bisa menggerakkan Hollow Guardian.
+- **Kontras dengan raja.** Raja hidup panjang dengan **mengambil** hidup orang lain. Empu Sangga hidup panjang karena **memberikan** hidupnya untuk menjaga pedang. Dua umur panjang, dua arah yang berlawanan, sesuai tema.
+- **Segel 3 dibuka:** Najwa memotong ikatannya dengan segel, bukan dengan pedang. Waktu di tubuhnya berjalan lagi dan Ashening-nya lanjut. Dia lemah dan nyaris abu, jadi cuma bisa mengikuti dan menyaksikan.
+- **Kenapa dia mengikuti:** keduanya menarik baginya (kata user). Selain itu, hidupnya masih tertambat ke Zabuza, jadi ke mana pun pedang itu dibawa Daffa, dia ikut.
+- **Ending:** kekuatan terakhir Zabuza adalah sisa hidup yang dulu dia berikan. Dia menghabiskan semuanya untuk menyembuhkan semua korban Ashening, kecuali dirinya sendiri. Pedang dan pemiliknya habis bersama. Ini pemberian terakhir, tanpa nama, seperti inskripsinya.
+
+### Usulan: letak fight raja
+- **Di ruang takhta istana, setelah segel 2 pecah, sebagai klimaks Bab 3.**
+- Pecahnya segel 2 terasa sampai ke istana, sama seperti putusnya jalur 7-B dulu terasa. Raja turun tangan sendiri.
+- Jantung Engine disimpan untuk final fight Bab 4, jadi kedua klimaks punya tempat berbeda: **di atas** (takhta) dan **di bawah** (jantung).
+- Raja dikurung di **penjara para pemberi terlarang**, tempat kerajaan dulu menahan orang-orang seperti ibu Daffa. Di sana pula dia menjadi abu di ending.
+- Segel 2 ada di bagian luar mesin Engine. Pecahnya membuka jalan ke jantung yang lebih dalam, dan itu yang dibutuhkan Daffa.
+
+### Pecahan Bab 3 — *Mahkota yang Tak Layu* (draf 1)
+1. Jalan kerajaan lama. Balasan surat Suri: dia berhenti memburuk.
+2. **Sendang (7-C)**: Ashening yang baru mulai. Pemicu batin Daffa, belum terlihat.
+3. **Ibu kota**: makmur, balai medis, lukisan raja yang tidak menua. Najwa kagum, lalu curiga.
+4. **Arsip kerajaan**:
+   - register 7-B dan 7-C (7-C bertanggal sesudah Segel Pertama);
+   - Darma sebagai pemandu ekspedisi;
+   - nama Empu Sangga;
+   - register pemberi terlarang, yang membongkar ibu Daffa. Daffa mengaku sudah tahu sejak gua.
+5. **Engine di bawah ibu kota**: ujian kebenaran. Inheritance terungkap. Segel 2 pecah (2/3).
+6. **Boss: raja**, di ruang takhta. Dia dikalahkan dan dikurung.
+7. Peta menunjuk Tanah Abu. Surat untuk Harun soal Darma. "CHAPTER 3 COMPLETED".
