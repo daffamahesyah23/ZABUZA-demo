@@ -136,3 +136,4 @@ Details: `CHAPTER_II_REVISION.md` A.10.
 - [x] Regression in a scratch copy (2026-12-08): mechanics, forest-rules, forest.py, forest-retry.py, caves.py, chapter.py, feedback.py and the offline display test all PASS.
 - [x] Lore review: suggestions 1, 2, 3, 5, 6 and 7 applied; 4 and 8 are waiting for the user (2026-12-08). caves.py and forest.py PASS.
 - [x] 2026-12-08: Bayu's seal guess, his directions to the old district, Fatih→Nada, records reaction, and the cave oath lore (merchant). forest.py and caves.py PASS.
+- [x] 2026-12-08: Arunika NPCs ask about the cave crossing; the gate name stays Heartwood. forest.py PASS.

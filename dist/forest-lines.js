@@ -224,6 +224,21 @@ export const lines = {
   ],
   [
    "Nada",
+   "The caves... and nobody showed you the way?",
+   "Lewat gua... dan nggak ada yang menunjukkan jalannya?"
+  ],
+  [
+   "Najwa",
+   "The merchant at the cave mouth wouldn’t tell us. He said we had to show our resolve.",
+   "Pedagang di mulut gua nggak mau kasih tahu. Katanya kami harus menunjukkan tekad."
+  ],
+  [
+   "Nada",
+   "Then the cave must have seen something in you two. It doesn’t open for many.",
+   "Berarti gua itu melihat sesuatu dalam diri kalian. Dia jarang memberi jalan."
+  ],
+  [
+   "Nada",
    "It wasn’t always like this. There was a main road, wide enough for the royal wagons.",
    "Dulu nggak begini. Ada jalan utama, cukup lebar buat kereta kerajaan."
   ],
@@ -278,8 +293,28 @@ export const lines = {
  "bayu": [
   [
    "Bayu",
-   "Visitors. What brings you this deep into Everwold?",
-   "Ada tamu. Ada urusan apa sampai sedalam ini ke Everwold?"
+   "Visitors. How did you two get in? The road’s been shut for years.",
+   "Ada tamu. Kalian masuk lewat mana? Jalannya sudah ditutup bertahun-tahun."
+  ],
+  [
+   "Najwa",
+   "Through the caves.",
+   "Lewat gua."
+  ],
+  [
+   "Bayu",
+   "Without a guide? I’ve seen grown men from this village turn back in there.",
+   "Tanpa pemandu? Aku pernah lihat lelaki dewasa dari desa ini menyerah di dalam sana."
+  ],
+  [
+   "Daffa",
+   "We turned back plenty of times. We just kept walking in again.",
+   "Kami juga sering balik ke awal. Kami cuma terus masuk lagi."
+  ],
+  [
+   "Bayu",
+   "Stubborn. That’s worth more than a good sword. So, what brings you this deep into Everwold?",
+   "Keras kepala. Itu lebih berharga dari pedang bagus. Jadi, ada urusan apa sampai sedalam ini ke Everwold?"
   ],
   [
    "Najwa",
@@ -1026,6 +1061,26 @@ export const lines = {
   ],
   [
    "Abiyan",
+   "Kak Fatih said you came through the cave all by yourselves. Is that true?",
+   "Kata Kak Fatih, Kakak lewat gua sendirian. Beneran?"
+  ],
+  [
+   "Daffa",
+   "Mostly true. We got a little lost.",
+   "Hampir beneran. Kami sedikit nyasar."
+  ],
+  [
+   "Najwa",
+   "More than a little.",
+   "Lebih dari sedikit."
+  ],
+  [
+   "Abiyan",
+   "Whoa... I’m not even allowed in there yet. Nek Nada says I have to wait till I’m bigger.",
+   "Wah... Aku aja belum boleh masuk ke sana. Kata Nek Nada aku harus nunggu gede dulu."
+  ],
+  [
+   "Abiyan",
    "Kak, can I ask you for help? The water jars at home are empty. Everyone’s are.",
    "Kak, boleh minta tolong? Tempayan air di rumah kosong. Punya tetangga juga."
   ],
@@ -1075,8 +1130,23 @@ export const lines = {
  "harun": [
   [
    "Old Harun",
-   "You two aren’t from Arunika. Come to look at the gate?",
-   "Kalian bukan orang Arunika. Mau lihat gerbang itu?"
+   "You two aren’t from Arunika. How did you get past the caves?",
+   "Kalian bukan orang Arunika. Bagaimana kalian bisa melewati gua itu?"
+  ],
+  [
+   "Najwa",
+   "We kept choosing, again and again, until the cave let us through.",
+   "Kami terus memilih, berkali-kali, sampai gua itu membiarkan kami lewat."
+  ],
+  [
+   "Old Harun",
+   "Darma used to say the cave was the village’s first test. Seems you passed it.",
+   "Darma dulu bilang, gua itu ujian pertama desa ini. Sepertinya kalian lulus."
+  ],
+  [
+   "Old Harun",
+   "So. Come to look at the gate?",
+   "Jadi. Mau lihat gerbang itu?"
   ],
   [
    "Najwa",
