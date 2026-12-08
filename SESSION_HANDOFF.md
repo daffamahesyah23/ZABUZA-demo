@@ -226,3 +226,4 @@ Next three steps:
 1. The user plays the boss and the portal arrival (hand poses, the seal drop, the sounds).
 2. Ask before deleting `bosses/rootbound.png`, `backgrounds/heartwood.webp` and `backgrounds/chamber.webp`.
 3. Push to `main` only when the user asks. Regenerate the ZIP as the last release step.
+- Update: new `underroot` cue for the four halls (score.py). At the user's request this batch goes to `main` for the `/chapter2/` page.

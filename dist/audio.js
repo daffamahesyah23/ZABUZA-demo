@@ -1,7 +1,7 @@
 // The score loops are pre-rendered stereo performances; ambience and short foley
 // are synthesized here so dialogue, weather, footsteps, and music can mix separately.
 const cues = {
-  forge:'forge',dawn:'hillside',ferrybank:'hillside',everwold:'everwold',cave1:'caves',cave2:'caves',cave3:'caves',supplies:'supplies',arunika:'arunika',arunikaHomes:'arunika',arunikaWater:'arunika',arunikaForge:'arunika',arunikaDistrict:'abandoned',heartwood:'heartwood',heartwoodShrine:'heartwood',heartwoodScales:'heartwood',heartwoodWorks:'heartwood',heartwoodPath:'heartwood',chamber:'rootbound',sealed:'first-seal',overlook:'overlook',menu: 'promise', title: 'promise', bedroom: 'morning', village: 'morning',
+  forge:'forge',dawn:'hillside',ferrybank:'hillside',everwold:'everwold',cave1:'caves',cave2:'caves',cave3:'caves',supplies:'supplies',arunika:'arunika',arunikaHomes:'arunika',arunikaWater:'arunika',arunikaForge:'arunika',arunikaDistrict:'abandoned',heartwood:'underroot',heartwoodShrine:'underroot',heartwoodScales:'underroot',heartwoodWorks:'underroot',heartwoodPath:'heartwood',chamber:'rootbound',sealed:'first-seal',overlook:'overlook',menu: 'promise', title: 'promise', bedroom: 'morning', village: 'morning',
   tree: 'lonely-minutes', healer: 'ash', shop: 'legend', meadow: 'meadow', ridge: 'meadow', trail: 'meadow',
   exterior: 'sanctuary', sequence: 'sanctuary', light: 'sanctuary', passage: 'sanctuary',
   arena: 'guardian', boss: 'guardian', night: 'promise', ending: 'promise', complete: 'promise'

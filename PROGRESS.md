@@ -151,3 +151,4 @@ Details: `CHAPTER_II_REVISION.md` A.12.
 - [~] Boss hand poses (open/fist/claw/grip/palm) and the chest seal that drops as the Royal Binding Device. Captured in every move and through the release; no JS errors.
 - [~] Portal entry, crossing and arrival sounds; extended `fell` dialogue (EN/ID). A listener review is pending.
 - [ ] A human playtest of the boss and the seal drop.
+- [~] `underroot` music cue for the Heartwood halls: loads and decodes in Chromium, measured loudness matches the other cues. A listener review is pending.

@@ -107,6 +107,13 @@ SCORES = {
          "B1/F#3 B3 D4 E4", "D2/F#3 A3 C#4 E4", "G2/F#3 B3 D4 E4", "A2/E3 G#3 A3 C#4"],
         ["F#5:3 E5:1", "D5:2 B4:2", "C#5:1.5 D5:.5 E5:2", "F#5:3 r:1",
          "B5:2 A5:1 F#5:1", "E5:3 C#5:1", "D5:1 E5:1 F#5:1 B4:1", "C#5:3 r:1"]),
+    # Beneath the Heartwood, past the portal: a breathy flute in D over bells, harmony that slides by chromatic mediants
+    # (D minor, B flat lydian, F sharp, C augmented), a pedal that breathes, and every phrase answered a beat and a half late.
+    "underroot": (54, 4, "bottle", "bell",
+        ["D2/A3 D4 E4 F4", "Bb1/F3 Bb3 D4 E4", "F#2/A#3 C#4 E4 F#4", "D2/A3 C4 E4 F4",
+         "G2/Bb3 D4 E4 F4", "Eb2/G3 Bb3 D4 F4", "C2/E3 G#3 B3 D4", "A1/G3 A3 C#4 E4"],
+        ["r:1 A4:2 E5:1", "D5:3 r:1", "r:1 C#5:1.5 A#4:.5 F#4:1", "E4:3 r:1",
+         "r:2 D5:1 F5:1", "Eb5:2 D5:1 Bb4:1", "r:1 G#4:2 B4:1", "C#5:3 r:1"]),
     # The Rootbound King: a snarling reed in E phrygian, driving marimba and low drums.
     "rootbound": (136, 4, "reed", "marimba",
         ["E2/B3 D4 E4 G4", "F2/A3 C4 E4 F4", "E2/G#3 B3 D4 E4", "D2/A3 C4 D4 F4",
@@ -127,9 +134,9 @@ SCORES = {
          "Db5:1.5 Bb4:.5 F5:2", "Eb5:1 C5:1 Ab4:2", "Bb4:1 C5:1 Eb5:1 G5:1", "F5:3 r:1"]),
 }
 
-CHAPTER_TWO = ('hillside','everwold','caves','supplies','forge','heartwood','rootbound','first-seal','overlook')
+CHAPTER_TWO = ('hillside','everwold','caves','supplies','forge','heartwood','underroot','rootbound','first-seal','overlook')
 # Sustained string pads under the Chapter II cues.
-PADS = {'everwold':.024,'caves':.03,'supplies':.034,'forge':.03,'heartwood':.042,'rootbound':.036,'first-seal':.03,'overlook':.05}
+PADS = {'everwold':.024,'caves':.03,'supplies':.034,'forge':.03,'heartwood':.042,'underroot':.03,'rootbound':.036,'first-seal':.03,'overlook':.05}
 # Struck percussion: (beat offset, velocity, kind) for every bar.
 PERCUSSION = {
     'supplies':[(0,.1,'snare'),(.75,.04,'snare'),(1,.06,'snare'),(2,.09,'snare'),(2.75,.04,'snare'),(3,.06,'snare')],
@@ -247,7 +254,19 @@ def render(key, spec, folder):
                 play(base+.05+j*.023, 'strings', p, meter*.96, PADS[key], -.65+j*.61)
         for off,velocity,kind in PERCUSSION.get(key,[]):
             strike(base+off,velocity,kind)
-        if key == 'caves':
+        if key == 'underroot':
+            # the roots breathing: a low pedal on the bass that swells over each bar and sinks back
+            t = np.arange(int(RATE*meter*beat))/RATE
+            f = 440*2**((note_number(bass)-12-69)/12)
+            swell = (.45+.55*np.sin(np.pi*t/(meter*beat))**2)*(1-np.exp(-t*30))*(1-np.exp(-(meter*beat-t)*30))
+            hum = (np.sin(TAU*f*t)+.35*np.sin(TAU*f*2.003*t)+.12*np.sin(TAU*f*3.01*t))*swell*.035
+            idx = round(base*beat*RATE)
+            mix[idx:idx+len(t)] += hum[:,None]*np.array([.9,1.0])
+            # light with no sun: one or two high glints a bar, off the beat, far to one side
+            for _ in range(rng.integers(1,3)):
+                when = base+rng.uniform(.2,meter-.4)
+                play(when,'bell',note_number(harmony[rng.integers(0,4)])+24,.6,.016,rng.choice([-.85,.85]))
+
             # water falling somewhere in the dark: two or three high drops a bar, never on the beat
             for _ in range(rng.integers(2,4)):
                 when = base+rng.uniform(.1,meter-.2)
@@ -275,6 +294,7 @@ def render(key, spec, folder):
             'supplies':[(0,0),(1,1),(1.5,2),(2,0),(3,1),(3.5,2)],
             'forge':[(0,0),(.5,2),(1,1),(1.5,3),(2,0),(2.5,2),(3,1),(3.5,3)],
             'heartwood':[(0,0),(.5,1),(1,2),(1.5,3),(2,2),(2.5,1),(3,0),(3.5,1)],
+            'underroot':[(0,3),(2.5,1)] if n%2==0 else [(1,2),(3,0)],
             'rootbound':[(0,0),(.5,1),(1,2),(1.5,1),(2,3),(2.5,2),(3,1),(3.5,2)],
             'first-seal':[(0,3),(1.5,1)] if n%2==0 else [(1,2)],
             'overlook':[(0,0),(1,1),(1.5,2),(2,3),(3,2)]
@@ -288,6 +308,10 @@ def render(key, spec, folder):
             span = float(span)
             if pitch != 'r':
                 play(base+pos,lead,pitch,span*(.83 if key=='lonely-minutes' else .91),.21*dynamics,-.06)
+                if key == 'underroot':
+                    # every sound comes back a little late: the phrase again, a beat and a half behind, far away
+                    play(base+pos+1.5,lead,pitch,span*.8,.06*dynamics,.7)
+                    play(base+pos+3,lead,pitch,span*.6,.025*dynamics,-.7)
                 if i>=len(chords) and key in ('meadow','guardian','legend','heartwood','overlook','everwold') and span>=1:
                     play(base+pos+.035,'flute',note_number(pitch)+12,span*.8,.049,.32)
             pos += span

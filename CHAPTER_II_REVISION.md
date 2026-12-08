@@ -1158,3 +1158,4 @@ The user's batch, sent with `arunika_2.zip`: a new Arunika Entrance painting; th
 - [~] Five hand poses per arm, chosen per move in `Rootbound.aim()`. Seen in boss.py captures (no JS errors).
 - [~] Chest seal: drawn on the body and wrapped by the phase-3 bindings. After the last binding it cracks, flies and lands at x 800 as the Royal Binding Device (the pickup's own prop is removed). The `peace` dialogue waits until it lands. Seen in boss.py captures. forest.py and forest-retry.py: see PROGRESS.
 - [~] Portal: three new sounds and a longer, eerier arrival dialogue in both languages. A listener check is still needed.
+- [~] New `underroot` cue for the four Heartwood halls (the path keeps `heartwood`). Measured: loudness matches, no clipping, seamless loop; the browser loads it in the halls with no decode warning. A listener review is still needed.
