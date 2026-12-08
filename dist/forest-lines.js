@@ -577,7 +577,7 @@ export const lines = {
   [
    "Old Harun",
    "I can’t promise that. But whoever carved this believed it could.",
-   "Bapak nggak bisa janji. Tapi orang yang mengukir ini percaya begitu."
+   "Aku nggak bisa janji. Tapi orang yang mengukir ini percaya begitu."
   ]
  ],
  "promise": [
@@ -1398,12 +1398,12 @@ export const lines = {
   [
    "Old Harun",
    "...Then wherever he is, he wasn't left with something cruel. That's enough for me.",
-   "...Berarti di mana pun dia, dia tidak ditinggal bersama sesuatu yang kejam. Itu sudah cukup buat Bapak."
+   "...Berarti di mana pun dia, dia tidak ditinggal bersama sesuatu yang kejam. Itu sudah cukup buatku."
   ],
   [
    "Old Harun",
    "Maybe I can stop waiting now. Thank you, both of you.",
-   "Mungkin sekarang Bapak bisa berhenti menunggu. Terima kasih, kalian berdua."
+   "Mungkin sekarang aku bisa berhenti menunggu. Terima kasih, kalian berdua."
   ],
   [
    "Bayu",
@@ -1493,7 +1493,7 @@ export const lines = {
   [
    "Old Harun",
    "Leave it in the lock. That gate has kept enough people waiting. You both walked out. That's all I asked.",
-   "Biarkan saja di lubangnya. Gerbang itu sudah cukup lama membuat orang menunggu. Kalian berdua keluar lagi. Cuma itu yang Bapak minta."
+   "Biarkan saja di lubangnya. Gerbang itu sudah cukup lama membuat orang menunggu. Kalian berdua keluar lagi. Cuma itu yang kuminta."
   ],
   [
    "Abiyan",

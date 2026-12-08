@@ -112,3 +112,4 @@
 - New cutscene when the First Seal breaks (`seal-break.js`): Najwa drives Crescent Break into the pedestal, the light climbs the wall to the carved disc, its three sockets kindle, it cracks and bursts in a white flash. The disc then stays cracked and dark.
 - Every Chapter II title card (chapter title, new sword art, the boss, First Seal broken, Chapter 2 completed) now dissolves into the scene instead of cutting.
 - Fix (user, same day): the map only says the first seal is somewhere in Everwold. At the gate Najwa now says so, and that Bayu named this gate as the only place anyone ever locked; it is their only lead (`legend`, EN/ID).
+- Pak Harun now calls himself "aku" in every Indonesian line (user, same day).

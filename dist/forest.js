@@ -36,10 +36,10 @@ const additions={
   ['Najwa','And you never opened it?','Dan Bapak nggak pernah membukanya?'],
   ['Old Harun','Every morning I thought about it. Every morning I went home.','Tiap pagi aku memikirkannya. Tiap pagi juga aku pulang.'],
   ['Najwa','Pak, what is behind the gate?','Pak, di balik gerbang itu ada apa?'],
-  ['Old Harun','...I don’t remember anymore. Darma told me once, the night before he went in. Forty years wears a story thin.','...Bapak sudah tidak ingat. Darma pernah cerita, malam sebelum dia masuk. Empat puluh tahun membuat cerita itu pudar.'],
+  ['Old Harun','...I don’t remember anymore. Darma told me once, the night before he went in. Forty years wears a story thin.','...Aku sudah tidak ingat. Darma pernah cerita, malam sebelum dia masuk. Empat puluh tahun membuat cerita itu pudar.'],
   ['Najwa','Our map only says the first seal is somewhere in Everwold. Bayu told us this gate is the only place here anyone ever locked.','Peta kami cuma bilang segel pertama ada di suatu tempat di Everwold. Kata Pak Bayu, cuma gerbang ini yang pernah dikunci di sini.'],
   ['Najwa','It’s the only lead we have. We have to go in.','Cuma ini petunjuk yang kami punya. Kami harus masuk.'],
-  ['Old Harun','I know nothing about seals. But I know that look. Darma had it too.','Bapak tidak tahu apa-apa soal segel. Tapi Bapak kenal tatapan itu. Darma juga punya.'],
+  ['Old Harun','I know nothing about seals. But I know that look. Darma had it too.','Aku tidak tahu apa-apa soal segel. Tapi aku kenal tatapan itu. Darma juga punya.'],
   ['Old Harun','You came through the cave, and you read the carving instead of laughing at it. If anyone should walk through there, it’s you two.','Kalian lolos dari gua, dan kalian membaca ukiran itu, bukan menertawakannya. Kalau ada yang pantas lewat sana, itu kalian berdua.'],
   ['Old Harun','Here. Put it in the lock stone and turn it.','Ini. Masukkan ke batu kunci itu, lalu putar.'],
   ['Daffa','We’ll bring it back. The key, I mean. And ourselves.','Nanti kami kembalikan. Kuncinya, maksudku. Sama kami juga.'],
@@ -52,11 +52,11 @@ const ambient={
  fatih:['Fatih','If you need anything in Arunika, just shout. Everyone knows me.','Kalau butuh apa-apa di Arunika, panggil aja. Semua orang kenal aku.'],
  nada:['Nada','Rest when you need to. The forest will still be there.','Istirahatlah kalau perlu. Hutannya tidak akan ke mana-mana.'],
  bayu:['Bayu','Mind your edge. A blade remembers how it is used.','Jaga mata pedangmu. Bilah selalu ingat cara ia dipakai.'],
- harun:['Old Harun','I’ll be here. I usually am.','Bapak ada di sini. Biasanya juga begitu.']
+ harun:['Old Harun','I’ll be here. I usually am.','Aku ada di sini. Biasanya juga begitu.']
 }
 // What each of the crowd at the Heartwood gate says once the gathering is over (forest-story.js `CROWD`).
 const parting={
- harun:['Old Harun','I’ll still come by in the mornings. Old habits.','Bapak tetap ke sini tiap pagi. Kebiasaan lama.'],
+ harun:['Old Harun','I’ll still come by in the mornings. Old habits.','Aku tetap ke sini tiap pagi. Kebiasaan lama.'],
  nada:['Nada','Eat properly on the road. I mean it.','Makan yang benar di jalan. Nenek serius.'],
  bayu:['Bayu','The binding, never the one bound.','Pengikatnya, bukan yang diikat.'],
  fatih:['Fatih','The road east runs straight to the capital. Hard to get lost, even for Daffa.','Jalan ke timur lurus sampai ibu kota. Daffa pun susah nyasar.'],
