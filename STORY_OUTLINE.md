@@ -307,3 +307,15 @@ Diusulkan supaya senyambung mungkin dengan Bab 1–2 tanpa mengubah teks yang su
 - Wilayah penerima pertama, jauh di balik ibu kota. Sekarang cuma padang abu dan reruntuhan desa.
 - Kerajaan menghapusnya dari peta resmi.
 - Segel ketiga dan Empu Sangga ada di sana.
+
+### 8f. Kenapa Daffa "tahu" jalan gua Arunika [B]
+Kanon Bab 2 (`dist/caves.js`):
+- Gerbang yang benar diacak ulang setiap kali masuk, jadi jalannya tidak bisa dihafal.
+- Setelah 10 kali salah pilih, Daffa menawarkan "coba keberuntunganku" dan bilang dia **tidak** tahu jalannya, lalu memilih tiga gerbang benar berturut-turut. Najwa heran; Daffa: "Hari ini aku lagi hoki."
+- Kata pedagang: "Tunjukkan tekad kalian ke gua itu. Nanti dia akan memberi jalan." Kata Nada: "Berarti gua itu melihat sesuatu dalam diri kalian. Dia jarang memberi jalan." Kata Darma (lewat Harun): gua itu ujian pertama desa.
+
+Usulan:
+- Daffa **benar-benar tidak tahu**, dan dia tidak berbohong. Ini menjaga aturan tanpa petunjuk.
+- Gua itu dijaga **sihir pemberian kuno** dari zaman Inheritance sukarela. Ia **menerima tekad yang diberikan**; setiap langkah salah yang tidak membuat orang menyerah adalah pemberian. Kalau sudah cukup, gua **memberi jalan balik**: gerbang yang benar membuka diri.
+- Momen "hoki" Daffa sebenarnya gua yang akhirnya mengalah pada tekad mereka, terutama tekad Najwa. Daffa cuma kebetulan berjalan paling depan. Jadi kemenangan itu tetap milik Najwa, sesuai kanon.
+- Ini konsisten dengan §2.1: di Elaris, jalan-jalan kuno dibuka dengan memberi, bukan dengan mengambil.
