@@ -112,3 +112,18 @@ Tema: Inheritance adalah sihir **mengambil**, Zabuza pedang **mengembalikan**. S
 - Device berlili dengan cap 7-B di dada guardian; "Dia nggak marah. Ada sesuatu yang terikat di dadanya": `forest-lines.js` `device` dan `binding`.
 - Bayu, ksatria kerajaan 12 tahun: "yang dipotong pengikatnya, bukan yang diikat"; "siapa pun yang memakai lili yang sama": `forest-lines.js`.
 - Segel kedua di bawah ibu kota: `forest-lines.js` `seal`.
+
+---
+
+## 2026-12-08 (lanjutan)
+
+### Disepakati
+- Penempa Zabuza adalah **buronan kerajaan**. Dia mengasingkan diri ke tempat yang sulit diakses kerajaan. Ini menggantikan bagian "dikalahkan" di §2.3; sisanya masih usulan.
+
+### Usulan: kenapa kerajaan bisa mengalahkan penempa padahal dia memegang Zabuza
+1. **Zabuza bukan senjata perang.** Bilahnya memotong ikatan, bukan nyawa ("ditempa bukan untuk mengambil nyawa manusia"). Melawan pasukan, ia cuma sebilah pedang di tangan satu orang.
+2. **Dilema harga (inti).** Kanon: penderitaan tidak bisa lenyap begitu saja (`GAME_DESIGN.md` §7). Memotong kontrak Engine sekaligus akan mengembalikan ratusan tahun penderitaan ke ibu kota dalam sekejap, dan seisi kota mati, termasuk anak-anak yang tidak tahu apa-apa. Penempa menolak membayar harga itu. Dia kabur dan menunggu pemegang yang bisa menemukan cara memotong tanpa membunuh ("yang dipotong pengikatnya, bukan yang diikat").
+3. **Kerajaan menandainya dengan Inheritance.** Kerajaan menimpakan penderitaan ke tubuhnya: dia penderita Ashening pertama. Zabuza bisa memotong ikatan itu, tapi sakitnya akan kembali ke orang-orang di ibu kota, jadi dia memilih menanggungnya sendiri. Makin lemah, dia lari.
+4. **Kalah oleh pengkhianatan.** Murid atau sahabatnya membuka persembunyiannya ke kerajaan. Ini cermin Najwa–Daffa, tapi berisiko terasa seperti foreshadowing; kalau dipakai, cukup diungkap setelah Bab 4.
+
+Usulan Claude: 1 + 2 + 3. Nomor 2 sekaligus membuka kandidat tujuan Daffa: dia mau memotong Engine **dengan harga yang ditolak si penempa**. Di matanya itu keadilan untuk Teluknaga dan Arunika; buat Najwa itu pembantaian. Pengkhianatannya lahir dari luka yang sama, bukan dari kejahatan.
