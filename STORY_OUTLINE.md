@@ -277,3 +277,33 @@ User memilih opsi 1 (2026-12-08). Ini mengoreksi §1 di rangkuman terpadu dan la
   - Daffa sudah tahu Inheritance itu ada jauh sebelum Najwa, dan dia menjelajah lebih dulu karena mencari jawaban soal kematian ibunya.
   - Di Bab 1–2 dia tidak pernah berbohong soal ini; dia cuma tidak pernah menceritakannya. Tetap tanpa petunjuk.
   - Bukti tambahan kejahatan kerajaan: kebaikan dilarang karena mengganggu kemakmuran pusat.
+
+### 8e. Mengisi bagian terbuka [B]
+Diusulkan supaya senyambung mungkin dengan Bab 1–2 tanpa mengubah teks yang sudah ada.
+
+**Nama penempa: Empu Sangga**
+- "Empu" adalah gelar pandai pusaka; "sangga" berarti menopang. Dia menopang segel ketiga dengan tubuhnya sendiri, dan lengkungan Fallen Aqueduct tanpa batu kunci "disangga" oleh ikatan.
+- Kerajaan **menghapus namanya** dari semua tulisan. Kanon Bab 1 sudah menyiapkannya tanpa sengaja: Najwa melihat inskripsi di sanctuary dan bilang "There's no name beneath it", lalu Daffa menjawab polos "Maybe they expected everyone to know who wrote it." Namanya terungkap di Bab 3, dari arsip kerajaan atau dari segel kedua.
+
+**Nasib Darma**
+- Lebih dari 40 tahun lalu, "ekspedisi survei" kerajaan butuh pemandu yang hafal hutan. Darma, penebang kayu Arunika, dibayar memandu mereka ke Heartwood. Dia tidak tahu apa yang akan mereka lakukan.
+- Dia melihat mereka memasang alat di dada guardian. Dihantui rasa bersalah, dia kembali sendirian untuk melepasnya, dan tewas di tangan guardian yang sudah terikat.
+- Kepada Harun dia cuma bilang ingin melihat pedang legenda (kanon Bab 2), karena malu. Harun tidak pernah tahu.
+- Sesudah itu tetua mengunci gerbang Heartwood, dan Harun memegang kuncinya.
+- Bayarannya di Bab 3: arsip ekspedisi di ibu kota mencatat "pemandu lokal: Darma, penebang kayu, Arunika". Najwa tahu sahabat Harun bukan orang nekat; dia mati mencoba memperbaiki kesalahannya. Kabar itu bisa dikirim ke Harun lewat surat, dengan pola yang sama seperti surat untuk Suri di Bab 2.
+
+**Desa korban pengalihan: Sendang**
+- Desa kecil di tepi mata air, di jalan kerajaan lama antara Arunika dan ibu kota. Jalan itu sudah disebut Harun di akhir Bab 2.
+- Setelah jalur 7-B putus di Bab 2, kerajaan mengalihkan bebannya ke Sendang dan memberinya klasifikasi baru (7-C). Ashening baru mulai di sana, dengan gejala persis seperti yang Najwa lihat di Arunika.
+- Ini persinggahan pertama Bab 3, sebelum ibu kota yang megah. Kontrasnya langsung terasa, dan di sinilah pemicu Daffa (8c.3).
+- Alirannya tetap mengikuti air, sesuai §2.6: Sendang menerima lewat mata airnya.
+
+**Penjelajahan Daffa sebelum Bab 1**
+- Tidak jauh. Daffa dan ibunya tinggal di Teluknaga. Ibunya meninggal waktu Daffa kecil; warga mengira karena demam. Cuma Daffa yang tahu sebenarnya.
+- Waktu remaja, mencari jawaban soal kematian ibunya, dia menemukan sendiri sanctuary dekat Teluknaga (Hall of the Givers). Pintunya menolaknya.
+- Waktu Raihan menemukan pecahan gagang Zabuza, Daffa yang membawa kabarnya ke Najwa (kanon `GAME_DESIGN.md` §8). Dia tidak berbohong; dia cuma tidak pernah bercerita bahwa dia sudah pernah ke sana.
+
+**Tanah Abu**
+- Wilayah penerima pertama, jauh di balik ibu kota. Sekarang cuma padang abu dan reruntuhan desa.
+- Kerajaan menghapusnya dari peta resmi.
+- Segel ketiga dan Empu Sangga ada di sana.
