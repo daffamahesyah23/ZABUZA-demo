@@ -123,3 +123,4 @@ Details: `CHAPTER_II_REVISION.md` A.9.
 - [~] Objective HUD with place, Abiyan's run-in at the Heartwood gate, `arunika`/`abandoned` themes: implemented and passed through by forest.py.
 - [x] Regression in a scratch copy: mechanics, forest-rules, forest.py, forest-retry.py, caves.py, chapter.py, feedback.py and the offline display test all pass.
 - [ ] A real-time human playtest of the lesson's timing (dodge window) and both boards. A listener check of the two new themes.
+- [x] 2026-12-08: read clues stay interactable (`forest.js` `reread`), verified in browser at the Abandoned District with the records board pending; regression PASS.

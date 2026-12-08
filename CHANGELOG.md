@@ -68,3 +68,6 @@
 - New Crescent lesson with animated dummies and five interactive stages; Daffa sits it out and rejoins. Pixelcore Crescent Break effect.
 - Objective HUD names the task and its place. Abiyan runs in for the goodbye at the Heartwood gate.
 - New `arunika` and `abandoned` themes; new paper, pin and stamp SFX.
+
+## 2026-12-08 — Readable clues (branch)
+- Clue objects (notice board, evidence, diagram, documents, riddle carvings, the device) can be read again after their first reading, including while their puzzle is the current objective.

@@ -175,3 +175,7 @@ Next three steps:
 1. Wait for the user's review of this batch. Push to `main` only when asked.
 2. If they want it, give the Heartwood boards (offerings, counterweight, gears) the same pixelcore canvas treatment.
 3. A human playtest of the lesson's dodge timing and both Arunika boards on a phone.
+
+## 2026-12-08 — Clues stay readable (branch)
+The user asked that puzzle clues stay interactable once read and while their puzzle is under way. `forest.js` `reread(o)`: an objective with a `note` (`read()`/`clue()` in `forest-story.js`) whose flag is set stays eligible and replays its text without completing anything again. `render.js` gives it no amber "!". This covers the notice board, Supplies evidence, the diagram and reservoir, the five documents, the Heartwood riddles and the device. Interaction is still refused while creatures are near. Suites in a scratch copy: mechanics, forest-rules, forest.py, forest-retry.py, caves.py and chapter.py PASS.
+Next three steps: unchanged from the section above.

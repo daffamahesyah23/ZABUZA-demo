@@ -84,9 +84,12 @@ export class Forest{
   if(o.gate!==undefined||o.caveTablet)return this.caves.eligible(o)
   if(o.link)return o.always||routeLink(this.g.s)===o
   if(this.idle(o))return true
+  // A clue once read stays readable, also while its puzzle is under way.
+  if(this.reread(o))return true
   if(o.runIn)return false
   return pending(this.g.s).includes(o)
  }
+ reread(o){return !!o.note&&!!this.g.s.flags[o.id]}
  visible(o){const s=this.g.s
   if(o.virtual)return false
   if(o.runIn&&!s.flags[o.id])return this.ride?.o===o||o.id in (this.spot||{})
@@ -154,7 +157,7 @@ export class Forest{
   if(o.training){$('prompt').hidden=true;g.keys.clear();this.training=new Training(this,o);this.training.intro=true;return}
   if(o.id==='ii_stock'){g.fx('pickup');this.speak([['','Three field tonics, wrapped in dry moss.','Tiga tonik tersimpan dalam lumut kering.']],done,{focus:o.x,lead:.36});return}
   if(o.id==='ii_cross'){this.startCrossing(o);return}
-  if(o.note){this.speak([['',...o.note]],done,{focus:o.x});return}
+  if(o.note){this.speak([['',...o.note]],this.reread(o)?null:done,{focus:o.x});return}
   if(o.script){this.say(o.script,done,{focus:o.x,lead:o.script==='capital'?.8:0,mode:o.script==='capital'?'overlook':'dialogue'});return}
   done()
  }
