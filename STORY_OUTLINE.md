@@ -249,3 +249,12 @@ Memberi vs mengambil. Inheritance yang asli adalah pemberian; kerajaan mengubahn
 3. [B] **Pelepas penempa.** Segel ketiga terbuka cuma kalau penempa rela dilepaskan, dan dia cuma melepaskan Zabuza ke tangan yang memberi. Begitu Najwa memotong ikatannya dan Zabuza bebas, pedang itu tidak dijaga apa pun lagi, dan Daffa mengambilnya.
 4. [B] **Jalan ke semua hati.** Zabuza harus menyentuh yang dipotongnya. Untuk menyentuh hati seluruh Elaris, Daffa butuh jaringan yang sudah terhubung ke semua orang: **Inheritance Engine**. Najwa, lewat ujian kebenaran di Bab 3, membuka jalan ke jantung Engine. Rencana Daffa: Zabuza diayunkan di jantung Engine, dan potongannya merambat lewat jaringan ke setiap orang. Senjata kerajaan dipakai untuk kejahatan yang lebih besar.
 5. [B] **Ikatan terakhirnya.** Najwa satu-satunya hal yang masih mengikat hati Daffa. Selama ikatan itu ada, dia ragu. Memotongnya adalah bukti bagi dirinya bahwa caranya benar: "kalau aku bisa memotongmu, aku bisa memotong apa saja."
+
+### 8b. Satu potongan untuk semua hati [B]
+User bertanya: apakah Daffa harus memotong perasaan manusia satu per satu? Jawabannya tidak, berkat Engine:
+- **Inheritance bekerja lewat ikatan hati.** Dulu penderitaan cuma bisa dipindah di antara orang yang saling terikat, yang memberi dengan tulus. Engine memalsukan ikatan itu: Binding Device dan alat pengukur menjahit hati warga desa ke ibu kota secara paksa. Engine pada dasarnya **jaring raksasa ikatan hati**.
+- **Semua orang terdaftar.** Lewat register kerajaan, setiap warga Elaris diikat ke Engine sejak lahir: ibu kota sebagai pembuang, wilayah lain sebagai calon penerima menurut klasifikasinya. Ini kejahatan administratif yang sama dengan 7-B.
+- **Dua cara memotong di jantung Engine:**
+  - Najwa memotong **benang-benang palsunya**: ikatan paksa putus, korban dipulihkan.
+  - Daffa memotong **tempat benang itu tertambat**, yaitu kemampuan hati untuk terikat. Potongannya merambat lewat jaring ke semua orang yang terdaftar, dalam satu ayunan.
+- Karena itu Daffa butuh Engine, dan Engine cuma bisa dicapai lewat ujian kebenaran yang dibuka Najwa (8a.4). Satu-satunya potongan "satu per satu" yang dia lakukan adalah potongan pertama: ikatannya sendiri dengan Najwa.
