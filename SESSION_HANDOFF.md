@@ -288,3 +288,10 @@ Next three steps:
 1. The user looks at these on Pages.
 2. Ask before deleting the unused `backgrounds/overlook.webp` and `props/overlook-ledge.png`.
 3. Regenerate the ZIP at the next release.
+
+## 2026-12-08 — Story outline (docs only)
+- `STORY_OUTLINE.md` holds the lore beyond Chapter II from the discussion with the user: §1 agreed, §2 proposals awaiting the user's confirmation, §3 open questions. Nothing in it may reach player-facing Chapter I–II text.
+Next three steps:
+1. The user confirms or changes the proposals in `STORY_OUTLINE.md` §2; record the decisions in a new dated section there.
+2. Decide the open questions in §3, first Daffa's goal for Zabuza.
+3. Then draft the Chapter III brief (maps, NPCs, puzzles) from the outline.

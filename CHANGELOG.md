@@ -156,3 +156,6 @@
 - Rootbound King: 1,600 HP (was 1,000). Phase thresholds stay at 65 % and 20 %.
 - Kingdom Overlook: the meadow's top edge grows up into the painting in clumps of tufts (2 px roots, lit tips, leaning, taller where the clump noise is high) instead of a straight line with lone 1 px blades; the rim is shaded, no bright line. `paint_terrain.py`, `overlook-ground.png` regenerated.
 - Tests: mechanics, forest-rules, chapter.py, forest.py, forest-retry.py PASS.
+
+## 2026-12-08 — Story outline beyond Chapter II (docs only)
+- New `STORY_OUTLINE.md`: the user's Chapter III outline (the Inheritance Engine beneath the capital), the agreed Heartwood timeline (the Binding Device installed 40+ years ago by a royal "survey" before the gate was locked, a dormant 7-B anchor switched on from the capital), and proposals not yet confirmed (seals as trials, the forger as the third seal, the living map, Teluknaga on the same 7-B line, why Daffa needs Najwa). `CLAUDE.md` §2 points to it. No game files changed.

@@ -61,6 +61,7 @@ Superseded and **not to be reintroduced**:
   - Zabuza is a sword that can cut intangible things such as curses, contracts and bindings. Three seals hide it.
   - Inheritance itself is revealed only in Chapter III. Chapter II establishes suspicious royal timing, not proof.
   - Banners: the sun on cream cloth is Arunika's; the gold lily on maroon is the kingdom's insignia (also on the Royal Binding Device); the gold gear on brick red is Bayu's workshop sign. The Arunika waterworks was a royal project, left to break.
+  - The story beyond Chapter II (Chapter III outline, seals, the forger, the 7-B line, why Daffa needs Najwa) is in `STORY_OUTLINE.md`, marked agreed / proposed / open. It is a design secret: none of it goes into player-facing Chapter I–II text.
 - **Leads.**
   - Najwa: long wavy brown hair, cream blouse, diagonal dark strap, charcoal skirt, brown shoes.
   - Daffa: tousled short chestnut hair, brown jacket, cream top, charcoal trousers.

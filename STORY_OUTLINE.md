@@ -1,0 +1,114 @@
+# ZABUZA — Outline cerita lanjutan (Bab 3–4)
+
+Dokumen rahasia desain. **Tidak satu pun isi dokumen ini boleh muncul di teks pemain Bab 1–2**: no foreshadowing of Daffa's betrayal, and Inheritance is revealed only in Chapter III (`CLAUDE.md` §2).
+
+Dicatat 2026-12-08 dari diskusi dengan user. Status tiap bagian:
+- **Disepakati**: dari user, atau dikonfirmasi user.
+- **Usulan**: dari Claude, belum dikonfirmasi user. Jangan diimplementasikan sebelum user setuju.
+- **Terbuka**: belum diputuskan.
+
+Kalau ada keputusan baru, tambahkan bagian bertanggal di bawah. Jangan menulis ulang bagian lama.
+
+---
+
+## 1. Disepakati
+
+### Gambaran Bab 3 (kata-kata user)
+> Najwa dan Daffa akhirnya memasuki ibu kota kerajaan. Berbeda dengan Teluknaga dan Arunika, kerajaan memiliki masyarakat yang sehat, makanan berlimpah, bangunan megah, serta fasilitas medis yang sangat maju.
+>
+> Awalnya Najwa kagum. Namun, perlahan mereka menyadari bahwa kemakmuran tersebut bukan sesuatu yang alami.
+>
+> Di bawah kerajaan terdapat sebuah sistem kuno bernama Inheritance Engine.
+>
+> Sistem tersebut memindahkan penderitaan, penyakit, dan sebagian dampak penggunaan sihir dari masyarakat kerajaan kepada penduduk wilayah lain.
+>
+> Teluknaga dan Arunika merupakan wilayah yang menerima penderitaan tersebut.
+>
+> Dengan kata lain, The Ashening bukan sekadar penyakit. Ia adalah harga dari kemakmuran kerajaan.
+
+### Daffa
+- Daffa **sudah pernah menjelajah** sebelum Bab 1. Alasan dia butuh Najwa masih usulan (§2.5).
+
+### Royal Binding Device di guardian Heartwood
+- Dipasang **lebih dari 40 tahun lalu, sebelum gerbang Heartwood dikunci**.
+- Kerajaan masuk dengan **dalih ekspedisi survei atau bantuan**, diizinkan tetua Arunika zaman itu. Polanya sama dengan proyek waterworks: kelihatan menolong, padahal menyiapkan desa jadi penerima.
+- **Jangkar tidur:** alat itu terhubung ke Inheritance Engine. Selama puluhan tahun ia cuma memaksa guardian bertarung, sehingga menutup jalan ke segel. Jalur 7-B baru **dinyalakan dari ibu kota** beberapa tahun lalu, tanpa ada yang perlu masuk lewat gerbang lagi.
+- Alat pengukur di rumah-rumah Arunika adalah ujung penerima jalur itu, dipasang belakangan.
+- **Arunika sudah dicap 7-B sejak 40-an tahun lalu**, jauh sebelum dipakai.
+
+### Urutan waktu
+| Kapan | Peristiwa |
+|---|---|
+| Ratusan tahun lalu | Inheritance Engine dibangun. Zabuza ditempa dan disembunyikan di balik tiga segel. Guardian ditempatkan. Tetua Arunika menjaga jalan ke Heartwood: gua sebagai "ujian pertama desa". |
+| Lebih dari 40 tahun lalu | "Ekspedisi survei" kerajaan masuk Heartwood dan memasang Binding Device di dada guardian. |
+| ±40 tahun lalu | Darma dan warga lain masuk dan tidak kembali. Tetua mengunci gerbang, dan Harun memegang kuncinya. Tanpa sadar, warga ikut melindungi alat kerajaan. |
+| Beberapa tahun terakhir | Waterworks dibangun lalu ditinggal, alat pengukur dipasang, obat dikirim dua bulan sebelum kasus pertama, jalan utama ditutup. Ashening muncul di Arunika dan Teluknaga. |
+| Bab 2 | Najwa memotong ikatan guardian dan memecahkan Segel Pertama. |
+
+---
+
+## 2. Usulan (belum dikonfirmasi user)
+
+### 2.1 Segel adalah ujian, bukan gembok
+Zabuza bisa memotong ikatan apa pun, jadi ia tidak bisa dikunci dengan ikatan biasa. Ketiga segel menguji **orang yang hendak memegangnya**:
+
+| Segel | Tempat | Ujian | Pijakan di game |
+|---|---|---|---|
+| Pintu | Sanctuary, Bab 1 | Memberi: tangan terbuka | "Hall of the Givers"; inskripsi tangan terbuka |
+| Segel 1 | Heartwood, Bab 2 | Belas kasih: menang tanpa membunuh | Guardian dibiarkan hidup; Nada: "Kalian membiarkan sesuatu beristirahat" |
+| Segel 2 | Di bawah ibu kota, Bab 3 | Kebenaran: berani melihat harga kemakmuran | Terbongkarnya Inheritance Engine |
+| Segel 3 | Tempat Zabuza, Bab 4 | Melepaskan | Lihat §2.3 |
+
+Tema: Inheritance adalah sihir **mengambil**, Zabuza pedang **mengembalikan**. Segel menolak orang yang niatnya mengambil. Ini juga menjelaskan dari dalam cerita kenapa Daffa tidak pernah menyelesaikan objektif atau pukulan penentu.
+
+### 2.2 Kerajaan dan penempa
+- Penempa Zabuza dulunya **orang kerajaan, salah satu pembuat Inheritance Engine**. Dia melihat harganya, lalu menempa satu-satunya hal yang bisa memotong kontrak Engine.
+- Kerajaan menghapus legendanya (Harun: "Kerajaan lebih suka cerita itu dilupakan").
+- Kerajaan tidak bisa memecahkan segel, jadi mereka **merusak ujiannya**: guardian Heartwood diikat menjadi pembunuh.
+- Hollow Guardian Bab 1 tidak berlili: ujian yang masih murni. Makin dekat ke ibu kota, makin parah campur tangan kerajaan.
+
+### 2.3 Penempa sekarang
+- Penempa **adalah segel ketiga**. Dia mengikat dirinya di tempat Zabuza beristirahat dan menanggung tarikan Engine ratusan tahun supaya pedangnya tidak terlacak. Dia penderita Ashening pertama, tubuhnya hampir jadi abu.
+- Kehendaknya menggerakkan para guardian. Hollow Guardian Bab 1 bisa jadi zirahnya sendiri.
+- Ujian "melepaskan" di Bab 4: Najwa harus memotong ikatan si penempa, membiarkannya beristirahat. Pijakannya kata-kata Bayu: "yang dipotong pengikatnya, bukan yang diikat."
+- Begitu ikatannya putus dan Zabuza bebas, **Daffa mengambilnya**.
+
+### 2.4 Peta
+- Hollow Guardian adalah penjaga pintu. Peta di balik takhta adalah **hadiah yang diwariskan** setelah tugasnya selesai, bukan harta yang dirampas.
+- Tintanya hidup: masih biru, dan tandanya berubah tiap segel pecah. Peta itu sendiri sebuah ikatan yang terhubung ke segel.
+- Peta cuma menunjukkan **langkah berikutnya**, dan cuma "bicara" ke orang yang memecahkan segel. Kalau dicuri, yang tampak cuma tanda mati.
+
+### 2.5 Kenapa Daffa butuh Najwa (A + C + D)
+- **A:** dulu Daffa sampai ke segel, tapi segel menolaknya karena niatnya mengambil.
+- **C:** Zabuza cuma bisa dibebaskan oleh orang yang lolos ketiga segel.
+- **D:** di Bab 1, Daffa-lah yang membawa kabar soal penemuan Raihan, si pedagang barang antik, supaya Najwa berangkat.
+- Persahabatannya tetap tulus; tujuannya saja yang lebih besar dari persahabatan itu.
+
+### 2.6 Teluknaga dan jalur 7-B
+- Teluknaga dan Arunika ada di **satu jalur 7-B**. Jangkar guardian Heartwood adalah simpulnya. Ujung penerima di Teluknaga dipasang oleh "tabib" kerajaan yang dulu datang.
+- Alirannya **mengikuti air**: sungai dan saluran kuno kerajaan. Fallen Aqueduct (Bab 1) berdiri tanpa batu kunci karena ditahan sebuah ikatan, sisa jaringan lama Engine.
+- Memotong ikatan guardian di Bab 2 melemahkan jalur itu. Di awal Bab 3, balasan surat Suri bilang dia sedikit membaik. Kerajaan menyadari jalur 7-B terputus dan mulai mencari pelakunya. Ini cocok dengan peringatan Bayu soal "siapa pun yang memakai lili yang sama".
+
+---
+
+## 3. Terbuka
+- Tujuan Daffa memakai Zabuza. Kandidat: membalikkan aliran Engine ke kerajaan, menguasai Engine, atau menghidupkan kembali seseorang.
+- Nama dan kisah si penempa.
+- Lokasi segel ketiga dan tempat Zabuza beristirahat.
+- Kenapa beban Engine naik beberapa tahun lalu, sehingga jalur 7-B dinyalakan.
+- Nasib Darma.
+- Isi Bab 4 di luar pengkhianatan dan pertarungan terakhir.
+- Struktur map, NPC dan puzzle Bab 3.
+
+---
+
+## 4. Fakta kanon yang dirujuk
+- **Raihan** (code id `edrin`), pedagang barang antik di Teluknaga, menunjukkan pecahan gagang dengan tulisan terputus: `dist/story.js` `shop`. Fatih baru muncul di Bab 2.
+- *"What is given freely must be received with an open hand."*: `story.js` `inscription`.
+- *"Three seals, set apart across Elaris, bind the place where Zabuza rests. Only when all three are broken shall the way be known."*: `story.js` `rewards`.
+- Fallen Aqueduct, lengkungan tanpa batu kunci: `story.js` `arch`. Air sumur Teluknaga naik: `story.js` `well`.
+- Darma masuk Heartwood 40 tahun lalu; Harun membawa kunci 40 tahun; sumpah tetua; "Kerajaan lebih suka cerita itu dilupakan": `dist/forest-lines.js`.
+- Register kerajaan: Arunika dan Teluknaga sama-sama klasifikasi 7-B; alat terpasang: `forest-lines.js`.
+- Device berlili dengan cap 7-B di dada guardian; "Dia nggak marah. Ada sesuatu yang terikat di dadanya": `forest-lines.js` `device` dan `binding`.
+- Bayu, ksatria kerajaan 12 tahun: "yang dipotong pengikatnya, bukan yang diikat"; "siapa pun yang memakai lili yang sama": `forest-lines.js`.
+- Segel kedua di bawah ibu kota: `forest-lines.js` `seal`.
