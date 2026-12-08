@@ -172,3 +172,73 @@ Usulan Claude: 1 + 2 + 3. Nomor 2 sekaligus membuka kandidat tujuan Daffa: dia m
 **B. Menjadi Engine.** Daffa memotong Engine dari kerajaan lalu mengikatnya ke dirinya sendiri. Dia yang memutuskan siapa menanggung apa: "Kerajaan memilih berdasarkan harta. Aku akan memilih berdasarkan siapa yang pantas." Tiran yang merasa adil.
 
 **C. Membuat penderitaan bebas dipindah.** Daffa memotong hukum yang membuat Inheritance butuh Engine, sehingga siapa pun bisa memindahkan penderitaannya ke siapa pun. "Dunia memang sudah begini, kerajaan cuma menyembunyikannya. Aku membuatnya jujur." Yang kuat bertahan dengan terbuka menginjak yang lemah.
+
+---
+
+## 2026-12-08 (lanjutan 4): RANGKUMAN LORE TERPADU (draf v1)
+
+User memilih **A** untuk tujuan Daffa. Bagian ini merangkum semua lore yang nyambung, sebagai dasar sebelum dipecah per bab. Penanda: **[S]** disepakati, **[U]** usulan, **[B]** usulan baru di rangkuman ini.
+
+### 1. Inheritance: dari pemberian jadi perampasan
+- [S] Inheritance memindahkan penderitaan dari satu orang ke orang lain. Penderitaan tidak bisa lenyap, cuma bisa dipindah.
+- [B] Awalnya Inheritance adalah **pemberian sukarela**: tabib menanggung sakit pasien, keluarga berbagi beban. Inskripsi di sanctuary Bab 1 berasal dari zaman itu: "Apa yang diberikan dengan tulus harus diterima dengan tangan terbuka." Hall of the Givers adalah kuil Inheritance yang asli.
+- [U] Seorang perajin kerajaan, si penempa, membangun **Inheritance Engine** supaya pemberian itu bisa dibagi luas dan adil.
+- [B] Mahkota mengubahnya: dari memberi jadi **mengambil**. Engine tidak lagi menunggu orang memberi; ia merampas dari desa-desa dan menimpakannya tanpa persetujuan.
+
+### 2. Kerajaan dan filosofi kejahatannya
+- [U] Raja dan lingkaran intinya hidup jauh melewati umurnya karena **kematian mereka sendiri dipindahkan** ke desa-desa. Rakyat memujanya sebagai mahkota yang tidak pernah layu.
+- [B] Lambang lili: **bunga yang tidak pernah layu**.
+- [B] **Kejahatan yang dikelola, bukan kekejaman.** Tidak ada yang kejam di ibu kota; mereka cuma tidak pernah melihat. Penderitaan diurus seperti logistik: register, klasifikasi (7-B), alat pengukur, obat yang dikirim dua bulan sebelum kasus pertama, jalan ditutup kalau desa sudah "dipakai". Semuanya sudah ada di Bab 2. Doktrinnya, kira-kira: "Pusat harus sehat supaya kerajaan bertahan; pinggiran adalah harga yang wajar."
+- [S] Rakyat biasa ibu kota sehat, makmur, dan **tidak tahu**. Mereka bukan penjahat, mereka penerima manfaat.
+- [U] Kerajaan memerintah dengan **ikatan**: sumpah ksatria, Binding Device, kontrak provinsi, Engine.
+
+### 3. Ashening
+- [S] Ashening adalah harga dari kemakmuran kerajaan.
+- [B] Tubuh yang menanggung penderitaan **yang bukan miliknya**, terutama kematian orang lain, tidak sanggup menampungnya, lalu terbakar pelan-pelan tanpa api: jadi abu. Ashening tidak menular; ia **ditempatkan**.
+- [U] Alirannya mengikuti air dan akar: sungai, saluran kuno kerajaan, akar Heartwood.
+
+### 4. Si penempa
+- [U] Perajin kerajaan, ikut membangun Engine, lalu melihat harganya.
+- [U] Menempa Zabuza "bukan untuk mengambil nyawa, tapi untuk mengembalikan hidup yang direnggut".
+- [S] Zabuza bisa memotong Inheritance kerajaan **dengan bersih**.
+- [U] Potongannya **mengembalikan**: korban dipulihkan, dan tiap penderitaan pulang ke pemiliknya dalam ukuran wajar. Bagi raja, kematian yang tertunda pulang.
+- [S] Dia menjadi **buronan kerajaan** dan mengasingkan diri ke tempat yang sulit dijangkau.
+- [U] Dia kalah karena Zabuza harus menyentuh ikatan yang dipotong, dan jantung Engine di bawah ibu kota tidak bisa ditembus satu orang. Kerajaan menandainya dengan Inheritance; dia penderita Ashening pertama.
+- [U] Sebelum menghilang, dia menyembunyikan jalan menuju Zabuza di balik tiga segel, dan sengaja menaruh segel kedua di dekat jantung Engine.
+- [U] Dia mengikat dirinya di tempat Zabuza beristirahat, menjadi **segel ketiga**. Kehendaknya menggerakkan para guardian; Hollow Guardian (Bab 1) mungkin zirahnya sendiri.
+- [B] Tempat persembunyiannya: **Tanah Abu**, wilayah penerima pertama yang sudah habis jadi abu. Kerajaan menghindarinya karena di sana kejahatan pertama mereka terkubur. Nama penempa masih terbuka.
+
+### 5. Kenapa kerajaan takut pada Zabuza
+- [U] Ia mengembalikan kematian raja.
+- [U] Ia bisa memotong semua ikatan tempat kekuasaan berdiri.
+- [U] Korban yang sembuh di depan mata rakyat adalah bukti bahwa kemakmuran itu curian.
+- [S] Karena itu legenda Zabuza dihapus (Harun, Bab 2).
+
+### 6. Segel, guardian dan peta
+| Segel | Tempat | Ujian | Guardian |
+|---|---|---|---|
+| Pintu | Hall of the Givers, Bab 1 | Memberi | Hollow Guardian, masih murni, dihancurkan |
+| Segel 1 | Heartwood, Bab 2 | Belas kasih | Dirusak kerajaan, dibebaskan |
+| Segel 2 | Di bawah ibu kota, Bab 3 | Kebenaran | Mungkin sudah ditelan Engine |
+| Segel 3 | Tanah Abu, Bab 4 | Melepaskan | Si penempa sendiri |
+
+- [U] Segel menolak orang yang niatnya mengambil. Zabuza bisa memotong apa saja; segel yang memilih pemegangnya.
+- [U] Peta adalah warisan Hollow Guardian. Tintanya hidup, menunjukkan cuma langkah berikutnya, dan cuma bicara ke pemecah segel.
+
+### 7. Kenapa raja memasang alat di guardian Heartwood
+- [S] Dipasang lebih dari 40 tahun lalu lewat "ekspedisi survei", sebelum gerbang dikunci.
+- [U] Tujuan pertama: **merusak ujian** segel pertama supaya tidak ada yang sampai.
+- [B] Tujuan kedua: guardian adalah makhluk purba yang sangat kuat dan akarnya menjalar ke tanah dan air sekitar. Ia jadi **waduk dan simpul jalur 7-B**: penderitaan dialirkan melalui tubuhnya, lalu disebar lewat akar dan sungai ke Arunika dan Teluknaga. Selama 40 tahun lebih guardian itu menanggungnya. Itu sebabnya ia mengamuk ("dia nggak marah, ada sesuatu yang terikat di dadanya").
+- [S] Jangkar tidur, dinyalakan dari ibu kota beberapa tahun lalu.
+- [B] **Kenapa beberapa tahun lalu:** wilayah penerima sebelumnya (Tanah Abu) sudah habis. Kerajaan butuh jalur baru, lalu menyalakan 7-B yang sudah disiapkan puluhan tahun.
+
+### 8. Daffa
+- [S] Sudah pernah menjelajah sebelum Bab 1.
+- [U] Segel menolaknya karena niatnya mengambil, jadi dia butuh Najwa. Dia yang membawa kabar penemuan Raihan supaya Najwa berangkat.
+- [S] Tujuannya jahat; dipilih **A**: memotong ikatan antara manusia dan perasaannya, sehingga dunia hampa tanpa sakit, tapi juga tanpa cinta.
+- [U] Filosofinya: Engine cuma gejala, akarnya adalah hati. "Yang diikat itulah pengikatnya", kebalikan dari "yang dipotong pengikatnya, bukan yang diikat".
+- [U] Potongan pertamanya adalah ikatannya sendiri dengan Najwa. Persahabatannya tulus sampai dia memotongnya.
+- Terbuka: luka asal Daffa.
+
+### 9. Tema besar
+Memberi vs mengambil. Inheritance yang asli adalah pemberian; kerajaan mengubahnya jadi perampasan; Zabuza mengembalikan; Najwa memberi; Daffa, demi menghapus penderitaan, akhirnya mengambil hal terakhir yang tersisa dari manusia: hatinya.
