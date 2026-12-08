@@ -86,7 +86,7 @@ export const sequence=[
   [obj('rest',1290,'Rest with Daffa','Istirahat bersama Daffa','lantern',{script:'rest'})]),
  ...on('chamber',
   [obj('liberated',690,'Free the Rootbound King','Bebaskan Raja Akar',null,{fight:true})],
-  [take('device',800,'Recover the Royal Binding Device','Ambil alat pengikat kerajaan','fragment')],
+  [{...take('device',800,'Recover the Royal Binding Device','Ambil alat pengikat kerajaan',null),promptHeight:44}],
   [read('inspectDevice',900,'Examine the device','Periksa alat pengikat','tablet','The same royal insignia, and the same classification stamped beneath it as in the register at Arunika: 7-B.','Lambang kerajaan yang sama, dan di bawahnya tercap klasifikasi yang sama dengan register di Arunika: 7-B.')],
   [obj('seal',1070,'Break the First Seal','Pecahkan segel pertama','pedestal',{script:'seal'})]),
  // The return to Arunika, walking back through the village toward the ridge road.

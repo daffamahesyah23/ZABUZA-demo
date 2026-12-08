@@ -1233,8 +1233,28 @@ export const lines = {
   ],
   [
    "Najwa",
-   "This isn’t the forest anymore. We’re somewhere underneath it.",
-   "Ini bukan hutan lagi. Kita ada di suatu tempat di bawahnya."
+   "Daffa… look around. Where are we?",
+   "Daffa… lihat sekeliling. Kita di mana?"
+  ],
+  [
+   "Daffa",
+   "Stone halls. Under a forest. And the air tastes wrong, like old iron and rain that never fell.",
+   "Aula batu. Di bawah hutan. Udaranya juga aneh, kayak besi tua sama hujan yang nggak pernah turun."
+  ],
+  [
+   "Najwa",
+   "Listen. The roots are moving, slow, like they’re breathing. And there’s light, but no sun anywhere.",
+   "Dengar. Akar-akarnya bergerak pelan, kayak lagi bernapas. Ada cahaya, tapi nggak ada matahari di mana pun."
+  ],
+  [
+   "Daffa",
+   "Every sound comes back a little late. It doesn’t feel like Elaris at all. It feels like somewhere else entirely.",
+   "Setiap suara baliknya agak telat. Ini sama sekali nggak kerasa kayak Elaris. Rasanya kayak dunia lain."
+  ],
+  [
+   "Najwa",
+   "This isn’t the forest anymore. It’s a place that was never meant for people.",
+   "Ini bukan hutan lagi. Ini tempat yang memang bukan buat manusia."
   ],
   [
    "Daffa",

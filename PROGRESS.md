@@ -145,3 +145,9 @@ Details: `CHAPTER_II_REVISION.md` A.11.
 - [~] Chamber trunk as one banyan mass with buttress roots; animated golden core and veins. Seen in renders and captures.
 - [~] Rootbound King from the user's design: rig, outer glow, Stone Grasp, the new sweep. Every move captured (boss.py, phase 1–3, no JS errors); forest.py's bot defeats it; forest-retry.py PASS (three deaths).
 - [ ] A human playtest of the boss's difficulty and of the grasp and sweep timing. Cleanup of the three unreferenced old images (ask first).
+
+### 2026-12-08 Boss hands, chest seal, portal arrival (branch, Claude Code)
+Details: `CHAPTER_II_REVISION.md` A.12.
+- [~] Boss hand poses (open/fist/claw/grip/palm) and the chest seal that drops as the Royal Binding Device. Captured in every move and through the release; no JS errors.
+- [~] Portal entry, crossing and arrival sounds; extended `fell` dialogue (EN/ID). A listener review is pending.
+- [ ] A human playtest of the boss and the seal drop.

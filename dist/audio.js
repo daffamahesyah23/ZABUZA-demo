@@ -334,6 +334,12 @@ function fx(key = '') {
     case 'portal-out': noise(.6,.42,2600,380,.7);tone(880,300,.5,.09,'triangle');break;
     case 'portal-hum': tone(82,80,1.3,.07,'sine');tone(164,167,1.3,.03,'triangle');noise(1.2,.07,900,1150,.9);break;
     case 'portal-close': tone(900,200,.4,.08,'sine');noise(.35,.3,3000,300,.7);tone(140,70,.18,.18,'triangle','sfx',.32);break;
+    // Swallowed by the rift: a sucking rush that drops away, a deep thump as the light closes over them.
+    case 'portal-enter': noise(.9,.55,4200,240,.8);tone(740,90,.75,.12,'sawtooth');tone(55,38,.6,.22,'sine','sfx',.18);tone(1320,2400,.35,.04,'sine','sfx',.05);break;
+    // The passage itself: a long rising tunnel of wind and two drifting tones that never quite agree.
+    case 'portal-travel': noise(2.2,.4,300,5200,.6);tone(98,196,2.1,.09,'triangle');tone(103,207,2.1,.07,'sine');chime([74,81,86,93],'sfx',.05,.22);break;
+    // Another place: a low hum that wavers, a glassy shimmer far off, the sound of air that is not quite air.
+    case 'otherworld': tone(61,58,3.2,.09,'sine','sfx',0,.6);tone(122,119,3.2,.04,'triangle','sfx',.2,.8);tone(1975,1940,2.4,.012,'sine','sfx',.4,.9);noise(3,.06,700,820,.95,'sfx',.3);break;
     case 'portal-flash': noise(.5,.3,1800,6000,.5);chime([86,93,98],'sfx',.07,.05);break;
     case 'whoosh': noise(.45,.36,500,3600,.6);tone(300,900,.35,.06,'sine');break;
     case 'thud': noise(.2,.5,600,90,.8);tone(90,45,.2,.26,'triangle');break;

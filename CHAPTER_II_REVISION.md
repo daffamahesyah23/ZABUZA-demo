@@ -1153,3 +1153,8 @@ The user's batch, sent with `arunika_2.zip`: a new Arunika Entrance painting; th
 - [~] Heartwood halls (pixelcore) and chamber: realism pass, no painted gates, banyan trunk as one mass, animated golden core with running veins.
 - [x] A gate per trial: `hall-gate.js` keeps each hall shut until its trial flags are set, then raises a portcullis with the camera on it. Verified in the browser in all four halls.
 - [~] Rootbound King: the user's design rigged in parts (body and two limbs), with a black outer glow, a lit seam and eye, eased poses, Stone Grasp (the hand can be struck while stuck), and a sweep that returns overhead. The canon phases are kept: the Bark Shield breaks only to Crescent Break, two regrowing roots in phase 2, three bindings in phase 3 that break only to Crescent Break during recovery. forest.py and forest-retry.py PASS.
+
+### A.12 Session log 2026-12-08 (Claude Code, boss hands, chest seal, portal arrival)
+- [~] Five hand poses per arm, chosen per move in `Rootbound.aim()`. Seen in boss.py captures (no JS errors).
+- [~] Chest seal: drawn on the body and wrapped by the phase-3 bindings. After the last binding it cracks, flies and lands at x 800 as the Royal Binding Device (the pickup's own prop is removed). The `peace` dialogue waits until it lands. Seen in boss.py captures. forest.py and forest-retry.py: see PROGRESS.
+- [~] Portal: three new sounds and a longer, eerier arrival dialogue in both languages. A listener check is still needed.

@@ -215,3 +215,14 @@ Next three steps:
 2. Ask before deleting `bosses/rootbound.png`, `backgrounds/heartwood.webp` and `backgrounds/chamber.webp`.
 3. Push to `main` only when the user asks. Regenerate the ZIP as the last release step.
 Tests in a scratch copy: mechanics, forest-rules, forest.py and forest-retry.py PASS. Hall gate browser check PASS.
+
+## 2026-12-08 — Boss hands, chest seal, portal arrival (branch `claude/nice-babbage-5l0sq3`, not on main)
+Done (see `CHAPTER_II_REVISION.md` A.12):
+- `tools/rootbound/hands.py` draws four new hand poses and the royal seal. `extract.py` builds the sheet and writes `dist/rootbound-rig.js` (generated; `rootbound.js` imports RECT from it).
+- The seal sits on the chest; after the last binding it pops off and lands at the device pickup (x 800). Only then does `freeKing()` run.
+- Portal sounds `portal-enter`, `portal-travel` and `otherworld` in `audio.js`, played from `portal.js`. The `fell` dialogue has 8 lines.
+
+Next three steps:
+1. The user plays the boss and the portal arrival (hand poses, the seal drop, the sounds).
+2. Ask before deleting `bosses/rootbound.png`, `backgrounds/heartwood.webp` and `backgrounds/chamber.webp`.
+3. Push to `main` only when the user asks. Regenerate the ZIP as the last release step.
