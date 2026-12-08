@@ -159,3 +159,9 @@
 
 ## 2026-12-08 — Story outline beyond Chapter II (docs only)
 - New `STORY_OUTLINE.md`: the user's Chapter III outline (the Inheritance Engine beneath the capital), the agreed Heartwood timeline (the Binding Device installed 40+ years ago by a royal "survey" before the gate was locked, a dormant 7-B anchor switched on from the capital), and proposals not yet confirmed (seals as trials, the forger as the third seal, the living map, Teluknaga on the same 7-B line, why Daffa needs Najwa). `CLAUDE.md` §2 points to it. No game files changed.
+
+## 2026-12-08 — Chapter II dialogue aligned with the story outline (branch → main)
+- Bayu: the men who turn back in the caves are now "from outside", not "from this village" (the cave knows Arunika's own people).
+- Cave-mouth merchant: the elders' oath dates from the road's closure ("since the road was closed").
+- `CLAUDE.md`: Nada lives with the Ashening (it never heals without Zabuza). `STORY_OUTLINE.md` lore v3 and its analysis.
+- Tests: forest-rules, forest.py PASS.

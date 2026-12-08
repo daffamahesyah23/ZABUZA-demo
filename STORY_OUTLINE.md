@@ -438,3 +438,88 @@ Memberi vs mengambil:
 2. **Aturan "Daffa tidak pernah menyelesaikan objektif penting" vs adegan gua.** Di gua Daffa yang membuka jalan, padahal tuntunannya cuma muncul setelah pemain gagal 10 kali (bantuan cadangan). Usulan: anggap ini pengecualian yang disengaja, bagian dari petunjuk yang disetujui user.
 3. **Raja berumur ratusan tahun.** Apakah rakyat melihat raja yang sama terus-menerus, atau raja selalu bersembunyi? Pilihan ini memengaruhi desain ibu kota di Bab 3.
 4. **Sendang dialihkan dalam beberapa hari.** Masuk akal karena dinyalakan dari jauh. Perlu dipastikan di Bab 3 lewat register yang menunjukkan 7-C sudah disiapkan sejak lama.
+
+---
+
+## 2026-12-08 (lanjutan 6): keputusan user atas analisis v2
+
+- **Ashening sudah ada sejak lama** (ratusan tahun, di Tanah Abu). Di Teluknaga dan Arunika ia baru muncul beberapa tahun terakhir.
+- **Rakyat ibu kota tidak abadi** [usulan Claude]. Cuma raja dan lingkaran intinya yang membuang **kematian**. Rakyat biasa cuma membuang sakit, luka, dan dampak sihir. Mereka tetap menua dan mati wajar, hanya hidup panjang dan sehat. Mereka mengira itu hasil "fasilitas medis yang maju" (gambaran Bab 3), dan itulah kedok resminya.
+- **Plot hole 2 dan 3 diselesaikan dengan mengganti dialog** (keputusan user, dikerjakan 2026-12-08 di `dist/forest-lines.js`):
+  - Bayu: "lelaki dewasa **dari desa ini** menyerah di dalam sana" → "lelaki dewasa **dari luar** menyerah di dalam sana". Gua mengenali darah Arunika: warga Arunika lewat dengan mudah, orang luar harus menunjukkan tekad. Daffa lahir di Arunika, jadi gua mengenalinya (petunjuk kecil, 8h). Ibunya pernah bilang gua itu "mengenali darah kami".
+  - Pedagang di mulut gua: sumpah tetua sekarang dibuat **sejak jalan ditutup**. Sumpah itu menjaga Arunika dari orang luar, bukan khusus melindungi pemberi. Ibu Daffa pergi ke Teluknaga lewat jalan utama waktu jalan itu masih terbuka. Bagian F.1 v2 (lari lewat gua) dan perbaikan nomor 2–3 diganti oleh keputusan ini.
+- **Nada tidak sembuh.** Di Bab 2 dia masih hidup dengan Ashening, dan tidak ada dialog tentang dia sembuh. `CLAUDE.md` yang menyebutnya "Ashening survivor" diperjelas.
+- **Plot hole 9 (kata user):** lingkaran pemerintahan kerajaan tidak punya pemberi sama sekali. Mereka jahat dan merampas hak hidup orang lain, jadi tidak ada satu pun dari mereka yang bisa lolos segel.
+
+---
+
+## 2026-12-08 (lanjutan 7): RANGKUMAN LORE v3 (menggantikan v2)
+
+### A. Inheritance dan Ashening
+- Inheritance memindahkan penderitaan antara dua orang yang saling terikat. Penderitaan tidak bisa lenyap.
+- Aslinya ia pemberian sukarela. Hall of the Givers (Bab 1) adalah kuilnya. Praktik ini masih hidup diam-diam dan **dilarang kerajaan**.
+- **Ashening = menanggung kematian yang bukan milikmu.** Ia sudah ada sejak ratusan tahun lalu di Tanah Abu, dan baru beberapa tahun terakhir muncul di Teluknaga dan Arunika. Ia tidak sembuh kecuali dengan Zabuza; Nada hidup dengannya.
+
+### B. Empu Sangga dan Zabuza
+- Perajin kerajaan ratusan tahun lalu. Dia membangun Engine untuk berbagi pemberian; mahkota membelokkannya jadi perampasan.
+- Zabuza memotong ikatan dan **mengembalikan**: korban sembuh, penderitaan pulang ke pemiliknya dalam ukuran wajar.
+- Dia menanam **segel 2 di dalam Engine** sebelum kabur. Dia buronan, penderita Ashening pertama, lalu mengikat diri bersama Zabuza di **Tanah Abu** sebagai **segel 3**. Hollow Guardian adalah zirahnya.
+- Inskripsi tanpa nama, karena pemberi tidak menandatangani pemberiannya. Kerajaan menghapus namanya dari catatan mereka.
+
+### C. Kerajaan
+- **Raja dan lingkaran intinya** membuang **kematian** mereka dan hidup ratusan tahun. **Rakyat ibu kota** cuma membuang sakit, luka, dan dampak sihir; mereka tetap menua dan mati wajar, dan mengira kesehatan mereka hasil "fasilitas medis yang maju".
+- Kejahatan yang dikelola: register, klasifikasi, alat pengukur, obat dikirim lebih dulu, jalan ditutup.
+- Lingkaran pemerintahan tidak punya satu pun pemberi, jadi tidak ada yang bisa lolos segel. Strategi mereka: merusak ujian dan menutup jalan, supaya Zabuza tidak pernah ditemukan.
+
+### D. Jalur penerima
+- Semua warga terdaftar ke Engine sejak lahir. Aliran mengikuti air dan akar.
+- Urutan penerima: Tanah Abu (habis) → **7-B** (Arunika, Teluknaga), dengan simpul guardian Heartwood yang diikat lewat "ekspedisi survei" lebih dari 40 tahun lalu; pemandunya Darma → setelah Najwa mematahkan alatnya di Bab 2, **Sendang (7-C)**.
+- Mematahkan alat menghentikan aliran baru, tapi tidak menyembuhkan. Cuma Zabuza yang menyembuhkan.
+
+### E. Arunika dan guanya
+- Gua mengenali **darah Arunika**. Warga lewat dengan mudah; orang luar harus menunjukkan tekad (kata Bayu sudah diganti: "lelaki dewasa dari luar").
+- Sumpah tetua dibuat **sejak jalan ditutup**, untuk menjaga Arunika dari orang luar (dialog pedagang sudah diganti).
+
+### F. Segel
+| Segel | Tempat | Ujian |
+|---|---|---|
+| Pintu | Hall of the Givers (Bab 1) | Memberi |
+| Segel 1 | Heartwood (Bab 2) | Belas kasih |
+| Segel 2 | Di dalam Engine, di bawah ibu kota (Bab 3) | Kebenaran |
+| Segel 3 | Tanah Abu (Bab 4) | Melepaskan |
+
+- Segel menguji orang yang memecahkannya. Peta hidup cuma bicara ke pemecah segel.
+- Tanah Abu menolak siapa pun yang pernah membuang penderitaan: raja, lingkarannya, dan rakyat ibu kota. Penerima dan pemberi bisa masuk.
+
+### G. Daffa
+- Lahir di Arunika. Ibunya seorang pemberi yang diburu kerajaan, dan pindah ke Teluknaga lewat jalan utama waktu Daffa masih bayi. Waktu Daffa kecil, ibunya menanggung kematiannya dan jadi abu. Sebelum meninggal ibunya bercerita, termasuk bahwa gua Arunika "mengenali darah kami".
+- Remaja: pintu Hall of the Givers menolaknya. Dia memakai tablet temuan Raihan untuk mengajak Najwa.
+- Gua (petunjuk kecil yang disetujui): dia tahu gua akan mengenalinya, menyembunyikannya, lalu bilang "lagi hoki".
+- Tujuan: dari jantung Engine, memotong ikatan semua manusia dengan perasaannya.
+- Alasan menolak cara Najwa:
+  - lingkaran yang tidak putus;
+  - memberi membunuh ibunya;
+  - Sendang;
+  - dia ingin Najwa tidak menangis lagi.
+- Butuh Najwa untuk:
+  - membuka segel;
+  - membaca peta;
+  - melepaskan Empu Sangga;
+  - membuka jalan ke jantung Engine.
+- Mengambil Zabuza di Tanah Abu. Potongan pertamanya: ikatannya dengan Najwa. Pertarungan terakhir di jantung Engine.
+
+### H. Tema
+Memberi vs mengambil.
+
+### Analisis ulang v3
+**Bersih:** inskripsi tanpa nama; gua vs Bayu; sumpah vs jalan terbuka; pemberi dan abu; alat Bab 2 vs Zabuza; asal pengetahuan kerajaan; segel 2 di ibu kota; Tanah Abu; kerajaan tanpa pemberi; tablet Raihan; Nada; rakyat ibu kota yang tidak abadi.
+
+**Usulan untuk sisa yang belum diputuskan:**
+1. **Daffa terdaftar?** Dia lahir di Arunika sebelum ibunya pindah, jadi tercatat di register 7-B. Potongannya **ikut mengenai dirinya sendiri**: dia juga ingin berhenti merasakan. Konsisten dan tragis; tidak perlu pengecualian.
+2. **Aturan objektif vs adegan gua.** Adegan gua dijadikan pengecualian yang disengaja dan cuma muncul sebagai bantuan cadangan setelah 10 kali salah. Dicatat di `CLAUDE.md` §2 sebagai satu-satunya petunjuk yang disetujui.
+3. **Raja berumur ratusan tahun.** Rakyat memang melihat raja yang sama dari generasi ke generasi dan menyebutnya "Mahkota yang Tak Layu", sebuah berkah. Di Bab 3 ini terasa ganjil: lukisan raja di ibu kota tidak pernah menua.
+
+**Risiko kecil yang perlu dijaga saat menulis Bab 3–4:**
+- **Nama yang bocor:** jangan sampai nama Empu Sangga muncul sebelum Bab 3.
+- **Najwa tidak boleh memakai Zabuza di Engine sebelum Daffa merebutnya.** Kalau Najwa bisa langsung ke Engine setelah mendapat Zabuza, pengkhianatan di Tanah Abu harus terjadi seketika. Itu sudah sesuai rencana.
+- **Pemicu Sendang (Bab 3) harus terasa sebagai akibat Bab 2.** Contohnya register 7-C bertanggal setelah Segel Pertama pecah.

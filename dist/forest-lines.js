@@ -303,8 +303,8 @@ export const lines = {
   ],
   [
    "Bayu",
-   "Without a guide? I’ve seen grown men from this village turn back in there.",
-   "Tanpa pemandu? Aku pernah lihat lelaki dewasa dari desa ini menyerah di dalam sana."
+   "Without a guide? I’ve seen grown men from outside turn back in there.",
+   "Tanpa pemandu? Aku pernah lihat lelaki dewasa dari luar menyerah di dalam sana."
   ],
   [
    "Daffa",
@@ -960,8 +960,8 @@ export const lines = {
   ],
   [
    "Merchant",
-   "But our elders swore an oath: the way through is never told to outsiders. That cave is the only thing keeping Arunika safe.",
-   "Tapi para tetua kami sudah bersumpah: jalan itu tak boleh diberitahukan ke orang luar. Cuma gua itu yang menjaga Arunika tetap aman."
+   "But since the road was closed, our elders have sworn an oath: the way through is never told to outsiders. That cave is all that keeps Arunika safe now.",
+   "Tapi sejak jalan ditutup, para tetua kami bersumpah: jalan itu tak boleh diberitahukan ke orang luar. Sekarang cuma gua itu yang menjaga Arunika tetap aman."
   ],
   [
    "Daffa",

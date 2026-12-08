@@ -114,7 +114,7 @@ The full spec is in `CHAPTER_II.md`. The reference solutions are in `GAME_DESIGN
   | Kingdom Overlook | `overlook` | 2120 |
 
   The route returns to Arunika after the boss, reusing that map.
-- **NPCs:** Fatih (merchant), Nada (elder, Ashening survivor), Bayu (former royal knight, blacksmith), Abiyan (child).
+- **NPCs:** Fatih (merchant), Nada (elder who lives with the Ashening; it never heals without Zabuza), Bayu (former royal knight, blacksmith), Abiyan (child).
 - **Restrictions:** no optional objectives or side quests, no Echo mechanics, no dream sequences, no map screen or map minigame, no complex cutscene animation.
 - **Eight mandatory puzzles** (validators in `forest-puzzles.js`):
 
