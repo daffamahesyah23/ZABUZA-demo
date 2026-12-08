@@ -152,3 +152,4 @@ Details: `CHAPTER_II_REVISION.md` A.12.
 - [~] Portal entry, crossing and arrival sounds; extended `fell` dialogue (EN/ID). A listener review is pending.
 - [ ] A human playtest of the boss and the seal drop.
 - [~] `underroot` music cue for the Heartwood halls: loads and decodes in Chromium, measured loudness matches the other cues. A listener review is pending.
+- [x] Banner canon and the seal's lily mark; Abiyan's royal-waterworks lines (EN/ID). Seal checked in boss.py captures; forest.py PASS.

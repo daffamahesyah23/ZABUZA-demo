@@ -227,3 +227,4 @@ Next three steps:
 2. Ask before deleting `bosses/rootbound.png`, `backgrounds/heartwood.webp` and `backgrounds/chamber.webp`.
 3. Push to `main` only when the user asks. Regenerate the ZIP as the last release step.
 - Update: new `underroot` cue for the four halls (score.py). At the user's request this batch goes to `main` for the `/chapter2/` page.
+- Update: banner canon decided (sun on cream = Arunika, gold lily on maroon = kingdom, gold gear on brick red = Bayu's sign). Seal mark → gold lily. Abiyan's waterworks lines. If new art adds banners, follow this rule. Not yet on `main`.

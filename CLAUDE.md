@@ -60,6 +60,7 @@ Superseded and **not to be reintroduced**:
   - *The Ashening* slowly turns bodies to ash.
   - Zabuza is a sword that can cut intangible things such as curses, contracts and bindings. Three seals hide it.
   - Inheritance itself is revealed only in Chapter III. Chapter II establishes suspicious royal timing, not proof.
+  - Banners: the sun on cream cloth is Arunika's; the gold lily on maroon is the kingdom's insignia (also on the Royal Binding Device); the gold gear on brick red is Bayu's workshop sign. The Arunika waterworks was a royal project, left to break.
 - **Leads.**
   - Najwa: long wavy brown hair, cream blouse, diagonal dark strap, charcoal skirt, brown shoes.
   - Daffa: tousled short chestnut hair, brown jacket, cream top, charcoal trousers.

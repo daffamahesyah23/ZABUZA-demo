@@ -145,10 +145,18 @@ def seal():
                 c.px[(x, y)] = GOLD[3] if lit else GOLD[1] if (x - cx) + (y - cy) > 2 else GOLD[2]
             else:
                 c.px[(x, y)] = IRON[1] if d > 3 else IRON[0]
-    # the crown mark in the middle, amber (the game makes it glow)
-    for (x, y) in ((6, 9), (7, 9), (8, 9), (9, 9), (10, 9), (6, 8), (8, 8), (10, 8), (6, 7), (8, 7), (10, 7), (8, 6)):
-        c.px[(x, y)] = AMBER[2]
-    c.px[(8, 10)] = AMBER[1]
+    # the kingdom's insignia in the middle: the gold lily of the royal banners (the game makes it glow)
+    lily = ["..#..",
+            "#.#.#",
+            "#####",
+            ".=#=.",
+            "#.#.#",
+            "..#..",
+            ".###."]
+    for j, row in enumerate(lily):
+        for i, ch in enumerate(row):
+            if ch != '.':
+                c.px[(6 + i, 5 + j)] = AMBER[2] if ch == '#' else AMBER[3]
     c.outline()
     for k, v in list(c.px.items()):
         if v == OUTLINE:

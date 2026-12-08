@@ -1090,6 +1090,26 @@ export const lines = {
    "Dulu airnya ngalir dari saluran air, tapi pipanya rusak. Nggak ada yang bisa benerin."
   ],
   [
+   "Abiyan",
+   "Nek Nada says the king’s people built it, a long time ago. That’s why there are big red flags on the arches.",
+   "Kata Nek Nada, yang bikin dulu orang-orang kerajaan. Makanya di lengkungannya ada bendera merah gede-gede."
+  ],
+  [
+   "Abiyan",
+   "They came with carts and tools and all kinds of drawings. Then they left. When the pipes broke, nobody from the kingdom came back.",
+   "Mereka datang bawa gerobak, alat-alat, sama gambar-gambar. Terus pergi. Pas pipanya rusak, nggak ada orang kerajaan yang balik lagi."
+  ],
+  [
+   "Najwa",
+   "The kingdom built it, then left you to fix it on your own?",
+   "Kerajaan yang bangun, terus kalian ditinggal benerin sendiri?"
+  ],
+  [
+   "Abiyan",
+   "Mm. The grown-ups don’t like talking about it.",
+   "Hmm. Orang-orang tua nggak suka ngomongin itu."
+  ],
+  [
    "Najwa",
    "Where is the waterworks?",
    "Saluran airnya di mana?"
