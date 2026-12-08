@@ -7,7 +7,7 @@ const map=(name,place,ground,links,extra={})=>({n:'III',name,place,width:1080,gr
 // The Overlook's way on, once Chapter II is complete (main.js `onward`).
 export const ONWARD={id:'onward',x:2084,label:'Continue Journey',indo:'Lanjutkan perjalanan',marker:'travelArrow',chapter:2}
 export const capitalSequence=[
- ...on('royalroad',[obj('road',520,'Follow the old royal road','Susuri jalan kerajaan lama',null,{script:'iiiRoad'})]),
+ ...on('royalroad',[obj('rush',300,'Spar with Daffa','Latihan tanding sama Daffa',null,{lesson:true})],[obj('road',922,'Read the lily milestone','Baca patok jarak berlambang lili',null,{script:'iiiRoad'})]),
  ...on('capitalNight',[obj('end',540,'Rest outside the walls','Beristirahat di luar tembok',null,{script:'iiiEnd'})])
 ]
 export const capitalPlaces={royalroad:'Jalan Kerajaan Lama',sendang:'Desa Sendang',sendangSpring:'Mata Air Sendang',capitalGate:'Gerbang Puspakencana',capitalSquare:'Kota Atas',

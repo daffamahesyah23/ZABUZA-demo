@@ -106,6 +106,7 @@ export class Forest{
  get active(){return this.g.s?.chapter>=2}
  goal(){const g=this.g,s=g.s;if(s.complete)return ''
   const o=pending(s)[0]||currentGroup(s).find(o=>!s.flags[o.id])
+  const lesson=this.capital.goal();if(lesson)return lesson
   if(this.training)return this.training.stage<0?this.tr('Begin the Crescent Lesson','Mulai latihan tebas sabit'):this.training.goal
   if(this.king&&this.king.mode!=='peace'&&this.king.phase>1)return this.king.phase===2?this.tr('Cut both living roots with Crescent Break','Potong kedua akar hidup dengan tebas sabit'):this.tr('Break three bindings during recovery','Patahkan tiga pengikat saat penjaga lengah')
   const cave=this.caves.goal();if(cave)return cave
@@ -114,14 +115,14 @@ export class Forest{
   return l.always?this.tr('Head to ','Pergi ke ')+forestMaps[l.to].name:g.language.enabled?l.indo:l.label
  }
  // The map where the current objective is done, named under the instruction in the hint.
- goalPlace(){const g=this.g,s=g.s;if(this.training||this.king||s.complete)return ''
+ goalPlace(){const g=this.g,s=g.s;if(this.training||this.king||this.capital.lesson||s.complete)return ''
   const o=pending(s)[0]||currentGroup(s).find(o=>!s.flags[o.id]);const key=o?o.maps?(o.maps.includes(s.scene)?s.scene:o.maps[0]):o.map:routeLink(s)?.to
   return key&&forestMaps[key]?(g.language.enabled?placeId[key]:forestMaps[key].name):''
  }
  // NPCs who have finished their part stay where they are and can still be spoken to.
  idle(o){return !!o.actor&&(o.crowd?!!this.g.s.flags.ii_gather:o.actor in ambient)&&!pending(this.g.s).includes(o)&&this.visible(o)}
  eligible(o){
-  if(this.training||this.ride||o.virtual||o.fight)return false
+  if(this.training||this.capital.lesson||this.ride||o.virtual||o.fight)return false
   if(o.gate!==undefined||o.caveTablet)return this.caves.eligible(o)
   if(o.cutscene)return false
   // a hall's way on stands at its last gate and shows only once that gate is open
@@ -160,7 +161,7 @@ export class Forest{
   const g=this.g,s=g.s;this.training=null;this.yard=null;this.ride=null;this.king=null;this.gateMotion=null;this.spot={}
   if(s.scene==='chamber'){if(!s.flags.ii_liberated)guarantee(s);this.king=new Rootbound(g);if(s.flags.ii_liberated){this.king.x=s.forestKingX||820;sound.scene('sealed')}}
   if(s.scene==='heartwoodWorks'&&s.flags.ii_stock&&!s.flags.ii_liberated&&s.x>=1150)guarantee(s)
-  this.caves.enter()
+  this.caves.enter();this.capital.enter()
  }
  after(){
   const g=this.g,s=g.s
@@ -199,11 +200,13 @@ export class Forest{
  updateHud(){
   const g=this.g,b=this.king,show=this.active&&b&&b.mode!=='peace'&&!g.cine.running&&!g.ui.screen&&!g.busy
   if(this.active){$('bossHud').hidden=!show;if(show){$('bossHud').querySelector('span').textContent='The Rootbound King';$('bossHud').querySelector('i').style.width=(100*b.hp/b.max)+'%'}}
+  {const r=$('rush');r.hidden=!this.active||!(g.s.flags.iii_rush||this.capital.lesson);r.disabled=(g.p?.rushCool||0)>0||g.s?.stamina<20;const cool=Math.ceil(g.p?.rushCool||0);const name=cool?cool+' s':this.tr('Rush','Terjang');if(!r.hidden&&r.lastElementChild.textContent!==name)r.lastElementChild.textContent=name}
   const btn=$('crescent');btn.hidden=!this.active||!(g.s.flags.ii_training||this.training);btn.disabled=(g.p?.crescentCool||0)>0||g.s?.stamina<25;const cool=Math.ceil(g.p?.crescentCool||0);const name=cool?cool+' s':this.tr('Crescent','Sabit');if(!btn.hidden&&btn.lastElementChild.textContent!==name)btn.lastElementChild.textContent=name
  }
  interact(o){
   const g=this.g,s=g.s,done=()=>this.complete(o)
   if(this.training){g.notify(this.goal());return}
+  if(this.capital.interact(o))return
   if(o.link){
    if(!o.always&&g.enemies.some(e=>e.hp>0)){g.notify(this.tr('Make the trail safe before leaving.','Amankan jalurnya sebelum pergi.'));return}
    if(o.to==='chamber'){guarantee(s);g.persist()}
@@ -307,6 +310,7 @@ export class Forest{
    for(const o of pending(g.s))if(o.root&&Math.abs(o.x-p.x)<75&&(o.x-p.x)*p.face>-14){g.impact(o.x,g.level.ground-19);g.fx('root-split');this.complete(o);if(o.id==='ii_hardened')this.say('roots');break}
   }
   if(this.training)this.lesson(dt);else if(this.yard)this.yard.tick(dt)
+  this.capital.tick(dt)
   if(this.standUp>0){this.standUp-=dt;if(this.standUp<=0&&g.s.scene==='arunikaForge')this.say('standUp',null,{focus:g.d.x})}
   const run=pending(g.s).find(o=>o.runIn);if(run&&!this.ride&&p.x>=run.x-30)return this.startRunIn(run)
   const end=pending(g.s)[0];if(end?.id==='ii_capital'&&p.x>=end.x-20)this.interact(end)
@@ -374,7 +378,7 @@ export class Forest{
   if(g.s.scene==='arunikaForge'){const o=g.level.things.find(o=>o.training);if(this.training)this.training.draw(c,t);else if(this.yard&&g.s.flags.ii_training)this.yard.draw(c,t);else if(o)drawSprite(c,'dummyR0',o.x,gy)}
   // Quest items catch the light now and then, so they read apart from the painting (§7).
   if(!g.cine.running)for(const o of pending(g.s))if(o.pickup&&Math.abs(o.x-g.render.cam-320)<360)glint(c,o.x,(g.level.profile?terrain(g.level,o.x):gy)+(o.dy||0),t,g.config.reduced)
-  this.caves.draw(c,t);this.king?.draw(c,t)
+  this.caves.draw(c,t);this.king?.draw(c,t);this.capital.draw(c,t)
   // Whoever the current objective asks Najwa to speak to wears a small gold marker over the head.
   if(!g.cine.running&&!g.ui.screen&&!this.ride)for(const o of pending(g.s))if(o.actor&&!o.runIn&&g.near!==o&&this.visible(o))questMark(c,this.actorX(o),gy-(MARK_LIFT[o.actor]||38),t,g.config.reduced)
  }

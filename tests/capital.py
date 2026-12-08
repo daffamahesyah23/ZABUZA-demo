@@ -48,6 +48,33 @@ def run(browser):
     page.wait_for_timeout(300);shot('01-title')
     talk_through();assert page.evaluate('observer.s.flags.iii_open')
     shot('02-royalroad')
+    def rush_at(x,face=1,shoot=None):
+        page.wait_for_function("observer.p.action===''&&(observer.p.rushCool||0)<=0",timeout=5000)
+        page.evaluate(f"observer.p.x={x};observer.s.x={x};observer.p.face={face};observer.p.vx=0")
+        page.keyboard.press('KeyK')
+        if shoot:
+            for at,tag in shoot:page.wait_for_function(f"observer.p.action!=='rush'||observer.p.actionTime>={at}",timeout=3000);shot(tag)
+        page.wait_for_function("observer.p.action===''",timeout=3000)
+    def play_lesson():
+        # Daffa's Dawn Rush lesson: one sheaf, two sheaves in one rush, then through his swing on the flash.
+        page.wait_for_function('observer.forest.capital.lesson&&observer.forest.capital.lesson.stage===0',timeout=5000)
+        page.evaluate('observer.config.reduced=false');X=page.evaluate('observer.forest.capital.lesson.x')
+        assert page.evaluate("!document.getElementById('rush').hidden"),'the Rush button shows during the lesson'
+        page.keyboard.press('KeyJ');page.wait_for_timeout(400)
+        rush_at(X+20,1,[(.12,'02a-rush-windup'),(.32,'02b-rush-dash'),(.47,'02c-rush-ring')])
+        page.wait_for_function('observer.forest.capital.lesson.stage===1',timeout=3000);shot('02d-two-sheaves')
+        rush_at(X+20);page.wait_for_function('observer.forest.capital.lesson.stage===2',timeout=3000)
+        page.wait_for_function('Math.abs(observer.d.x-observer.forest.capital.lesson.x-84)<1',timeout=6000)
+        # standing in the swing without rushing knocks her back
+        page.evaluate(f"observer.p.x={X+70};observer.s.x={X+70};observer.p.face=1")
+        page.wait_for_function('observer.forest.capital.lesson.knocked',timeout=4000);shot('02e-knocked')
+        for _ in range(6):
+            page.wait_for_function('(observer.forest.capital.lesson?.phase??1)>.5&&observer.forest.capital.lesson.phase<.6',timeout=4000)
+            rush_at(X+84-30)
+            if page.evaluate('!observer.forest.capital.lesson||observer.forest.capital.lesson.stage>2'):break
+        page.wait_for_function("observer.ui.screen==='forestTitle'",timeout=4000);page.wait_for_timeout(700);shot('02f-acquired')
+        talk_through();page.evaluate('observer.config.reduced=true')
+        assert page.evaluate('observer.s.flags.iii_rush&&!observer.forest.capital.lesson')
     # Visit every map in story order and finish each objective group.
     seen=[]
     for step in range(80):
@@ -61,6 +88,7 @@ def run(browser):
             if scene not in seen:seen.append(scene);page.wait_for_timeout(200);shot(f'{len(seen)+2:02d}-{scene}')
         else:
             page.keyboard.press('KeyE');page.wait_for_timeout(150);talk_through()
+            if nxt['id']=='iii_rush':play_lesson()
             assert page.evaluate(f"observer.s.flags['{nxt['id']}']"),nxt
         if page.evaluate('observer.s.complete'):break
     page.wait_for_timeout(400);talk_through();shot('99-complete')

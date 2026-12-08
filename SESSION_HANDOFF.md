@@ -295,3 +295,10 @@ Next three steps:
 1. The user confirms or changes the proposals in `STORY_OUTLINE.md` §2; record the decisions in a new dated section there.
 2. Decide the open questions in §3, first Daffa's goal for Zabuza.
 3. Then draft the Chapter III brief (maps, NPCs, puzzles) from the outline.
+
+## 2026-12-08 — Chapter III A2–A3 (Claude Code)
+Chapter III is built on the branch only; `main` stays at Chapter II until Chapter III is playable end to end.
+Next three steps:
+1. A4 Sendang: the waystation letter from Suri, new NPCs (Mbok Sekar, Gendis, the waystation keeper) with new atlases, the 7-C plate and crate, the Spring Pools board with a validator in `tests/`.
+2. Chapter III creature atlases (road and Sendang first), then enemies on the royal road so Dawn Rush gets used outside the lesson.
+3. Keep `tests/capital.py` walking the whole chapter; run every suite in a scratch copy before any push to `main`.

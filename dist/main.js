@@ -199,7 +199,7 @@ class Game{
    if(this.s.complete&&!(['night','overlook'].includes(this.s.scene)&&code==='KeyE')&&!['KeyA','KeyD','ArrowLeft','ArrowRight'].includes(code))return false
    if(code==='KeyI'||code==='KeyR'){this.ui.open(code==='KeyI'?'inventory':'journal');return true}
    if(code==='KeyE'){this.interact();return true}if(code==='KeyQ'){this.potion();return true}
-   this.keys.add(code);if(code==='KeyL'&&this.forest.active&&(this.s.flags.ii_training||this.forest.training)&&this.level.combat){this.p.crescent(this.s,this.fx);return true}this.p.command(code==='ShiftRight'?'ShiftLeft':code,this.s,this.fx,this.level.combat);return ['Space','ArrowLeft','ArrowRight','ShiftLeft','KeyJ','KeyK'].includes(code)
+   this.keys.add(code);if(code==='KeyL'&&this.forest.active&&(this.s.flags.ii_training||this.forest.training)&&this.level.combat){this.p.crescent(this.s,this.fx);return true}if(code==='KeyK'&&this.forest.active&&(this.s.flags.iii_rush||this.forest.capital.lesson)&&this.level.combat){this.p.rush(this.s,this.fx);return true}this.p.command(code==='ShiftRight'?'ShiftLeft':code,this.s,this.fx,this.level.combat);return ['Space','ArrowLeft','ArrowRight','ShiftLeft','KeyJ','KeyK'].includes(code)
   }
   $('coreTarget').onclick=()=>{this.unlock();this.respond('target')}
   window.addEventListener('keydown',e=>{if(!e.repeat)this.unlock();if(press(e.code,e.repeat))e.preventDefault()});window.addEventListener('keyup',e=>this.keys.delete(e.code))

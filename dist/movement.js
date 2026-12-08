@@ -1,5 +1,7 @@
 export const clamp=(value,min,max)=>Math.max(min,Math.min(max,value))
 export const basicAttackCooldown=.35
+// Dawn Rush timing (s): wind-up until `dash`, the dash until `cut`, the cut and recovery until `end`; `reach` in px.
+export const RUSH={dash:.25,cut:.4,end:.62,reach:48,area:44,power:1.8}
 const approach=(value,target,speed)=>value+Math.sign(target-value)*Math.min(Math.abs(target-value),speed)
 export function terrain(level,x){
  // Chapter II paintings with banks at different heights carry a piecewise-linear foot line.
@@ -24,8 +26,14 @@ export class Player{
   if(this.action||this.crescentCool>0||s.stamina<25)return false
   this.start('heavy',.59);s.stamina-=25;this.crescentCool=6;fx('crescent');return true
  }
+ // Dawn Rush (Chapter III, K): one press. The short wind-up is part of the animation, then she dashes about 48 px
+ // through everything in her path and ends on a wide cut (dawn-rush.js draws it, combat.js lands it).
+ rush(s,fx){
+  if(this.action||this.rushCool>0||s.stamina<20||!this.onGround)return false
+  this.start('rush',RUSH.end);this.rushFrom=this.x;this.rushDashed=false;s.stamina-=20;this.rushCool=5;this.vx=0;fx('rush-charge');return true
+ }
  update(dt,keys,s,level,fx){
-  this.crescentCool=Math.max(0,(this.crescentCool||0)-dt)
+  this.crescentCool=Math.max(0,(this.crescentCool||0)-dt);this.rushCool=Math.max(0,(this.rushCool||0)-dt)
   this.sinceLight=(this.sinceLight??9)+dt
   this.attackCooldown=this.attackCooldown<=dt+1e-9?0:this.attackCooldown-dt;this.dashCooldown=Math.max(0,this.dashCooldown-dt);this.actionTime+=dt;this.invincible=Math.max(0,this.invincible-dt);this.land-=dt
   if(this.actionTime+1e-9>=this.duration)this.action=''
@@ -33,6 +41,8 @@ export class Player{
   if(axis&&!this.action)this.face=axis
   const target=this.action==='dodge'?this.face*240:axis*(this.action?25:84)
   this.vx=approach(this.vx,target,dt*(axis||this.action?780:920))
+  if(this.action==='rush'){this.vx=0;const k=this.actionTime
+   if(k>=RUSH.dash&&k<RUSH.cut){if(!this.rushDashed){this.rushDashed=true;this.rushFrom=this.x;fx('rush')}this.x+=this.face*RUSH.reach/(RUSH.cut-RUSH.dash)*dt;this.invincible=Math.max(this.invincible,.06)}}
   this.x=clamp(this.x+this.vx*dt,17,level.width-15)
   this.coyote=this.onGround?.10:this.coyote-dt;this.buffer-=dt
   if(this.buffer>0&&this.coyote>0&&!this.action){this.vy=-202;this.buffer=0;this.coyote=0;this.onGround=false;fx('jump')}
@@ -46,7 +56,7 @@ export class Player{
   if(this.onGround&&this.step>32){this.step=0;fx(level.art==='bedroom'||level.art==='shop'?'step-wood':level.n==='VI'?'step-stone':'step-grass')}
   s.stamina=Math.min(100,s.stamina+dt*(this.action?5:22));s.x=Math.round(this.x)
  }
- get striking(){return this.action==='light'?this.actionTime>=.06&&this.actionTime<=.17:this.action==='heavy'&&this.actionTime>=.19&&this.actionTime<=.43}
+ get striking(){return this.action==='light'?this.actionTime>=.06&&this.actionTime<=.17:this.action==='rush'?this.actionTime>=RUSH.dash&&this.actionTime<=RUSH.cut+.06:this.action==='heavy'&&this.actionTime>=.19&&this.actionTime<=.43}
 }
 export class Companion{
  constructor(x,y){

@@ -330,6 +330,8 @@ function fx(key = '') {
     case 'lift-start': stoneKnock(0,.6);stoneKnock(.22,.38);tone(94,158,.76,.11,'triangle');break;
     case 'root-split': noise(.17,.45,3200,410,.9);tone(120,55,.18,.13,'triangle');break;
     case 'binding-break': noise(.15,.54,3400,600,.95);tone(940,570,.22,.14,'triangle');break;
+    case 'rush-charge': tone(220,440,.22,.07,'triangle');tone(660,990,.2,.04,'sine');break;
+    case 'rush': noise(.16,.5,900,5200,.7);tone(520,260,.18,.1,'sawtooth');tone(990,1480,.12,.05,'triangle');break;
     case 'crescent': noise(.23,.48,620,3600,.8);tone(380,165,.24,.12,'triangle');break;
     case 'stone': stoneKnock(0,.6);break;
     // The rift beyond the Heartwood gate: the ground growls, the air tears open, it drags, it spits them out below.

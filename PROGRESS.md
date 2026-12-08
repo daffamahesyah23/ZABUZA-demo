@@ -189,3 +189,9 @@ Details: `CHAPTER_II_REVISION.md` A.15.
 - [~] Broken sword gone after it is claimed (probed: visible before, hidden after).
 - [~] Iron-grey irrigation pipes; crisp records-board text; Rootbound King 1,600 HP; Overlook meadow tufts blend into the painting. Captured; suites PASS.
 - [ ] The user's look on Pages.
+
+### 2026-12-08 Chapter III, phases A2–A3 (branch, Claude Code)
+Details: `CHAPTER_III.md` Part A.
+- [~] A2 plumbing: 13 Chapter III maps on the user's paintings (no terrain overlay), the Overlook's Continue Journey arrow, chapter 3 state, the "BAB III · Mahkota yang Tak Layu" title, completion and saved free roam. `tests/capital.py` PASS (EN and ID).
+- [~] A3 Dawn Rush (K): one press, wind-up inside the animation, ~48 px dash with i-frames, area cut on both sides (1.8×), 20 stamina, 5 s cooldown. Sunrise VFX, afterimages, touch button "Terjang", two SFX. Daffa's lesson on the royal road (one sheaf, two in one rush, through his swing on the flash). mechanics, forest-rules, capital.py, chapter.py, forest.py, forest-retry.py PASS. Captured.
+- [ ] A4–A9 (Sendang to the night outside the walls), Chapter III creatures and music, the user's playtest.

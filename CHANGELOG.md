@@ -165,3 +165,9 @@
 - Cave-mouth merchant: the elders' oath dates from the road's closure ("since the road was closed").
 - `CLAUDE.md`: Nada lives with the Ashening (it never heals without Zabuza). `STORY_OUTLINE.md` lore v3 and its analysis.
 - Tests: forest-rules, forest.py PASS.
+
+## 2026-12-08 — Chapter III: plumbing and Dawn Rush (branch only)
+- Chapter III maps (`capital-story.js`), lines (`capital-lines.js`) and runtime (`capital.js`) continue Chapter II's objective sequence; the Overlook gets a Continue Journey arrow once Chapter II is complete.
+- Dawn Rush (K, after the lesson): `Player.rush` and `RUSH` timing in `movement.js`, the area hit in `combat.js`, the pose and procedural sunrise VFX in `dawn-rush.js`, the `#rush` touch button, `rush-charge`/`rush` SFX.
+- Daffa's sparring lesson on the old royal road (`capital-lesson.js`, reed-sheaf props in `capital-art.js`); the lily milestone objective uses the pillar painted in the royal road background.
+- Tests: `mechanics.mjs` covers the rush; `tests/capital.py` plays the lesson. All Chapter I–II suites PASS.

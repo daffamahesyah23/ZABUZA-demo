@@ -13,6 +13,7 @@ export class UI{
    const c=canvas.getContext('2d');c.fillStyle='#e9d6a4'
    if(canvas.dataset.icon==='blade'){c.save();c.translate(14,14);c.rotate(.65);c.fillRect(-2,-12,4,17);c.fillStyle='#b49a60';c.fillRect(-7,4,14,3);c.fillRect(-2,7,4,5);c.restore()}
    else if(canvas.dataset.icon==='tonic'){c.fillStyle='#977955';c.fillRect(10,2,8,4);c.fillStyle='#d5dfc2';c.fillRect(10,6,8,4);c.fillRect(6,10,16,14);c.fillStyle='#995953';c.fillRect(8,15,12,7);c.fillStyle='#f5e6c1';c.fillRect(8,11,2,6)}
+   else if(canvas.dataset.icon==='rush'){c.fillStyle='#e8a84a';for(let j=0;j<3;j++)c.fillRect(2+j*2,9+j*4,9-j*2,2);c.fillStyle='#e9d6a4';c.fillRect(11,13,14,3);c.fillStyle='#fff1c8';c.fillRect(22,12,3,5);c.fillStyle='#ffd98a';for(let a=0;a<=12;a++){const t=Math.PI+a/12*Math.PI;c.fillRect(Math.round(14+Math.cos(t)*11),Math.round(24+Math.sin(t)*7),2,1)}}
    else{for(let j=0;j<3;j++){c.fillRect(2,7+j*6,10-j*2,2)}c.beginPath();c.moveTo(13,3);c.lineTo(25,14);c.lineTo(13,25);c.lineTo(18,14);c.closePath();c.fill()}
   }
   $('slotChoice').onclick=()=>this.open('slots');

@@ -1,4 +1,4 @@
-import {clamp,terrain} from './movement.js'
+import {clamp,terrain,RUSH} from './movement.js'
 const types={bark:[108,39,9],slime:[72,36,7],wolf:[112,112,10],wisp:[80,48,8]}
 export function spawnEnemies(level,s){
  return (level.enemies||[]).flatMap(([kind,x],i)=>s.kills.includes(s.scene+'.'+i)?[]:[{kind,id:s.scene+'.'+i,x,home:x,y:level.ground,hp:types[kind][0],max:types[kind][0],state:'idle',timer:i*.23,face:-1,flash:0,cycle:0,glide:1.1+i*.2}])
@@ -41,7 +41,10 @@ export function updateEnemies(dt,g){
    if(e.timer<=0){e.state='recover';e.timer=e.kind==='wisp'?.25:.21}
   }
   e.x=clamp(e.x,16,level.width-16);e.y=terrain(level,e.x)-height
-  if(p.striking&&!p.hit.has(e.id)&&Math.abs(p.y-e.y)<52&&(e.x-p.x)*p.face>=-11&&Math.abs(e.x-p.x)<(p.action==='heavy'?74:45)){
+  // Dawn Rush cuts everything it passes through, on either side of her, along its short path.
+  if(p.striking&&p.action==='rush'&&!p.hit.has(e.id)&&Math.abs(p.y-e.y)<52&&(e.x-Math.min(p.x,p.rushFrom))>-RUSH.area/2&&(e.x-Math.max(p.x,p.rushFrom))<RUSH.area/2){
+   p.hit.add(e.id);e.hp-=(e.kind==='bark'?8:16)*RUSH.power*(s.equipped==='Ancient Iron Sword'?1.25:1);e.x=clamp(e.x+p.face*16,16,level.width-16);e.flash=.15;e.state='recover';e.timer=.45;g.impact(e.x,e.y-18)
+  }else if(p.striking&&p.action!=='rush'&&!p.hit.has(e.id)&&Math.abs(p.y-e.y)<52&&(e.x-p.x)*p.face>=-11&&Math.abs(e.x-p.x)<(p.action==='heavy'?74:45)){
    p.hit.add(e.id);e.hp-=(p.action==='heavy'?35.2:e.kind==='bark'?8:16)*(s.equipped==='Ancient Iron Sword'?1.25:1);e.x=clamp(e.x+p.face*12,16,level.width-16);e.flash=.15;e.state='recover';e.timer=p.action==='heavy'?.55:.24;g.impact(e.x,e.y-18)
    if(e.hp<=0){s.kills.push(e.id);s.exp+=8;g.persist()}
   }

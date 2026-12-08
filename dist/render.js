@@ -1,5 +1,6 @@
 import {drawActor} from './actors.js'
 import {drawCrescent,crescentGhosts,comboPose,drawCombo} from './crescent-fx.js'
+import {rushPose,rushGhosts,drawRush} from './dawn-rush.js'
 import {terrain} from './movement.js'
 import {drawScenery,drawTitleAir,drawForeground} from './scenery.js'
 import {drawProp} from './props.js'
@@ -177,10 +178,12 @@ export class Renderer{
   if(cine.running&&!g.encounter.stage&&!(riding&&['walk','jump'].includes(p.state))){pose=cine.mode==='opening'&&cine.elapsed<4.44?'walk':cine.mode==='ending'?'sit':cine.mode==='block'?'guard':cine.who==='Najwa'?'talk':'idle';if(cine.mode==='ending'||cine.mode==='opening')face=1;else if(cine.focus)face=direction(p.x,cine.focus)}
   if(p.invincible>.25&&p.action!=='dodge'&&!cine.running)c.globalAlpha=.72
   if(cine.running&&cine.mode==='opening'&&cine.elapsed<3.35)wakingSprite(c,cine.elapsed,p.x,p.y,s.equipped)
-  else if(!sleeping){if(!cine.running&&!g.config.reduced)for(const gh of crescentGhosts(p)){c.globalAlpha=gh.alpha;this.actor('najwa',p.x+gh.dx,p.y,'heavy',face,{weapon:s.equipped,progress:gh.progress})}c.globalAlpha=p.invincible>.25&&p.action!=='dodge'&&!cine.running?.72:1}
-  const cut=!cine.running&&!g.encounter.stage&&pose==='light'?comboPose(p):null;p.comboShow=pose==='light'&&!cine.running&&!g.encounter.stage&&!!g.forest.active&&!!s.flags.ii_training
-  if(!sleeping&&!(cine.running&&cine.mode==='opening'&&cine.elapsed<3.35))this.actor('najwa',p.x+(cut?.dx||0),p.y,pose,face,{weapon:s.equipped,progress:cut?cut.progress:g.encounter.stage==='core'&&g.encounter.pulse>0?1-g.encounter.pulse/.27:!g.encounter.stage&&!cine.running&&p.action?Math.min(1,p.actionTime/p.duration):undefined});c.globalAlpha=1
-  if(!cine.running){drawCrescent(c,p);drawCombo(c,p)}
+  else if(!sleeping){if(!cine.running&&!g.config.reduced)for(const gh of crescentGhosts(p)){c.globalAlpha=gh.alpha;this.actor('najwa',p.x+gh.dx,p.y,'heavy',face,{weapon:s.equipped,progress:gh.progress})}
+   if(!cine.running&&!g.config.reduced)for(const gh of rushGhosts(p)){c.globalAlpha=gh.alpha;this.actor('najwa',p.x+gh.dx,p.y,'light',face,{weapon:s.equipped,progress:gh.progress})}c.globalAlpha=p.invincible>.25&&p.action!=='dodge'&&!cine.running?.72:1}
+  const rush=!cine.running?rushPose(p):null;if(rush)pose=rush.pose
+  const cut=!cine.running&&!g.encounter.stage&&pose==='light'&&!rush?comboPose(p):null;p.comboShow=pose==='light'&&!cine.running&&!g.encounter.stage&&!!g.forest.active&&!!s.flags.ii_training
+  if(!sleeping&&!(cine.running&&cine.mode==='opening'&&cine.elapsed<3.35))this.actor('najwa',p.x+(cut?.dx||0),p.y,pose,face,{weapon:s.equipped,progress:rush?rush.progress:cut?cut.progress:g.encounter.stage==='core'&&g.encounter.pulse>0?1-g.encounter.pulse/.27:!g.encounter.stage&&!cine.running&&p.action?Math.min(1,p.actionTime/p.duration):undefined});c.globalAlpha=1
+  if(!cine.running){drawCrescent(c,p);drawCombo(c,p);drawRush(c,p,g.config.reduced)}
   if(cine.mode==='tablet'&&cine.running&&cine.index>=2&&cine.index<=5){c.save();c.translate(350,204);c.scale(1.8,1.8);drawProp(c,'unknownSword',0,0,{time:t,active:true});c.restore()}
   if(cine.running&&cine.mode==='throne'&&cine.index>=2&&cine.index<=5){
    c.save();c.translate(403,gy-26);c.scale(1.85,1.85)
