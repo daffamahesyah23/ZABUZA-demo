@@ -145,3 +145,6 @@
 - Kingdom Overlook: left as it is. Its ground is already generated pixel art (`paint_terrain.py`); the pixelcore version (`compose.py` can write it) came out flatter, with fewer flowers.
 - `scenery.js` loads the overlay with the plate (optional: a missing file draws the painting alone). `package_game.py` inlines it in the offline build.
 - Tools: `tools/pixelcore/terrain/` (`dump.py` → `prep.py` → `render_all.sh` with `main.js` → `compose.py`).
+
+## 2026-12-08 — Fix: "A game asset could not load" stuck until reload (branch → main)
+- Reported at the Fallen Aqueduct. A background that failed to download once (a dropped connection, or Pages mid-deploy) stayed cached as failed, so every retry failed until the page was reloaded. `scenery.js` now forgets a failed plate, and `travel()` retries the download twice (0.7 s apart) before showing the message. Verified by aborting `ridge.webp` 2× (recovers on its own) and 4× (the message, then the next attempt loads).

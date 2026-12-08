@@ -35,7 +35,7 @@ class Game{
  }
  async travel(key,restore=false,fromRight=false){
   if(this.busy)return;this.busy=true;this.loadingProgress=0;$('loading').hidden=false;this.keys.clear();this.cine.cancel();this.doorTime=.8;$('prompt').hidden=true;$('curtain').style.transitionDuration=this.config.reduced?'.08s':'.42s';$('curtain').style.opacity=1
-  try{const [plates]=await Promise.all([preloadScenery([scenes[key].art]),actorsReady,timed(this.config.reduced?160:590)]);if(!plates.every(Boolean))throw new Error('Location art could not load');this.loadingProgress=1;await timed(260);this.enter(key,restore,fromRight);await timed(this.config.reduced?60:180)}
+  try{let [plates]=await Promise.all([preloadScenery([scenes[key].art]),actorsReady,timed(this.config.reduced?160:590)]);for(let i=0;i<2&&!plates.every(Boolean);i++){await timed(700);plates=await preloadScenery([scenes[key].art])}if(!plates.every(Boolean))throw new Error('Location art could not load');this.loadingProgress=1;await timed(260);this.enter(key,restore,fromRight);await timed(this.config.reduced?60:180)}
   catch(err){console.error(err);$('loading').hidden=true;this.busy=false;this.toMenu(false);this.notify('A game asset could not load. Reopen the journey to retry.');return}
   $('loading').hidden=true;$('curtain').style.opacity=0;this.busy=false;this.ui.showLocation();this.afterEnter(restore)
  }

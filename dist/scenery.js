@@ -45,7 +45,7 @@ function loadPlate(key) {
   if (!scenes[key] && !key.includes('/')) return Promise.resolve(false);
   if(scenes[key]?.layers){
     const names=[...scenes[key].layers.map(([name])=>name),...scenes[key].front?['front']:[]]
-    const promise=Promise.all(names.map(name=>new Promise(resolve=>{const image=new Image();image.onload=()=>resolve([name,image]);image.onerror=()=>resolve(null);image.src=new URL('./assets/backgrounds/ch2/'+key+'-'+name+'.png',import.meta.url)}))).then(list=>{if(list.some(x=>!x))return false;plates.set(key,Object.fromEntries(list));return true})
+    const promise=Promise.all(names.map(name=>new Promise(resolve=>{const image=new Image();image.onload=()=>resolve([name,image]);image.onerror=()=>resolve(null);image.src=new URL('./assets/backgrounds/ch2/'+key+'-'+name+'.png',import.meta.url)}))).then(list=>{if(list.some(x=>!x)){loading.delete(key);return false}plates.set(key,Object.fromEntries(list));return true})
     loading.set(key,promise);return promise
   }
   const promise = new Promise(resolve => {
@@ -54,7 +54,8 @@ function loadPlate(key) {
       plates.set(key, image);
       resolve(true);
     };
-    image.onerror = () => resolve(false);
+    // a failed download is forgotten, so the next attempt fetches it again
+    image.onerror = () => { loading.delete(key); resolve(false); };
     image.src = new URL('./assets/backgrounds/' + key + '.webp', import.meta.url);
   });
   loading.set(key, promise);
