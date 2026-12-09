@@ -435,3 +435,5 @@ Next three steps:
   1. If the user wants it on Pages, fast-forward `main` to this branch (and regenerate the ZIP first if releasing).
   2. Ask/record the three lore points above in `STORY_OUTLINE.md` once the user confirms.
   3. Offer the clearer puzzle boards discussed (Spring Pools level numbers, Register Catalogue wording, village lines on the board).
+
+- (later the same day) The user kept "the Crown cannot die" and approved the Zabuza rule: it never raises the dead; living carriers heal; every death the king moved, even ones whose carriers already died, comes back to him when the Engine is cut. Recorded in `STORY_OUTLINE.md`. Still a proposal: Empu Sangga carries the king's current death. The Lily Warden Dawn Rush test step now retries a lost K (passed EN and ID).

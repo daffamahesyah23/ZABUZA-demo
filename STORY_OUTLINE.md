@@ -923,3 +923,13 @@ Tidak ada NPC Bab 1–2 yang muncul; Suri dan Harun cuma lewat surat.
 - Pecahnya segel terasa sampai ke atas (§ fight raja), jadi raja tahu mereka datang.
 - Apa yang dibuka segel 2 untuk Bab 4 (jalan ke jantung Engine) tetap terbuka, dan sengaja tidak disebut di teks Bab 3.
 - Di game: `iiiSealOpen` (`capital-lines.js`) dan link `engineSeal` → `palaceThrone` ("Follow the Crown’s thread up" / "Ikuti benang Sang Mahkota ke atas", `capital-story.js`).
+
+### Keputusan user (2026-12-09): raja tidak bisa mati, dan apa yang dikembalikan Zabuza
+- **Raja tetap tidak bisa mati di Bab 3.** Memotong saluran lili di ruang takhta cuma menghentikan luka *baru* dibuang ke 7-C, jadi lukanya menetap dan dia bisa dijatuhkan. Kematiannya sendiri sudah lama dipindah ("Kematianku sudah lama diberikan"), jadi dia tidak bisa mati. Dialog Bab 3 tidak diubah.
+- **Cara raja hidup selama ini:** setiap kali ajalnya datang (sakit, usia, luka parah), kematian itu dikirim lewat benang "Umur. Kematian." ke penerima baru. Penerimanya terbakar pelan-pelan jadi abu, lalu kematian berikutnya dikirim ke orang lain. Itu sebabnya Tanah Abu habis selama berabad-abad.
+- **Zabuza tidak menghidupkan orang mati.** Zabuza cuma mengembalikan apa yang *masih tertahan*.
+  - Penanggung yang **masih hidup** sembuh. Penderitaannya pulang ke pemilik aslinya (Suri, Nada, warga Sendang, dan Empu Sangga kalau usulan di bawah dipakai).
+  - Penanggung yang **sudah mati** tetap mati (misalnya warga Tanah Abu). Ini harga yang tidak bisa dibatalkan.
+- **Utangnya tetap atas nama raja.** Kematian yang ditanggung orang lain, termasuk yang sudah mati karenanya, tetap milik raja. Begitu Engine diputus, semuanya pulang sekaligus: raja menua ratusan tahun dalam sekejap dan menjadi abu di selnya (sesuai rencana ending yang sudah ada).
+- Akibat untuk Daffa: Zabuza tidak bisa mengembalikan ibunya. Kandidat tujuan "menghidupkan kembali seseorang" tidak berlaku. Ini cuma dicatat sebagai lore; tidak ditunjukkan di game.
+- **Masih usulan (belum dikonfirmasi):** penanggung kematian raja saat ini adalah **Empu Sangga** sendiri, penderita Ashening pertama, yang terikat di Tanah Abu sebagai segel ketiga. Kalau dipakai, raja dan si empu terikat satu benang selama ratusan tahun, dan si empu ikut dipulihkan saat Engine diputus.
