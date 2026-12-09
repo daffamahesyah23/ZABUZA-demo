@@ -1,7 +1,7 @@
 import {propFor} from './forest-art.js'
 import {MANUAL} from './getek-board.js'
 import {GATES} from './cave-rules.js'
-import {capitalSequence,capitalMaps,capitalPlaces,ONWARD} from './capital-story.js'
+import {capitalSequence,capitalMaps,capitalPlaces,capitalFolk,ONWARD} from './capital-story.js'
 // Chapter II runs as one ordered sequence of objective groups across all its maps (CHAPTER_II_REVISION.md §21).
 // Objects within a group may be done in any order. Each object belongs to one map (`map`), or to several (`maps`).
 const obj=(id,x,label,indo,prop,extra={})=>({id:'ii_'+id,x,label,indo,prop,...extra})
@@ -145,7 +145,7 @@ for(const [key,xs] of Object.entries(GATES))forestMaps[key].fixtures=[...xs.map(
 for(const [key,level] of Object.entries(forestMaps)){
  level.art=key
  level.groups=sequence.map(group=>group.filter(o=>o.map===key)).filter(group=>group.length)
- level.things=[...level.groups.flat(),...presence.filter(o=>o.map===key),...level.links,...level.fixtures||[],...key==='arunikaDistrict'?crowd:[],...key==='overlook'?[ONWARD]:[]]
+ level.things=[...level.groups.flat(),...presence.filter(o=>o.map===key),...level.links,...level.fixtures||[],...key==='arunikaDistrict'?crowd:[],...capitalFolk.filter(o=>o.map===key),...key==='overlook'?[ONWARD]:[]]
  for(const o of level.things)if(propFor[o.id])o.prop=propFor[o.id]
 }
 export const onMap=(o,key)=>o.maps?o.maps.includes(key):o.map===key

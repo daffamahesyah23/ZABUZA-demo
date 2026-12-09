@@ -22,7 +22,7 @@ import paint_actors as pa
 from paint_actors import Painter, legs, blade, NAJWA, DAFFA, CW, CH, AX, AY, STATES
 ROOT=Path(__file__).resolve().parents[1]
 CHAR=ROOT/'dist'/'assets'/'characters'
-PEOPLE=['najwa','daffa','healer','edrin','girl','villager','mina','rani','suri','fatih','nada','bayu','abiyan','trader','harun','ilham','sari','danu','nisa','sekar','gendis','wiryo','guard','tarno','harsa','ratna','wisesa','pranata','karta','sumi','ayu']
+PEOPLE=['najwa','daffa','healer','edrin','girl','villager','mina','rani','suri','fatih','nada','bayu','abiyan','trader','harun','ilham','sari','danu','nisa','sekar','gendis','wiryo','guard','tarno','harsa','ratna','wisesa','pranata','karta','sumi','ayu','darto','lastri','jaka','sastro','ningrum','bagus','kinan']
 
 # Palettes keep the Chapter I key names so legs() and blade() read them unchanged.
 TRADER=DAFFA|dict(ink='#2a2422',dark='#241f21',hair='#332b2b',mid='#463a37',light='#5c4c45',glint='#76625a',
@@ -141,9 +141,45 @@ AYU=NAJWA|dict(ink='#241f22',dark='#1c191c',hair='#2a2529',mid='#3c3539',light='
  skinDark='#a8694a',skin='#d1936c',skinLight='#e6af86',
  coat='#3e4e7a',coatDark='#2a3656',trim='#c9b089',ivory='#e6d8bb',ivoryMid='#c9b899',ivoryDark='#a3927a',
  lower='#6e4a34',lowDark='#4c3324',lowLight='#8e6545',boot='#5a4134',bootLight='#7a5c48')
+# Chapter III revision (2026-12-09): the townsfolk of Puspakencana, optional people who make the gate and the Upper
+# City busy. At the gate, three carters stuck in the jam in front of Pak Tarno: Pak Darto, a heavy-set carter with a
+# shaved head and a rolled white towel round the brow, a rust shirt; Mbak Lastri, a sage kerudung and a mustard kebaya
+# over a dark sarong; Jaka, a young carter with tousled black hair and a teal shirt. In the Upper City: Pak Sastro, a
+# cloth merchant in a black peci and a maroon shirt; Bu Ningrum, a lady in a lilac kebaya with a gold hair pin; Mas
+# Bagus, a young clerk in an indigo beskap and a black blangkon; Kinan, a city girl in a clean yellow dress, a red bow.
+DARTO=DAFFA|dict(ink='#241f21',dark='#1e1a1c',hair='#2c2628',mid='#3e3638',light='#554a4c',glint='#6c6062',
+ skinDark='#8a5438',skin='#b06e4e',skinLight='#c88866',
+ coat='#9a4e2e',coatDark='#6e3620',trim='#c07a4e',ivory='#e8e2d2',ivoryMid='#c8c0ae',ivoryDark='#a0988a',
+ lower='#4a3e34',lowDark='#322a24',lowLight='#625244',boot='#8a5438',bootLight='#b06e4e')
+LASTRI=NAJWA|dict(ink='#262224',dark='#4e6250',hair='#6e8a70',mid='#8ea88e',light='#b0c6ae',glint='#d0e0cc',
+ skinDark='#a06648',skin='#cc8e68',skinLight='#e0a880',
+ coat='#c49a3a',coatDark='#94722a',trim='#e0c070',ivory='#efe4cc',ivoryMid='#d4c6a8',ivoryDark='#ac9e82',
+ lower='#3a3044',lowDark='#262030',lowLight='#52465e',boot='#6a4a36',bootLight='#8a644a')
+JAKA=DAFFA|dict(ink='#211d20',dark='#161418',hair='#221f24',mid='#332e35',light='#48414a',glint='#5e5560',
+ skinDark='#93593c',skin='#bd7c56',skinLight='#d2946c',
+ coat='#3e7a78',coatDark='#2a5654',trim='#62a09c',ivory='#d8ccae',ivoryMid='#b8ab8d',ivoryDark='#8f8469',
+ lower='#3a3a40',lowDark='#26262c',lowLight='#50505a',boot='#93593c',bootLight='#bd7c56')
+SASTRO=DAFFA|dict(ink='#221e20',dark='#1c191b',hair='#2a2628',mid='#3c3537',light='#524a4c',glint='#6a6062',
+ skinDark='#97603f',skin='#c3825c',skinLight='#d89c74',
+ coat='#7a2a34',coatDark='#541c24',trim='#c9a45c',ivory='#e8dcc0',ivoryMid='#c8bc9f',ivoryDark='#a0957b',
+ lower='#5a4630',lowDark='#3e3020',lowLight='#76603f',boot='#3a2a22',bootLight='#5a4434')
+NINGRUM=NAJWA|dict(ink='#2a2224',dark='#1e1a1c',hair='#2c2628',mid='#40383a',light='#584c4e',glint='#706264',
+ skinDark='#a8704f',skin='#d29a72',skinLight='#e6b48a',
+ coat='#9a7ab0',coatDark='#735a88',trim='#c9a8d8',ivory='#f2ead6',ivoryMid='#d8ccb0',ivoryDark='#b0a488',
+ lower='#5a3a2a',lowDark='#3e281c',lowLight='#7a523a',boot='#6a4a36',bootLight='#8a644a')
+BAGUS=DAFFA|dict(ink='#211d20',dark='#18161a',hair='#242026',mid='#363038',light='#4c444e',glint='#645a66',
+ skinDark='#9a6446',skin='#c68a62',skinLight='#dba47a',
+ coat='#2e3a6a',coatDark='#1e284c',trim='#c9a45c',ivory='#eee6d2',ivoryMid='#cfc4ac',ivoryDark='#a89c84',
+ lower='#4e3a2a',lowDark='#36281c',lowLight='#6a523a',boot='#2a2220',bootLight='#46383a')
+KINAN=NAJWA|dict(ink='#231e21',dark='#1d1a1d',hair='#2b262a',mid='#3e373c',light='#554a50',glint='#6e6168',
+ skinDark='#ad6e4e',skin='#d89b74',skinLight='#ecb68e',
+ coat='#e0b840',coatDark='#b08e2c',trim='#f4d878',ivory='#f4ecd8',ivoryMid='#d8ccb0',ivoryDark='#b0a488',
+ lower='#e0b840',lowDark='#b08e2c',lowLight='#f0cc60',boot='#8a3a30',bootLight='#ad5448')
 ASH=('#9a9692','#7c7874')
-PALETTES=dict(karta=KARTA,sumi=SUMI,ayu=AYU,pranata=PRANATA,guard=GUARD,tarno=TARNO,harsa=HARSA,ratna=RATNA,wisesa=WISESA,sekar=SEKAR,gendis=GENDIS,wiryo=WIRYO,fatih=FATIH,nada=NADA,bayu=BAYU,abiyan=ABIYAN,trader=TRADER,harun=HARUN,ilham=ILHAM,sari=SARI,danu=DANU,nisa=NISA)
-CHILD=('abiyan','nisa','gendis')
+PALETTES=dict(darto=DARTO,lastri=LASTRI,jaka=JAKA,sastro=SASTRO,ningrum=NINGRUM,bagus=BAGUS,kinan=KINAN,karta=KARTA,sumi=SUMI,ayu=AYU,pranata=PRANATA,guard=GUARD,tarno=TARNO,harsa=HARSA,ratna=RATNA,wisesa=WISESA,sekar=SEKAR,gendis=GENDIS,wiryo=WIRYO,fatih=FATIH,nada=NADA,bayu=BAYU,abiyan=ABIYAN,trader=TRADER,harun=HARUN,ilham=ILHAM,sari=SARI,danu=DANU,nisa=NISA)
+CHILD=('abiyan','nisa','gendis','kinan')
+# The townsfolk wear the garments, hands and gait of an older NPC (each has its own palette and head).
+STYLE=dict(darto='karta',lastri='ayu',jaka='karta',sastro='tarno',ningrum='ratna',bagus='harsa',kinan='gendis')
 
 def sleeve_arm(p,c,shoulder,elbow,hand,far,upper,fore=None):
     """An arm whose sleeve colour can stop at the elbow (rolled sleeves) or run to the wrist."""
@@ -432,10 +468,79 @@ def ayu_head(p,c):
     D('#c8303a',-9,-15);D('#c8303a',-8,-15)  # a red thread tying the braid
     D('#e0bd6a',-4,-25)
 
-HEADS=dict(karta=karta_head,sumi=sumi_head,ayu=ayu_head,pranata=pranata_head,guard=guard_head,tarno=tarno_head,harsa=harsa_head,ratna=ratna_head,wisesa=wisesa_head,sekar=sekar_head,gendis=gendis_head,wiryo=wiryo_head,trader=trader_head,fatih=fatih_head,nada=nada_head,bayu=bayu_head,abiyan=abiyan_head,harun=harun_head,ilham=ilham_head,sari=sari_head,danu=danu_head,nisa=nisa_head)
+def darto_head(p,c):
+    P,L,D=p.poly,p.line,p.pixel
+    # A shaved head, a rolled white towel tied round the brow, its knot at the back; a broad face, stubble.
+    P(c['ink'],(-9,-30),(-9,-34),(-6,-37),(0,-38),(5,-37),(8,-34),(8,-31))
+    P(c['skinDark'],(-8,-31),(-8,-34),(-5,-36),(0,-37),(5,-36),(7,-34),(7,-31))
+    P(c['skin'],(-5,-32),(-5,-34),(-3,-35),(2,-36),(5,-35),(6,-33),(6,-31))
+    for x,y in ((-6,-34),(-3,-36),(1,-36),(4,-35)):D(c['mid'],x,y)
+    L('#bdb6a6',(-9,-33),(8,-33),w=2);L('#f2ece0',(-8,-33),(7,-33));D('#d8d0c0',-2,-32)
+    P('#bdb6a6',(-9,-33),(-13,-34),(-12,-31),(-9,-31));D('#f2ece0',-11,-33)
+    L(c['ink'],(1,-29),(3,-29))
+    L(c['skinDark'],(4,-30),(6,-30));D(c['skinDark'],7,-27)
+    for x,y in ((2,-22),(4,-22),(5,-23),(3,-21),(1,-23)):D(c['mid'],x,y)
+
+def lastri_head(p,c):
+    sari_head(p,c)
+    D=p.pixel;D('#c9a45c',1,-19);D('#e0bd6a',2,-19)
+
+def jaka_head(p,c):
+    P,L,D=p.poly,p.line,p.pixel
+    # Tousled black hair, a cowlick standing up at the crown and a fringe pushed to one side.
+    P(c['ink'],(-10,-30),(-10,-35),(-7,-39),(-2,-41),(3,-40),(7,-38),(9,-34),(9,-30),(7,-31),(5,-33),(1,-33),(-3,-32),(-5,-29),(-7,-26),(-9,-26))
+    P(c['dark'],(-9,-30),(-9,-35),(-6,-38),(-2,-40),(3,-39),(6,-37),(8,-33),(6,-32),(4,-34),(0,-34),(-4,-33),(-6,-29),(-8,-27))
+    P(c['hair'],(-7,-33),(-6,-37),(-2,-39),(2,-38),(5,-36),(3,-35),(-1,-36),(-4,-34))
+    L(c['mid'],(-4,-37),(0,-38));D(c['light'],-2,-38)
+    P(c['dark'],(-3,-40),(-1,-44),(1,-41));P(c['dark'],(1,-40),(4,-43),(4,-40));D(c['hair'],0,-42);D(c['hair'],3,-41)
+    P(c['dark'],(2,-34),(7,-33),(8,-30),(5,-31));D(c['hair'],5,-32)
+    L(c['ink'],(1,-29),(3,-29))
+
+def sastro_head(p,c):
+    P,L,D=p.poly,p.line,p.pixel
+    # Black hair under a black velvet peci, a little gold thread at its edge; a full moustache.
+    P(c['dark'],(-9,-30),(-9,-33),(-7,-34),(-6,-29),(-7,-26),(-9,-27));P(c['hair'],(-8,-30),(-8,-33),(-6,-29))
+    P('#121012',(-8,-33),(-8,-38),(-5,-40),(2,-40),(6,-39),(8,-37),(8,-33))
+    P('#262228',(-7,-34),(-7,-37),(-5,-39),(2,-39),(5,-38),(7,-36),(7,-34))
+    L('#3a343c',(-4,-38),(3,-38));L('#8a6a34',(-8,-34),(8,-34))
+    L(c['ink'],(1,-29),(3,-29))
+    P(c['hair'],(1,-24),(6,-24),(6,-23),(4,-22),(2,-23));L(c['mid'],(2,-24),(5,-24))
+
+def ningrum_head(p,c):
+    P,L,E,D=p.poly,p.line,p.ellipse,p.pixel
+    # Black hair drawn back into a high sanggul with a gold pin; small gold earrings.
+    P(c['dark'],(-9,-31),(-8,-36),(-5,-38),(0,-39),(4,-38),(7,-36),(8,-33),(5,-34),(1,-34),(-2,-33),(-4,-31),(-5,-28),(-7,-26),(-9,-27))
+    P(c['hair'],(-8,-31),(-7,-35),(-4,-37),(0,-38),(3,-37),(6,-35),(3,-35),(-1,-35),(-4,-33),(-6,-29),(-8,-28))
+    L(c['mid'],(-3,-37),(2,-37));L(c['light'],(-1,-37),(1,-37))
+    E(c['ink'],-14,-38,-6,-30);E(c['dark'],-13,-37,-7,-31);E(c['hair'],-12,-37,-8,-32);D(c['mid'],-10,-36)
+    L('#c9a45c',(-14,-37),(-8,-33));D('#f0d58e',-14,-38);D('#e0bd6a',-13,-37)
+    D('#e0bd6a',-4,-25)
+
+def bagus_head(p,c):
+    P,L,D=p.poly,p.line,p.pixel
+    # Neat black hair at the temples under a black-and-indigo batik blangkon, its knot (mondolan) at the back.
+    P(c['dark'],(-9,-30),(-9,-33),(-7,-34),(-6,-29),(-7,-26),(-9,-27));P(c['hair'],(-8,-30),(-8,-33),(-6,-29))
+    P('#121018',(-9,-32),(-9,-37),(-6,-40),(1,-40),(6,-39),(8,-36),(8,-32))
+    P('#24304e',(-8,-33),(-8,-37),(-5,-39),(1,-39),(5,-38),(7,-35),(7,-33))
+    for x,y in ((-6,-37),(-2,-38),(2,-37),(5,-35),(-4,-35),(0,-35)):D('#8a9ac8',x,y)
+    P('#121018',(-9,-35),(-13,-35),(-14,-32),(-11,-31),(-9,-32));P('#24304e',(-10,-34),(-12,-34),(-12,-32),(-10,-33))
+    L(c['ink'],(1,-29),(3,-29))
+
+def kinan_head(p,c):
+    P,L,D=p.poly,p.line,p.pixel
+    # Black hair in two bunches tied with red bows, a straight fringe.
+    P(c['dark'],(-9,-30),(-9,-35),(-6,-39),(-1,-40),(4,-39),(7,-37),(8,-34),(8,-31),(6,-32),(4,-33),(1,-32),(-2,-33),(-5,-30),(-6,-27),(-8,-27))
+    P(c['hair'],(-8,-31),(-8,-35),(-5,-38),(-1,-39),(3,-38),(6,-36),(7,-33),(4,-34),(1,-33),(-3,-34),(-5,-31),(-7,-29))
+    L(c['mid'],(-6,-36),(-3,-38),(1,-38));L(c['light'],(-4,-37),(-1,-38))
+    P(c['ink'],(-13,-35),(-9,-36),(-9,-30),(-12,-29));P(c['dark'],(-12,-34),(-10,-35),(-10,-31),(-12,-30));D(c['mid'],-11,-33)
+    for x,y in ((-10,-37),(-9,-38),(-11,-38),(-10,-36)):D('#c8303a',x,y)
+    D('#e8606a',-10,-37)
+    D('#e29a86',5,-24);D('#e29a86',6,-24)
+
+HEADS=dict(darto=darto_head,lastri=lastri_head,jaka=jaka_head,sastro=sastro_head,ningrum=ningrum_head,bagus=bagus_head,kinan=kinan_head,karta=karta_head,sumi=sumi_head,ayu=ayu_head,pranata=pranata_head,guard=guard_head,tarno=tarno_head,harsa=harsa_head,ratna=ratna_head,wisesa=wisesa_head,sekar=sekar_head,gendis=gendis_head,wiryo=wiryo_head,trader=trader_head,fatih=fatih_head,nada=nada_head,bayu=bayu_head,abiyan=abiyan_head,harun=harun_head,ilham=ilham_head,sari=sari_head,danu=danu_head,nisa=nisa_head)
 
 def npc(kind,state,f,n,portrait_scale=False):
-    p=Painter();c=PALETTES[kind]
+    p=Painter();c=PALETTES[kind];own=kind;kind=STYLE.get(kind,kind)
     phase=2*pi*f/n;walk=state in ['walk','run'];run=state=='run';sit=state=='sit';attack=state in ['light','heavy']
     phaseSin=sin(phase);breath=1 if f in [4,5,6] and state in ['idle','talk','guard','sit'] else 0
     bob=breath if not walk else int(abs(phaseSin)>.57)*(-1 if run else 1)
@@ -452,12 +557,12 @@ def npc(kind,state,f,n,portrait_scale=False):
     if cower:bob=6;lean=f%2
     if state=='dodge':bob=[1,2,3,4,4,3,2,1][f];lean=[1,2,3,4,4,3,2,1][f]
     if state=='defeat':bob=[0,1,3,5,8,10,12,12][f];lean=[-1,-2,-2,-3,-4,-5,-6,-6][f]
-    stoop=1 if kind in ('nada','harun','harsa','pranata','sumi') else 0
-    if kind in ('nada','harun','harsa') and walk:bob=int(abs(phaseSin)>.7)  # a slower, shorter step
+    stoop=1 if own in ('nada','harun','harsa','pranata','sumi') else 0
+    if own in ('nada','harun','harsa') and walk:bob=int(abs(phaseSin)>.7)  # a slower, shorter step
     def gait(side):
         base=-3 if side==1 else 3;v=phaseSin*side
         if walk:
-            span=(6 if run else 4)*(.6 if kind in ('nada','harun','harsa') else 1)
+            span=(6 if run else 4)*(.6 if own in ('nada','harun','harsa') else 1)
             ax=base+v*span;ay=-max(0,cos(phase)*side)*(4 if run else 2)
             kx=base+v*span*.7+max(0,cos(phase)*side)*2;ky=-5+bob
         elif sit:ax=base+6;ay=-.5;kx=base+6;ky=-4
@@ -473,7 +578,7 @@ def npc(kind,state,f,n,portrait_scale=False):
     for side in [-1,1]:
         hip,knee,ankle=gait(side);legs(p,c,hip,ankle,knee,side==-1,kind in CHILD)
     p.shift=(lean+stoop,bob)
-    opp=-phaseSin*(4 if run else 2)*(.6 if kind in ('nada','harun','harsa') else 1) if walk else 0
+    opp=-phaseSin*(4 if run else 2)*(.6 if own in ('nada','harun','harsa') else 1) if walk else 0
     # The trader's rattan pack rides behind everything on the body.
     if kind=='trader':
         p.poly(c['ink'],(-14,-27),(-5,-27),(-4,-10),(-13,-10),(-15,-14))
@@ -506,6 +611,7 @@ def npc(kind,state,f,n,portrait_scale=False):
               sekar=((c['coat'],c['coatDark']),None),gendis=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),wiryo=((c['coat'],c['coatDark']),None),
               guard=((c['ivoryMid'],c['ivoryDark']),None),tarno=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),harsa=((c['coat'],c['coatDark']),None),ratna=((c['coat'],c['coatDark']),None),wisesa=((c['coat'],c['coatDark']),None),pranata=((c['coat'],c['coatDark']),None),
               karta=((c['coat'],c['coatDark']),ASH),sumi=((c['coat'],c['coatDark']),None),ayu=((c['coat'],c['coatDark']),None))[kind]
+    if own!=kind and back[1] is ASH:back=(back[0],None)  # the townsfolk are well: no Ashening
     sleeve_arm(p,c,(4,-20),(6-opp,-16) if not cower else (8,-15),(5-opp,-12) if not cower else (7,-10),True,*back)
     # Torso, by character.
     if kind=='bayu':
@@ -705,7 +811,9 @@ def npc(kind,state,f,n,portrait_scale=False):
         if kind=='karta':hx,hy=-2,-13;ex,ey=-5,-16    # grey hands held loose, a little away from the body
         if kind=='sumi':hx,hy=1,-14;ex,ey=-4,-15      # the marked hand in her lap
         if kind=='ayu':hx,hy=1,-17;ex,ey=-4,-15       # holds her grey arm close
-    if kind in ('nada','harun','harsa') and walk:hx,hy=4-opp*.3,-12;ex,ey=-1-opp*.3,-15
+        if own=='lastri':hx,hy=1,-15;ex,ey=-5,-15     # hands folded at the waist
+        if own=='kinan':hx,hy=-3,-12;ex,ey=-5,-16
+    if own in ('nada','harun','harsa') and walk:hx,hy=4-opp*.3,-12;ex,ey=-1-opp*.3,-15
     if kind=='guard' and walk:hx,hy=8,-14;ex,ey=3,-17
     if sit:hx,hy=3,-10;ex,ey=-4,-12
     if cower:hx,hy=5,-10;ex,ey=1,-15
@@ -714,13 +822,13 @@ def npc(kind,state,f,n,portrait_scale=False):
         k=f/(n-1);hx,hy=-3+10*k,-22+10*k;ex,ey=hx-4,hy+4
         p.line(c['ink'],(hx,hy),(hx+3,hy-7),w=3);p.line('#8a6a48',(hx,hy),(hx+3,hy-7))
         p.rect('#4a4a4e',hx+1,hy-10,hx+6,hy-7);p.line('#7c7c80',(hx+1,hy-10),(hx+6,hy-10))
-    if kind in ('nada','harsa') and not attack and state not in ['jump','fall','dodge','defeat','hurt']:
+    if own in ('nada','harsa') and not attack and state not in ['jump','fall','dodge','defeat','hurt']:
         # Walking cane from the front hand to the ground.
         p.line(c['ink'],(hx+2,hy-1),(hx+4,0-bob),w=3);p.line('#7a5638',(hx+2,hy-1),(hx+4,-1-bob));p.line('#9c7450',(hx+1,hy-1),(hx+3,hy-1))
     hp=p.shift
     p.shift=(lean+stoop+(2 if cower else 0),bob+stoop+(4 if cower else 0))
     face(p,c,cower or state in ['idle','talk','sit','guard'] and f==7,state=='talk' and f%4 in (1,2),kind)
-    HEADS[kind](p,c)
+    HEADS[own](p,c)
     p.shift=hp
     front=dict(trader=((c['ivory'],c['ivoryMid']),None),fatih=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),nada=((c['coat'],c['coatDark']),None),
                bayu=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),abiyan=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),harun=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),
@@ -728,6 +836,7 @@ def npc(kind,state,f,n,portrait_scale=False):
                sekar=((c['coat'],c['coatDark']),None),gendis=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),wiryo=((c['coat'],c['coatDark']),None),
                guard=((c['ivory'],c['ivoryMid']),None),tarno=((c['coat'],c['coatDark']),(c['skin'],c['skinDark'])),harsa=((c['coat'],c['coatDark']),None),ratna=((c['coat'],c['coatDark']),None),wisesa=((c['coat'],c['coatDark']),None),pranata=((c['coat'],c['coatDark']),None),
                karta=((c['coat'],c['coatDark']),ASH),sumi=((c['coat'],c['coatDark']),None),ayu=((c['coat'],c['coatDark']),ASH))[kind]
+    if own!=kind and front[1] is ASH:front=(front[0],None)
     calm=state in ['idle','talk','walk']
     if kind=='danu' and calm:
         # The hoe rides on his shoulder, blade behind him.
@@ -754,18 +863,18 @@ def npc(kind,state,f,n,portrait_scale=False):
     if kind=='nada':
         # Two fingers lost to the Ashening: ash-grey, flaking.
         p.pixel('#8c8a88',hx+1,hy);p.pixel('#b3b0aa',hx+1,hy-1);p.pixel('#6f6d6c',hx+2,hy)
-    if kind=='gendis':
+    if own=='gendis':
         # The Ashening's first marks on her forearm: grey patches, a fleck lifting off like ash.
         mx,my=ex+(hx-ex)*.5,ey+(hy-ey)*.5;p.pixel('#9a9692',mx,my);p.pixel('#bdb8b0',mx+1,my);p.pixel('#7c7874',mx,my+1)
         if state in ['idle','talk'] and f in (2,3,4):p.pixel('#c8c4bc',mx+1,my-2-(f-2))
-    if kind=='karta':
+    if own=='karta':
         # Both forearms ash-grey to past the wrist; flakes lift off now and then.
         p.pixel('#bdb8b0',hx,hy-1);p.pixel('#6f6d6c',hx+1,hy)
         if state in ['idle','talk'] and f in (3,4,5):p.pixel('#c8c4bc',hx+1,hy-3-(f-3))
     if kind=='sumi':
         # The back of her hand gone grey.
         p.pixel('#9a9692',hx,hy);p.pixel('#bdb8b0',hx+1,hy-1);p.pixel('#7c7874',hx-1,hy)
-    if kind=='ayu':
+    if own=='ayu':
         # The grey has climbed past the elbow: a patch on the upper arm, a fleck lifting off like ash.
         mx,my=ex+(-4-ex)*.4,ey+(-20-ey)*.4;p.pixel('#9a9692',mx,my);p.pixel('#bdb8b0',mx+1,my);p.pixel('#7c7874',mx,my+1)
         if state in ['idle','talk'] and f in (1,2,3):p.pixel('#c8c4bc',hx+1,hy-2-(f-1))

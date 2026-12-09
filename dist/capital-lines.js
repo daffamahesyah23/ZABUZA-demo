@@ -116,28 +116,27 @@ export const capitalLines={
   ['Najwa','We go to where it starts. Whatever sends this, it’s in the capital.','Kita datangi sumbernya. Apa pun yang ngirim ini, adanya di ibu kota.'],
   ['Daffa','…Yeah. Puspakencana it is.','…Oke. Ke Puspakencana.']
  ],
+ // the first look at Puspakencana: the camera has just shown them the guards at the inner gate
  iiiGate:[
-  ['Najwa','Look at the aqueduct. It’s running full to the brim.','Lihat salurannya. Penuh sampai mau tumpah.'],
-  ['Daffa','Sendang carries its water up in buckets. Here it spills over the top.','Di Sendang airnya diangkut pakai ember. Di sini sampai luber.'],
-  ['Najwa','And every cart on this road is going in. None of them are coming out.','Terus semua gerobak di jalan ini masuk. Nggak ada satu pun yang keluar.']
- ],
- iiiGuards:[
-  ['Guard','Halt. Road pass?','Berhenti. Surat jalan?'],
-  ['Daffa','We’re travellers. We came up the old royal road.','Kami pengembara. Lewat jalan kerajaan lama.'],
-  ['Guard','No pass, no gate. And there are orders from the palace: we’re looking for two travellers out of 7-B.','Nggak ada surat, nggak lewat. Lagian ada perintah dari istana: kami lagi nyari dua pengembara dari 7-B.'],
-  ['Guard','A girl with a sword, and a lad who talks too much.','Cewek bawa pedang, sama cowok yang kebanyakan ngomong.'],
-  ['Daffa','Lucky for us I’m the quiet type.','Untung aku tipe pendiam.'],
-  ['Guard','Move along. Only grain carts go through today.','Minggir. Hari ini cuma gerobak gandum yang boleh lewat.'],
-  ['Najwa','7-B. They know the line was cut, and they’re looking for whoever cut it.','7-B. Mereka tahu jalurnya putus, dan mereka lagi nyari siapa yang motong.'],
-  ['Daffa','Then let’s not knock on the front door. Those grain carts get waved straight through.','Ya udah, jangan lewat pintu depan. Gerobak gandum itu langsung disuruh lewat.']
+  ['Daffa','The gate’s guarded. We can’t just stroll in, least of all with faces nobody here knows.','Gerbangnya dijaga. Kita nggak bisa asal masuk, apalagi muka kita asing di sini.'],
+  ['Najwa','Looks like merchants from outside are let in, though.','Kayaknya pedagang dari luar boleh masuk, sih.'],
+  ['Daffa','We’re not carrying anything to sell.','Kita nggak bawa dagangan.'],
+  ['Najwa','Then we find someone who is.','Berarti kita cari orang yang bawa.'],
+  ['Daffa','And look at that aqueduct. Sendang hauls its water up in buckets. Here it spills over the top.','Lihat juga saluran air itu. Sendang ngangkut air pakai ember. Di sini sampai luber.']
  ],
  iiiTarno:[
-  ['Pak Tarno','Careful, Nduk, that’s my cart you’re looking at. Or it would be, if I could get to it.','Hati-hati, Nduk, itu gerobakku yang kamu lihat. Atau bakal jadi gerobakku, kalau bisa kujangkau.'],
-  ['Pak Tarno','Jammed nose to tail since dawn. If I’m not at the inner gate by the noon bell, the palace kitchens dock my pay.','Macet dari subuh. Kalau nggak sampai gerbang dalam sebelum lonceng siang, dapur istana motong upahku.'],
-  ['Najwa','Where is your grain from?','Gandumnya dari mana, Pak?'],
-  ['Pak Tarno','Sendang, this load. Funny, isn’t it. Half the village is coughing, and the harvest still comes up the hill every week.','Muatan ini dari Sendang. Lucu ya. Separuh desa batuk-batuk, tapi panennya tetap naik ke bukit tiap minggu.'],
-  ['Daffa','If we clear you a way out, is there room under that tarp for two?','Kalau kami bukain jalan, di bawah terpal itu muat dua orang nggak?'],
-  ['Pak Tarno','…I didn’t hear that. And at the gate, I won’t hear anything either.','…Aku nggak dengar apa-apa. Di gerbang nanti juga nggak bakal dengar apa-apa.']
+  ['Pak Tarno','Careful, Nduk, that’s my cart you’re eyeing. Or it would be, if I could get to it.','Hati-hati, Nduk, itu gerobakku yang kamu lirik. Atau bakal jadi gerobakku, kalau bisa kujangkau.'],
+  ['Najwa','Sorry, Pak. You sound just like Mbok Sekar. Are you from Sendang?','Maaf, Pak. Logat Bapak mirip banget sama Mbok Sekar. Bapak orang Sendang?'],
+  ['Pak Tarno','Born under the banyan. Every week I haul our harvest up here for the palace kitchens.','Lahir di bawah beringin. Tiap minggu aku angkut panen kami ke sini buat dapur istana.'],
+  ['Pak Tarno','Outside folk can sell in this yard and no further. Only carts with a kitchen seal go up the hill. Mine’s one, and it’s stuck in that knot.','Orang luar cuma boleh jualan di halaman ini, nggak boleh lebih jauh. Cuma gerobak bersegel dapur yang boleh naik ke bukit. Gerobakku salah satunya, dan sekarang nyangkut di situ.'],
+  ['Daffa','We were in Sendang a few days ago. Gendis has ash on her arm, Pak. And Mbok Sekar says the water tastes of iron.','Beberapa hari lalu kami di Sendang. Di lengan Gendis udah ada abunya, Pak. Kata Mbok Sekar, airnya juga rasa besi.'],
+  ['Najwa','We went up to the spring. At the bottom of the source pool there’s a royal device, stamped with the lily.','Kami naik ke mata air. Di dasar kolam sumber ada alat kerajaan, ada cap lilinya.'],
+  ['Najwa','We’ve seen one like it before, in a village to the east. Wherever it’s fitted, the Ashening follows.','Kami pernah lihat yang kayak gitu, di desa sebelah timur. Di mana pun alat itu dipasang, Ashening ikut datang.'],
+  ['Pak Tarno','…My grandson coughs too. And every week I bring the palace its food from a village that can hardly breathe.','…Cucuku juga batuk. Dan tiap minggu aku nganterin makanan ke istana dari desa yang napasnya aja susah.'],
+  ['Daffa','We need to get inside and find out who put it there. But we’ve no goods, no pass, and faces nobody knows.','Kami harus masuk dan cari tahu siapa yang masang. Tapi kami nggak bawa dagangan, nggak punya surat, mukanya asing pula.'],
+  ['Pak Tarno','Then get me out of this knot before the noon bell, and there’s room under my tarp for two.','Kalau gitu, keluarin aku dari kemacetan ini sebelum lonceng siang, di bawah terpalku muat dua orang.'],
+  ['Pak Tarno','At the gate I’ll hear nothing and see nothing. For Sendang.','Di gerbang nanti aku nggak dengar apa-apa, nggak lihat apa-apa. Demi Sendang.'],
+  ['Najwa','Thank you, Pak.','Makasih, Pak.']
  ],
  iiiYardDone:[
   ['Pak Tarno','Ha! Free at last! Quick now, in you get. Mind the sacks.','Ha! Akhirnya lepas! Cepat, naik. Awas karungnya.'],
@@ -146,7 +145,9 @@ export const capitalLines={
  iiiCartCheck:[
   ['Guard','Tarno. Late again.','Tarno. Telat lagi.'],
   ['Pak Tarno','Sendang sacks, Pak. Heavy ones. The yard was in a knot.','Karung Sendang, Pak. Berat-berat. Halamannya macet total.'],
-  ['Guard','Go on, then. The kitchens are waiting.','Ya udah, jalan. Dapur udah nunggu.']
+  ['Guard','Orders from the palace today: we’re watching for two travellers out of 7-B. A girl with a sword, and a lad who talks too much. Seen them?','Hari ini ada perintah dari istana: kami lagi nyari dua pengembara dari 7-B. Cewek bawa pedang, sama cowok yang kebanyakan ngomong. Lihat nggak?'],
+  ['Pak Tarno','Pak, all I’ve seen since dawn is the back end of Darto’s cart.','Pak, dari subuh yang kulihat cuma pantat gerobaknya Darto.'],
+  ['Guard','Ha. Go on, then. The kitchens are waiting.','Ha. Ya udah, jalan. Dapur udah nunggu.']
  ],
  iiiSquare:[
   ['Najwa','…Daffa. Listen.','…Daffa. Dengerin deh.'],

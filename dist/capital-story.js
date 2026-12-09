@@ -19,10 +19,9 @@ export const capitalSequence=[
   [obj('receiver',282,'Look into the source pool','Lihat ke dasar kolam sumber',null,{art:'receiver',promptHeight:26,script:'iiiReceiver'})]),
  // The old royal road east of Sendang: Daffa's Dawn Rush lesson, the boars it is for, and the last milestone.
  ...on('royalroad',[obj('rush',300,'Spar with Daffa','Latihan tanding sama Daffa',null,{lesson:true})],[obj('road',922,'Read the lily milestone','Baca patok jarak berlambang lili',null,{script:'iiiRoad'})]),
- // Puspakencana Gate: turned back as 7-B, then in under Pak Tarno's tarp once his cart is out of the jam.
- ...on('capitalGate',[obj('guards',905,'Ask the guards to let you through','Minta izin lewat ke penjaga',null,{actor:'guard',script:'iiiGuards'})],
-  [obj('tarno',285,'Talk to the carter','Bicara dengan kusir gerobak',null,{actor:'tarno',script:'iiiTarno'})],
-  [obj('yard',150,'Untangle the grain yard','Urai kemacetan halaman lumbung',null,{board:'yard',promptHeight:44})]),
+ // Puspakencana Gate: guarded, so they need a way in; Pak Tarno of Sendang has a kitchen cart, once it is out of the jam.
+ ...on('capitalGate',[obj('tarno',285,'Talk to the carter','Bicara dengan kusir gerobak',null,{actor:'tarno',script:'iiiTarno'})],
+  [obj('yard',494,'Untangle the jam in front of Pak Tarno','Urai kemacetan di depan Pak Tarno',null,{board:'yard',promptHeight:44})]),
  // The Upper City: abundance, a crown that never ages, and the people who are proud of both.
  ...on('capitalSquare',[obj('ratna',165,'Talk to the fruit seller','Bicara dengan penjual buah',null,{actor:'ratna',script:'iiiRatna'}),
    obj('harsa',880,'Talk to the old gentleman','Bicara dengan bapak tua',null,{actor:'harsa',script:'iiiHarsa'}),
@@ -43,6 +42,21 @@ export const capitalSequence=[
  ...on('palacePrison',[obj('lock',522,'Close the cell door','Tutup pintu sel',null,{promptHeight:92})]),
  ...on('capitalNight',[obj('letter',372,'Write to Pak Harun','Tulis surat untuk Pak Harun','letter',{script:'iiiLetter',transient:true})],
   [obj('end',600,'Open the Ancient Map','Buka Peta Kuno',null,{promptHeight:40})])
+]
+// Townsfolk (the user's 2026-12-09 revision): optional people who make Puspakencana busy. None is an objective; each
+// has a word or two (`lines`; `done` once `after` is flagged). `face` is where they look while Najwa is not beside them;
+// `cart` a queued cart beside a carter ([load, dx, flip, dy]); `at` where they stand once `after` is flagged.
+const folk=(map,actor,x,face,name,lines,extra={})=>({id:'iii_folk_'+actor+'_'+x,map,actor,x,face,name,lines,folk:true,label:'',indo:'',...extra})
+export const capitalFolk=[
+ // the jam in front of Pak Tarno: three carters whose carts have locked wheels across the yard road
+ folk('capitalGate','jaka',360,-1,'Jaka',[['Jaka','It wasn’t my fault! The ox just stopped. …I don’t even have an ox.','Bukan salahku! Sapinya tiba-tiba berhenti. …Padahal aku nggak punya sapi.']],
+  {cart:['cartJars',26,true,-2],after:'iii_yard',at:640,done:[['Jaka','I’m going round the long way next time. The very long way.','Lain kali aku lewat jalan muter. Yang muter banget.']]}),
+ folk('capitalGate','darto',446,1,'Pak Darto',[['Pak Darto','Outside folk like us can sell in this yard and no further. Only carts with a palace kitchen seal go up the hill.','Orang luar kayak kita cuma boleh jualan di halaman ini, nggak boleh lebih jauh. Cuma gerobak bersegel dapur istana yang boleh naik ke bukit.'],['Pak Darto','Tarno’s got one. Lucky devil. If he could ever get to it.','Tarno punya segelnya. Untung banget dia. Kalau aja dia bisa nyampe ke gerobaknya.']],
+  {cart:['cartFruit',-40,false,1],after:'iii_yard',at:560,done:[['Pak Darto','Untangled at last. Whoever sorted that out, I owe them a mango.','Akhirnya keurai juga. Siapa pun yang beresin, aku utang mangga.']]}),
+ // the inner gate's guard: kitchen carts only
+ folk('capitalGate','guard',905,-1,['Guard','Penjaga'],[['Guard','Only carts with a kitchen seal go through this gate. Move along.','Cuma gerobak bersegel dapur yang boleh lewat gerbang ini. Minggir.']]),
+ folk('capitalGate','lastri',540,-1,'Mbak Lastri',[['Mbak Lastri','Jaka backed into Darto, Darto backed into me, and now nobody can turn round. Since dawn!','Jaka mundur nabrak Darto, Darto mundur nabrak aku, sekarang nggak ada yang bisa muter. Dari subuh!']],
+  {cart:['cartCloth',30,true,-1],after:'iii_yard',at:470,done:[['Mbak Lastri','Cloth from the coast, Mbak. Not that anyone up the hill lets me sell it to them.','Kain dari pesisir, Mbak. Walaupun orang-orang di atas nggak pernah ngebolehin aku jualan ke mereka.']]})
 ]
 export const capitalPlaces={royalroad:'Jalan Kerajaan Lama',sendang:'Desa Sendang',sendangSpring:'Mata Air Sendang',capitalGate:'Gerbang Puspakencana',capitalSquare:'Kota Atas',
  capitalHealing:'Balai Waras',capitalArchive:'Arsip Kerajaan',engineChannels:'Engine: Saluran Air',engineThreads:'Engine: Aula Benang',engineSeal:'Engine: Segel Kedua',

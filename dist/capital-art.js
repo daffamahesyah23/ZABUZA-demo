@@ -76,14 +76,19 @@ function dial(){return paint(30,44,(px)=>{
 })}
 // Pak Tarno's handcart, side on: a plank bed on one axle, two long shafts to hand height, Sendang's sacks under a
 // green tarp lashed with rope. The wheel turns, so capital.js draws it live over the axle at the origin.
-function cart(){return paint(60,26,(px)=>{
+function cart(load='sacks'){return paint(60,26,(px)=>{
  px('#2a1c12',4,15,36,5);px('#6a4a2e',5,16,34,3);px('#8a6540',5,16,34,1);for(const x of [10,18,26,34])px('#4a3322',x,16,1,3)
  px('#2a1c12',38,14,22,2);px('#8a6540',38,14,21,1);px('#2a1c12',39,11,1,4)
  px('#2a1c12',3,10,2,7);px('#6a4a2e',3,10,1,6);px('#2a1c12',38,11,2,5)
+ if(load==='sacks'){
  for(const [x,w] of [[6,10],[15,11],[25,10]]){px('#8e7a58',x,8,w,8);px('#c8b48a',x+1,8,w-2,6);px('#e0d0a8',x+1,8,w-3,1);px('#7a2a2e',x+4,11,2,2)}
  px('#22382a',7,2,31,10);px('#4f7a5a',8,3,29,8);px('#6e9a74',9,3,27,1);px('#3a5a44',12,4,1,6);px('#3a5a44',22,3,1,7);px('#3a5a44',31,4,1,6)
  px('#c8b48a',6,10,6,4);px('#e0d0a8',6,10,5,1)
- px('#b89a5a',7,7,31,1);px('#d8bc7a',14,7,1,1);px('#b89a5a',20,2,1,13);px('#d8bc7a',20,5,1,1)
+ px('#b89a5a',7,7,31,1);px('#d8bc7a',14,7,1,1);px('#b89a5a',20,2,1,13);px('#d8bc7a',20,5,1,1)}
+ // the other carters' loads: woven baskets of mangoes, bolts of cloth, clay jars in straw
+ if(load==='fruit')for(const [x,h] of [[6,9],[17,10],[28,9]]){px('#5a3e20',x,15-h,10,h);px('#9a7442',x+1,16-h,8,h-2);px('#c39a5d',x+1,16-h,8,1);for(let k=0;k<3;k++){px('#c88a2a',x+1+k*3,13-h,3,3);px('#e8b840',x+1+k*3,13-h,2,1);px('#5f8a3e',x+2+k*3,12-h,1,1)}}
+ if(load==='cloth')for(const [x,col,lit] of [[6,'#7a2a34','#a8424e'],[14,'#2e5a6a','#4a8296'],[22,'#a88a2a','#d0b048'],[30,'#5a4a7a','#7c6aa0']]){px('#2a1c12',x,6,7,10);px(col,x+1,7,5,8);px(lit,x+1,7,5,1);px('#eee2c6',x+3,8,1,6)}
+ if(load==='jars')for(const [x,h] of [[7,10],[17,12],[28,10]]){px('#d8c48a',x-1,13,12,3);px('#3a2416',x+1,15-h,8,h);px('#9a5a36',x+2,16-h,6,h-2);px('#c07a4a',x+2,16-h,2,h-3);px('#3a2416',x+3,14-h,4,2);px('#b06a40',x+3,14-h,3,1)}
 })}
 // The Royal Archive's card catalogue: a walnut cabinet on turned legs, four rows of small drawers with cream label
 // cards and brass pulls, a brass rail along the top with the lily at its centre.
@@ -103,11 +108,11 @@ function lectern(){return paint(26,34,(px)=>{
  px('#c8d6e0',5,5,15,7);px('#e2ecf0',5,5,15,1);px('#2a4a7a',7,7,9,1);px('#2a4a7a',9,7,1,4);px('#2a4a7a',13,9,5,1);px('#c4b08a',14,10,5,1)
  px('#5a4218',21,3,2,9);px('#c9a24a',21,3,1,9);px('#5a4218',17,1,6,2);px('#b08a3a',15,1,4,3);px('#e0bd6a',16,1,2,1);px('#fff2c8',15,4,3,1)
 })}
-const makers={catalogue,lectern,portraits,dial,cart,sheaf:()=>sheaf(),sheafTop:()=>sheaf('top'),sheafBottom:()=>sheaf('bottom'),plate7c:plate,crate7c:crate,receiver}
-const origin={catalogue:[15,36],lectern:[13,34],portraits:[46,42],dial:[15,44],cart:[22,20],sheaf:[7,34],sheafTop:[7,17],sheafBottom:[7,34],plate7c:[8,30],crate7c:[11,17],receiver:[10,14]}
-export function drawCapitalProp(c,name,x,y,{rot=0,alpha=1,flash=0}={}){
+const makers={catalogue,lectern,portraits,dial,cart:()=>cart(),cartFruit:()=>cart('fruit'),cartCloth:()=>cart('cloth'),cartJars:()=>cart('jars'),sheaf:()=>sheaf(),sheafTop:()=>sheaf('top'),sheafBottom:()=>sheaf('bottom'),plate7c:plate,crate7c:crate,receiver}
+const origin={catalogue:[15,36],lectern:[13,34],portraits:[46,42],dial:[15,44],cart:[22,20],cartFruit:[22,20],cartCloth:[22,20],cartJars:[22,20],sheaf:[7,34],sheafTop:[7,17],sheafBottom:[7,34],plate7c:[8,30],crate7c:[11,17],receiver:[10,14]}
+export function drawCapitalProp(c,name,x,y,{rot=0,alpha=1,flash=0,flip=false}={}){
  const img=cache[name]||(cache[name]=makers[name]());const [ox,oy]=origin[name]
- c.save();c.globalAlpha*=alpha;c.translate(Math.round(x),Math.round(y));if(rot)c.rotate(rot);c.drawImage(img,-ox,-oy)
+ c.save();c.globalAlpha*=alpha;c.translate(Math.round(x),Math.round(y));if(flip)c.scale(-1,1);if(rot)c.rotate(rot);c.drawImage(img,-ox,-oy)
  if(flash>0){c.globalCompositeOperation='lighter';c.globalAlpha=Math.min(1,flash*4);c.drawImage(img,-ox,-oy)}
  c.restore()
 }

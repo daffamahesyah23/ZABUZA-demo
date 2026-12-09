@@ -7,7 +7,7 @@ const HUMAN = {
   cower: [4, 7],
 };
 const CREATURE = { idle: [8, 4], walk: [8, 9], attack: [8, 12], hurt: [4, 15], defeat: [8, 9] };
-const PEOPLE = ['najwa', 'daffa', 'healer', 'edrin', 'girl', 'villager', 'mina', 'rani', 'suri', 'fatih', 'nada', 'bayu', 'abiyan', 'trader', 'harun', 'ilham', 'sari', 'danu', 'nisa', 'sekar', 'gendis', 'wiryo', 'guard', 'tarno', 'harsa', 'ratna', 'wisesa', 'pranata', 'karta', 'sumi', 'ayu'];
+const PEOPLE = ['najwa', 'daffa', 'healer', 'edrin', 'girl', 'villager', 'mina', 'rani', 'suri', 'fatih', 'nada', 'bayu', 'abiyan', 'trader', 'harun', 'ilham', 'sari', 'danu', 'nisa', 'sekar', 'gendis', 'wiryo', 'guard', 'tarno', 'harsa', 'ratna', 'wisesa', 'pranata', 'karta', 'sumi', 'ayu', 'darto', 'lastri', 'jaka', 'sastro', 'ningrum', 'bagus', 'kinan'];
 const MOTION = {
   idle: 'idle', breath: 'idle', waiting: 'idle', sitting: 'sit', resting: 'sit',
   walking: 'walk', running: 'run', jumping: 'jump', falling: 'fall', landing: 'land',

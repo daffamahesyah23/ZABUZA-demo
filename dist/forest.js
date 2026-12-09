@@ -122,7 +122,7 @@ export class Forest{
   return key&&forestMaps[key]?(g.language.enabled?placeId[key]:forestMaps[key].name):''
  }
  // NPCs who have finished their part stay where they are and can still be spoken to.
- idle(o){return !!o.actor&&(o.crowd?!!this.g.s.flags.ii_gather:o.actor in ambient)&&!pending(this.g.s).includes(o)&&this.visible(o)}
+ idle(o){if(o.folk)return this.visible(o);return !!o.actor&&(o.crowd?!!this.g.s.flags.ii_gather:o.actor in ambient)&&!pending(this.g.s).includes(o)&&this.visible(o)}
  eligible(o){
   if(this.training||this.capital.lesson||this.ride||o.virtual||o.fight)return false
   if(o.gate!==undefined||o.caveTablet)return this.caves.eligible(o)
@@ -139,6 +139,7 @@ export class Forest{
  reread(o){return (!!o.note||!!o.reread)&&!!this.g.s.flags[o.id]}
  visible(o){const s=this.g.s
   if(o.virtual)return false
+  if(o.folk)return !o.hide||!o.hide(s)
   if(o.runIn&&!s.flags[o.id])return this.ride?.o===o||o.id in (this.spot||{})
  // After the seal breaks, Arunika waits at the Heartwood gate: the crowd stands there and nowhere else.
  if(o.crowd)return !!s.flags.ii_back&&s.scene==='arunikaDistrict'
@@ -148,7 +149,7 @@ export class Forest{
   if(o.claimed)return !s.flags[o.id]
   if(o.link||o.root||o.fight||o.pickup||o.transient)return this.eligible(o)
   return true}
- label(o){if(o.gate!==undefined||o.caveTablet)return this.caves.label(o);const n=names[o.actor];return this.idle(o)?this.tr('Talk to ','Bicara dengan ')+(Array.isArray(n)?this.tr(...n):n):null}
+ label(o){if(o.gate!==undefined||o.caveTablet)return this.caves.label(o);const n=o.folk?o.name:names[o.actor];return this.idle(o)?this.tr('Talk to ','Bicara dengan ')+(Array.isArray(n)?this.tr(...n):n):null}
  go(to,arrive){
   const g=this.g,back=forestMaps[to].links.find(l=>l.to===g.s.scene),w=forestMaps[to].width
   g.arriveX=arrive??(back?(back.x<w/2?back.x+60:back.x-60):undefined);g.travel(to)
@@ -221,6 +222,7 @@ export class Forest{
    this.go(o.to,s.scene==='chamber'?forestMaps[o.to].width-80:undefined);return
   }
   if(o.gate!==undefined||o.caveTablet){this.caves.interact(o);return}
+  if(o.folk){this.speak(o.after&&s.flags[o.after]&&o.done?o.done:o.lines,null,{focus:this.actorX(o)});return}
   if(this.idle(o)){const [who,en,id]=o.crowd?o.actor==='ilham'&&s.flags.ii_deliverLetter?sent:parting[o.actor]:ambient[o.actor];this.speak([[who,en,id]],null,{focus:o.x});return}
   if(g.enemies.some(e=>e.hp>0&&Math.abs(e.x-o.x)<200)){g.notify(this.tr('Drive the creatures away first.','Usir monster di sekitar sini dulu.'));return}
   if(o.root){g.notify(this.tr('Face the roots and use Crescent Break · L','Hadap ke akar dan gunakan tebas sabit · L'));return}
@@ -249,7 +251,7 @@ export class Forest{
   this.say('cross',()=>{if(this.ride)this.ride.talking=false},{lead:.9})
  }
  // Where an actor stands this moment: scripted entrances move them off their objective spot.
- actorX(o){return this.ride?.kind==='runin'&&this.ride.o===o?this.ride.x:this.spot?.[o.id]??o.x}
+ actorX(o){if(o.folk)return this.capital.folkX(o);return this.ride?.kind==='runin'&&this.ride.o===o?this.ride.x:this.spot?.[o.id]??o.x}
  // Abiyan runs in from the left edge as Najwa nears the Heartwood gate, then says goodbye.
  startRunIn(o){const g=this.g;g.keys.clear();$('prompt').hidden=true;g.p.vx=0;this.ride={kind:'runin',o,x:Math.max(g.render.cam,g.p.x-340)-18,t:0}}
  runIn(dt){const g=this.g,r=this.ride,p=g.p,to=p.x-30;r.t+=dt;p.vx=0;p.state='idle';g.d.vx=0;g.d.state='idle'

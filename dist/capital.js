@@ -10,7 +10,8 @@ import {drawProp} from './props.js'
 import {spawnEnemies} from './combat.js'
 const $=id=>document.getElementById(id)
 // Pak Tarno's cart at the Puspakencana grain yard, where it stops for the guard, and where they climb out above.
-const CART={x:232,gate:860,square:470},SEAL_FOCUS=500
+// The cart stops short of the inner gate so Pak Tarno, at its shafts, stands clear of the guard he talks to.
+const CART={x:232,gate:790,square:470},GATE_GUARD=905,SEAL_FOCUS=500
 // The Givers' Prison: the middle cell's open gap (the user's painting), where the Crown kneels, and its new door.
 const CELL={x:548,floor:274,gap:514,w:49,top:138},ease=k=>1-(1-Math.min(1,Math.max(0,k)))**3
 // a cart wheel turning on its axle: an iron tyre, a felloe and six spokes
@@ -37,8 +38,10 @@ export class Capital{
   // Chapter III opens in Sendang: the title, a black card for the weeks on the road, then they ask where they are
   if(s.scene==='sendang'&&!s.flags.iii_open){g.keys.clear();g.p.face=1;g.d.face=1
    f.banner(f.tr('CHAPTER III','BAB III'),f.tr('The Unwilting Crown','Mahkota yang Tak Layu'),()=>f.say('iiiOpen',()=>g.flag('iii_open'),{focus:g.p.x+40}),{fade:true,after:['',f.tr('Some weeks on the road later…','Beberapa minggu perjalanan kemudian…')]});return true}
+  // Puspakencana Gate: the camera runs ahead to the guarded inner gate, comes back, and they talk it over
+  if(s.scene==='capitalGate'&&!s.flags.iii_gate){g.keys.clear();this.gatePan();return true}
   // first arrivals: a few words as they walk in
-  for(const [scene,flag,key,focus] of [['royalroad','iii_roadin','iiiRoadIn',200],['sendangSpring','iii_spring','iiiSpring',420],['capitalGate','iii_gate','iiiGate',520],['capitalSquare','iii_square','iiiSquare',620],['capitalHealing','iii_healing','iiiHealing',300],['capitalArchive','iii_archive','iiiArchive',900],['engineChannels','iii_engine','iiiChannels',300],['engineThreads','iii_hall','iiiHall',360],['engineSeal','iii_heart','iiiHeart',480]])
+  for(const [scene,flag,key,focus] of [['royalroad','iii_roadin','iiiRoadIn',200],['sendangSpring','iii_spring','iiiSpring',420],['capitalSquare','iii_square','iiiSquare',620],['capitalHealing','iii_healing','iiiHealing',300],['capitalArchive','iii_archive','iiiArchive',900],['engineChannels','iii_engine','iiiChannels',300],['engineThreads','iii_hall','iiiHall',360],['engineSeal','iii_heart','iiiHeart',480]])
    if(s.scene===scene&&!s.flags[flag]){g.keys.clear();f.say(key,()=>g.flag(flag),{focus});return true}
   return false}
  // true when Capital took the interaction
@@ -84,12 +87,17 @@ export class Capital{
     c.fillStyle='rgba(60,150,150,.38)';c.fillRect(o.x-12,y-16,24,17)
     for(let i=0;i<3;i++){const w=Math.round(Math.sin(t*2+i*2)*2);c.fillStyle='rgba(220,245,235,.55)';c.fillRect(o.x-9+i*7+w,y-17,4,1)}
     if(!s.flags[o.id]&&Math.floor(t*2.5)%3===0){c.fillStyle='#fff4d6';c.fillRect(o.x+4,y-10,1,3);c.fillRect(o.x+3,y-9,3,1)}}}
+  // the queued carts beside their carters (capital-story.js `capitalFolk`)
+  for(const o of g.level.things)if(o.folk&&o.cart&&this.f.visible(o)){const x=this.folkX(o),moved=o.after&&s.flags[o.after],[name,dx,flip,dy=0]=moved?[o.cart[0],-40,false]:o.cart
+   drawCapitalProp(c,name,x+dx,gy-7+dy,{flip});wheel(c,x+dx,gy-7+dy,(x+dx)/7)}
+  // the cart that started the jam: tipped on a lost wheel across the yard road, its wheel lying flat beside it
+  if(s.scene==='capitalGate'&&!s.flags.iii_yard){drawCapitalProp(c,'cartCloth',496,gy-4,{rot:.2,flip:true});c.fillStyle='#1e1812';c.fillRect(510,gy-2,15,3);c.fillStyle='#6a4a2e';c.fillRect(511,gy-2,13,1);c.fillStyle='#8a6540';c.fillRect(516,gy-2,3,1)}
   if(s.scene==='capitalGate'){
-   // the second gate guard, and Pak Tarno's cart (it rolls out with them under the tarp)
+   // the second gate guard, and Pak Tarno's cart (it rolls out with them under the tarp); he stays at its shafts
    g.render.actor('guard',985,gy,'idle',-1)
    const r=this.f.ride?.kind==='cart'?this.f.ride:null,x=r?r.cx:this.cartX
    if(x<1120){drawCapitalProp(c,'cart',x,gy-7,{});wheel(c,x,gy-7,x/7)
-    if(r&&r.phase!=='board'&&r.phase!=='climb')g.render.actor('tarno',x+41,gy,r.phase==='check'?'idle':'walk',1)}}
+    if(r)g.render.actor('tarno',x+41,gy,r.phase==='check'?g.cine.running&&g.cine.who==='Pak Tarno'?'talk':'idle':r.phase==='roll'||r.phase==='through'?'walk':'idle',r.phase==='board'||r.phase==='climb'?-1:1)}}
   if(s.scene==='palaceThrone'){if(this.crown)this.crown.draw(c,t);else for(const x of [250,560,1010])drawConduit(c,x,gy,t,{live:false})
    // the threads the Crown shows them as he takes the floor: from his staff to each conduit's lily
    const r=this.f.ride;if(r?.threads&&this.crown){const cr=this.crown,[tx,ty]=STAFF_TIP.cast[cr.turnPose?.[0]==='cast'?cr.turnPose[1]:4],sx=cr.x+cr.face*tx,sy=cr.y+ty
@@ -190,16 +198,38 @@ export class Capital{
    const pulse=.6+.4*Math.sin(t*6),gr=c.createRadialGradient(mx,my,1,mx,my,14);gr.addColorStop(0,`rgba(255,180,100,${.8*pulse})`);gr.addColorStop(1,'rgba(255,180,100,0)');c.fillStyle=gr;c.fillRect(mx-14,my-14,28,28)
    c.fillStyle='#fff0c0';c.fillRect(mx-1,my-1,3,3);c.fillStyle='#c8302a';c.fillRect(mx,my,1,1)}
   c.restore()}
+ // Townsfolk (capital-story.js `capitalFolk`): where they stand, look and what they do. A ride may move them (`folk`)
+ // or turn every head to one spot (`look`).
+ folkX(o){const r=this.f.ride?.folk?.[o.id];return r?.x??(o.after&&this.s.flags[o.after]&&o.at!=null?o.at:o.x)}
+ folkFace(o){const g=this.g,x=this.folkX(o),r=this.f.ride,own=r?.folk?.[o.id]
+  if(own?.face)return own.face;if(r?.look!=null)return Math.sign(r.look-x)||1
+  if(g.near===o||g.cine.running&&g.cine.who===this.folkName(o))return Math.sign(g.p.x-x)||1
+  return o.after&&this.s.flags[o.after]&&o.at!=null?1:o.face}
+ folkPose(o){const g=this.g,own=this.f.ride?.folk?.[o.id];if(own?.state)return own.state;return g.cine.running&&g.cine.who===this.folkName(o)?'talk':'idle'}
+ folkName(o){return Array.isArray(o.name)?o.name[0]:o.name}
+ // Puspakencana Gate, first sight: the camera runs right to the guards at the inner gate, holds, comes back to the two
+ // of them, and they talk it over.
+ gatePan(){const g=this.g,f=this.f,p=g.p,d=g.d,gy=g.level.ground;$('prompt').hidden=true;p.face=d.face=1
+  const home=p.x+31,far=GATE_GUARD+35
+  f.ride={kind:'stage',t:0,cinematic:true,focus:home,tick:dt=>{const r=f.ride;p.vx=d.vx=0;p.y=d.y=gy;p.state=d.state='idle'
+   if(g.cine.running){g.cine.tick(dt);return}
+   if(r.said)return
+   r.t+=dt;const out=ease(Math.min(1,(r.t-.4)/2.2)),back=ease(Math.min(1,Math.max(0,(r.t-4)/1.6)))
+   r.focus=Math.round(home+(far-home)*out-(far-home)*back)
+   if(r.t>=5.8){r.said=true;f.say('iiiGate',()=>{f.ride=null;g.flag('iii_gate')},{focus:Math.round((p.x+d.x)/2)+40})}}}}
  // Under the tarp and through the gate: Najwa and Daffa climb in, the cart rolls to the inner gate, the guard waves
  // Pak Tarno on, and the fade carries them up into the city.
  startCart(){const g=this.g,f=this.f;g.keys.clear();g.p.vx=g.d.vx=0;f.spot.iii_tarno=-9999
   f.ride={kind:'cart',phase:'board',t:0,cx:CART.x,warp:{},tick:dt=>this.cartTick(dt)}}
- cartTick(dt){const g=this.g,f=this.f,r=f.ride,p=g.p,d=g.d,gy=g.level.ground;r.t+=dt;p.vx=d.vx=0
+ cartTick(dt){const g=this.g,f=this.f,r=f.ride,p=g.p,d=g.d,gy=g.level.ground;p.vx=d.vx=0
+  // a ride outruns main.js, so its dialogue is ticked here (else a line waits for a second press to show)
+  if(g.cine.running){g.cine.tick(dt);return}
+  r.t+=dt
   const step=(a,to,v)=>{const k=Math.sign(to-a.x);if(Math.abs(to-a.x)<=v*dt){a.x=to;a.state='idle';return true}a.x+=k*v*dt;a.face=k;a.state='walk';return false}
   if(r.phase==='board'){const a=step(p,CART.x-14,70),b=step(d,CART.x-26,70);d.distance=(d.distance||0)+70*dt;if(a&&b){r.phase='climb';r.t=0;g.fx('rustle')}}
   else if(r.phase==='climb'){const k=Math.min(1,r.t/.5);r.warp={najwa:{alpha:1-k,dy:-6*k},daffa:{alpha:1-Math.max(0,k*1.4-.4),dy:-6*k}};if(k>=1){r.warp={najwa:{alpha:0},daffa:{alpha:0}};r.phase='roll';r.t=0;r.rolled=0}}
   else if(r.phase==='roll'||r.phase==='through'){const v=r.phase==='roll'?62:74;r.cx+=v*dt;r.rolled+=v*dt;if(r.rolled>40){r.rolled=0;g.fx('cart-roll')}
-   if(r.phase==='roll'&&r.cx>=CART.gate){r.cx=CART.gate;r.phase='check';f.say('iiiCartCheck',()=>{r.phase='through'},{focus:CART.gate+60})}
+   if(r.phase==='roll'&&r.cx>=CART.gate){r.cx=CART.gate;r.phase='check';f.say('iiiCartCheck',()=>{r.phase='through'},{focus:Math.round((CART.gate+41+GATE_GUARD)/2)})}
    if(r.phase==='through'&&r.cx>1040&&!r.gone){r.gone=true;f.go('capitalSquare',CART.square)}}
   if(r.phase!=='board'&&r.phase!=='climb'){p.x=Math.min(1060,r.cx);d.x=p.x-1}
   p.y=gy;d.y=gy}
