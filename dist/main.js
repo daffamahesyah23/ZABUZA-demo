@@ -189,6 +189,7 @@ class Game{
  input(){
   const press=(code,repeat=false)=>{
    // A ride locks movement, but dialogue spoken during it (the raft crossing) can still be advanced.
+   if(code==='KeyK'&&!repeat&&this.forest.ride?.onK&&!this.cine.running&&!this.ui.screen){this.forest.ride.onK();return true}
    if(this.busy||this.forest.ride&&!(this.cine.running&&['Space','Enter','KeyE'].includes(code))||this.ui.screen==='forestTitle')return true
    if(!repeat&&this.ui.key(code))return true
    if(this.mode!=='play'||this.ui.screen)return false
@@ -218,7 +219,7 @@ class Game{
    const c=$('runner').getContext('2d');c.clearRect(0,0,120,60);drawActor(c,'najwa',60,56,{state:'run',time:this.time,weapon:this.s?.equipped})
    $('runner').style.left=(10+this.loadingProgress*80)+'%'
   }
-  const combat=this.mode==='play'&&this.level?.combat&&!this.cine.running&&!this.encounter?.stage&&!this.ui.screen&&!this.busy
+  const combat=this.mode==='play'&&this.level?.combat&&!this.cine.running&&!this.forest.ride?.cinematic&&!this.encounter?.stage&&!this.ui.screen&&!this.busy
   $('abilities').hidden=!combat
   $('game').classList.toggle('combat-controls',combat)
   if(combat){const buttons=$('abilities').children;buttons[0].style.setProperty('--cool',Math.max(0,this.p.attackCooldown/basicAttackCooldown));buttons[1].style.setProperty('--cool',Math.max(0,this.p.dashCooldown/2));buttons[0].disabled=this.p.attackCooldown>0;buttons[1].disabled=this.p.dashCooldown>0||!this.p.onGround;buttons[2].disabled=!count(this.s,tonic);buttons[2].querySelector('small').textContent='Tonic × '+count(this.s,tonic)}

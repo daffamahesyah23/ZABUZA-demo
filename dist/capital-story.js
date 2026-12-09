@@ -46,7 +46,7 @@ export const capitalPlaces={royalroad:'Jalan Kerajaan Lama',sendang:'Desa Sendan
  palaceThrone:'Ruang Takhta',palacePrison:'Penjara Para Pemberi',capitalNight:'Di Luar Tembok'}
 // Foot lines follow the user's paintings (dist/assets/backgrounds/ch3), drawn 1:1.
 export const capitalMaps={
- royalroad:map('The Old Royal Road','Toward Puspakencana',296,[link('sendang',1050,'Walk on to Sendang','Lanjut ke Sendang')],{combat:true,start:60}),
+ royalroad:map('The Old Royal Road','Toward Puspakencana',296,[link('sendang',1050,'Walk on to Sendang','Lanjut ke Sendang')],{combat:true,start:60,enemies:[['boar',620],['boar',700],['boar',860]]}),
  sendang:map('Sendang Village','Sendang',298,[link('sendangSpring',30,'Sendang Spring','Mata Air Sendang',true),link('capitalGate',1050,'Take the road to the capital','Ambil jalan ke ibu kota')],{combat:true,start:120}),
  sendangSpring:map('Sendang Spring','Sendang',312,[link('sendang',1050,'Sendang Village','Desa Sendang',true)],{combat:true,start:1000}),
  capitalGate:map('Puspakencana Gate','Puspakencana',312,[link('capitalSquare',1050,'Through the inner gate','Lewat gerbang dalam')],{start:60}),

@@ -24,6 +24,11 @@ export const capitalLines={
   ['Daffa','Sounds like something out of a song. Fine. Dawn Rush.','Kayak judul lagu. Oke deh. Terjang Fajar.'],
   ['Daffa','Good thing I only swung the flat of my sword.','Untung aku cuma ngayunin sisi datar pedangnya.']
  ],
+ iiiBoars:[
+  ['Daffa','Wild boars. Three of them, and they’ve caught our scent.','Celeng. Tiga ekor, udah nyium bau kita tuh.'],
+  ['Daffa','They only charge in a straight line. Let them come close, then rush through two at once.','Mereka nyeruduknya cuma lurus. Biarin deket dulu, terus terjang dua sekaligus.'],
+  ['Najwa','Through them, not into them. Got it.','Nembus, bukan nabrak. Oke.']
+ ],
  iiiRoad:[
   ['Najwa','“Puspakencana, twelve leagues.” And a lily on top.','“Puspakencana, dua belas liga.” Ada lambang lili di atasnya.'],
   ['Najwa','The same lily as the device we cut out of the guardian.','Lili yang sama kayak di alat yang kita lepas dari penjaga itu.'],
@@ -313,6 +318,16 @@ export const capitalLines={
   ['Daffa','Welcome. This is what it feels like for the rest of us.','Selamat datang. Begini rasanya jadi kami semua.'],
   ['The Crown','You think a wound will end me? My death was given away long ago. It already has somewhere to go.','Kau kira luka bisa mengakhiriku? Kematianku sudah lama diberikan. Ia sudah punya tempat untuk dibuang.'],
   ['Najwa','I don’t need you dead. I need you down.','Aku nggak butuh kamu mati. Aku cuma butuh kamu jatuh.']
+ ],
+ // the Royal Muster: at half his strength he calls ten wardens up out of the marble around her
+ iiiMuster:[
+  ['The Crown','Enough. Puspakencana does not fight its own battles. It has never needed to.','Cukup. Puspakencana tidak bertarung sendiri. Tidak pernah perlu.'],
+  ['The Crown','Rise, my wardens. All of you.','Bangkitlah, para penjagaku. Semuanya.'],
+  ['Daffa','Najwa, ten of them! I can’t reach you from here!','Najwa, ada sepuluh! Aku nggak bisa nyampe ke situ!']
+ ],
+ iiiMusterAfter:[
+  ['Daffa','…All ten. In one breath.','…Sepuluh-sepuluhnya. Dalam satu tarikan napas.'],
+  ['Najwa','Light arrives before the shadow can move. You taught me that.','Cahaya datang sebelum bayangan sempat gerak. Kamu yang ngajarin.']
  ],
  // the decisive blow: the staff shattered, the Crown on one knee
  iiiCrownFall:[

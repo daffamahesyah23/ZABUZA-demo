@@ -5,6 +5,8 @@
   lilywardenbare  the same construct once its shield is broken: a splintered rim on the arm, the lily-staff in both hands
   ashshade        what is left of a death that was thrown away: a hunched shape of ash that crawls along the channels,
                   ember cracks through it and flakes lifting off its back (combat.js `shade`)
+  roadboar        a wild boar of the royal road (celeng): a bristled ridge down the back, a grey snout disk, ivory
+                  tusks; it backs off, paws and charges in a straight line (combat.js `boar`)
 
 Same frame format as the Chapter I–II creatures: 80x56 cells, feet at (39, 51), facing right, rows
 idle 8 / walk 8 / attack 8 / hurt 4 / defeat 8 (actors.js CREATURE). The painting helpers are Chapter II's
@@ -25,6 +27,9 @@ BRASS=[hexc(c) for c in ['#4a3414','#7a5a24','#a8843a','#d0aa52','#f0d488']]
 MAROON=[hexc(c) for c in ['#3a1016','#5a1c22','#7a2a30','#9a3a3e']]
 ASH=[hexc(c) for c in ['#141214','#26232a','#3a363c','#5a5458','#8a8486']]
 GOLD=hexc('#e8c45a');GLOW=hexc('#fff0b0')
+BOAR=[hexc(c) for c in ['#1c1612','#342a22','#4e4034','#6c5a48','#8e7a62']]
+SNOUT=[hexc(c) for c in ['#4a3a36','#7a625a','#a08880']]
+TUSK=[hexc('#c8bca0'),hexc('#f2ead6')]
 
 def lily(c,x,y,col,hi):
     # a 5x6 lily: a centre petal, two curled side petals, a band and a foot
@@ -124,7 +129,58 @@ def shade(row,f,n):
         for i in range(f*3):c.put(AX+bx-10+((i*7)%22),AY+by-4-((i*5)%(4+f*2)),ASH[3 if i%2 else 4])
     return c.im
 
-PAINTERS=dict(lilywarden=lambda r,f,n:warden(r,f,n),lilywardenbare=lambda r,f,n:warden(r,f,n,True),ashshade=shade)
+def boar(row,f,n):
+    c=Canvas();ph=2*pi*f/n
+    bob=0;lean=0;head=0;legs=[0,0,0,0];paw=0;fall=0;tail=[0,1,0,-1][f%4]
+    if row=='idle':bob=1 if f in (2,3,4) else 0;head=1 if f in (5,6) else 0
+    if row=='walk':
+        k=sin(ph);legs=[k*3,-k*3,-k*3,k*3];bob=1 if abs(k)>.7 else 0
+    if row=='attack':
+        # a paw at the ground, head down, then the charge with the tusks thrown up
+        lean=[-1,-2,-2,3,6,7,5,2][f];head=[1,2,3,3,2,-1,-2,0][f];paw=[0,2,-1,0,0,0,0,0][f];bob=[0,1,1,0,0,0,0,0][f]
+        legs=[0,0,0,0] if f<3 else [4,-3,-3,4] if f%2 else [-3,4,4,-3]
+    if row=='hurt':lean=[-3,-4,-2,-1][f];head=-1
+    if row=='defeat':fall=[0,1,2,4,5,6,6,6][f];lean=-1
+    bx=lean;by=-12+bob+fall
+    # far legs, darker; short and thick, with a split hoof
+    for i,hx in enumerate((bx+8,bx-8)):
+        sw=legs[2+i];fy=-1 if fall<4 else by+5
+        c.limb([(hx,by+3),(hx+sw*.5,by+7),(hx+sw,fy)],2.0,1.4,BOAR[:3]);c.dot(round(hx+sw)-1,fy,BOAR[0],3,1)
+    # a short tail with a tuft
+    c.limb([(bx-13,by-2),(bx-16,by-1+tail),(bx-17,by+2+tail)],1.0,.6,BOAR[1:4]);c.dot(bx-18,by+2+tail,BOAR[0],2,2)
+    # the body: a deep barrel, heavier at the shoulder, a bristled ridge down the back
+    c.poly([(bx-15,by-1),(bx-13,by-5),(bx-6,by-7),(bx+3,by-9),(bx+10,by-8),(bx+14,by-4),(bx+14,by+4),(bx+8,by+7),(bx-6,by+7),(bx-13,by+5)],BOAR,.08)
+    # the ridge: a crest of bristles that rises over the shoulder and stands up when it charges
+    up=1 if row=='attack' and 2<=f<=5 else 0
+    for i,x in enumerate(range(-12,11,2)):
+        top=by-6-round(3*sin(pi*(x+12)/24))+(1 if x<-6 else 0)
+        h=2+(i%2)+up+(1 if -2<x<8 else 0)
+        c.dot(bx+x,top-h+1,BOAR[0],1,h);c.dot(bx+x+1,top-h+2+(i%2),BOAR[3] if i%3 else BOAR[2],1,1)
+    # coarse hair: short dark strokes on the flank, a lighter belly line
+    for x,y in ((-8,-2),(-4,0),(0,-3),(-6,3),(2,1),(5,-4)):c.dot(bx+x,by+y,BOAR[1],2,1)
+    c.dot(bx-9,by+5,BOAR[3],12,1)
+    # near legs
+    for i,hx in enumerate((bx+10,bx-6)):
+        sw=legs[i]+(paw if i==0 else 0);fy=-1-(abs(paw) if i==0 else 0) if fall<4 else by+5
+        c.limb([(hx,by+3),(hx+sw*.5,by+7),(hx+sw,fy)],2.2,1.5,BOAR[1:]);c.dot(round(hx+sw)-1,fy,BOAR[0],3,1)
+    # the head: a long wedge down to the snout disk, a small ear, a red-brown eye, tusks curling up
+    hx,hy=bx+15,by-1+head
+    c.poly([(hx-8,hy-6),(hx-1,hy-5),(hx+6,hy-1),(hx+9,hy+2),(hx+8,hy+5),(hx,hy+5),(hx-8,hy+4)],BOAR,.15)
+    c.poly([(hx-6,hy-6),(hx-4,hy-11),(hx-2,hy-6)],BOAR[1:],.2)
+    c.dot(hx+8,hy+1,SNOUT[1],2,4);c.dot(hx+9,hy+2,SNOUT[0],1,1);c.dot(hx+8,hy+1,SNOUT[2],1,1)
+    c.dot(hx-1,hy-3,hexc('#7a2a1a'),2,1);c.dot(hx-1,hy-3,hexc('#d8a070'),1,1)
+    up=1 if row=='attack' and f in (4,5) else 0
+    c.dot(hx+5,hy+3-up,TUSK[0],2,1);c.dot(hx+6,hy+1-up,TUSK[1],1,2);c.dot(hx+7,hy-up,TUSK[1],1,1)
+    c.outline()
+    if row=='attack' and f in (0,1,2):
+        # dust kicked by the pawing hoof
+        for i in range(f+2):c.put(AX+bx+12+i*2-f,AY-2-(i%2)-f%2,MARBLE[2])
+    if row=='walk' and f in (0,4):c.put(AX+bx-10,AY-1,MARBLE[1])
+    if row=='defeat':
+        c.fade([1,1,.9,.75,.6,.42,.25,.1][f])
+    return c.im
+
+PAINTERS=dict(lilywarden=lambda r,f,n:warden(r,f,n),lilywardenbare=lambda r,f,n:warden(r,f,n,True),ashshade=shade,roadboar=boar)
 def atlas(kind):
     sheet=Image.new('RGBA',(CW*8,CH*5))
     for r,(name,n) in enumerate(ROWS.items()):

@@ -22,8 +22,22 @@ function glow(c,x,y,r,a,rgb='255,226,150'){if(a<=0)return;const g=c.createRadial
 // The king's head for the dialogue portrait, cut from the atlas's first idle frame.
 export function drawCrownPortrait(c,size=50){if(!sheet.complete||!sheet.naturalWidth)return;c.save();c.imageSmoothingEnabled=false
  c.fillStyle='#2a1418';c.fillRect(0,0,size,size);c.drawImage(sheet,AX-13,AY-66,26,26,0,0,size,size);c.restore()}
-// Where the staff's lily blooms in each frame of the cast row (from tools/paint_crown.py), from the feet, facing right.
-export const CAST_TIP=[[13,-65],[10,-72],[7,-80],[6,-84],[6,-83],[6,-84],[6,-83],[8,-76]]
+// Where the staff's lily blooms in every frame (from tools/paint_crown.py), from the feet, facing right.
+export const STAFF_TIP={idle:[[14,-65],[14,-65],[14,-66],[14,-66],[14,-66],[14,-66],[14,-65],[14,-65]],glide:[[23,-62],[23,-63],[23,-64],[23,-63],[23,-62],[23,-63],[23,-64],[23,-63]],slash:[[13,-65],[-18,-65],[-35,-46],[-35,-31],[47,-51],[56,-21],[51,-36],[29,-60]],cast:[[13,-65],[11,-72],[7,-80],[6,-84],[6,-83],[6,-84],[6,-83],[8,-76]],drain:[[22,-64],[32,-60],[37,-56],[37,-56],[37,-56],[29,-61]],hurt:[[-5,-62],[-6,-62],[-5,-62],[-3,-62]],kneel:[[18,-59],[18,-56],[18,-53],[15,-66],[15,-66],[15,-66],[15,-66],[15,-66]]}
+export function staffTip(row,f,x,y,face){const p=STAFF_TIP[row]?.[f];return p?[x+face*p[0],y+p[1]]:null}
+// A thread of light from the staff to a conduit's lily: a soft white glow, a white edge, a yellow-white core, and bright
+// beads that flow along it toward the lily, each with a fading tail. `a` is how far it has run out (0..1).
+export function drawThread(c,sx,sy,ex,ey,a,t,{alpha=1,arc=30,pulses=3,speed=.55}={}){
+ const step=1/(Math.abs(ex-sx)+Math.abs(ey-sy)+40),pt=u=>[Math.round(sx+(ex-sx)*u),Math.round(sy+(ey-sy)*u-Math.sin(Math.PI*u)*arc)]
+ c.save();c.globalAlpha=alpha;c.globalCompositeOperation='lighter'
+ for(let u=0;u<=a;u+=step*2){const [x,y]=pt(u);c.fillStyle='rgba(255,255,255,.035)';c.fillRect(x-4,y-4,10,10)}
+ c.globalCompositeOperation='source-over'
+ for(let u=0;u<=a;u+=step){const [x,y]=pt(u);c.fillStyle='rgba(255,255,255,.8)';c.fillRect(x-1,y-1,4,4)}
+ for(let u=0;u<=a;u+=step){const [x,y]=pt(u);c.fillStyle=(u*70-t*30|0)%5?'#fff1b8':'#fffdf2';c.fillRect(x,y,2,2)}
+ for(let i=0;i<pulses;i++){const h=(t*speed+i/pulses)%1;if(h>a)continue
+  for(let k=13;k>=0;k--){const u=h-k*step*2.4;if(u<0)continue;const [x,y]=pt(u);if(k<2){c.fillStyle='#ffffff';c.fillRect(x-1,y-1,4,4)}else{c.fillStyle=`rgba(255,${246-k*3},${200-k*7},${1-k/14})`;c.fillRect(x,y,2,2)}}
+  const [x,y]=pt(h),gr=c.createRadialGradient(x+1,y+1,1,x+1,y+1,9);gr.addColorStop(0,'rgba(255,255,255,.65)');gr.addColorStop(1,'rgba(255,255,255,0)');c.globalCompositeOperation='lighter';c.fillStyle=gr;c.fillRect(x-8,y-8,18,18);c.globalCompositeOperation='source-over'}
+ c.restore()}
 // One frame of the atlas at a foot position. `white` draws the hit flash.
 let flashSheet=null
 function whiteSheet(){if(flashSheet||!sheet.complete||!sheet.naturalWidth||typeof document==='undefined')return flashSheet
@@ -106,6 +120,7 @@ export class Crown{
    return}
   this.hp-=amount;this.poise+=amount
   if(this.hp<=1){this.hp=1;this.yieldTo();return}
+  if(this.phase===3&&!this.mustered&&this.hp<=this.max*.5){this.mustered=true;this.mode='turn';this.anim=0;this.hazards=[];this.streams=[];for(const e of g.enemies)e.hp=0;g.forest.capital.crownMuster?.();return}
   if(this.poise>=130&&this.mode!=='attack'){this.poise=0;this.mode='stagger';this.timer=1.4;this.anim=0;this.hazards=this.hazards.filter(h=>h.age>=0&&h.kind!=='stamp');g.fx('heavy');g.shake=.25}
  }
  // At the end he cannot die: he folds to one knee and waits for the last blow.
@@ -217,6 +232,8 @@ export class Crown{
   if(this.phase===3&&this.fighting&&Math.random()<.4)this.parts.push({x:this.x+(Math.random()-.5)*24,y:this.y-30-Math.random()*20,vx:(Math.random()-.5)*10,vy:-8,life:1.2,age:0,color:Math.random()<.5?'#6a6058':'#4a443c',s:1,grav:20})
   drawCrownFrame(c,row,f,this.x,this.y,this.face,{white:this.hurt>0&&Math.floor(this.hurt*40)%2===0})
   if(this.phase<3&&this.hurt>0)drawCrownFrame(c,row,f,this.x,this.y,this.face,{white:true,alpha:.4})
+  // while he is whole he is bound to every live conduit by a thread that never stops flowing toward the lily
+  if(this.phase<3&&['approach','chase','warn','attack','recover','drain','stagger'].includes(this.mode)){const tip=staffTip(row,f,this.x,this.y,this.face);if(tip)for(const [i,k] of this.conduits.entries())if(k.live)drawThread(c,tip[0],tip[1],k.x,gy-82,1,t+i*.37,{alpha:.55,arc:24,pulses:2})}
   // the streams: a bright head, a trail of gold, arcing from his chest over to the lily
   for(const s of this.streams){const k=clamp(s.t/.7,0,1),[x0,y0]=s.from,x1=s.k.x,y1=gy-82,at=u=>[x0+(x1-x0)*u,y0+(y1-y0)*u-Math.sin(Math.PI*u)*48]
    // the trail it leaves, fading, then the bright head: ink underneath so it reads on the marble

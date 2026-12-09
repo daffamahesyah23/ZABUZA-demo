@@ -4,7 +4,8 @@ import {RushLesson} from './capital-lesson.js'
 import {SpringBoard,YardBoard,DialBoard,CatalogueBoard,InkBoard,ThreadsBoard,SealBoard} from './capital-boards.js'
 import {SecondSeal,drawOpenSeal} from './second-seal.js'
 import {drawCapitalProp} from './capital-art.js'
-import {Crown,THRONE,CAST_TIP,drawConduit,drawCrownFrame} from './crown.js'
+import {Crown,THRONE,STAFF_TIP,drawThread,drawConduit,drawCrownFrame} from './crown.js'
+import {Muster} from './muster.js'
 import {drawProp} from './props.js'
 const $=id=>document.getElementById(id)
 // Pak Tarno's cart at the Puspakencana grain yard, where it stops for the guard, and where they climb out above.
@@ -56,7 +57,10 @@ export class Capital{
   return false}
  // Outside the walls Daffa sits by the fire, as he did the night the journey began.
  camp(){const g=this.g,d=g.d;this.camping=g.s.scene==='capitalNight';if(!this.camping)return false;d.x=352;d.y=g.level.ground;d.vx=0;d.face=-1;d.state='sit';return true}
- tick(dt){const g=this.g,f=this.f,a=this.lesson;if(!a)return
+ tick(dt){const g=this.g,f=this.f,a=this.lesson,s=this.s
+  // the road's boars: Daffa sees them first, the moment after the lesson
+  if(s.scene==='royalroad'&&s.flags.iii_rush&&!s.flags.iii_boars&&!f.ride&&g.p.x>=470&&g.enemies.some(e=>e.hp>0)){g.keys.clear();f.say('iiiBoars',()=>g.flag('iii_boars'),{focus:g.p.x+150});return}
+  if(!a)return
   a.tick(dt)
   if(a.done){this.lesson=null;f.complete(a.o)
    f.banner(f.tr('NEW SWORD ART ACQUIRED','JURUS PEDANG BARU'),f.tr('Dawn Rush · Light arrives before the shadow can move.','Terjang Fajar · Cahaya tiba sebelum bayangan sempat bergerak.'),()=>f.say('iiiRushDone',null,{focus:g.d.x}))}
@@ -85,27 +89,22 @@ export class Capital{
     if(r&&r.phase!=='board'&&r.phase!=='climb')g.render.actor('tarno',x+41,gy,r.phase==='check'?'idle':'walk',1)}}
   if(s.scene==='palaceThrone'){if(this.crown)this.crown.draw(c,t);else for(const x of [250,560,1010])drawConduit(c,x,gy,t,{live:false})
    // the threads the Crown shows them as he takes the floor: from his staff to each conduit's lily
-   const r=this.f.ride;if(r?.threads&&this.crown){const cr=this.crown,[tx,ty]=CAST_TIP[cr.turnPose?.[0]==='cast'?cr.turnPose[1]:4],sx=cr.x+cr.face*tx,sy=cr.y+ty
+   const r=this.f.ride;if(r?.threads&&this.crown){const cr=this.crown,[tx,ty]=STAFF_TIP.cast[cr.turnPose?.[0]==='cast'?cr.turnPose[1]:4],sx=cr.x+cr.face*tx,sy=cr.y+ty
    // the staff's lily glows where the threads leave it
    {const gr=c.createRadialGradient(sx+1,sy+1,1,sx+1,sy+1,10);gr.addColorStop(0,`rgba(255,255,255,${.7*Math.min(1,r.threads*3)})`);gr.addColorStop(1,'rgba(255,255,255,0)');c.save();c.globalCompositeOperation='lighter';c.fillStyle=gr;c.fillRect(sx-9,sy-9,20,20);c.restore()}
    for(const [i,k] of cr.conduits.entries()){const a=Math.max(0,Math.min(1,(r.threads-i*.3)/.3));if(!a)continue
-    const pt=u=>[Math.round(sx+(k.x-sx)*u),Math.round(sy+(gy-82-sy)*u-Math.sin(Math.PI*u)*30)]
-    // a soft white glow, a white outline, and a yellow-white core that shimmers toward the lily
-    const step=1/(Math.abs(k.x-sx)+Math.abs(gy-82-sy)+40)
-    c.save();c.globalCompositeOperation='lighter'
-    for(let u=0;u<=a;u+=step*2){const [x,y]=pt(u);c.fillStyle='rgba(255,255,255,.035)';c.fillRect(x-4,y-4,10,10)}
-    c.restore()
-    for(let u=0;u<=a;u+=step){const [x,y]=pt(u);c.fillStyle='rgba(255,255,255,.8)';c.fillRect(x-1,y-1,4,4)}
-    for(let u=0;u<=a;u+=step){const [x,y]=pt(u);c.fillStyle=(u*60-g.time*24|0)%4?'#fff1b8':'#fffdf2';c.fillRect(x,y,2,2)}
-    if(a<1){const [x,y]=pt(a),gr=c.createRadialGradient(x+1,y+1,1,x+1,y+1,12);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(1,'rgba(255,255,255,0)');c.save();c.globalCompositeOperation='lighter';c.fillStyle=gr;c.fillRect(x-11,y-11,24,24);c.restore();c.fillStyle='#ffffff';c.fillRect(x-1,y-1,4,4)}}}}
+    drawThread(c,sx,sy,k.x,gy-82,a,g.time+i*.37)
+    if(a<1){const u=a,x=Math.round(sx+(k.x-sx)*u),y=Math.round(sy+(gy-82-sy)*u-Math.sin(Math.PI*u)*30),gr=c.createRadialGradient(x+1,y+1,1,x+1,y+1,12);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(1,'rgba(255,255,255,0)');c.save();c.globalCompositeOperation='lighter';c.fillStyle=gr;c.fillRect(x-11,y-11,24,24);c.restore();c.fillStyle='#ffffff';c.fillRect(x-1,y-1,4,4)}}}}
   if(s.scene==='palacePrison'&&s.flags.iii_crown){c.save();c.filter='brightness(0.7) sepia(0.2)';drawCrownFrame(c,'chained',Math.floor(t*2.5)%4,CELL.x,CELL.floor,-1);c.restore()
    const r=this.f.ride,k=r?.door!=null?r.door:s.flags.iii_lock?1:0;if(k>0)this.drawDoor(c,k)}
   if(s.scene==='capitalNight'){drawProp(c,'campfire',330,gy,{time:t,active:true});const k=.3+.06*Math.sin(t*9)+.04*Math.sin(t*23),gr=c.createRadialGradient(330,gy-10,2,330,gy-10,60);gr.addColorStop(0,`rgba(255,170,90,${k})`);gr.addColorStop(1,'rgba(255,170,90,0)');c.save();c.globalCompositeOperation='lighter';c.fillStyle=gr;c.fillRect(270,gy-70,120,80);c.restore()}
   if(s.scene==='engineSeal'){if(this.f.ride instanceof SecondSeal)this.f.ride.draw(c);else if(s.secondSeal||s.flags.iii_seal)drawOpenSeal(c,t)}
-  this.lesson?.draw(c,t)
+  this.lesson?.draw(c,t);if(this.f.ride instanceof Muster)this.f.ride.draw(c,t)
  }
  // drawn over the actors: the Crown's falling seals, waves and marks
- front(c,t){this.crown?.front(c,t)}
+ front(c,t){this.crown?.front(c,t);if(this.f.ride instanceof Muster)this.f.ride.front(c,t)
+  // a warden left reeling by a rush: three gold sparks circling over its helm
+  for(const e of this.g.enemies)if(e.hp>0&&e.dazed>0)for(let i=0;i<3;i++){const a=t*7+i*2.09,x=Math.round(e.x+Math.cos(a)*9),y=Math.round(e.y-50+Math.sin(a)*3);c.fillStyle=Math.sin(a)>0?'#fff0b0':'#c9a24a';c.fillRect(x,y,2,2)}}
  // screen-space, over everything: the living map, and the Crown's flash
  over(c){const r=this.f.ride;if(r?.map)this.drawMap(c,r);const cr=this.crown;if(cr?.flash>0){c.fillStyle=`rgba(255,250,232,${Math.min(.9,cr.flash)})`;c.fillRect(0,0,640,360)}}
  hud(){const c=this.crown;return c&&!this.s.flags.iii_crown&&['approach','chase','warn','attack','recover','drain','stagger','yield'].includes(c.mode)?c:null}
@@ -128,6 +127,12 @@ export class Capital{
   f.say(n===2?'iiiCrownDrain':'iiiCrownBleeds',()=>{c.turnPose=null;c.phase=n;if(n===3){c.hp=c.max;c.poise=0}c.mode='approach';c.timer=1.2;c.anim=0;g.flag(n===2?'iii_drain':'iii_cut');g.notify(this.goal())},{focus:Math.round((g.p.x+c.x)/2)})}
  conduitHint(phase){const g=this.g,f=this.f,t=performance.now();if(t-(this.hinted||0)<6000)return;this.hinted=t
   g.notify(phase===1?f.tr('The conduit hums and turns the blade aside.','Saluran itu berdengung dan menangkis tebasanmu.'):f.tr('Daffa: Only Crescent Break cuts a conduit! (L)','Daffa: Cuma Crescent Break yang bisa motong saluran! (L)'))}
+ // The Royal Muster (half strength, third phase): ten wardens rise around Najwa and wait on a K. Each attempt has it;
+ // the words around it come only the first time.
+ crownMuster(){const g=this.g,f=this.f,c=this.crown,first=!g.s.flags.iii_muster;g.keys.clear();g.p.vx=0;$('prompt').hidden=true;c.turnPose=['cast',4];c.face=Math.sign(g.p.x-c.x)||-1
+  const run=()=>{f.ride=new Muster(g,f,c,()=>{f.ride=null;c.turnPose=null;c.hp=Math.max(2,c.hp-Math.round(c.max*.18));c.mode='stagger';c.timer=2.6;c.anim=0;c.poise=0;c.hurt=.14;g.shake=.5;g.fx('heavy')
+   if(first){g.flag('iii_muster');f.say('iiiMusterAfter',null,{focus:g.p.x-60})}})}
+  if(first)f.say('iiiMuster',run,{focus:Math.round((g.p.x+c.x)/2)});else run()}
  crownYield(){const g=this.g,f=this.f;g.notify(f.tr('He is down on one knee. Now, Najwa! (J)','Dia berlutut. Sekarang, Najwa! (J)'))}
  // The decisive blow has landed: the shards settle, he speaks from his knee, and the fade takes them down to the cells.
  crownFallen(){const g=this.g,f=this.f,c=this.crown,p=g.p,d=g.d,gy=g.level.ground;g.keys.clear();$('prompt').hidden=true
@@ -202,8 +207,10 @@ export class Capital{
    if(Math.abs(to-d.x)>1.5&&r.t<2.5){d.x+=k*72*dt;d.face=k;d.state='walk';d.distance=(d.distance||0)+72*dt;p.face=Math.sign(d.x-p.x)||1;p.state='idle';return}
    d.x=to;d.state='idle';d.face=Math.sign(p.x-d.x)||-1;p.face=-d.face;f.ride=null;then()}}}
  // A warden's shield turned the blade: Daffa calls the answer, at most once every few seconds.
- guarded(){const g=this.g,f=this.f,t=performance.now();if(t-(this.hinted||0)<6000)return;this.hinted=t
-  g.notify(g.s.flags.ii_training?f.tr('Daffa: The shield eats every cut. Crescent Break, Najwa! (L)','Daffa: Perisainya nelen semua tebasan. Crescent Break, Najwa! (L)'):f.tr('Daffa: The shield eats every cut!','Daffa: Perisainya nelen semua tebasan!'))}
+ guarded(){const g=this.g,f=this.f,t=performance.now();if(t-(this.guardHinted||0)<6000)return;this.guardHinted=t
+  g.notify(f.tr('Daffa: The shield only faces front! Rush through it (K), or split it with Crescent Break (L)!','Daffa: Perisainya cuma di depan! Terjang tembus (K), atau belah pakai Crescent Break (L)!'))}
+ // a Dawn Rush carried her through a warden's guard: the first time, Daffa says what it opened
+ flanked(){const g=this.g,f=this.f;if(this.flankTold)return;this.flankTold=true;g.notify(f.tr('Daffa: You’re behind it, its back is bare. Cut!','Daffa: Kamu di belakangnya, punggungnya kebuka. Tebas!'))}
  complete(o){const g=this.g,s=this.s,f=this.f,id=o.id.slice(4)
   if(id==='seal'){s.secondSeal=true;g.fx('stone-gate');f.banner(f.tr('SECOND SEAL BROKEN','SEGEL KEDUA PECAH'),f.tr('2 / 3 SEALS','2 / 3 SEGEL'),()=>f.say('iiiSealOpen',null,{focus:SEAL_FOCUS}))}
   if(id==='crown')s.exp+=400

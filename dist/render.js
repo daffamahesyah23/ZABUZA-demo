@@ -10,7 +10,7 @@ import {attacks} from './combat.js'
 import {$} from './ui.js'
 const guardian=new Image();guardian.src='assets/bosses/guardian.png'
 // Chapter II dresses the shared enemy AIs as Everwold's root-born monsters.
-const FOREST_LOOK={wolf:'thornhound',wisp:'sporemoth',bark:'rootling',slime:'rootling',warden:'lilywarden',shade:'ashshade'}
+const FOREST_LOOK={wolf:'thornhound',wisp:'sporemoth',bark:'rootling',slime:'rootling',warden:'lilywarden',shade:'ashshade',boar:'roadboar'}
 // The planted sole and swinging boot move in opposition to the hips.
 function walkingGuardian(c,frame,distance){
  const phase=distance*2*Math.PI/52,weight=Math.round(Math.abs(Math.cos(phase))*1.8)
@@ -116,10 +116,10 @@ export class Renderer{
   const focus=g.encounter.stage?g.encounter.focus:cine.running&&cine.focus!==null?cine.focus:g.forest.active&&g.forest.ride?.focus!=null?g.forest.ride.focus:p.x+p.face*31
   const reveal=s.scene==='meadow'&&p.x<480?1+.07*Math.max(0,1-p.x/480):1
   const closeup={fatal:2.2,line:1.76,advance:2.18,core:3.65,fracture:1.8}
-  const desired=g.encounter.stage?(closeup[g.encounter.stage]||1.1):cine.running?(cine.mode==='ending'&&cine.finishWait?1:['throne','throneReveal'].includes(cine.mode)?1.21:cine.mode==='tablet'?1.15:cine.mode==='overlook'?1+Math.max(0,.04-cine.elapsed*.01):1.055):reveal
+  const desired=g.forest.active&&g.forest.ride?.zoom&&!cine.running?g.forest.ride.zoom:g.encounter.stage?(closeup[g.encounter.stage]||1.1):cine.running?(cine.mode==='ending'&&cine.finishWait?1:['throne','throneReveal'].includes(cine.mode)?1.21:cine.mode==='tablet'?1.15:cine.mode==='overlook'?1+Math.max(0,.04-cine.elapsed*.01):1.055):reveal
   this.zoom+=(desired-this.zoom)*Math.min(1,dt*2.8)
   const gy=level.ground,z=g.config.reduced?(g.encounter.stage==='core'?2.9:1):this.zoom
-  const tight=!!closeup[g.encounter.stage]&&z>1.03
+  const tight=(!!closeup[g.encounter.stage]||!!(g.forest.active&&g.forest.ride?.zoom&&!cine.running))&&z>1.03
   const half=tight?320/z:320,camTarget=Math.max(half,Math.min(level.width-half,focus))-320
   this.cam+=(camTarget-this.cam)*Math.min(1,dt*5)
   const pivot=tight?320:Math.max(0,Math.min(640,focus-this.cam))
@@ -166,7 +166,7 @@ export class Renderer{
    c.filter='none';if(e.hp<e.max){c.fillStyle='#17201d';c.fillRect(e.x-11,e.y-35,22,3);c.fillStyle='#bd815c';c.fillRect(e.x-10,e.y-34,20*e.hp/e.max,1)}
   }
   if(g.boss)this.boss(g.boss)
-  const sleeping=g.forest.ride?.kind==='wake',riding=['cross','gate','guide'].includes(g.forest.ride?.kind)
+  const hidden=g.forest.active&&!!g.forest.ride?.hideNajwa,sleeping=g.forest.ride?.kind==='wake',riding=['cross','gate','guide'].includes(g.forest.ride?.kind)
   if((s.flags.tree||s.scene==='night')&&!sleeping){
    // During a scripted walk (boarding the raft, a cave gate, Daffa's lead) the steps win over the talking pose.
    const companion=g.d,stepping=riding&&['walk','jump'].includes(companion.state);const state=s.complete&&!g.forest.active||g.forest.training?.seated||g.forest.capital.camping?'sit':g.encounter.stage||stepping?companion.state:cine.running?(cine.mode==='ending'?'sit':cine.mode==='block'?(cine.elapsed<.72?'run':'guard'):cine.who==='Daffa'?'talk':'idle'):companion.state
@@ -178,11 +178,11 @@ export class Renderer{
   if(cine.running&&!g.encounter.stage&&!(riding&&['walk','jump'].includes(p.state))){pose=cine.mode==='opening'&&cine.elapsed<4.44?'walk':cine.mode==='ending'?'sit':cine.mode==='block'?'guard':cine.who==='Najwa'?'talk':'idle';if(cine.mode==='ending'||cine.mode==='opening')face=1;else if(cine.focus)face=direction(p.x,cine.focus)}
   if(p.invincible>.25&&p.action!=='dodge'&&!cine.running)c.globalAlpha=.72
   if(cine.running&&cine.mode==='opening'&&cine.elapsed<3.35)wakingSprite(c,cine.elapsed,p.x,p.y,s.equipped)
-  else if(!sleeping){if(!cine.running&&!g.config.reduced)for(const gh of crescentGhosts(p)){c.globalAlpha=gh.alpha;this.actor('najwa',p.x+gh.dx,p.y,'heavy',face,{weapon:s.equipped,progress:gh.progress})}
+  else if(!sleeping&&!hidden){if(!cine.running&&!g.config.reduced)for(const gh of crescentGhosts(p)){c.globalAlpha=gh.alpha;this.actor('najwa',p.x+gh.dx,p.y,'heavy',face,{weapon:s.equipped,progress:gh.progress})}
    if(!cine.running&&!g.config.reduced)for(const gh of rushGhosts(p)){c.globalAlpha=gh.alpha;this.actor('najwa',p.x+gh.dx,p.y,'light',face,{weapon:s.equipped,progress:gh.progress})}c.globalAlpha=p.invincible>.25&&p.action!=='dodge'&&!cine.running?.72:1}
   const rush=!cine.running?rushPose(p):null;if(rush)pose=rush.pose
   const cut=!cine.running&&!g.encounter.stage&&pose==='light'&&!rush?comboPose(p):null;p.comboShow=pose==='light'&&!cine.running&&!g.encounter.stage&&!!g.forest.active&&!!s.flags.ii_training
-  if(!sleeping&&!(cine.running&&cine.mode==='opening'&&cine.elapsed<3.35))this.actor('najwa',p.x+(cut?.dx||0),p.y,pose,face,{weapon:s.equipped,progress:rush?rush.progress:cut?cut.progress:g.encounter.stage==='core'&&g.encounter.pulse>0?1-g.encounter.pulse/.27:!g.encounter.stage&&!cine.running&&p.action?Math.min(1,p.actionTime/p.duration):undefined});c.globalAlpha=1
+  if(!sleeping&&!hidden&&!(cine.running&&cine.mode==='opening'&&cine.elapsed<3.35))this.actor('najwa',p.x+(cut?.dx||0),p.y,pose,face,{weapon:s.equipped,progress:rush?rush.progress:cut?cut.progress:g.encounter.stage==='core'&&g.encounter.pulse>0?1-g.encounter.pulse/.27:!g.encounter.stage&&!cine.running&&p.action?Math.min(1,p.actionTime/p.duration):undefined});c.globalAlpha=1
   if(!cine.running){drawCrescent(c,p);drawCombo(c,p);drawRush(c,p,g.config.reduced)}
   if(g.forest.active)g.forest.capital.front(c,t)
   if(cine.mode==='tablet'&&cine.running&&cine.index>=2&&cine.index<=5){c.save();c.translate(350,204);c.scale(1.8,1.8);drawProp(c,'unknownSword',0,0,{time:t,active:true});c.restore()}
