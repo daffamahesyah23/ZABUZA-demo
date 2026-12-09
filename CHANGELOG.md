@@ -321,3 +321,12 @@
 - Chapter II crossing (`cross`): Najwa realises the river runs down to the sea at Teluknaga; Daffa offers to send Suri a leaf.
 - Chapter III sluice (`iiiSluice`): Najwa asks why Teluknaga was struck first and worst when the "reservoir" sits in a guardian beside Arunika. Daffa reminds her that they reached the Heartwood through a portal, so it is close to nowhere. Najwa concludes that the roots only break into the water, every river ends at the sea, and Teluknaga is where it settles. Daffa: "Our village is the bottom of the bowl."
 - `STORY_OUTLINE.md` records the user's decision that the Heartwood lies in another dimension.
+
+## 2026-12-09 — The Ashening strikes at random along 7-B
+- The user withdrew the "why Teluknaga first" exchange: a line is switched on all at once and the sickness falls on anyone along it. The six lines in `iiiSluice` are removed; the river line on the raft stays.
+- Arunika has more than Nada now:
+  - Fatih shows the grey on his wrist when they arrive.
+  - Nada names Fatih, Bayu, Bu Sari and Pak Danu, "and me worst of all".
+  - `tools/paint_chapter2_npcs.py` gives Fatih a wrist band, Bayu two grey fingertips, Danu a forearm patch with a lifting fleck, and Sari a grey hand. The atlases and Danu's portrait column are regenerated; the tool reproduced the old atlases exactly before the change.
+- After Nada's "inspect" line, Najwa: in Teluknaga too the Ashening came in the last few years; did it start at the same time as Arunika? Daffa: it feels like it, but they need more than a feeling.
+- Chapter III archive: Daffa, "Teluknaga’s on 7-B too. We could have been the next ones it took. Lucky we cut it in time." Najwa: "Lucky for us. Not for Sendang."

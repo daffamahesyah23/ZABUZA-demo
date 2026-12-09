@@ -1029,3 +1029,20 @@ Tidak ada NPC Bab 1–2 yang muncul; Suri dan Harun cuma lewat surat.
 - Di game:
   - Bab 2, waktu nyebrang pakai getek, Najwa sadar sungai ini mengalir sampai ke Teluknaga.
   - Bab 3, di saluran bawah arsip (`iiiSluice`), Najwa bertanya kenapa Teluknaga kena duluan padahal "waduk"-nya dipasang di guardian dekat Arunika. Daffa: "Kamu inget kita masuk Heartwood lewat mana? Lewat portal. Kamu pikir tempat itu deket sama mana-mana?"
+
+### Koreksi user (2026-12-09): Ashening menyebar acak di sepanjang jalur, tidak ada yang "duluan"
+- User membatalkan dialog "kenapa Teluknaga kena duluan" (Bab 3, `iiiSluice`). Satu jalur dinyalakan bersamaan, dan penyakitnya kena **secara acak** ke siapa saja di sepanjang jalur itu. Tidak ada desa yang kena duluan atau lebih parah karena letak.
+- Ini membatalkan:
+  - keputusan "Teluknaga banyak, Arunika satu";
+  - alasan hulu/muara (mengendap di muara);
+  - kesimpulan Najwa di saluran soal portal dan "dasar mangkuk".
+- Yang masih berlaku: Heartwood ada di dimensi lain (lewat portal). Baris getek di Bab 2 ("air ini sampai ke Teluknaga") tetap ada, karena cuma menyebut alirannya dan tidak menyebut siapa yang duluan.
+- Di Arunika sekarang ada beberapa korban:
+  - Nada paling parah;
+  - Fatih punya bercak di pergelangan;
+  - Bayu, dua ujung jarinya;
+  - Pak Danu, lengan bawah;
+  - Bu Sari, punggung tangan.
+  Sprite-nya dicat ulang lewat `tools/paint_chapter2_npcs.py --write --only fatih,bayu,sari,danu`. Tool itu terbukti menghasilkan ulang atlas lama persis sama sebelum bercaknya ditambahkan.
+- Di dialog Nada, setelah baris soal petugas yang "memeriksa", Najwa bilang Ashening di kampungnya juga datang beberapa tahun terakhir, lalu bertanya apakah waktunya barengan dengan Arunika. Daffa: "Rasanya sih iya. Tapi kita butuh lebih dari sekadar firasat." (dijawab nanti oleh register 7-B).
+- Bab 3, arsip, setelah register "7-B terputus", Daffa: "Teluknaga juga di 7-B. Kita bisa jadi yang kena selanjutnya. Untung kita putus tepat waktu." Najwa: "Untung buat kita. Nggak buat Sendang."

@@ -224,8 +224,8 @@ export const lines = {
   ],
   [
    "Nada",
-   "No. I didn't think it had reached that far, or that many people. Here I'm the only one it has come to like this. The others just tire easily, and every fever stays too long.",
-   "Belum. Ibu nggak menyangka sudah sampai sejauh itu, apalagi sebanyak itu. Di sini baru Ibu yang sampai begini. Yang lain cuma gampang capek, demamnya lama sembuhnya."
+   "No. So it's there as well... Here it's no different. Young or old, it doesn't choose. Fatih, Bayu, Sari, Danu... and me worst of all.",
+   "Belum. Jadi di sana juga... Di sini pun sama. Tua atau muda, penyakit ini tidak pilih-pilih. Fatih, Bayu, Bu Sari, Pak Danu... dan Ibu yang paling parah."
   ],
   [
    "Najwa",

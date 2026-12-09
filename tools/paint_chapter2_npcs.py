@@ -867,6 +867,20 @@ def npc(kind,state,f,n,portrait_scale=False):
         # The Ashening's first marks on her forearm: grey patches, a fleck lifting off like ash.
         mx,my=ex+(hx-ex)*.5,ey+(hy-ey)*.5;p.pixel('#9a9692',mx,my);p.pixel('#bdb8b0',mx+1,my);p.pixel('#7c7874',mx,my+1)
         if state in ['idle','talk'] and f in (2,3,4):p.pixel('#c8c4bc',mx+1,my-2-(f-2))
+    # Arunika (2026-12-09): the Ashening picks at random along 7-B, so the valley has it too, not only Nada.
+    if own=='fatih':
+        # A grey band round the wrist, half hidden by the hand.
+        p.pixel('#9a9692',hx,hy-2);p.pixel('#7c7874',hx+1,hy-2);p.pixel('#bdb8b0',hx,hy-3)
+    if own=='bayu':
+        # Two fingertips gone grey from the forge hand.
+        p.pixel('#8c8a88',hx+1,hy);p.pixel('#b3b0aa',hx,hy+1);p.pixel('#6f6d6c',hx+1,hy+1)
+    if own=='danu':
+        # A grey patch on the forearm under the hoe, a fleck lifting off like ash.
+        mx,my=ex+(hx-ex)*.55,ey+(hy-ey)*.55;p.pixel('#9a9692',mx,my);p.pixel('#bdb8b0',mx+1,my);p.pixel('#7c7874',mx,my+1);p.pixel('#9a9692',mx+1,my+1)
+        if state in ['idle','talk'] and f in (4,5,6):p.pixel('#c8c4bc',mx+1,my-2-(f-4))
+    if own=='sari':
+        # The back of the hand under the basket gone grey.
+        p.pixel('#9a9692',hx,hy);p.pixel('#bdb8b0',hx+1,hy-1);p.pixel('#7c7874',hx-1,hy)
     if own=='karta':
         # Both forearms ash-grey to past the wrist; flakes lift off now and then.
         p.pixel('#bdb8b0',hx,hy-1);p.pixel('#6f6d6c',hx+1,hy)
