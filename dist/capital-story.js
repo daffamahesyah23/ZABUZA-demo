@@ -24,7 +24,7 @@ export const capitalSequence=[
   [obj('yard',494,'Untangle the jam in front of Pak Tarno','Urai kemacetan di depan Pak Tarno',null,{board:'yard',promptHeight:44})]),
  // The Upper City: abundance, a crown that never ages, and the people who are proud of both. Ki Harsa stands looking
  // up at the Crown's portrait (`look`); once he has spoken, the portrait itself, and the idea of the archive.
- ...on('capitalSquare',[obj('ratna',120,'Talk to the fruit seller','Bicara dengan penjual buah',null,{actor:'ratna',script:'iiiRatna'}),
+ ...on('capitalSquare',[obj('ratna',172,'Talk to the fruit seller','Bicara dengan penjual buah',null,{actor:'ratna',script:'iiiRatna'}),
    obj('harsa',905,'Talk to the old gentleman','Bicara dengan bapak tua',null,{actor:'harsa',script:'iiiHarsa',look:951})],
   [obj('portraits',951,'Look at the portrait of the Crown','Lihat lukisan Sang Mahkota',null,{art:'portrait',promptHeight:160,script:'iiiPortraits',reread:['“The Crown, in the first year of his reign.”','“Sang Mahkota, pada tahun pertama pemerintahannya.”']})]),
  // Balai Waras: the healer who has never asked where a fever goes, and the dial that says.
@@ -60,7 +60,7 @@ export const capitalFolk=[
   {cart:['cartCloth',30,true,-1],after:'iii_yard',at:470,done:[['Mbak Lastri','Cloth from the coast, Mbak. Not that anyone up the hill lets me sell it to them.','Kain dari pesisir, Mbak. Walaupun orang-orang di atas nggak pernah ngebolehin aku jualan ke mereka.']]})
 ,
  // the Upper City: nobody suspects a thing; to them the two are just more citizens on a fine morning
- folk('capitalSquare','sastro',205,1,'Pak Sastro',[['Pak Sastro','Silk from the coast, cotton from the hills. Everything comes up the hill to Puspakencana, Mas. Nothing ever goes back down.','Sutra dari pesisir, katun dari perbukitan. Semuanya naik ke Puspakencana, Mas. Nggak ada yang pernah turun lagi.']]),
+ folk('capitalSquare','sastro',250,1,'Pak Sastro',[['Pak Sastro','Silk from the coast, cotton from the hills. Everything comes up the hill to Puspakencana, Mas. Nothing ever goes back down.','Sutra dari pesisir, katun dari perbukitan. Semuanya naik ke Puspakencana, Mas. Nggak ada yang pernah turun lagi.']]),
  folk('capitalSquare','ningrum',440,-1,'Bu Ningrum',[['Bu Ningrum','Have you been to the Hall of Healing yet, dear? I went in with a fever this morning and came out humming.','Udah ke Balai Waras belum, Nak? Tadi pagi aku masuk lagi demam, keluarnya udah bisa nyanyi.']]),
  folk('capitalSquare','bagus',620,1,'Mas Bagus',[['Mas Bagus','Morning! Lovely day for it. Mind you, every day’s a lovely day up here.','Pagi! Cuacanya enak ya. Ya, di atas sini sih tiap hari cuacanya enak.']]),
  folk('capitalSquare','kinan',690,-1,'Kinan',[['Kinan','I’ve never been sick. Not once! Mama says that’s what the Crown is for.','Aku belum pernah sakit. Sekali pun nggak! Kata Mama, itu gunanya Sang Mahkota.']]),

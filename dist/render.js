@@ -142,12 +142,13 @@ export class Renderer{
   const objects=g.backtrack?[...level.things,g.backtrack]:level.things,marks=[]
   for(const o of objects){
    if(o.id==='onward'&&!s.complete||g.forest.active&&!g.forest.visible(o))continue
-   if(o.x<this.cam-90||o.x>this.cam+740||o.id==='tree'&&s.flags.tree||o.once&&s.flags[o.id]||o.id==='reward'&&(!s.flags.guardian||s.flags.reward))continue
+   const cx=o.folk?g.forest.actorX(o):o.x
+   if(cx<this.cam-90||cx>this.cam+740||o.id==='tree'&&s.flags.tree||o.once&&s.flags[o.id]||o.id==='reward'&&(!s.flags.guardian||s.flags.reward))continue
    const y=(level.profile?terrain(level,o.x):gy)+(o.artY??o.dy??0)
    if((unmarked(o)||o.marker||bare(o))&&!cine.running&&!g.encounter.stage&&g.eligible(o)&&!(g.forest.active&&g.forest.reread(o)&&!bare(o))&&!(o.id==='exit'&&g.boss&&!s.flags.reward))marks.push([o.marker??(['exit','back'].includes(o.id)?'travelArrow':'friezeMark'),o.x,y-(bare(o)&&o.promptHeight?Math.max(30,o.promptHeight-18):43),{time:g.config.reduced?0:t,variant:o.up?2:o.id==='back'||o.link&&o.x<level.width/2?1:0}])
    const ax=g.forest.active?g.forest.actorX(o):o.x,dash=g.forest.ride?.kind==='runin'&&g.forest.ride.o===o
    if(o.folk)this.actor(o.actor,ax,y,g.forest.capital.folkPose(o),g.forest.capital.folkFace(o))
-   else if(o.actor)this.actor(o.actor,ax,y,dash?'run':cine.running&&cine.who===({trader:'Merchant',harun:'Old Harun',ilham:'Ilham',sari:'Sari',danu:'Danu',nisa:'Nisa',wiryo:'Pak Wiryo',gendis:'Gendis',sekar:'Mbok Sekar',guard:'Guard',tarno:'Pak Tarno',harsa:'Ki Harsa',ratna:'Bu Ratna',wisesa:'Tabib Wisesa',pranata:'Archivist Pranata',karta:'Pak Karta',sumi:'Mak Sumi',ayu:'Ayu',fatih:'Fatih',bayu:'Bayu',abiyan:'Abiyan',nada:'Nada',edrin:'Raihan',healer:'Healer',daffa:'Daffa',suri:'Suri',mina:'Tsuraya',rani:'Rani'}[o.actor])?'talk':o.actor==='suri'||o.actor==='sumi'?'sit':o.actor==='trader'&&s.scene==='everwold'&&g.enemies.some(e=>e.hp>0)?'cower':'idle',dash?1:o.look!=null&&g.near!==o&&!cine.running?Math.sign(o.look-ax)||1:direction(ax,p.x))
+   else if(o.actor)this.actor(o.actor,ax,y,dash?'run':cine.running&&cine.who===({trader:'Merchant',harun:'Old Harun',ilham:'Ilham',sari:'Sari',danu:'Danu',nisa:'Nisa',wiryo:'Pak Wiryo',gendis:'Gendis',sekar:'Mbok Sekar',guard:'Guard',tarno:'Pak Tarno',harsa:'Ki Harsa',ratna:'Bu Ratna',wisesa:'Tabib Wisesa',pranata:'Archivist Pranata',karta:'Pak Karta',sumi:'Mak Sumi',ayu:'Ayu',fatih:'Fatih',bayu:'Bayu',abiyan:'Abiyan',nada:'Nada',edrin:'Raihan',healer:'Healer',daffa:'Daffa',suri:'Suri',mina:'Tsuraya',rani:'Rani'}[o.actor])?'talk':o.actor==='suri'||o.actor==='sumi'?'sit':o.actor==='trader'&&s.scene==='everwold'&&g.enemies.some(e=>e.hp>0)?'cower':'idle',dash?1:g.forest?.ride?.look!=null?Math.sign(g.forest.ride.look-ax)||1:o.look!=null&&g.near!==o&&!cine.running?Math.sign(o.look-ax)||1:direction(ax,p.x))
    if(o.prop&&o.prop!=='rootWall'){
     const effects=g.sanctuary,trial=effects.failure?effects.failedTrial:s.seedTrial
     let variant=o.variant||0,active=!!s.flags[o.id],failure=0

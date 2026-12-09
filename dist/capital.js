@@ -11,7 +11,7 @@ import {spawnEnemies} from './combat.js'
 const $=id=>document.getElementById(id)
 // Pak Tarno's cart at the Puspakencana grain yard, where it stops for the guard, and where they climb out above.
 // The cart stops short of the inner gate so Pak Tarno, at its shafts, stands clear of the guard he talks to.
-const CART={x:232,gate:790,square:330},GATE_GUARD=905,SEAL_FOCUS=500
+const CART={x:232,gate:790,square:80},GATE_GUARD=905,SEAL_FOCUS=500
 // The Givers' Prison: the middle cell's open gap (the user's painting), where the Crown kneels, and its new door.
 const CELL={x:548,floor:274,gap:514,w:49,top:138},ease=k=>1-(1-Math.min(1,Math.max(0,k)))**3
 // a cart wheel turning on its axle: an iron tyre, a felloe and six spokes
@@ -227,7 +227,7 @@ export class Capital{
  // the square and shouts; every head turns, the guard comes over, and he jokes his way out of it (he was only following
  // his heart). Meanwhile Najwa and Daffa slip out of the cart. They thank him as he wheels it away to the kitchens.
  squareArrive(){const g=this.g,f=this.f,p=g.p,d=g.d,gy=g.level.ground;$('prompt').hidden=true
-  const cart=CART.square,shout=560,guard=g.level.things.find(o=>o.folk&&o.actor==='guard'),gid=guard?.id
+  const cart=CART.square,shout=330,guard=g.level.things.find(o=>o.folk&&o.actor==='guard'),gid=guard?.id
   p.x=g.s.x=cart-6;d.x=cart-18;p.face=d.face=1
   const r=f.ride={kind:'stage',t:0,phase:'wait',cinematic:true,focus:cart+60,cx:cart,tx:cart+41,tstate:'idle',tface:1,warp:{najwa:{alpha:0},daffa:{alpha:0}},folk:{},look:null,square:true}
   const walk=(a,to,v,dt)=>{const k=Math.sign(to-a.x);if(Math.abs(to-a.x)<=v*dt){a.x=to;return true}a.x+=k*v*dt;return false}
@@ -236,17 +236,17 @@ export class Capital{
    r.t+=dt
    if(r.phase==='wait'&&r.t>.9){r.phase='tarno';r.t=0}
    else if(r.phase==='tarno'){const T={x:r.tx};const done=walk(T,shout,70,dt);r.tx=T.x;r.tstate=done?'idle':'walk';r.tface=1;r.focus=Math.round(r.tx-40)
-    if(done){r.phase='shout';r.t=0;r.tstate='talk';g.fx('rune');f.say('iiiTarnoShout',()=>{r.phase='turn';r.t=0;r.look=shout;r.tstate='idle'},{focus:shout-20})}}
+    if(done){r.phase='shout';r.t=0;r.tstate='talk';g.fx('rune');f.say('iiiTarnoShout',()=>{r.phase='turn';r.t=0;r.look=shout;r.tstate='idle';r.focus=Math.round((cart+shout)/2)+20},{focus:Math.round((cart+shout)/2)+20})}}
    else if(r.phase==='turn'){
     // every head turns to him; the guard comes over; behind them, the two climb out of the cart
-    if(gid){const G=r.folk[gid]||(r.folk[gid]={x:guard.x});const done=walk(G,shout+30,64,dt);G.state=done?'idle':'walk';G.face=-1;if(done&&!r.asked){r.asked=true;f.say('iiiTarnoHeart',()=>{r.phase='out';r.t=0;r.tface=-1},{focus:shout+10})}}
+    if(gid){const G=r.folk[gid]||(r.folk[gid]={x:guard.x});const done=walk(G,shout+30,96,dt);G.state=done?'idle':'walk';G.face=-1;if(done&&!r.asked){r.asked=true;f.say('iiiTarnoHeart',()=>{r.phase='out';r.t=0;r.tface=-1},{focus:Math.round((cart+shout)/2)+30})}}
     if(r.t>.4){const k=Math.min(1,(r.t-.4)/.6);r.warp={najwa:{alpha:k,dy:-6*(1-k)},daffa:{alpha:Math.max(0,k*1.4-.4),dy:-6*(1-k)}};p.face=d.face=1}
     if(!gid&&r.t>1.5&&!r.asked){r.asked=true;r.phase='out';r.t=0}}
    else if(r.phase==='out'){
     // the guard goes back to his post; Tarno comes back to his cart; the two step aside by the market
-    r.warp={};if(gid){const G=r.folk[gid];const back=walk(G,guard.x,50,dt);G.state=back?'idle':'walk';G.face=back?-1:1;if(back)delete r.folk[gid]}
+    r.warp={};if(gid){const G=r.folk[gid];const back=walk(G,guard.x,80,dt);G.state=back?'idle':'walk';G.face=back?-1:1;if(back)delete r.folk[gid]}
     if(r.t>.5)r.look=null
-    const a=walk(p,cart-46,60,dt),b=walk(d,cart-66,60,dt);p.state=a?'idle':'walk';d.state=b?'idle':'walk';p.face=d.face=a&&b?1:-1
+    const a=walk(p,cart-36,60,dt),b=walk(d,cart-54,60,dt);p.state=a?'idle':'walk';d.state=b?'idle':'walk';p.face=d.face=a&&b?1:-1
     const T={x:r.tx};const home=walk(T,cart+41,70,dt);r.tx=T.x;r.tstate=home?'idle':'walk';r.tface=home?-1:-1;r.focus=Math.round((p.x+r.tx)/2)
     if(a&&b&&home&&!r.thanked){r.thanked=true;p.face=d.face=1;f.say('iiiTarnoThanks',()=>{r.phase='leave';r.t=0},{focus:cart})}}
    else if(r.phase==='leave'){r.tface=1;r.tstate='walk';r.cx+=60*dt;r.tx=r.cx+41;r.focus=Math.max(cart,Math.round(r.cx-120));if(r.t>.3&&Math.floor(r.t*1.6)!==Math.floor((r.t-dt)*1.6))g.fx('cart-roll')
