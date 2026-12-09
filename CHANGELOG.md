@@ -315,3 +315,4 @@
 - The Missing Records puzzle: the first paper is now the "Inspection order" (inspect and recalibrate the old measures). The board tag reads Inspect/Periksa, Daffa's hint and conclusion 2 follow it. Months, solution and validator are unchanged.
 - At the user's request, Najwa realises Teluknaga has the same brass measure beside every door, older than she is. She used to tap the glass to make the needle shake and never knew what it was for. Daffa: everyone just called it the water measure.
 - Sendang lines brought in line: Najwa compares the plate with Arunika's and Teluknaga's; Daffa says this one is just as old as Nek Nada's; Najwa's comparison with Arunika in Mbok Sekar's talk names the inspection and the medicine.
+- (later) At the user's request, Nada's "Now even the well is dry" / "Sekarang sumur pun kering" is removed.
