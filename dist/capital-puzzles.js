@@ -35,47 +35,25 @@ export function yardSearch(start=YARD.carts){
  const path=[];for(let k=goal&&key(goal);k&&seen.get(k);k=seen.get(k)[0])path.unshift(seen.get(k).slice(1))
  return {states:seen.size,path,goal}
 }
-// 3. Register Catalogue (Royal Archive): every record is shelved LINE · CLASS · YEAR. The line is the dispatch line of
-//    the village the record concerns (a place with no plate goes under its nearest village); the class is the record's
-//    kind; the year is the realm's count, and this is the year 412. Three request slips; each names its record only by
-//    what it is about, and the board's three wheels must be set to its shelf before the drawer is pulled.
-export const CATALOGUE={now:412,
- lines:['6-D','7-A','7-B','7-C','8-A','8-B'],classes:['survey','works','designation','register'],years:[352,362,372,382,392,402,412],
- // what the dispatch dial in the Hall of Healing and the road have shown: which village is on which line
- villages:{arunika:'7-B',teluknaga:'7-B',sendang:'7-C'},nearest:{heartwood:'arunika'},rerouted:{'7-B':'7-C'},
- slips:[{place:'heartwood',class:'survey',ago:40},{takes:'7-B',class:'designation',ago:0},{sameLineAs:0,class:'register',after:{slip:0,years:20}}],
- start:[0,0,0]}
-const lineOf=place=>CATALOGUE.villages[place]??CATALOGUE.villages[CATALOGUE.nearest[place]]
-// The one shelf a slip's description leads to, worked out from the rules (not looked up).
-export function shelfFor(i,K=CATALOGUE){const s=K.slips[i]
- const line=s.place?lineOf(s.place):s.takes?K.rerouted[s.takes]:shelfFor(s.sameLineAs,K).line
- const year=s.after?shelfFor(s.after.slip,K).year+s.after.years:K.now-s.ago
- return {line,class:s.class,year}}
-// wheel indices [line, class, year] → shelf, and whether that shelf answers slip i
-export const shelfAt=([a,b,c],K=CATALOGUE)=>({line:K.lines[a],class:K.classes[b],year:K.years[c]})
-export const catalogueFits=(i,wheels,K=CATALOGUE)=>{const want=shelfFor(i,K),got=shelfAt(wheels,K);return [want.line===got.line,want.class===got.class,want.year===got.year]}
-// 4. Erased Ink (Royal Archive): a desk of 8×5 squares. The reading lamp slides along the west rail (rows 0–4) and
-//    shines east. Each lens stand turns between / and \ and bends the light a quarter turn. Ink and books stop it.
-//    The scraped name runs along the foot of the blueprint (row 3, from column 5): it reads only in raking light that
-//    comes in low from the west along that row. Light falling anywhere else on the page only glares off it.
-export const INK={cols:8,rows:5,page:{x:5,y:0,w:3,h:4},name:{x:5,y:3},
- lenses:[[1,4],[4,3],[2,1],[1,2],[4,1],[2,4]],blocks:[[5,4],[0,4]],start:{lamp:0,turns:[0,0,1,0,0,1]}}
-export const onPage=(x,y,K=INK)=>x>=K.page.x&&x<K.page.x+K.page.w&&y>=K.page.y&&y<K.page.y+K.page.h
-// Follow the lamp's light square by square: the squares it crosses, and how it ends (name, glare, block, edge).
-export function inkLight(lamp,turns,K=INK){let x=0,y=lamp,dx=1,dy=0;const path=[],seen=new Set()
- for(let n=0;n<80;n++){if(x<0||y<0||x>=K.cols||y>=K.rows)return {path,end:'edge'}
-  const k=x+','+y+','+dx+','+dy;if(seen.has(k))return {path,end:'loop'};seen.add(k);path.push([x,y,dx,dy])
-  if(onPage(x,y,K))return {path,end:x===K.name.x&&y===K.name.y&&dx===1&&dy===0?'name':'glare'}
-  if(K.blocks.some(([bx,by])=>bx===x&&by===y))return {path,end:'block'}
-  const i=K.lenses.findIndex(([lx,ly])=>lx===x&&ly===y);if(i>=0)[dx,dy]=turns[i]?[dy,dx]:[-dy,-dx]
-  x+=dx;y+=dy}
- return {path,end:'loop'}}
-export const inkSolved=(lamp,turns,K=INK)=>inkLight(lamp,turns,K).end==='name'
-// Every lamp position and every lens setting: the settings that read the name, and the distinct routes they take.
-export function inkSearch(K=INK){const n=K.lenses.length,solutions=[],routes=new Set()
- for(let lamp=0;lamp<K.rows;lamp++)for(let m=0;m<1<<n;m++){const turns=[...Array(n)].map((_,i)=>m>>i&1)
-  if(inkSolved(lamp,turns,K)){solutions.push({lamp,turns});routes.add(JSON.stringify(inkLight(lamp,turns,K).path))}}
- return {configs:K.rows<<n,solutions,routes:routes.size}}
+// 3. (The Register Catalogue was removed in the 2026-12-09 revision: the archive's records are found on its shelves.)
+// 4. Erased Ink (Royal Archive), the sunbeam desk (simplified in the 2026-12-09 revision). The west window's shutter
+//    sets the sun's angle: steep, slanted or low. The beam falls on the desk's rows 0–5: steep light pools over rows
+//    0–2, slanted light over rows 2–3, and low light rakes in as one thin streak along row 4. The Engine blueprint
+//    slides up and down (top row 0–3) and covers three rows; the scraped name runs along its bottom row. Scratches read
+//    only in raking light along their own line; light falling flat on the sheet only glares.
+export const INK={angles:['steep','slanted','low'],rows:6,sheets:4,span:3,beam:{steep:[0,1,2],slanted:[2,3],low:[4]},start:{angle:0,sheet:0}}
+export const inkName=(sheet,K=INK)=>sheet+K.span-1
+export const onPage=(row,sheet,K=INK)=>row>=sheet&&row<sheet+K.span
+// what the light does to the sheet: 'name' (it reads), 'rake' (low light across the drawing, not the name),
+// 'glare' (flat light on the paper) or 'dark' (the beam misses the sheet)
+export function inkLight(angle,sheet,K=INK){const a=K.angles[angle],lit=K.beam[a].filter(r=>onPage(r,sheet,K))
+ if(!lit.length)return {lit,end:'dark'}
+ if(a!=='low')return {lit,end:'glare'}
+ return {lit,end:lit.includes(inkName(sheet,K))?'name':'rake'}}
+export const inkSolved=(angle,sheet,K=INK)=>inkLight(angle,sheet,K).end==='name'
+export function inkSearch(K=INK){const solutions=[]
+ for(let angle=0;angle<K.angles.length;angle++)for(let sheet=0;sheet<K.sheets;sheet++)if(inkSolved(angle,sheet,K))solutions.push({angle,sheet})
+ return {configs:K.angles.length*K.sheets,solutions}}
 // 5. The Second Seal (the Engine's heart): Empu Sangga's test of truth. Four questions carved round the seal, six
 //    things they have seen. Each question takes one; the seal opens only on the true answer to all four.
 export const SEAL={questions:['maker','carries','lives','struck'],cards:['portraits','survey','blueprint','dial','receiver','givers'],

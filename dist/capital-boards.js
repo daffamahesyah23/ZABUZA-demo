@@ -1,6 +1,6 @@
 // Chapter III boards (CHAPTER_III.md §5), painted procedurally on a 320×204 canvas in the shared board frame.
 // Rules live in capital-puzzles.js so tests/capital-rules.mjs can check them.
-import {SPRING,pour,springSolved,YARD,reach,slide,yardSolved,cells,CATALOGUE,catalogueFits,INK,inkLight,onPage,SEAL,sealRight} from './capital-puzzles.js'
+import {SPRING,pour,springSolved,YARD,reach,slide,yardSolved,cells,INK,inkLight,SEAL,sealRight} from './capital-puzzles.js'
 const W=320,H=204
 class CapitalBoard{
  constructor(game,o,done,k,title,help,place){
@@ -236,18 +236,7 @@ export class DialBoard extends CapitalBoard{
  }
 }
 
-// ── REGISTER CATALOGUE (Royal Archive) ──────────────────────────────────────
-// A walnut catalogue cabinet. Pranata's three request slips sit on the left; on the right, three brass wheels set a
-// shelf code (LINE · CLASS · YEAR) and the drawer below is pulled. The rules are in the help text above the board.
-const WALNUT=['#1e140e','#2e1f15','#3e2a1c','#523826','#6a4a32'],BRASS=['#5a4218','#8a6a2a','#b08a3a','#c9a24a','#e0bd6a']
-const SLIPS=[
- ['Survey party into the Heartwood, guided by a woodcutter of Arunika. Filed forty years ago; the forest gate was locked behind it that same autumn.','Rombongan survei ke Heartwood, dipandu penebang kayu dari Arunika. Diarsipkan empat puluh tahun lalu; gerbang hutan dikunci di belakangnya musim gugur itu juga.'],
- ['Designation of the line that took up 7-B’s load once 7-B was severed. Filed this year.','Penetapan jalur yang mengambil alih beban 7-B setelah 7-B terputus. Diarsipkan tahun ini.'],
- ['Givers struck from the register for flight, from the same line as the Heartwood survey. Filed twenty years after that survey.','Pemberi yang dicoret dari register karena kabur, dari jalur yang sama dengan survei Heartwood. Diarsipkan dua puluh tahun sesudah survei itu.']]
-const FOUND=[['Survey of the Heartwood','Survei Heartwood'],['Designation: line 7-C','Penetapan: jalur 7-C'],['Register of struck givers','Register pemberi dicoret']]
-const CLASS_NAME={survey:['SURVEY','SURVEI'],works:['WORKS','KARYA'],designation:['DESIGNATE','PENETAPAN'],register:['GIVERS','PEMBERI']}
-const OTHER={survey:['a road survey of somewhere else','survei jalan ke tempat lain'],works:['aqueduct repair accounts','catatan biaya perbaikan saluran air'],
- designation:['a designation for another line','penetapan untuk jalur lain'],register:['a page of names, none of them the ones on the slip','selembar nama, nggak ada yang cocok sama permintaannya']}
+const BRASS=['#5a4218','#8a6a2a','#b08a3a','#c9a24a','#e0bd6a']
 // a 9×9 class mark: a compass for surveys, a gear for works, the lily for designations, an open hand for givers
 function mark(c,kind,x,y,col){x=Math.round(x);y=Math.round(y);const P=(a,b,w=1,h=1)=>R(c,col,x+a,y+b,w,h)
  if(kind==='survey'){P(2,0,5);P(2,8,5);P(0,2,1,5);P(8,2,1,5);P(1,1);P(7,1);P(1,7);P(7,7);P(4,2,1,3);P(3,4,3,1);P(4,6)}
@@ -257,137 +246,61 @@ function mark(c,kind,x,y,col){x=Math.round(x);y=Math.round(y);const P=(a,b,w=1,h
 function wrap(c,text,x,y,w,lh){const words=text.split(' ');let line='',n=0
  for(const word of words){const t=line?line+' '+word:word;if(c.measureText(t).width>w&&line){c.fillText(line,x,y+n*lh);n++;line=word}else line=t}
  if(line)c.fillText(line,x,y+n*lh);return n+1}
-const WHEEL=[{x:166,w:44},{x:214,w:50},{x:268,w:44}]
-export class CatalogueBoard extends CapitalBoard{
- constructor(g,o,done){super(g,o,done,'catalogue',['The Register Catalogue','Katalog Register'],
-  ['Every record is shelved LINE · CLASS · YEAR. LINE: the dispatch line of the village the record is about (a place with no plate of its own goes under its nearest village). CLASS: the kind of record. YEAR: the realm’s count. This is the year 412. Pick a slip, set the three wheels, and pull the drawer.',
-   'Setiap berkas disimpan dengan kode JALUR · KELAS · TAHUN. JALUR: jalur kiriman desa yang dibahas berkas itu (tempat tanpa pelat sendiri ikut desa terdekatnya). KELAS: jenis berkas. TAHUN: hitungan kerajaan. Sekarang tahun 412. Pilih slip, putar tiga roda, lalu tarik lacinya.'],
-  ['The Royal Archive','Arsip Kerajaan']);this.hold=2.2}
- reset(){this.wheels=CATALOGUE.start.slice();this.slip=0;this.found=[false,false,false];this.wrong=[0,0,0];this.ticks=null;this.pull=null;this.spin=[0,0,0]}
- tap(x,y){if(this.pull)return
-  for(let i=0;i<3;i++)if(x>=8+i*46&&x<8+i*46+44&&y>=6&&y<22){if(i!==this.slip){this.slip=i;this.ticks=null;this.g.fx('paper')}return}
-  WHEEL.forEach((w,i)=>{if(x<w.x||x>=w.x+w.w)return;const n=[CATALOGUE.lines,CATALOGUE.classes,CATALOGUE.years][i].length
-   const d=y>=26&&y<46?-1:y>=92&&y<112?1:0;if(!d)return
-   this.wheels[i]=(this.wheels[i]+d+n)%n;this.spin[i]=d;this.ticks=null;this.g.fx('gear-click')})
-  if(x>=170&&x<310&&y>=124&&y<176)this.pullDrawer()}
- pullDrawer(){const i=this.slip;if(this.found[i]){this.say(this.tr('That file is already out on the reading table.','Berkas itu udah ada di meja baca.'));return}
-  const fits=catalogueFits(i,this.wheels),ok=fits.every(Boolean);this.pull={t:0,ok,i};this.g.fx(ok?'paper':'pipe-turn')
-  const [l,cl,yr]=[CATALOGUE.lines[this.wheels[0]],CATALOGUE.classes[this.wheels[1]],CATALOGUE.years[this.wheels[2]]]
-  if(ok){this.found[i]=true;this.say(this.tr('The drawer slides out. ','Lacinya terbuka. ')+this.tr(...FOUND[i])+'.');this.ticks=null;return}
-  this.wrong[i]++;const other=OTHER[cl]
-  this.say(`${l} · ${this.tr(...CLASS_NAME[cl])} · ${yr}: `+this.tr(other[0],other[1])+this.tr('. Not this one.','. Bukan yang ini.')+(this.wrong[i]>=2?this.tr(' Pranata’s brass tabs show which parts of the code are right.',' Penanda kuningan Pranata menunjukkan bagian kode mana yang udah benar.'):''))
-  if(this.wrong[i]>=2)this.ticks=fits
-  if(this.wrong[i]===3)this.say(this.tr('Daffa: The dial in the Hall of Healing had the lines on it. Arunika and Teluknaga were 7-B, and Sendang took over as 7-C.','Daffa: Piringan di Balai Waras nyebutin jalurnya. Arunika sama Teluknaga itu 7-B, terus Sendang yang ngambil alih jadi 7-C.'))}
- tick(dt){this.spin=this.spin.map(s=>s*Math.max(0,1-dt*9))
-  if(this.pull){this.pull.t+=dt;if(this.pull.t>(this.pull.ok?1.4:.6)){const {ok}=this.pull;this.pull=null
-   if(ok){if(this.found.every(Boolean)){if(!this.finishing)this.win(['Three files, three shelves. Pranata lays them out on the reading table without a word.','Tiga berkas, tiga rak. Pranata menaruhnya di meja baca tanpa bicara.'])}
-    else{this.slip=this.found.indexOf(false);this.g.fx('paper')}}}}}
- draw(c){const t=this.t,K=CATALOGUE
-  R(c,WALNUT[1],0,0,W,H);for(let y=0;y<H;y+=6)R(c,WALNUT[(y/6)%3===0?0:2],0,y,W,1);c.fillStyle='rgba(255,220,160,.05)';c.fillRect(0,0,160,H)
-  c.font='8px Pixel';c.textAlign='center'
-  // the slips: three tabs, then the chosen request on cream card with a red rule
-  for(let i=0;i<3;i++){const x=8+i*46,on=i===this.slip
-   R(c,WALNUT[0],x,6,44,17);R(c,on?'#efe4cc':'#c8bca0',x+1,on?6:8,42,on?17:14);c.fillStyle=on?'#3a2a14':'#6a5a40';c.fillText(['I','II','III'][i],x+15,18)
-   if(this.found[i]){R(c,'#2e6a3a',x+30,11,8,8);R(c,'#7ae08a',x+32,14,2,2);R(c,'#7ae08a',x+34,12,2,3)}}
-  R(c,WALNUT[0],7,22,144,104);R(c,'#efe4cc',8,22,142,103);R(c,'#e2d4b6',8,22,142,1);R(c,'#c4483a',20,22,1,103)
-  for(let y=40;y<124;y+=11)R(c,'#d8ccae',22,y+2,126,1)
-  c.textAlign='left';c.fillStyle='#7a2a2e';c.fillText(this.tr('REQUEST','PERMINTAAN')+' · '+['I','II','III'][this.slip],24,32)
-  c.fillStyle='#2a2018';wrap(c,this.tr(...SLIPS[this.slip]),24,43,122,11)
-  if(this.found[this.slip]){c.save();c.translate(112,110);c.rotate(-.18);c.strokeStyle='#2e6a3a';c.lineWidth=2;c.strokeRect(-30,-9,60,14);c.fillStyle='#2e6a3a';c.textAlign='center';c.fillText(this.tr('FOUND','KETEMU'),0,1);c.restore();c.lineWidth=1}
-  // the class legend
-  c.textAlign='left';K.classes.forEach((k,i)=>{const x=10+(i%2)*72,y=136+Math.floor(i/2)*16;R(c,WALNUT[0],x,y,13,13);mark(c,k,x+2,y+2,BRASS[4]);c.fillStyle='#d8c8a0';c.fillText(this.tr(...CLASS_NAME[k]),x+17,y+10)})
-  c.fillStyle='#9a8a6a';c.fillText(this.tr('YEAR OF THE REALM 412','TAHUN KERAJAAN 412'),10,H-10)
-  // the cabinet: three wheels behind a brass plate
-  R(c,WALNUT[0],160,4,156,196);R(c,WALNUT[3],161,5,154,194);R(c,WALNUT[4],161,5,154,1);R(c,BRASS[0],163,8,150,13);R(c,BRASS[2],164,9,148,11)
-  c.textAlign='center';c.fillStyle='#3a2a14';c.fillText(this.tr('LINE · CLASS · YEAR','JALUR · KELAS · TAHUN'),238,18)
-  WHEEL.forEach((w,i)=>{const list=[K.lines,K.classes,K.years][i],v=this.wheels[i],n=list.length,cx=w.x+w.w/2
-   const hot=this.hover&&this.hover[0]>=w.x&&this.hover[0]<w.x+w.w
-   for(const [y,d] of [[26,-1],[92,1]]){R(c,BRASS[0],w.x,y,w.w,20);R(c,hot?BRASS[4]:BRASS[2],w.x+1,y+1,w.w-2,18)
-    c.fillStyle='#3a2a14';c.beginPath();if(d<0){c.moveTo(cx-5,y+13);c.lineTo(cx+5,y+13);c.lineTo(cx,y+7)}else{c.moveTo(cx-5,y+7);c.lineTo(cx+5,y+7);c.lineTo(cx,y+13)}c.fill()}
-   // the drum: last and next values above and below, shaded round
-   R(c,'#1a120c',w.x,47,w.w,44);const off=this.spin[i]*12;c.save();c.beginPath();c.rect(w.x,47,w.w,44);c.clip()
-   for(const k of [-1,0,1]){const item=list[(v+k+n)%n],y=69+k*15+off;if(y<50||y>90)continue;c.globalAlpha=k?.35:1
-    if(i===1){mark(c,item,cx-4,y-12,k?'#a89878':BRASS[4]);if(!k){c.fillStyle='#efe4cc';c.fillText(this.tr(...CLASS_NAME[item]),cx,y+8)}}
-    else{c.fillStyle=k?'#a89878':'#efe4cc';c.fillText(String(item),cx,y+3)}c.globalAlpha=1}c.restore()
-   c.fillStyle='rgba(0,0,0,.45)';c.fillRect(w.x,47,w.w,5);c.fillRect(w.x,86,w.w,5);R(c,'rgba(255,240,200,.12)',w.x+2,60,w.w-4,1)
-   if(this.ticks){const ok=this.ticks[i];R(c,'#1a120c',cx-5,113,10,7);R(c,ok?'#4ab060':'#c4483a',cx-4,114,8,5)}})
-  // the drawer: a card holder with the code, a brass pull; it slides out on a pull
-  const p=this.pull,open=p?(p.ok?Math.min(1,p.t/.35)*14:Math.sin(Math.min(1,p.t/.6)*Math.PI)*4):0
-  R(c,'#120c08',168,124,142,52);R(c,WALNUT[0],168-open*.2,124+open*.2,142+open*.4,52+open*.6)
-  R(c,WALNUT[2],170-open*.2,126+open*.2,138+open*.4,48+open*.4);R(c,WALNUT[4],170-open*.2,126+open*.2,138+open*.4,1)
-  const code=`${K.lines[this.wheels[0]]} · ${this.tr(...CLASS_NAME[K.classes[this.wheels[1]]])} · ${K.years[this.wheels[2]]}`
-  R(c,BRASS[1],190,132+open*.3,98,14);R(c,'#efe4cc',192,134+open*.3,94,10);c.fillStyle='#3a2a14';c.fillText(code,239,142+open*.3)
-  R(c,BRASS[0],222,155+open*.4,34,9);R(c,BRASS[3],223,156+open*.4,32,6);R(c,BRASS[4],224,156+open*.4,30,1)
-  c.fillStyle=`rgba(230,199,142,${.5+.3*Math.sin(t*4)})`;c.fillText(this.tr('pull','tarik'),239,173+open*.4)
-  // a found file rising from the drawer
-  if(p&&p.ok){const k=Math.min(1,Math.max(0,(p.t-.3)/.6)),y=150-k*46;R(c,'#5a1c22',196,y,86,28);R(c,'#7a2a30',197,y+1,84,26);R(c,'#c9a45c',200,y+4,78,1)
-   mark(c,K.classes[[0,2,3][p.i]],234,y+9,BRASS[4]);c.fillStyle='#efe4cc';c.fillText(this.tr(...FOUND[p.i]),239,y+24)}
- }
-}
 
-// ── ERASED INK (Royal Archive) ──────────────────────────────────────────────
-// A drafting desk seen from above: the reading lamp slides along its rail on the left, lens stands turn its light, and
-// the Engine blueprint lies at the right with a scraped name along its foot. Only raking light, low from the west along
-// that line, throws the scratches into shadow and lets the name be read.
-export const INK_VIEW={x:72,y:24,cell:30}
+// ── ERASED INK (Royal Archive), the sunbeam desk ────────────────────────────
+// The drafting desk under the west window, seen from above. Tap the window to set its shutter (the sun comes in
+// steep, slanted or low); tap the arrows to slide the Engine blueprint up or down. A scraped name shows only in raking
+// light: low sun, streaking along the name's own line. Rules in capital-puzzles.js (`INK`, `inkLight`).
 const OAK=['#3a2616','#4e3420','#62442a','#765436'],INKBLUE='#2a4a7a'
+const DESK={x:84,y:14,w:206,row:29},SHEET={x:132,w:120},ARROW={x:296,w:20}
 export class InkBoard extends CapitalBoard{
  constructor(g,o,done){super(g,o,done,'ink',['The Erased Ink','Tinta yang Dihapus'],
-  ['A blueprint of the Engine, and a name scraped off its foot. Tap the rail to slide the lamp, and tap a lens to turn it. Scratches only show in raking light: it has to come in low from the left, along the line of the name. Light that falls on the sheet from anywhere else just glares.',
-   'Cetak biru Engine, dengan nama yang dikerok di kakinya. Ketuk rel untuk menggeser lampu, ketuk lensa untuk memutarnya. Bekas kerokan cuma kelihatan kalau cahayanya miring: harus datang rendah dari kiri, sejajar dengan baris nama itu. Cahaya yang jatuh ke kertas dari arah lain cuma bikin silau.'],
+  ['A blueprint of the Engine, and a name scraped off its foot. Tap the window to set the shutter, and the arrows to slide the sheet. Scratches only show when the sun comes in low and runs along them; light falling flat on the paper just glares.',
+   'Cetak biru Engine, dengan nama yang dikerok di kakinya. Ketuk jendela untuk mengatur kerainya, dan panah untuk menggeser lembarannya. Bekas kerokan cuma kelihatan kalau sinar matahari masuk rendah dan menyapu sejajar dengannya; cahaya yang jatuh rata ke kertas cuma bikin silau.'],
   ['The Royal Archive','Arsip Kerajaan']);this.hold=2.8}
- reset(){this.lamp=INK.start.lamp;this.turns=INK.start.turns.slice();this.anim=this.turns.map(v=>v);this.taps=0;this.read=null;this.lampY=this.lamp}
- tap(x,y){if(this.read)return;const V=INK_VIEW,col=Math.floor((x-V.x)/V.cell),row=Math.floor((y-V.y)/V.cell)
-  if(x>=V.x-28&&x<V.x&&row>=0&&row<INK.rows){if(row!==this.lamp){this.lamp=row;this.g.fx('pipe-turn');this.changed()}return}
-  const i=INK.lenses.findIndex(([a,b])=>a===col&&b===row);if(i<0)return
-  this.turns[i]=1-this.turns[i];this.g.fx('gear-click');this.changed()}
- changed(){this.taps++;const end=inkLight(this.lamp,this.turns).end
+ reset(){this.angle=INK.start.angle;this.sheet=INK.start.sheet;this.sheetY=this.sheet;this.beamA=this.angle;this.taps=0;this.read=null}
+ tap(x,y){if(this.read)return
+  if(x<DESK.x-4){this.angle=(this.angle+1)%INK.angles.length;this.g.fx('gear-click');this.changed();return}
+  if(x>=ARROW.x&&x<ARROW.x+ARROW.w){const up=y<H/2,to=Math.max(0,Math.min(INK.sheets-1,this.sheet+(up?-1:1)));if(to!==this.sheet){this.sheet=to;this.g.fx('paper');this.changed()}}}
+ changed(){this.taps++;const end=inkLight(this.angle,this.sheet).end
   if(end==='name'){this.read={t:0};this.g.fx('ember');this.say('');return}
-  this.say(end==='glare'?this.tr('The light falls flat on the sheet. It just glares.','Cahayanya jatuh rata ke kertas. Cuma silau.'):'')
-  if(this.taps>=14&&this.taps%7===0)this.say(this.tr('Daffa: Start from the name and work back. What has to be just left of it, sending light right?','Daffa: Mulai dari namanya, terus mundur. Apa yang harus ada tepat di kirinya, buat ngirim cahaya ke kanan?'))}
- tick(dt){this.anim=this.anim.map((a,i)=>a+(this.turns[i]-a)*Math.min(1,dt*14));this.lampY+=(this.lamp-this.lampY)*Math.min(1,dt*12)
-  if(this.read){this.read.t+=dt;if(this.read.t>2.2&&!this.finishing)this.win(['In the raking light the scratches fill with shadow, letter by letter: EMPU SANGGA.','Dalam cahaya miring, bekas kerokan terisi bayangan huruf demi huruf: EMPU SANGGA.'])}}
- draw(c){const V=INK_VIEW,t=this.t,cx=k=>V.x+k*V.cell+V.cell/2,cy=k=>V.y+k*V.cell+V.cell/2
-  // the oak desk, its grain running along the boards
-  R(c,OAK[1],0,0,W,H);for(let y=0;y<H;y+=10){R(c,OAK[0],0,y,W,1);for(let x=0;x<W;x+=4){const h=hash(x*7+y*131);if(h>.82)R(c,OAK[h>.94?3:2],x,y+2+Math.floor(h*6),4,1)}}
-  c.fillStyle='rgba(0,0,0,.35)';c.fillRect(0,0,W,H)
-  // the desk's faint square inlay
-  for(let i=0;i<=INK.cols;i++)R(c,'rgba(255,220,160,.06)',V.x+i*V.cell,V.y,1,INK.rows*V.cell);for(let j=0;j<=INK.rows;j++)R(c,'rgba(255,220,160,.06)',V.x,V.y+j*V.cell,INK.cols*V.cell,1)
-  // the blueprint: cream paper, the Engine's channels and lily valves in blue ink, the scraped cartouche at its foot
-  const P=INK.page,px=V.x+P.x*V.cell,py=V.y+P.y*V.cell,pw=P.w*V.cell,ph=P.h*V.cell
-  R(c,'rgba(0,0,0,.4)',px+3,py+3,pw,ph);R(c,'#e8dcc0',px,py,pw,ph);R(c,'#f2e8d0',px,py,pw,1);R(c,'#d0c2a2',px+pw-1,py,1,ph)
-  c.strokeStyle=INKBLUE;c.globalAlpha=.75;c.beginPath();c.moveTo(px+8,py+14);c.lineTo(px+pw-8,py+14);c.moveTo(px+14,py+14);c.lineTo(px+14,py+70);c.lineTo(px+pw-12,py+70)
-  c.moveTo(px+44,py+14);c.lineTo(px+44,py+48);c.lineTo(px+70,py+48);c.lineTo(px+70,py+70);c.moveTo(px+30,py+30);c.lineTo(px+60,py+30);c.stroke()
-  for(const [a,b] of [[14,30],[44,48],[70,70]]){c.beginPath();c.arc(px+a,py+b,4,0,7);c.stroke();mark(c,'designation',px+a-4,py+b-14,INKBLUE)}
-  c.globalAlpha=1;c.font='8px Pixel';c.textAlign='left';c.fillStyle=INKBLUE;c.fillText(this.tr('ENGINE · SHEET IV','ENGINE · LEMBAR IV'),px+6,py+9)
-  const ny=V.y+INK.name.y*V.cell;R(c,'#d4c6a4',px+4,ny+6,pw-8,18);for(let k=0;k<26;k++){const h=hash(k*53);R(c,'#c2b28e',px+6+h*(pw-14),ny+8+hash(k*17)*13,3+h*5,1)}
-  c.fillStyle='#8a7a5a';c.fillText(this.tr('MAKER:','PEMBUAT:'),px+6,ny+4)
-  // the ink pot and the books
-  for(const [bx,by] of INK.blocks){const x=V.x+bx*V.cell,y=V.y+by*V.cell
-   if(bx===0){c.fillStyle='rgba(0,0,0,.4)';c.beginPath();c.arc(x+16,y+17,9,0,7);c.fill();c.fillStyle='#1a1a22';c.beginPath();c.arc(x+15,y+15,9,0,7);c.fill();c.fillStyle='#2a2a3a';c.beginPath();c.arc(x+15,y+15,6,0,7);c.fill();R(c,'#0c0c14',x+12,y+12,6,6);R(c,'#e8e0cc',x+19,y+4,2,10);R(c,'#a09680',x+20,y+2,1,4)}
-   else{R(c,'rgba(0,0,0,.4)',x+5,y+5,24,22);[['#5a1c22','#7a2a30'],['#2a3a5a','#3a4e74'],['#3a4a2a','#506436']].forEach(([a,b],k)=>{R(c,a,x+3-k,y+3+k*7,24,7);R(c,b,x+4-k,y+4+k*7,22,5);R(c,'#e8dcc0',x+25-k,y+4+k*7,2,5)})}}
-  // the light: from the lamp, square to square, glinting where a lens bends it
-  const {path,end}=inkLight(this.lamp,this.turns),flick=.82+.1*Math.sin(t*13)+.06*Math.sin(t*31)
-  if(this.lampY===this.lamp||Math.abs(this.lampY-this.lamp)<.05){const pts=[[V.x-6,cy(this.lamp)],...path.map(([x,y])=>[cx(x),cy(y)])]
-   const last=path[path.length-1];if(end==='edge'){const [x,y,dx,dy]=last;pts.push([cx(x)+dx*V.cell/2,cy(y)+dy*V.cell/2])}
-   if(end==='name')pts[pts.length-1]=[px,cy(INK.name.y)]
-   for(const [w,a] of [[7,.12],[3,.3],[1,.95]]){c.strokeStyle=`rgba(255,214,140,${a*flick})`;c.lineWidth=w;c.beginPath();pts.forEach(([x,y],k)=>k?c.lineTo(x,y):c.moveTo(x,y));c.stroke()}c.lineWidth=1
-   if(end==='glare'){const [x,y]=last;const g=c.createRadialGradient(cx(x),cy(y),2,cx(x),cy(y),22);g.addColorStop(0,`rgba(255,250,230,${.9*flick})`);g.addColorStop(1,'rgba(255,250,230,0)');c.fillStyle=g;c.fillRect(cx(x)-24,cy(y)-24,48,48)}
-   if(end==='name'){const g=c.createLinearGradient(px,0,px+pw,0);g.addColorStop(0,`rgba(255,214,140,${.5*flick})`);g.addColorStop(1,'rgba(255,214,140,0)');c.fillStyle=g;c.fillRect(px,ny+4,pw,22)}}
-  // the reveal: raking light along the scraped line throws the name into shadow from left to right
-  if(this.read){const k=Math.min(1,this.read.t/1.6),name='EMPU SANGGA';c.save();c.beginPath();c.rect(px,ny,pw*k,V.cell);c.clip()
-   c.textAlign='center';c.font='8px Pixel';c.fillStyle='#3a2410';c.fillText(name,px+pw/2+1,ny+19);c.fillText(name,px+pw/2,ny+19);c.fillStyle='#fff6dc';c.fillText(name,px+pw/2,ny+18);c.restore()}
-  // the lens stands: a brass ring on a foot, the glass bar turned / or \
-  INK.lenses.forEach(([lx,ly],i)=>{const x=cx(lx),y=cy(ly),ang=-Math.PI/4+this.anim[i]*Math.PI/2
-   const hot=this.hover&&Math.floor((this.hover[0]-V.x)/V.cell)===lx&&Math.floor((this.hover[1]-V.y)/V.cell)===ly
-   c.fillStyle='rgba(0,0,0,.4)';c.beginPath();c.arc(x+2,y+3,11,0,7);c.fill();c.fillStyle=BRASS[0];c.beginPath();c.arc(x,y,11,0,7);c.fill();c.fillStyle=hot?BRASS[4]:BRASS[2];c.beginPath();c.arc(x,y,10,0,7);c.fill();c.fillStyle=OAK[0];c.beginPath();c.arc(x,y,7,0,7);c.fill()
-   c.save();c.translate(x,y);c.rotate(ang);R(c,'#1a2a2a',-10,-2,20,4);R(c,'#9ad0c8',-9,-1,18,2);R(c,'#e8fff8',-7,-1,5,1);c.restore()
-   R(c,BRASS[4],x-1,y-1,2,2)})
-  // the lamp on its rail: a brass hood that slides from square to square
-  R(c,'#1a120c',V.x-26,V.y,20,INK.rows*V.cell);R(c,BRASS[0],V.x-17,V.y+2,2,INK.rows*V.cell-4);for(let j=0;j<INK.rows;j++)R(c,BRASS[1],V.x-20,cy(j)-1,8,2)
-  const ly=V.y+this.lampY*V.cell+V.cell/2;c.fillStyle='rgba(255,214,140,.22)';c.beginPath();c.arc(V.x-14,ly,13*flick,0,7);c.fill()
-  R(c,BRASS[0],V.x-24,ly-8,16,16);R(c,BRASS[2],V.x-23,ly-7,14,14);R(c,BRASS[4],V.x-23,ly-7,14,1);R(c,'#fff2c8',V.x-10,ly-4,4,8);R(c,'#ffd88a',V.x-11,ly-3,2,6)
-  c.textAlign='left';c.fillStyle='#c9a45c';c.fillText(this.tr('LAMP','LAMPU'),6,cy(this.lamp)+3)
+  this.say(end==='glare'?this.tr('The sun falls flat on the sheet. It just glares.','Sinarnya jatuh rata ke kertas. Cuma silau.'):end==='rake'?this.tr('Low light rakes the paper, but across the drawing, not the name.','Sinar rendah menyapu kertasnya, tapi di gambarnya, bukan di namanya.'):this.tr('The sheet lies in shadow.','Lembarannya ada di bayangan.'))
+  if(this.taps>=8&&this.taps%4===0)this.say(this.tr('Daffa: Low sun, and the name right where it lands.','Daffa: Sinarnya yang rendah, terus namanya pas di tempat sinar itu jatuh.'))}
+ tick(dt){this.sheetY+=(this.sheet-this.sheetY)*Math.min(1,dt*12);this.beamA+=(this.angle-this.beamA)*Math.min(1,dt*10)
+  if(this.read){this.read.t+=dt;if(this.read.t>2.2&&!this.finishing)this.win(['In the raking light the scratches fill with shadow, letter by letter: EMPU SANGGA.','Dalam sinar yang miring, bekas kerokan terisi bayangan huruf demi huruf: EMPU SANGGA.'])}}
+ draw(c){const t=this.t,ry=r=>DESK.y+r*DESK.row,flick=.86+.08*Math.sin(t*3)+.04*Math.sin(t*7)
+  // the archive wall and the oak desk, its grain along the boards
+  R(c,'#3a2a20',0,0,W,H);R(c,OAK[1],DESK.x-6,0,W-DESK.x+6,H)
+  for(let y=0;y<H;y+=10){R(c,OAK[0],DESK.x-6,y,W,1);for(let x=DESK.x;x<W;x+=4){const h=hash(x*7+y*131);if(h>.84)R(c,OAK[h>.95?3:2],x,y+2+Math.floor(h*6),4,1)}}
+  c.fillStyle='rgba(0,0,0,.42)';c.fillRect(DESK.x-6,0,W,H)
+  // the west window: an arch of leaded panes, the sun beyond, and the shutter slats at their angle
+  const wx=8,wy=18,ww=58,wh=168;R(c,'#1a120c',wx-4,wy-4,ww+8,wh+8);R(c,'#cfe6f0',wx,wy,ww,wh);R(c,'#f6f0d8',wx,wy,ww,40)
+  c.fillStyle='rgba(255,236,170,.9)';c.beginPath();c.arc(wx+ww/2,wy+[22,70,128][this.angle],9,0,7);c.fill()
+  for(let k=0;k<ww;k+=14)R(c,'#2a2018',wx+k,wy,1,wh);for(let k=0;k<wh;k+=21)R(c,'#2a2018',wx,wy+k,ww,1)
+  const tilt=[-.75,-.35,.05][this.angle];for(let k=0;k<10;k++){const y=wy+8+k*16;c.save();c.translate(wx+ww/2,y);c.rotate(tilt);R(c,OAK[0],-ww/2-2,-3,ww+4,6);R(c,OAK[3],-ww/2-1,-3,ww+2,1);c.restore()}
+  const hot=this.hover&&this.hover[0]<DESK.x-4;R(c,hot?BRASS[4]:BRASS[2],wx-4,wy+wh+6,ww+8,2)
+  c.font='8px Pixel';c.textAlign='center';c.fillStyle='#c9a45c';c.fillText(this.tr(['STEEP','SLANTED','LOW'][this.angle],['TINGGI','MIRING','RENDAH'][this.angle]),wx+ww/2,wy+wh+16)
+  // the blueprint: cream paper, the Engine's channels in blue ink, the scraped name along its foot
+  const sy=DESK.y+this.sheetY*DESK.row,sh=INK.span*DESK.row,px=SHEET.x,pw=SHEET.w,ny=sy+(INK.span-1)*DESK.row
+  R(c,'rgba(0,0,0,.4)',px+3,sy+3,pw,sh);R(c,'#e8dcc0',px,sy,pw,sh);R(c,'#f2e8d0',px,sy,pw,1);R(c,'#d0c2a2',px+pw-1,sy,1,sh)
+  c.strokeStyle=INKBLUE;c.globalAlpha=.7;c.beginPath();c.moveTo(px+8,sy+14);c.lineTo(px+pw-8,sy+14);c.moveTo(px+16,sy+14);c.lineTo(px+16,sy+50);c.lineTo(px+pw-14,sy+50)
+  c.moveTo(px+60,sy+14);c.lineTo(px+60,sy+36);c.lineTo(px+92,sy+36);c.lineTo(px+92,sy+50);c.stroke()
+  for(const [a,b] of [[16,32],[60,36],[92,50]]){c.beginPath();c.arc(px+a,sy+b,4,0,7);c.stroke()}
+  c.globalAlpha=1;c.textAlign='left';c.fillStyle=INKBLUE;c.fillText(this.tr('ENGINE · SHEET IV','ENGINE · LEMBAR IV'),px+6,sy+9)
+  R(c,'#d4c6a4',px+4,ny+8,pw-8,16);for(let k=0;k<26;k++){const h=hash(k*53);R(c,'#c2b28e',px+6+h*(pw-14),ny+10+hash(k*17)*12,3+h*5,1)}
+  c.fillStyle='#8a7a5a';c.fillText(this.tr('MAKER:','PEMBUAT:'),px+6,ny+6)
+  // the sunbeam: from the window across the desk; steep and slanted light pools, low light is one thin streak
+  const a=INK.angles[this.angle],rows=INK.beam[a],{end,lit}=inkLight(this.angle,this.sheet),top=ry(rows[0]),bot=ry(rows.at(-1)+1)
+  if(a==='low'){const y=ry(rows[0])+DESK.row/2;for(const [w,al] of [[9,.1],[4,.28],[1,.95]]){R(c,`rgba(255,222,150,${al*flick})`,DESK.x-6,y-w/2,W-DESK.x,w)}}
+  else{const g2=c.createLinearGradient(DESK.x,0,DESK.x+170,0);g2.addColorStop(0,`rgba(255,232,170,${.42*flick})`);g2.addColorStop(1,'rgba(255,232,170,0)');c.fillStyle=g2;c.fillRect(DESK.x-6,top,a==='steep'?150:190,bot-top)}
+  if(end==='glare'){const y=ry(lit[0])+DESK.row/2,gl=c.createRadialGradient(px+30,y,2,px+30,y,30);gl.addColorStop(0,`rgba(255,252,236,${.85*flick})`);gl.addColorStop(1,'rgba(255,252,236,0)');c.fillStyle=gl;c.fillRect(px,y-30,60,60)}
+  // the reveal: the raking streak throws the name into shadow from left to right
+  if(this.read){const k=Math.min(1,this.read.t/1.6),name='EMPU SANGGA';c.save();c.beginPath();c.rect(px,ny,pw*k,DESK.row);c.clip()
+   c.textAlign='center';c.fillStyle='#3a2410';c.fillText(name,px+pw/2+1,ny+21);c.fillStyle='#fff6dc';c.fillText(name,px+pw/2,ny+20);c.restore()}
+  // the slide arrows
+  for(const [up,y] of [[true,50],[false,H-50]]){const on=up?this.sheet>0:this.sheet<INK.sheets-1,hv=this.hover&&this.hover[0]>=ARROW.x&&(this.hover[1]<H/2)===up
+   R(c,'#1a120c',ARROW.x,y-14,ARROW.w,28);c.fillStyle=!on?'#5a4a3a':hv?BRASS[4]:BRASS[2];c.beginPath();const cx=ARROW.x+ARROW.w/2
+   if(up){c.moveTo(cx,y-8);c.lineTo(cx+7,y+5);c.lineTo(cx-7,y+5)}else{c.moveTo(cx,y+8);c.lineTo(cx+7,y-5);c.lineTo(cx-7,y-5)}c.fill()}
  }
 }
 

@@ -111,16 +111,6 @@ function cart(load='sacks'){return paint(60,26,(px)=>{
  if(load==='cloth')for(const [x,col,lit] of [[6,'#7a2a34','#a8424e'],[14,'#2e5a6a','#4a8296'],[22,'#a88a2a','#d0b048'],[30,'#5a4a7a','#7c6aa0']]){px('#2a1c12',x,6,7,10);px(col,x+1,7,5,8);px(lit,x+1,7,5,1);px('#eee2c6',x+3,8,1,6)}
  if(load==='jars')for(const [x,h] of [[7,10],[17,12],[28,10]]){px('#d8c48a',x-1,13,12,3);px('#3a2416',x+1,15-h,8,h);px('#9a5a36',x+2,16-h,6,h-2);px('#c07a4a',x+2,16-h,2,h-3);px('#3a2416',x+3,14-h,4,2);px('#b06a40',x+3,14-h,3,1)}
 })}
-// The Royal Archive's card catalogue: a walnut cabinet on turned legs, four rows of small drawers with cream label
-// cards and brass pulls, a brass rail along the top with the lily at its centre.
-function catalogue(){return paint(30,36,(px)=>{
- px('#1e140e',1,4,28,26);px('#3e2a1c',2,5,26,24);px('#523826',2,5,26,1);px('#2e1f15',27,5,1,24)
- px('#5a4218',0,2,30,3);px('#b08a3a',1,2,28,1);px('#c9a24a',12,0,6,3);px('#e0bd6a',14,0,2,1);px('#5a1c22',13,1,4,1)
- for(let r=0;r<4;r++)for(let k=0;k<3;k++){const x=3+k*8,y=7+r*5.5|0;px('#2e1f15',x,y,8,5);px('#6a4a32',x+1,y,6,4);px('#7a5a3e',x+1,y,6,1)
-  px('#e8dcc0',x+2,y+1,4,1);px('#c9a24a',x+3,y+3,2,1)}
- px('#2e1f15',3,30,2,6);px('#523826',3,30,1,5);px('#2e1f15',25,30,2,6);px('#523826',25,30,1,5);px('#1e140e',2,29,26,1)
- px('#00000040',1,35,28,1)
-})}
 // A drafting lectern: a slanted oak top with a pinned blueprint, a brass reading lamp on a swing arm (its glow is drawn
 // live in capital.js), a stool's worth of height so the sheet sits at Najwa's eye.
 function lectern(){return paint(26,34,(px)=>{
@@ -129,8 +119,8 @@ function lectern(){return paint(26,34,(px)=>{
  px('#c8d6e0',5,5,15,7);px('#e2ecf0',5,5,15,1);px('#2a4a7a',7,7,9,1);px('#2a4a7a',9,7,1,4);px('#2a4a7a',13,9,5,1);px('#c4b08a',14,10,5,1)
  px('#5a4218',21,3,2,9);px('#c9a24a',21,3,1,9);px('#5a4218',17,1,6,2);px('#b08a3a',15,1,4,3);px('#e0bd6a',16,1,2,1);px('#fff2c8',15,4,3,1)
 })}
-const makers={catalogue,lectern,portraits,portrait,dial,cart:()=>cart(),cartFruit:()=>cart('fruit'),cartCloth:()=>cart('cloth'),cartJars:()=>cart('jars'),sheaf:()=>sheaf(),sheafTop:()=>sheaf('top'),sheafBottom:()=>sheaf('bottom'),plate7c:plate,crate7c:crate,receiver}
-const origin={catalogue:[15,36],lectern:[13,34],portraits:[46,42],portrait:[20,52],dial:[15,44],cart:[22,20],cartFruit:[22,20],cartCloth:[22,20],cartJars:[22,20],sheaf:[7,34],sheafTop:[7,17],sheafBottom:[7,34],plate7c:[8,30],crate7c:[11,17],receiver:[10,14]}
+const makers={lectern,portraits,portrait,dial,cart:()=>cart(),cartFruit:()=>cart('fruit'),cartCloth:()=>cart('cloth'),cartJars:()=>cart('jars'),sheaf:()=>sheaf(),sheafTop:()=>sheaf('top'),sheafBottom:()=>sheaf('bottom'),plate7c:plate,crate7c:crate,receiver}
+const origin={lectern:[13,34],portraits:[46,42],portrait:[20,52],dial:[15,44],cart:[22,20],cartFruit:[22,20],cartCloth:[22,20],cartJars:[22,20],sheaf:[7,34],sheafTop:[7,17],sheafBottom:[7,34],plate7c:[8,30],crate7c:[11,17],receiver:[10,14]}
 export function drawCapitalProp(c,name,x,y,{rot=0,alpha=1,flash=0,flip=false}={}){
  const img=cache[name]||(cache[name]=makers[name]());const [ox,oy]=origin[name]
  c.save();c.globalAlpha*=alpha;c.translate(Math.round(x),Math.round(y));if(flip)c.scale(-1,1);if(rot)c.rotate(rot);c.drawImage(img,-ox,-oy)

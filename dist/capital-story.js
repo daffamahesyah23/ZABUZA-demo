@@ -30,10 +30,13 @@ export const capitalSequence=[
  // Balai Waras: the arrival is a cutscene (capital.js `healingArrive`: two guards, the uniforms, the frightened healer);
  // then the dial that says where a fever goes. It is the first clue and stays readable.
  ...on('capitalHealing',[obj('dial',540,'Read the dispatch dial','Baca piringan pengirim',null,{art:'dial',board:'dial',promptHeight:58,reread:['The needle does not move from 7-C.','Jarumnya nggak bergeser dari 7-C.']})]),
- // The Royal Archive: the archivist who believes in order, three shelves, a mother's line, and a name scraped off.
- ...on('capitalArchive',[obj('pranata',860,'Talk to the archivist','Bicara dengan juru tulis',null,{actor:'pranata',script:'iiiPranata'})],
-  [obj('catalogue',640,'Find the three files in the catalogue','Cari tiga berkas di katalog',null,{art:'catalogue',board:'catalogue',promptHeight:44})],
-  [obj('ink',290,'Read the scraped blueprint','Baca cetak biru yang dikerok',null,{art:'lectern',board:'ink',promptHeight:42})]),
+ // The Royal Archive (the user's 2026-12-09 revision): no archivist, only guards, and in their uniforms the two pass
+ // unremarked. Three shelves in turn (an amber "!" each): the first is wrong and a guard grows suspicious (a fight,
+ // capital.js `shelfAlarm`), the second is wrong, the third holds the registers. Then the scraped blueprint.
+ ...on('capitalArchive',[obj('shelf1',330,'Search the shelves for the line records','Cari berkas jalur di rak',null,{shelf:1,promptHeight:72})],
+  [obj('shelf2',600,'Search the next shelf','Periksa rak berikutnya',null,{script:'iiiShelf2',promptHeight:72})],
+  [obj('shelf3',870,'Search the far shelf','Periksa rak paling ujung',null,{script:'iiiShelf3',promptHeight:72})],
+  [obj('ink',960,'Read the scraped blueprint','Baca cetak biru yang dikerok',null,{art:'lectern',board:'ink',promptHeight:42})]),
  // The Engine: the waterworks under the archive, the Hall of Threads, and the Second Seal at its heart.
  ...on('engineChannels',[obj('sluice',488,'Read the marks on the outflows','Baca tanda di pintu-pintu buang',null,{script:'iiiSluice',promptHeight:56})]),
  ...on('engineThreads',[obj('loom',300,'Follow the threads','Telusuri benang-benangnya',null,{script:'iiiThreads',promptHeight:66})]),
@@ -64,7 +67,14 @@ export const capitalFolk=[
  folk('capitalSquare','ningrum',440,-1,'Bu Ningrum',[['Bu Ningrum','Have you been to the Hall of Healing yet, dear? I went in with a fever this morning and came out humming.','Udah ke Balai Waras belum, Nak? Tadi pagi aku masuk lagi demam, keluarnya udah bisa nyanyi.']]),
  folk('capitalSquare','bagus',620,1,'Mas Bagus',[['Mas Bagus','Morning! Lovely day for it. Mind you, every day’s a lovely day up here.','Pagi! Cuacanya enak ya. Ya, di atas sini sih tiap hari cuacanya enak.']]),
  folk('capitalSquare','kinan',690,-1,'Kinan',[['Kinan','I’ve never been sick. Not once! Mama says that’s what the Crown is for.','Aku belum pernah sakit. Sekali pun nggak! Kata Mama, itu gunanya Sang Mahkota.']]),
- folk('capitalSquare','guard',790,-1,['the guard','penjaga'],[['Guard','Keep moving, citizens. No crowding round the fountain.','Jalan terus, warga. Jangan berkerumun di dekat air mancur.']])
+ folk('capitalSquare','guard',790,-1,['the guard','penjaga'],[['Guard','Keep moving, citizens. No crowding round the fountain.','Jalan terus, warga. Jangan berkerumun di dekat air mancur.']]),
+ // the Royal Archive: guards between the rows. In uniform the two are just more of them, until one of them reads.
+ // Once the alarm is raised (iii_alarm) they come at Najwa as soldiers (capital.js ARCHIVE_GUARDS) and are gone.
+ ...[[190,1,'Quiet shift. Nobody reads anything up here but the dust.','Jaga yang sepi. Di sini nggak ada yang baca apa-apa selain debu.'],
+  [470,-1,'Don’t touch the shelves. Not our job, not our business.','Jangan sentuh raknya. Bukan tugas kita, bukan urusan kita.'],
+  [740,1,'Morning. Relief’s early today.','Pagi. Gantian jaganya cepet hari ini.'],
+  [1010,-1,'The service stair’s behind me. Nobody goes down there but the Engine’s own wardens.','Tangga servis ada di belakangku. Nggak ada yang turun ke sana selain penjaga Engine sendiri.']]
+  .map(([x,face,en,id])=>folk('capitalArchive','guard',x,face,['the guard','penjaga'],[['Guard',en,id]],{hide:s=>!!s.flags.iii_alarm}))
 ]
 export const capitalPlaces={royalroad:'Jalan Kerajaan Lama',sendang:'Desa Sendang',sendangSpring:'Mata Air Sendang',capitalGate:'Gerbang Puspakencana',capitalSquare:'Kota Atas',
  capitalHealing:'Balai Waras',capitalArchive:'Arsip Kerajaan',engineChannels:'Engine: Saluran Air',engineThreads:'Engine: Aula Benang',engineSeal:'Engine: Segel Kedua',
@@ -79,7 +89,7 @@ export const capitalMaps={
  capitalGate:map('Puspakencana Gate','Puspakencana',312,[link('capitalSquare',1050,'Through the inner gate','Lewat gerbang dalam')],{start:60}),
  capitalSquare:map('The Upper City','Puspakencana',312,[link('capitalHealing',1050,'Hall of Healing','Balai Waras',true)],{start:540}),
  capitalHealing:map('Hall of Healing','Puspakencana',310,[link('capitalSquare',30,'The Upper City','Kota Atas',true),link('capitalArchive',1050,'The records corridor','Lorong catatan')],{start:60}),
- capitalArchive:map('The Royal Archive','Puspakencana',310,[link('capitalHealing',30,'Hall of Healing','Balai Waras',true),link('engineChannels',1050,'Take the service stair down','Turuni tangga servis')],{start:60}),
+ capitalArchive:map('The Royal Archive','Puspakencana',310,[link('capitalHealing',30,'Hall of Healing','Balai Waras',true),link('engineChannels',1050,'Take the service stair down','Turuni tangga servis')],{start:60,combat:true,enemiesAfter:'iii_alarm',enemies:[['soldier',364],['soldier',190],['soldier',740],['soldier',1010]]}),
  engineChannels:map('The Engine: Waterworks','Beneath Puspakencana',312,[link('engineThreads',1050,'Go deeper','Masuk lebih dalam')],{combat:true,start:60,enemies:[['shade',360],['shade',620],['warden',820]]}),
  engineThreads:map('The Engine: Hall of Threads','Beneath Puspakencana',312,[link('engineSeal',1050,'Go deeper','Masuk lebih dalam')],{combat:true,start:60,enemies:[['warden',640],['shade',820],['shade',930]]}),
  engineSeal:map('The Engine: Second Seal','Beneath Puspakencana',312,[link('palaceThrone',1050,'Follow the Crown’s thread up','Ikuti benang Sang Mahkota ke atas')],{combat:true,start:60,enemies:[['shade',400],['warden',700]]}),

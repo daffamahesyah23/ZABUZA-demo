@@ -10,7 +10,7 @@ import {attacks} from './combat.js'
 import {$} from './ui.js'
 const guardian=new Image();guardian.src=new URL('./assets/bosses/guardian.png',import.meta.url)
 // Chapter II dresses the shared enemy AIs as Everwold's root-born monsters.
-const FOREST_LOOK={wolf:'thornhound',wisp:'sporemoth',bark:'rootling',slime:'rootling',warden:'lilywarden',shade:'ashshade',boar:'roadboar'}
+const FOREST_LOOK={wolf:'thornhound',wisp:'sporemoth',bark:'rootling',slime:'rootling',warden:'lilywarden',shade:'ashshade',boar:'roadboar',soldier:'guard'}
 // The planted sole and swinging boot move in opposition to the hips.
 function walkingGuardian(c,frame,distance){
  const phase=distance*2*Math.PI/52,weight=Math.round(Math.abs(Math.cos(phase))*1.8)

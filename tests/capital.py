@@ -35,9 +35,10 @@ def run(browser):
     def settle():
         page.wait_for_function('observer.p&&!observer.busy',timeout=30000)
     def talk_through():
-        for _ in range(200):
+        # through dialogue, and through the staged cutscenes between its lines (the walks, the knock-outs, the fades)
+        for _ in range(600):
             if page.evaluate('observer.cine.running'):page.keyboard.press('KeyE');page.wait_for_timeout(30)
-            elif page.evaluate("observer.ui.screen==='forestTitle'"):page.wait_for_timeout(200)
+            elif page.evaluate("observer.ui.screen==='forestTitle'||['stage','cart'].includes(observer.forest.ride?.kind)&&!observer.forest.ride.wardens&&!observer.ui.screen"):page.wait_for_timeout(100)
             else:break
     page.reload();page.locator('[data-act=continue]').click();settle()
     assert page.evaluate("observer.s.scene==='overlook'&&observer.s.complete")
@@ -56,8 +57,9 @@ def run(browser):
         page.keyboard.press('KeyE');page.wait_for_timeout(60)
     page.wait_for_timeout(200);shot('02-sendang-ask');assert page.evaluate("observer.cine.who==='Pak Wiryo'&&!document.getElementById('portrait').hidden"),'Pak Wiryo answers, with his portrait'
     talk_through();assert page.evaluate('observer.s.flags.iii_open')
-    # The way up to the spring is the stone stair in the middle of the village, marked with an up arrow.
-    assert page.evaluate("(o=>o&&o.up&&observer.eligible(o)&&o.x>300&&o.x<400)(observer.level.things.find(o=>o.id==='link_sendangSpring'))"),'the spring stair arrow shows'
+    # The way up to the spring is the stone stair in the middle of the village, marked with an up arrow; it opens only
+    # once Mbok Sekar has asked them up (no map before the one before it is done).
+    assert page.evaluate("(o=>o&&o.up&&!observer.eligible(o)&&o.x>300&&o.x<400)(observer.level.things.find(o=>o.id==='link_sendangSpring'))"),'the spring stair waits for Sekar'
     assert page.evaluate("observer.enemies.length")==0
     def rush_at(x,face=1,shoot=None):
         page.wait_for_function("observer.p.action===''&&(observer.p.rushCool||0)<=0",timeout=8000)
@@ -102,11 +104,16 @@ def run(browser):
             if n==0:page.wait_for_function("observer.p.action!=='rush'||observer.p.actionTime>=.36",timeout=3000);shot('02g-through-daffa')
             page.wait_for_function("observer.p.action===''",timeout=3000)
         page.wait_for_function("observer.ui.screen==='forestTitle'",timeout=6000);page.wait_for_timeout(700);shot('02h-acquired')
-        talk_through();page.evaluate('observer.config.reduced=true')
+        for _ in range(400):
+            if page.evaluate("observer.ui.screen==='forestTitle'"):page.wait_for_timeout(100)
+            elif page.evaluate("observer.cine.running&&!/Celengnya Mbok|Sekar’s boars/.test(JSON.stringify(observer.cine.lines))"):page.keyboard.press('KeyE');page.wait_for_timeout(30)
+            else:break
+        page.evaluate('observer.config.reduced=true')
         assert page.evaluate('observer.s.flags.iii_rush&&!observer.forest.capital.lesson')
     def play_boars():
         # The road's boars come out only after the lesson. They keep together as one herd; one Dawn Rush cuts them all.
         assert page.evaluate("observer.enemies.filter(e=>e.hp>0&&e.kind==='boar').length")==3,'three boars on the road'
+        assert not page.evaluate('observer.s.flags.iii_boars'),'Daffa has not seen the boars yet'
         page.evaluate("observer.p.x=observer.s.x=480;observer.p.face=1");page.wait_for_function('observer.cine.running',timeout=4000)
         shot('02i-boars');talk_through();assert page.evaluate('observer.s.flags.iii_boars')
         page.evaluate('observer.p.invincible=6;observer.s.hp=100');page.wait_for_timeout(1500)
@@ -120,6 +127,8 @@ def run(browser):
         hit=sum(1 for a,b in zip(before,page.evaluate("observer.enemies.map(e=>e.hp)")) if b<a)
         assert hit==3,'one Dawn Rush cuts the whole herd (%d)'%hit
         fight('02k');assert page.evaluate("observer.enemies.every(e=>e.hp<=0)"),'the road is clear'
+        # the herd down, Daffa has a word for her
+        page.wait_for_function('observer.cine.running',timeout=4000);talk_through();assert page.evaluate('observer.s.flags.iii_goodgirl')
     def play_spring():
         # The Spring Pools board: pour along the shortest solution by tapping the pools on the canvas.
         page.wait_for_selector('.capitalBoard.spring canvas');page.wait_for_timeout(300)
@@ -151,43 +160,35 @@ def run(browser):
             up();state[:]=page.evaluate("([cs,i,d])=>import('/capital-puzzles.js').then(m=>m.slide(cs,i,d))",[state,i,d])
         page.wait_for_timeout(600);page.screenshot(path=str(OUT/'05b-yard-solved.jpg'),quality=84)
         page.wait_for_function("observer.ui.screen!=='forestBoard'",timeout=8000)
+    def advance_until(cond,timeout=20):
+        # press through dialogue (and wait through what is staged between it) until cond holds
+        for _ in range(int(timeout*1000/60)):
+            if page.evaluate(cond):return
+            if page.evaluate('observer.cine.running'):page.keyboard.press('KeyE')
+            page.wait_for_timeout(60)
+        raise AssertionError(cond+' '+page.evaluate("JSON.stringify({ride:observer.forest.ride&&{kind:observer.forest.ride.kind,phase:observer.forest.ride.phase,t:observer.forest.ride.t},p:observer.p.x,d:observer.d.x,cine:observer.cine.running,screen:observer.ui.screen,scene:observer.s.scene})"))
     def ride_cart():
-        talk_through()
-        try:page.wait_for_function("observer.forest.ride?.kind==='cart'&&observer.forest.ride.phase==='roll'",timeout=8000)
-        except Exception:raise AssertionError(page.evaluate("JSON.stringify({ride:observer.forest.ride&&{kind:observer.forest.ride.kind,phase:observer.forest.ride.phase,t:observer.forest.ride.t},p:observer.p.x,d:observer.d.x,cine:observer.cine.running,screen:observer.ui.screen,scene:observer.s.scene})"))
+        advance_until("observer.forest.ride?.kind==='cart'&&observer.forest.ride.phase==='roll'")
         page.wait_for_timeout(1500);shot('05c-cart-roll')
-        page.wait_for_function("observer.cine.running||observer.s.scene==='capitalSquare'",timeout=20000);shot('05d-cart-check');talk_through()
-        page.wait_for_function("observer.s.scene==='capitalSquare'&&!observer.busy",timeout=20000);page.wait_for_timeout(500);shot('06-capitalSquare-arrive');talk_through()
+        advance_until("observer.forest.ride?.phase==='check'&&observer.cine.running||observer.s.scene==='capitalSquare'");shot('05d-cart-check')
+        advance_until("observer.s.scene==='capitalSquare'&&!observer.busy&&observer.forest.ride?.square");page.wait_for_timeout(500);shot('06-capitalSquare-arrive')
+        advance_until("observer.forest.ride?.phase==='turn'&&!observer.cine.running");page.wait_for_timeout(1200);shot('06a-square-turn');talk_through()
+        assert page.evaluate('observer.s.flags.iii_square')
         seen.append('capitalSquare')
     def play_dial():
         page.wait_for_selector('.capitalBoard.dial canvas');page.wait_for_timeout(3600);page.screenshot(path=str(OUT/'06d-dial.jpg'),quality=84)
         page.locator('.capitalBoard.dial canvas').click();page.wait_for_function("observer.ui.screen!=='forestBoard'",timeout=6000)
     def board_tap(kind,x,y):
         box=page.locator(f'.capitalBoard.{kind} canvas').bounding_box();page.mouse.click(box['x']+x*box['width']/320,box['y']+y*box['height']/204);page.wait_for_timeout(50)
-    def play_catalogue():
-        # The Register Catalogue: two wrong pulls (the tabs appear), then each slip's shelf worked out from the rules.
-        page.wait_for_selector('.capitalBoard.catalogue canvas');page.wait_for_timeout(300)
-        sol=page.evaluate("import('/capital-puzzles.js').then(m=>[0,1,2].map(i=>{const s=m.shelfFor(i),K=m.CATALOGUE;return [K.lines.indexOf(s.line),K.classes.indexOf(s.class),K.years.indexOf(s.year)]}))")
-        board_tap('catalogue',240,150);page.wait_for_timeout(700);board_tap('catalogue',240,150);page.wait_for_timeout(700)
-        assert page.evaluate("observer.ui.screen==='forestBoard'");shot_board('06f-catalogue-wrong')
-        wheels=[(166,44),(214,50),(268,44)];K=page.evaluate("import('/capital-puzzles.js').then(m=>({start:m.CATALOGUE.start,n:[m.CATALOGUE.lines.length,m.CATALOGUE.classes.length,m.CATALOGUE.years.length]}))")
-        cur=K['start'][:]  # the wheels are shared by the slips; each tap on the lower arrow turns one step on
-        for i,want in enumerate(sol):
-            board_tap('catalogue',8+i*46+20,14)
-            for w,(x,ww) in enumerate(wheels):
-                while cur[w]!=want[w]:board_tap('catalogue',x+ww/2,100);cur[w]=(cur[w]+1)%K['n'][w]
-            board_tap('catalogue',240,150);page.wait_for_timeout(500)
-            if i==0:shot_board('06g-catalogue-found')
-            page.wait_for_timeout(1100)
-        page.wait_for_function("observer.ui.screen!=='forestBoard'",timeout=8000)
     def play_ink():
+        # The sunbeam desk: the shutter to low sun (taps on the window), the sheet down until its name lies in the streak.
         page.wait_for_selector('.capitalBoard.ink canvas');page.wait_for_timeout(300)
-        info=page.evaluate("async()=>{const m=await import('/capital-puzzles.js'),b=await import('/capital-boards.js');return {s:m.inkSearch().solutions[0],L:m.INK.lenses,start:m.INK.start,V:b.INK_VIEW}}")
-        V=info['V'];cell=lambda a,b:(V['x']+(a+.5)*V['cell'],V['y']+(b+.5)*V['cell'])
-        board_tap('ink',V['x']-14,cell(0,info['s']['lamp'])[1])
-        for i,t in enumerate(info['s']['turns']):
-            if t!=info['start']['turns'][i]:board_tap('ink',*cell(*info['L'][i]))
-            if i==2:page.wait_for_timeout(200);shot_board('06h-ink-turning')
+        info=page.evaluate("import('/capital-puzzles.js').then(m=>({s:m.inkSearch().solutions[0],start:m.INK.start,n:m.INK.angles.length}))")
+        a=info['start']['angle']
+        while a!=info['s']['angle']:board_tap('ink',36,100);a=(a+1)%info['n'];page.wait_for_timeout(150)
+        shot_board('06h-ink-low')
+        k=info['start']['sheet']
+        while k!=info['s']['sheet']:board_tap('ink',306,150 if info['s']['sheet']>k else 50);k+=1 if info['s']['sheet']>k else -1;page.wait_for_timeout(150)
         page.wait_for_timeout(1500);shot_board('06i-ink-read')
         page.wait_for_function("observer.ui.screen!=='forestBoard'",timeout=8000)
     def fight(tag):
@@ -213,7 +214,7 @@ def run(browser):
                 # Dawn Rush through the shield's edge: it reels with Najwa at its bare back, and a cut there lands
                 for attempt in range(3):
                     page.wait_for_function("observer.p.action===''",timeout=3000)
-                    page.evaluate("(()=>{const e=observer.enemies.find(e=>e.hp>0&&e.shield);observer.p.x=observer.s.x=e.x-30;observer.p.face=1;observer.p.rushCool=0;observer.s.stamina=100;e.face=-1;e.state='recover';e.timer=1;e.dazed=0})()")
+                    page.evaluate("(()=>{const e=observer.enemies.find(e=>e.hp>0&&e.shield);observer.p.x=observer.s.x=e.x-30;observer.p.face=1;observer.p.rushCool=0;observer.p.invincible=2;observer.s.stamina=100;e.face=-1;e.state='recover';e.timer=1;e.dazed=0})()")
                     hp=page.evaluate("observer.enemies.find(e=>e.hp>0&&e.shield).hp");page.keyboard.press('KeyK')
                     try:page.wait_for_function("observer.p.action==='rush'",timeout=600)
                     except Exception:
@@ -359,14 +360,14 @@ def run(browser):
         crown_wait("observer.forest.capital.crown.mode==='fallen'",4000);page.wait_for_timeout(250);shot('08o-decisive-blow')
         crown_wait("observer.cine.running",8000);page.wait_for_timeout(200);shot('08p-crown-fallen');talk_through()
         crown_wait("observer.s.scene==='palacePrison'&&!observer.busy",20000)
-    SHOTS={'iii_keeper':'03','iii_gendis':'03','iii_sekar':'03','iii_plate':'03','iii_crate':'03','iii_receiver':'03','iii_guards':'05','iii_tarno':'05','iii_ratna':'06','iii_harsa':'06','iii_portraits':'06','iii_wisesa':'06','iii_pranata':'06','iii_catalogue':'06','iii_ink':'06','iii_sluice':'07','iii_loom':'07','iii_seal':'07'}
-    TALK=('iii_sluice','iii_loom','iii_keeper','iii_receiver','iii_guards','iii_tarno','iii_harsa','iii_portraits','iii_wisesa','iii_pranata')
+    SHOTS={'iii_keeper':'03','iii_gendis':'03','iii_sekar':'03','iii_plate':'03','iii_crate':'03','iii_receiver':'03','iii_tarno':'05','iii_ratna':'06','iii_harsa':'06','iii_portraits':'06','iii_dial':'06','iii_shelf1':'06','iii_shelf3':'06','iii_ink':'06','iii_sluice':'07','iii_loom':'07','iii_seal':'07'}
+    TALK=('iii_sluice','iii_loom','iii_keeper','iii_receiver','iii_tarno','iii_harsa','iii_portraits','iii_shelf3')
     # Visit every map in story order and finish each objective group.
     seen=[];state=[]
     info_carts=lambda:page.evaluate("import('/capital-puzzles.js').then(m=>m.YARD.carts)")
     for step in range(80):
         nxt=page.evaluate("""async()=>{const {pending,routeLink,targetMap}=await import('/forest-story.js');const s=observer.s
-         const p=pending(s);if(p.length)return {act:'do',id:p[0].id,x:p[0].actor?p[0].x-22:p[0].board==='catalogue'||p[0].board==='ink'?p[0].x+26:p[0].x}
+         const p=pending(s);if(p.length)return {act:'do',id:p[0].id,x:p[0].actor?p[0].x-22:p[0].board==='ink'?p[0].x+26:p[0].x}
          const l=routeLink(s);return l?{act:'go',to:l.to,x:l.x}:{act:'none',goal:targetMap(s)}}""")
         if nxt['act']=='none':break
         scene=page.evaluate('observer.s.scene')
@@ -375,6 +376,11 @@ def run(browser):
         if nxt['act']=='go':
             page.keyboard.press('KeyE');page.wait_for_timeout(150);settle();scene=page.evaluate('observer.s.scene')
             if scene not in seen:seen.append(scene);page.wait_for_timeout(200);shot(f'{len(seen)+2:02d}-{scene}')
+            if scene=='capitalHealing' and page.evaluate('observer.forest.ride?.healing'):
+                # Daffa downs the two guards, the uniforms go on, the healer points the way and is knocked out too
+                advance_until("observer.forest.ride?.down?.g2>0.6");shot('06b-healing-knock')
+                advance_until("observer.forest.ride?.afraid&&observer.cine.running");page.wait_for_timeout(300);shot('06c-healing-disguised')
+                talk_through();assert page.evaluate('observer.s.flags.iii_healing&&observer.s.flags.iii_armour&&observer.forest.capital.disguised()')
             if scene=='palaceThrone':
                 play_crown();scene='palacePrison';seen.append(scene);page.wait_for_timeout(200);crown_wait('observer.cine.running');shot('09a-prison');talk_through();assert page.evaluate('observer.s.flags.iii_prison')
                 continue
@@ -385,27 +391,21 @@ def run(browser):
             if nxt['id'] in TALK:
                 for _ in range(4):page.keyboard.press('KeyE');page.wait_for_timeout(40)
                 shot(SHOTS[nxt['id']]+'-'+nxt['id'][4:]+'-talk')
-            talk_through()
+            if nxt['id'] not in ('iii_lock','iii_end'):talk_through()
             if nxt['id']=='iii_rush':play_lesson();play_boars()
             if nxt['id']=='iii_pools':play_spring();talk_through()
             if nxt['id']=='iii_yard':state[:]=info_carts();play_yard();ride_cart()
             if nxt['id']=='iii_dial':play_dial();page.wait_for_timeout(200);shot('06e-dial-talk');talk_through()
-            if nxt['id']=='iii_catalogue':
-                play_catalogue();page.wait_for_function('observer.cine.running&&!observer.forest.ride',timeout=8000)
-                assert abs(page.evaluate('observer.d.x-observer.p.x'))<=32,'Daffa comes to stand beside Najwa'
-                for n in range(40):
-                    if not page.evaluate('observer.cine.running'):break
-                    if n==14:shot('06j-files-register')
-                    if n==19:shot('06k-files-admission')
-                    page.keyboard.press('KeyE');page.wait_for_timeout(60)
-                talk_through()
+            if nxt['id']=='iii_shelf1':
+                # the wrong shelf, the suspicious guard, the fight, then Daffa hurries her on
+                page.wait_for_function('observer.s.flags.iii_alarm',timeout=15000);shot('06f-archive-alarm');fight('06g-archive');talk_through()
             if nxt['id']=='iii_seal':play_seal();page.wait_for_timeout(300);shot('07k-seal-open');talk_through();assert page.evaluate('observer.s.secondSeal')
             if nxt['id']=='iii_lock':
-                page.wait_for_function("observer.forest.ride?.phase==='slide'",timeout=6000);page.wait_for_timeout(500);shot('09b-cell-door')
+                advance_until("observer.forest.ride?.phase==='slide'");page.wait_for_timeout(500);shot('09b-cell-door')
                 page.wait_for_function('observer.cine.running',timeout=6000);talk_through();page.wait_for_function('!observer.forest.ride',timeout=6000);shot('09c-cell-locked')
             if nxt['id']=='iii_letter':shot('09d-letter-written')
             if nxt['id']=='iii_end':
-                page.wait_for_function("observer.forest.ride?.map",timeout=6000);page.wait_for_timeout(3300);shot('09e-living-map')
+                advance_until("observer.forest.ride?.map");page.wait_for_timeout(3300);shot('09e-living-map')
                 for n in range(12):
                     if page.evaluate('observer.cine.running'):page.keyboard.press('KeyE');page.wait_for_timeout(60)
                     else:page.wait_for_timeout(200)

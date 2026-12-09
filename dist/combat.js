@@ -1,7 +1,8 @@
 import {clamp,terrain,RUSH} from './movement.js'
 // [hp, speed, damage]. Chapter III: the Lily Warden (slow, its lily shield turns every cut but Crescent Break) and
-// the Ash Shade (low and quick along the channels); the road's wild boar backs off and charges like the wolf.
-const types={bark:[108,39,9],slime:[72,36,7],wolf:[112,112,10],wisp:[80,48,8],warden:[150,30,12],shade:[64,84,7],boar:[96,62,9]}
+// the Ash Shade (low and quick along the channels); the road's wild boar backs off and charges like the wolf; the
+// palace soldier (the guard's own atlas) closes in and thrusts.
+const types={bark:[108,39,9],slime:[72,36,7],wolf:[112,112,10],wisp:[80,48,8],warden:[150,30,12],shade:[64,84,7],boar:[96,62,9],soldier:[128,56,10]}
 export function spawnEnemies(level,s){
  if(level.enemiesAfter&&!s.flags[level.enemiesAfter])return []
  return (level.enemies||[]).flatMap(([kind,x],i)=>s.kills.includes(s.scene+'.'+i)?[]:[{kind,id:s.scene+'.'+i,x,home:x,y:level.ground,hp:types[kind][0],max:types[kind][0],state:'idle',timer:i*.23,face:-1,flash:0,cycle:0,glide:1.1+i*.2,shield:kind==='warden'}])

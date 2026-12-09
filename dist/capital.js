@@ -1,7 +1,7 @@
 // Chapter III runtime (CHAPTER_III.md), driven by Forest: the title, the lessons, rides and boards of the capital
 // arc, and its completion. Story data lives in capital-story.js and capital-lines.js.
 import {RushLesson} from './capital-lesson.js'
-import {SpringBoard,YardBoard,DialBoard,CatalogueBoard,InkBoard,SealBoard} from './capital-boards.js'
+import {SpringBoard,YardBoard,DialBoard,InkBoard,SealBoard} from './capital-boards.js'
 import {SecondSeal,drawOpenSeal} from './second-seal.js'
 import {drawCapitalProp} from './capital-art.js'
 import {Crown,THRONE,STAFF_TIP,drawThread,drawConduit,drawCrownFrame} from './crown.js'
@@ -45,7 +45,7 @@ export class Capital{
   // the Hall of Healing: two guards at the door, the uniforms, the frightened healer
   if(s.scene==='capitalHealing'&&!s.flags.iii_healing){g.keys.clear();this.healingArrive();return true}
   // first arrivals: a few words as they walk in
-  for(const [scene,flag,key,focus] of [['royalroad','iii_roadin','iiiRoadIn',200],['sendangSpring','iii_spring','iiiSpring',420],['capitalArchive','iii_archive','iiiArchive',900],['engineChannels','iii_engine','iiiChannels',300],['engineThreads','iii_hall','iiiHall',360],['engineSeal','iii_heart','iiiHeart',480]])
+  for(const [scene,flag,key,focus] of [['royalroad','iii_roadin','iiiRoadIn',200],['sendangSpring','iii_spring','iiiSpring',420],['capitalArchive','iii_archive','iiiArchive',220],['engineChannels','iii_engine','iiiChannels',300],['engineThreads','iii_hall','iiiHall',360],['engineSeal','iii_heart','iiiHeart',480]])
    if(s.scene===scene&&!s.flags[flag]){g.keys.clear();f.say(key,()=>g.flag(flag),{focus});return true}
   return false}
  // true when Capital took the interaction
@@ -58,7 +58,8 @@ export class Capital{
   if(o.board==='yard'){new YardBoard(g,o,()=>{f.complete(o);f.say('iiiYardDone',()=>this.startCart(),{focus:CART.x})});return true}
   // the dial is the first clue: once read it opens again as often as she likes, without the talk that followed
   if(o.board==='dial'){const first=!this.s.flags[o.id];new DialBoard(g,o,()=>{if(first){f.complete(o);f.say('iiiDial',null,{focus:o.x})}});return true}
-  if(o.board==='catalogue'){new CatalogueBoard(g,o,()=>{f.complete(o);this.beside(()=>f.say('iiiFiles',null,{focus:g.p.x+10}))});return true}
+  // the archive's first shelf: the wrong one, and a guard who wonders why one of his own is reading
+  if(o.shelf){this.shelfAlarm(o);return true}
   if(o.board==='ink'){new InkBoard(g,o,()=>{f.complete(o);f.say('iiiInk',null,{focus:o.x-60})});return true}
   // the Second Seal: the four answers, then Najwa breaks it (second-seal.js); complete() raises the banner
   if(o.board==='seal'){new SealBoard(g,o,()=>{g.keys.clear();$('prompt').hidden=true;f.ride=new SecondSeal(g,()=>{f.ride=null;f.complete(o)})});return true}
@@ -70,6 +71,8 @@ export class Capital{
   // the road's boars: Daffa sees them first, the moment after the lesson
   if(s.scene==='royalroad'&&s.flags.iii_rush&&!s.flags.iii_boars&&!f.ride&&!g.cine.running&&!g.ui.screen&&(g.p.x>=470||g.enemies.some(e=>e.hp>0&&Math.abs(e.x-g.p.x)<260))&&g.enemies.some(e=>e.hp>0)){g.keys.clear();f.say('iiiBoars',()=>g.flag('iii_boars'),{focus:g.p.x+150});return}
   if(s.scene==='royalroad'&&s.flags.iii_boars&&!s.flags.iii_goodgirl&&!f.ride&&!g.cine.running&&!g.ui.screen&&g.enemies.length&&!g.enemies.some(e=>e.hp>0)){g.keys.clear();f.say('iiiGoodGirl',()=>g.flag('iii_goodgirl'),{focus:Math.round((g.p.x+g.d.x)/2)});return}
+  // the archive's guards are down: Daffa hurries her on and the first shelf is done
+  if(s.scene==='capitalArchive'&&s.flags.iii_alarm&&!s.flags.iii_shelf1&&!f.ride&&!g.cine.running&&!g.ui.screen&&!g.enemies.some(e=>e.hp>0)){const o=g.level.things.find(t=>t.id==='iii_shelf1');g.keys.clear();f.say('iiiShelf1Done',()=>f.complete(o),{focus:Math.round((g.p.x+g.d.x)/2)});return}
   if(!a)return
   a.tick(dt)
   // the herd comes out of the long grass only once the lesson is over (combat.js `enemiesAfter`)
@@ -80,7 +83,6 @@ export class Capital{
   for(const o of g.level.things){if(!o.art||Math.abs(o.x-g.render.cam-320)>360)continue
    if(o.art==='plate7c'){drawCapitalProp(c,'plate7c',o.x,gy-52);const k=Math.round(Math.sin(t*7+o.x)*1.2);c.fillStyle='#3a2a1c';c.fillRect(o.x-1+k,gy-57,1,2)}
    else if(o.art==='crate7c')drawCapitalProp(c,'crate7c',o.x,gy+1)
-   else if(o.art==='catalogue')drawCapitalProp(c,'catalogue',o.x,gy+1)
    else if(o.art==='lectern'){drawCapitalProp(c,'lectern',o.x,gy+1);const k=.5+.15*Math.sin(t*9)+.08*Math.sin(t*23),gr=c.createRadialGradient(o.x+3,gy-30,1,o.x+3,gy-30,16)
     gr.addColorStop(0,`rgba(255,220,150,${k})`);gr.addColorStop(1,'rgba(255,220,150,0)');c.fillStyle=gr;c.fillRect(o.x-14,gy-47,34,34)}
    // the one portrait, hung in the recessed panel of the arcade wall (the user's painting)
@@ -291,6 +293,19 @@ export class Capital{
    else if(r.phase==='w')strike(dt,HALL.wisesa,'wisesa',()=>{r.afraid=false;r.phase='after';d.face=-1;f.say('iiiWisesaDown',()=>f.say('iiiHealing',()=>{f.ride=null;g.flag('iii_healing')},{focus:380}),{focus:340})})
    if(!['walk','g1','g2','w'].includes(r.phase)){p.state='idle';if(!['g1','g2','w'].includes(r.phase))d.state='idle'}}
 }
+ // The archive's first shelf (2026-12-09 revision): the wrong one. The guard nearest it walks over: guards guard, they
+ // don't read. The alarm (iii_alarm) turns every guard in the hall into a soldier (the map's `enemies`); once they are
+ // down, tick() has Daffa hurry her on and completes the shelf.
+ shelfAlarm(o){const g=this.g,f=this.f,s=this.s,p=g.p;g.keys.clear();$('prompt').hidden=true;p.vx=g.d.vx=0;p.face=1
+  if(s.flags.iii_alarm){f.say('iiiShelf1',null,{focus:o.x});return}
+  f.say('iiiShelf1',()=>{const guard=g.level.things.find(t=>t.folk&&t.x===470),gid=guard?.id,to=o.x+34
+   const walk=(a,x,v,dt)=>{const k=Math.sign(x-a.x);if(Math.abs(x-a.x)<=v*dt){a.x=x;return true}a.x+=k*v*dt;return false}
+   const raise=()=>{f.ride=null;g.flag('iii_alarm');g.enemies=spawnEnemies(g.level,s);g.fx('clang')}
+   if(!gid){f.say('iiiSuspect',raise,{focus:to});return}
+   f.ride={kind:'stage',t:0,cinematic:true,folk:{[gid]:{x:guard.x,state:'walk',face:-1}},focus:Math.round((o.x+guard.x)/2),tick:dt=>{const r=f.ride;p.vx=g.d.vx=0;p.y=g.d.y=g.level.ground
+    if(g.cine.running){g.cine.tick(dt);return}if(r.asked)return
+    const G=r.folk[gid],done=walk(G,to,84,dt);G.state=done?'idle':'walk';G.face=-1;p.face=1;r.focus=Math.round((o.x+G.x)/2)
+    if(done){r.asked=true;f.say('iiiSuspect',raise,{focus:to-10})}}}},{focus:o.x})}
  // Under the tarp and through the gate: Najwa and Daffa climb in, the cart rolls to the inner gate, the guard waves
  // Pak Tarno on, and the fade carries them up into the city.
  startCart(){const g=this.g,f=this.f;g.keys.clear();g.p.vx=g.d.vx=0;f.spot.iii_tarno=-9999
