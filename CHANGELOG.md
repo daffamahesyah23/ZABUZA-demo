@@ -294,3 +294,15 @@
   - Proportions follow the reference: long legs (hips at about half height), a two-horned great helm, spiked pauldrons, the sword held low and back, the tall shield in front.
   - The kingdom's white, gold and maroon replace the reference's navy and cyan; red in phase 2.
 - It is not traced: the reference is a watermarked stock piece by another artist. Pose list, hit boxes and mechanics are unchanged; idle-family sword angles are lowered (128°).
+
+## 2026-12-09 — Sendang: the crown fitted 7-C decades ago
+- The user's lore change: the kingdom fitted Sendang's measures and spring receiver decades ago, and only switched the line on after 7-B was cut. Rewritten in `capital-lines.js`:
+  - Gendis: it began a little after the royal cart came.
+  - Mbok Sekar: the measures have hung by the doors for forty years and never did a thing. The same coats went up to the spring once before, when she was young. The EN line now says "Nduk" like the rest.
+  - The plate: dark brass and rusted nails. Daffa says Arunika's plates were new and this one is older than both of them.
+  - The crate: the measures are decades old, the medicine weeks.
+  - The receiver: moss-grown, its lily wiped clean, humming. The men who came to "check the flow" only had to wake it.
+  - Pak Tarno: "wherever one of those wakes".
+  - The archive register: "7-C: Sendang. Fitted forty-one years ago, held in reserve", then in new ink "7-C opened the ninth day after".
+- `capital-art.js`: the 7-C plate is tarnished, with verdigris and rusted nails; the receiver carries moss.
+- `STORY_OUTLINE.md` records the decision.

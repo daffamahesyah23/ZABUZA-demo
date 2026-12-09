@@ -455,3 +455,10 @@ Next three steps:
   2. If the user wants the balance pass in Chapters I–II as well, widen `late` in `combat.js` `updateEnemies`.
   3. Regenerate the ZIP at the next release.
 - (later) Seal Keeper redrawn with the pixelcore method after the user's reference (see `CHANGELOG.md`). Next: the user judges it on Pages; if they want it closer still, the open levers are a more frontal stance and a larger shield core.
+
+## 2026-12-09 — Sendang lore: 7-C fitted decades ago (Claude Code)
+- The user changed the lore: the crown fitted Sendang's devices decades ago. All Sendang dialogue that called them new is rewritten, plus Pak Tarno's line and the archive register; the plate and receiver art are aged. Details in `CHANGELOG.md` and `STORY_OUTLINE.md`.
+- Next three steps:
+  1. The user reads the new Sendang lines on Pages (EN and ID).
+  2. If they want the same "fitted long ago" for Arunika's measures, that touches Chapter II (Nada's line in `forest.js`) and needs their say.
+  3. Regenerate the ZIP at the next release.

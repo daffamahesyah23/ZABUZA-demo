@@ -1004,3 +1004,12 @@ Tidak ada NPC Bab 1–2 yang muncul; Suri dan Harun cuma lewat surat.
 - Di game: pintu buang 6-D kering dan berkerak abu, 8-A dan 8-B masih disegel, cuma 7-C yang mengalir. Hampir semua benang di Aula Benang turun lewat 7-C, sedangkan benang Sang Mahkota dibiarkan tidak disebut ujungnya, sesuai catatan soal Empu Sangga.
 - Puzzle Benang Aliran dihapus. Benang-benangnya sekarang cuma dibaca lewat dialog.
 - Masih usulan: buku besar "Jalur Kiriman" di Arsip yang menunjukkan berapa banyak desa yang sudah kena secara bergiliran (lihat obrolan 2026-12-09). Menunggu keputusan user soal angka.
+
+### Keputusan user (2026-12-09): alat di Sendang dipasang puluhan tahun lalu
+- User: kerajaan sebenarnya sudah memasang alat 7-C di Sendang dari lama, puluhan tahun lalu. Ini menggantikan bagian lama yang bilang alat penerima Sendang "baru" atau "bertanggal sesudah Segel Pertama pecah" (lihat baris soal 7-C di atas).
+- Yang sekarang berlaku:
+  - Alat ukur di pintu-pintu Sendang dan alat penerima di dasar kolam sumber dipasang **sekitar 40 tahun lalu** (register: "dipasang empat puluh satu tahun lalu, disimpan sebagai cadangan"), di zaman yang sama dengan ekspedisi Heartwood. Puluhan tahun alat itu diam saja; warga memakainya buat gantungan gayung.
+  - Mbok Sekar ingat: dulu, waktu dia masih muda (baru nikah), orang-orang berbaju kerajaan naik ke mata air seharian.
+  - Yang baru cuma pemicunya: peti obat dan beras datang beberapa minggu lalu; lalu orang ibu kota naik "meriksa aliran"; air mulai terasa besi; anak-anak sakit. Register mencatat "7-C dibuka hari kesembilan" sesudah 7-B terputus.
+  - Ini sesuai keputusan "jalur bergiliran": desa dipasangi jauh-jauh hari, gilirannya baru tiba belakangan.
+- Arunika (Bab 2) tidak diubah: alat ukur di rumah-rumah Arunika tetap dipasang beberapa tahun lalu (baris Nada), sedangkan pengikatnya di guardian sudah 40-an tahun. Di Sendang, Daffa menyebut bedanya: "punya Arunika masih baru".

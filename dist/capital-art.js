@@ -20,11 +20,12 @@ function sheaf(half){return paint(14,34,(px)=>{
 const GLYPH={'7':['111','001','010','010','010'],'-':['000','000','111','000','000'],'C':['011','100','100','100','011'],'B':['110','101','110','101','110']}
 const stamp=(px,text,x,y,col)=>{[...text].forEach((ch,i)=>GLYPH[ch].forEach((row,r)=>[...row].forEach((v,k)=>v==='1'&&px(col,x+i*4+k,y+r))))}
 const lily=(px,x,y,gold=['#7a5a24','#c8a568','#e6c78e'])=>{px(gold[1],x+2,y,2,4);px(gold[2],x+2,y,1,2);px(gold[1],x,y+1,1,3);px(gold[1],x+5,y+1,1,3);px(gold[0],x+1,y+4,4,1);px(gold[0],x+2,y+5,2,1)}
-// The registry plate nailed beside a Sendang door: a gold lily over brass stamped 7-C, four bright new nails, and below
-// it the water-measure the crown fitted to every house, its needle trembling (drawn live in capital.js).
+// The registry plate nailed beside a Sendang door: a gold lily over brass stamped 7-C, gone dark with forty years of
+// weather, four nails rusted into the wood, and below it the water-measure the crown fitted to every house, its needle trembling (drawn live in capital.js).
 function plate(){return paint(16,30,(px)=>{
- px('#3a2a1c',0,7,16,14);px('#8a6a34',1,8,14,12);px('#b8923e',1,8,14,1);px('#c9a24a',2,9,12,10);px('#e0bd6a',2,9,12,1);px('#9a7a34',2,18,12,1)
- stamp(px,'7-C',2,11,'#3a2a1c');for(const [a,b] of [[2,9],[13,9],[2,17],[13,17]])px('#fff4d6',a,b)
+ px('#3a2a1c',0,7,16,14);px('#6a5430',1,8,14,12);px('#8a7038',1,8,14,1);px('#9a8040',2,9,12,10);px('#ae9450',2,9,12,1);px('#7a6232',2,18,12,1)
+ px('#5e7a5a',2,15,3,3);px('#6e8a62',3,16,2,1);px('#5e7a5a',11,9,3,2)
+ stamp(px,'7-C',2,11,'#3a2a1c');for(const [a,b] of [[2,9],[13,9],[2,17],[13,17]]){px('#5a2e1a',a,b);px('#8a4a26',a,b+1)}
  px('#3a2a1c',4,0,8,7);px('#6e2c28',5,1,6,5);lily(px,5,0)
  // the measure: a brass cup with a glass face and a dial
  px('#2a2420',4,22,8,8);px('#8a6a34',5,23,6,6);px('#cfe0d8',6,24,4,4);px('#e8f2ee',6,24,2,1);px('#6e2c28',7,22,2,1)
@@ -37,11 +38,13 @@ function crate(){return paint(22,17,(px)=>{
  px('#00000050',1,16,21,1)
 })}
 // The 7-C receiver from the bottom of Sendang's spring: a brass body crowned with the lily, two conduit stubs, a red
-// wax seal; the same make as the device on the Heartwood guardian.
+// wax seal; the same make as the device on the Heartwood guardian. Forty years under water: moss on its flanks and
+// stubs, only the lily wiped clean.
 function receiver(){return paint(20,14,(px)=>{
  px('#2a2018',3,4,14,10);px('#8a6a34',4,5,12,8);px('#c9a24a',4,5,12,2);px('#6a5028',4,12,12,1)
  px('#2a2018',0,8,4,3);px('#6a5028',0,9,4,1);px('#2a2018',16,8,4,3);px('#6a5028',16,9,4,1)
  lily(px,7,0);px('#9a2a24',12,8,3,3);px('#c4483a',12,8,2,1);stamp(px,'7-C',5,8,'#3a2a1c')
+ px('#3e5a36',3,11,4,3);px('#567a46',4,11,2,1);px('#3e5a36',14,11,3,3);px('#567a46',14,11,2,1);px('#3e5a36',0,10,3,1);px('#3e5a36',17,10,3,1);px('#567a46',10,12,3,1)
 })}
 // The Crown in three gilt frames on the colonnade wall: the same pale face, black hair, gold crown and lily-collared
 // maroon robe in each. Only the canvas ages: the left is cracked and yellowed, the middle dimmed, the right still wet.

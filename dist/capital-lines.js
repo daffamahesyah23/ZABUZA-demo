@@ -40,7 +40,8 @@ export const capitalLines={
   ['Mbok Sekar','Look all you like, Nduk. There’s not much to see but washing lines and sick children.','Silakan, Nduk. Paling yang kelihatan cuma jemuran sama anak-anak yang lagi sakit.'],
   ['Daffa','Where does Sendang’s water come from? Everything here seems to run on it.','Air Sendang asalnya dari mana, Mbok? Kayaknya semua di sini hidup dari air itu.'],
   ['Mbok Sekar','Our spring. Up those stone steps, under the banyan. Every pipe and bucket in Sendang starts there.','Dari mata air kami. Naik tangga batu itu, di bawah pohon beringin. Semua pipa sama ember di Sendang mulainya dari situ.'],
-  ['Mbok Sekar','Lately it tastes of iron. Since the men from the capital went up to “check the flow”.','Belakangan rasanya kayak besi. Sejak orang-orang dari ibu kota naik ke sana buat “meriksa aliran”.'],
+  ['Mbok Sekar','Lately it tastes of iron. Since the men from the capital went up to “check the flow”, a few weeks back.','Belakangan rasanya kayak besi. Sejak orang-orang dari ibu kota naik ke sana buat “meriksa aliran”, beberapa minggu lalu.'],
+  ['Mbok Sekar','Men in those same coats went up once before, when I was young. They stayed a whole day, and the water never changed.','Dulu waktu Mbok masih muda, orang-orang berbaju sama juga pernah naik ke sana. Seharian di atas, tapi airnya nggak berubah apa-apa.'],
   ['Najwa','Then that’s where we look first.','Berarti di situ dulu yang kita periksa.']
  ],
  iiiGoodGirl:[
@@ -77,38 +78,41 @@ export const capitalLines={
  iiiGendis:[
   ['Gendis','Are you a healer? Mbok Sekar says it’s only dry skin.','Kakak tabib ya? Kata Mbok Sekar ini cuma kulit kering.'],
   ['Najwa','Can I see your arm? …How long has it been like this?','Boleh lihat tanganmu? …Udah berapa lama kayak gini?'],
-  ['Gendis','Since the water-measure came. Men from the capital put one on every door. So the spring gets shared out fairly, they said.','Sejak alat ukur air dipasang. Orang-orang dari ibu kota masang satu di tiap pintu. Katanya biar air mata airnya kebagi adil.'],
+  ['Gendis','A little after the royal cart came. First the water tasted funny. Then this.','Nggak lama habis gerobak kerajaan datang. Mula-mula airnya rasanya aneh. Terus muncul ini.'],
   ['Gendis','It doesn’t hurt. When I scratch it, it comes off like ash and blows away.','Nggak sakit kok. Kalau digaruk, rontok kayak abu terus terbang.'],
   ['Najwa','Daffa. That’s the Ashening. Just like Suri.','Daffa. Itu Ashening. Persis kayak Suri.'],
   ['Daffa','Weeks old, not years. It’s only just starting here.','Baru beberapa minggu, bukan tahunan. Di sini baru mulai.']
  ],
  iiiSekar:[
-  ['Mbok Sekar','Jamu, Nak? Turmeric for strength, kencur for the cough. This month everyone wants the bitter one.','Jamu, Nduk? Kunyit asem buat tenaga, kencur buat batuk. Bulan ini semua orang maunya yang pahit.'],
+  ['Mbok Sekar','Jamu, Nduk? Turmeric for strength, kencur for the cough. This month everyone wants the bitter one.','Jamu, Nduk? Kunyit asem buat tenaga, kencur buat batuk. Bulan ini semua orang maunya yang pahit.'],
   ['Najwa','For the grey marks?','Buat bekas abu itu?'],
   ['Mbok Sekar','You know them? …Some weeks ago a royal cart came. Rice, oil, sugar, and a crate of medicine to keep in reserve. Because the capital cares for its neighbours, the men said. All free.','Kamu tahu? …Beberapa minggu lalu ada gerobak kerajaan datang. Bawa beras, minyak, gula, sama satu peti obat buat cadangan. Katanya karena ibu kota peduli sama tetangganya. Gratis semua.'],
   ['Mbok Sekar','We were so grateful. Then people fell sick. Fifty years I’ve mixed jamu, and my herbs do nothing. Nothing.','Kami seneng banget waktu itu. Terus orang-orang mulai sakit. Lima puluh tahun Mbok bikin jamu, tapi ramuan Mbok nggak ada gunanya. Sama sekali.'],
   ['Najwa','Arunika had gifts from the capital too. A measure on every house, new waterworks… and then the sickness.','Arunika juga dapat hadiah dari ibu kota. Alat ukur di tiap rumah, saluran air baru… terus datang penyakitnya.'],
+  ['Mbok Sekar','Measures? Ours have hung by the doors for forty years, Nduk. Since I was a new bride. They never did a thing. We hang the ladles on them.','Alat ukur? Di sini udah nempel di pintu empat puluh tahun, Nduk. Sejak Mbok baru nikah. Nggak pernah ngapa-ngapain. Paling buat gantungan gayung.'],
   ['Mbok Sekar','Arunika… We heard Arunika was sick. Then we heard it was getting better. And then it came here.','Arunika… Kami dengar Arunika sakit. Terus dengar katanya membaik. Habis itu, penyakitnya pindah ke sini.'],
   ['Mbok Sekar','And if you take the old road east, mind the wild boars. They’ve been charging the carts lately.','Terus kalau mau lewat jalan lama ke timur, hati-hati sama celeng. Belakangan suka nyeruduk gerobak.']
  ],
  iiiPlate:[
-  ['','A brass plate beside the door, under a gold lily: “Water measure 7-C. Installed for the good of Sendang, by grace of the Crown.” Its nails are still bright.','Pelat kuningan di samping pintu, di bawah lili emas: “Alat ukur air 7-C. Dipasang demi kebaikan Sendang, atas kemurahan Mahkota.” Pakunya masih mengilap.'],
+  ['','A brass plate beside the door, under a gold lily: “Water measure 7-C. Installed for the good of Sendang, by grace of the Crown.” The brass has gone dark, and its nails have rusted into the wood.','Pelat kuningan di samping pintu, di bawah lili emas: “Alat ukur air 7-C. Dipasang demi kebaikan Sendang, atas kemurahan Mahkota.” Kuningannya udah kusam, pakunya karatan sampai nyatu sama kayunya.'],
   ['Najwa','The measures in Arunika had plates like this. Theirs said 7-B.','Alat ukur di Arunika juga ada pelat kayak gini. Tulisannya 7-B.'],
-  ['Daffa','Same plate, a new letter. And those nails went in only a few weeks ago.','Pelatnya sama, hurufnya beda. Dan paku itu baru ditancap beberapa minggu lalu.']
+  ['Daffa','Same plate, a new letter. But Arunika’s were new. This one’s been here longer than either of us has been alive.','Pelatnya sama, hurufnya beda. Tapi punya Arunika masih baru. Yang ini udah di sini lebih lama dari umur kita berdua.'],
+  ['Najwa','So they fitted it long ago… and just left it here to wait.','Berarti udah dipasang dari dulu… terus dibiarin nunggu di sini.']
  ],
  iiiCrate:[
   ['','A crate of royal medicine, gold lily on maroon. The stencil reads: “7-C. Reserve stores, a gift of the capital to its neighbours.” It was nearly full when it came.','Peti obat kerajaan, lili emas di atas merah marun. Tulisannya: “7-C. Persediaan cadangan, hadiah ibu kota untuk tetangganya.” Waktu datang, isinya hampir penuh.'],
-  ['Najwa','Medicine, a measure on every door, rice for every house. All of it before anyone here was sick.','Obat, alat ukur di tiap pintu, beras buat tiap rumah. Semuanya datang sebelum ada yang sakit di sini.'],
+  ['Najwa','The measures on the doors are decades old. But this crate came only a few weeks ago, before anyone here was sick.','Alat ukur di pintu-pintu itu udah puluhan tahun. Tapi peti ini baru datang beberapa minggu lalu, sebelum ada yang sakit di sini.'],
   ['Daffa','Kind of them. Arunika got kindness too, right before it got the ash.','Baik banget ya. Arunika juga dapat kebaikan, persis sebelum abunya datang.'],
-  ['Najwa','Mbok Sekar said the spring has tasted of iron lately. Everything here runs on that water.','Mbok Sekar bilang air mata airnya belakangan rasanya kayak besi. Semua di sini hidup dari air itu.']
+  ['Najwa','As if they knew exactly when it would start.','Kayak mereka udah tahu persis kapan mulainya.']
  ],
  iiiSpring:[
   ['Najwa','Three pools, one above the other. The top one’s too deep to see the bottom.','Tiga kolam, bertingkat. Yang paling atas terlalu dalam, dasarnya nggak kelihatan.'],
   ['Daffa','The old channels still work. If we let some water down, we’ll see what’s in there.','Pancuran lamanya masih jalan. Kalau airnya kita turunin sebagian, kita bisa lihat ada apa di bawah.']
  ],
  iiiReceiver:[
-  ['','Wedged between the stones at the bottom: a brass receiver crowned with a lily, the same make as the device on the guardian in Heartwood. Stamped 7-C. The wax on its seal is still soft.','Terselip di antara batu di dasar kolam: alat penerima dari kuningan bermahkota lili, buatan yang sama dengan alat di tubuh penjaga Heartwood. Bercap 7-C. Lilin segelnya masih lunak.'],
-  ['Najwa','It’s new. They put it here after we broke the one in Heartwood.','Ini baru. Mereka pasang di sini setelah kita ngerusak yang di Heartwood.'],
+  ['','Wedged between the stones at the bottom: a brass receiver crowned with a lily, the same make as the device on the guardian in Heartwood. Stamped 7-C. Moss has grown thick over its sides, but the lily on top has been wiped clean, and it hums.','Terselip di antara batu di dasar kolam: alat penerima dari kuningan bermahkota lili, buatan yang sama dengan alat di tubuh penjaga Heartwood. Bercap 7-C. Sisi-sisinya udah tebal ditumbuhi lumut, tapi lambang lili di atasnya bersih kayak habis dilap, dan alatnya berdengung.'],
+  ['Najwa','It’s been down here for decades. Since Mbok Sekar was young.','Ini udah puluhan tahun di bawah sini. Dari Mbok Sekar masih muda.'],
+  ['Daffa','And the men who came to “check the flow” only had to wake it up. Right after we broke the one in Heartwood.','Dan orang-orang yang “meriksa aliran” itu tinggal ngebangunin. Persis setelah kita ngerusak yang di Heartwood.'],
   ['Daffa','We saved Arunika. And now they’re the ones paying.','Kita nyelametin Arunika. Dan sekarang mereka yang bayar.'],
   ['Najwa','…','…'],
   ['Najwa','If I break this one, the crown just picks another village. And then another.','Kalau yang ini aku rusak, kerajaan tinggal milih desa lain. Terus desa lain lagi.'],
@@ -131,7 +135,7 @@ export const capitalLines={
   ['Pak Tarno','Outside folk can sell in this yard and no further. Only carts with a kitchen seal go up the hill. Mine’s one, and it’s stuck in that knot.','Orang luar cuma boleh jualan di halaman ini, nggak boleh lebih jauh. Cuma gerobak bersegel dapur yang boleh naik ke bukit. Gerobakku salah satunya, dan sekarang nyangkut di situ.'],
   ['Daffa','We were in Sendang a few days ago. Gendis has ash on her arm, Pak. And Mbok Sekar says the water tastes of iron.','Beberapa hari lalu kami di Sendang. Di lengan Gendis udah ada abunya, Pak. Kata Mbok Sekar, airnya juga rasa besi.'],
   ['Najwa','We went up to the spring. At the bottom of the source pool there’s a royal device, stamped with the lily.','Kami naik ke mata air. Di dasar kolam sumber ada alat kerajaan, ada cap lilinya.'],
-  ['Najwa','We’ve seen one like it before, in a village to the east. Wherever it’s fitted, the Ashening follows.','Kami pernah lihat yang kayak gitu, di desa sebelah timur. Di mana pun alat itu dipasang, Ashening ikut datang.'],
+  ['Najwa','We’ve seen one like it before, in a village to the east. Wherever one of those wakes, the Ashening follows.','Kami pernah lihat yang kayak gitu, di desa sebelah timur. Di mana pun alat itu nyala, Ashening ikut datang.'],
   ['Pak Tarno','…My grandson coughs too. And every week I bring the palace its food from a village that can hardly breathe.','…Cucuku juga batuk. Dan tiap minggu aku nganterin makanan ke istana dari desa yang napasnya aja susah.'],
   ['Daffa','We need to get inside and find out who put it there. But we’ve no goods, no pass, and faces nobody knows.','Kami harus masuk dan cari tahu siapa yang masang. Tapi kami nggak bawa dagangan, nggak punya surat, mukanya asing pula.'],
   ['Pak Tarno','Then get me out of this knot before the noon bell, and there’s room under my tarp for two.','Kalau gitu, keluarin aku dari kemacetan ini sebelum lonceng siang, di bawah terpalku muat dua orang.'],
@@ -268,7 +272,7 @@ export const capitalLines={
   ['Daffa','And when you cut it loose, the threads had nowhere to go.','Dan pas kamu motong ikatannya, benangnya nggak punya tempat buat ngalir.'],
   ['Najwa','“Survey of the Heartwood. Royal expedition. Local guide: Darma, woodcutter, Arunika. Instrument fitted to the guardian’s chest. Guide paid and sent home.”','“Survei Heartwood. Ekspedisi kerajaan. Pemandu lokal: Darma, penebang kayu, Arunika. Alat dipasang di dada penjaga. Pemandu dibayar dan dipulangkan.”'],
   ['Najwa','Darma. Pak Harun’s friend. He watched them put it there, and he went back in to take it off.','Darma. Sahabatnya Pak Harun. Dia lihat sendiri alat itu dipasang, terus dia masuk lagi buat nyopotnya.'],
-  ['Najwa','“7-B severed. Rerouted to 7-C, Sendang, the ninth day after.” And “7-A: spent.”','“7-B terputus. Dialihkan ke 7-C, Sendang, hari kesembilan sesudahnya.” Terus “7-A: habis.”'],
+  ['Najwa','“7-C: Sendang. Fitted forty-one years ago, held in reserve.” And under it, in new ink: “7-B severed. 7-C opened the ninth day after.” And “7-A: spent.”','“7-C: Sendang. Dipasang empat puluh satu tahun lalu, disimpan sebagai cadangan.” Terus di bawahnya, tintanya masih baru: “7-B terputus. 7-C dibuka hari kesembilan sesudahnya.” Terus “7-A: habis.”'],
   ['Najwa','Spent. Whatever 7-A was, there’s nothing left of it.','Habis. Apa pun 7-A itu, udah nggak ada yang tersisa.'],
   ['Daffa','Then Arunika was next. Lucky we cut it in time.','Berarti Arunika yang berikutnya. Untung kita motongnya tepat waktu.'],
   ['Najwa','Lucky for Arunika. Not for Sendang.','Untung buat Arunika. Nggak buat Sendang.'],
