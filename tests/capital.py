@@ -150,8 +150,65 @@ def run(browser):
             if i==2:page.wait_for_timeout(200);shot_board('06h-ink-turning')
         page.wait_for_timeout(1500);shot_board('06i-ink-read')
         page.wait_for_function("observer.ui.screen!=='forestBoard'",timeout=8000)
-    SHOTS={'iii_keeper':'03','iii_gendis':'03','iii_sekar':'03','iii_plate':'03','iii_crate':'03','iii_receiver':'03','iii_guards':'05','iii_tarno':'05','iii_ratna':'06','iii_harsa':'06','iii_portraits':'06','iii_wisesa':'06','iii_pranata':'06','iii_catalogue':'06','iii_ink':'06'}
-    TALK=('iii_keeper','iii_receiver','iii_guards','iii_tarno','iii_harsa','iii_portraits','iii_wisesa','iii_pranata')
+    def fight(tag):
+        # Clear the map: a plain cut rings off a Lily Warden's shield, Crescent Break splits it, then cuts finish it.
+        for n in range(200):
+            live=page.evaluate("observer.enemies.filter(e=>e.hp>0).map(e=>({x:e.x,kind:e.kind,shield:!!e.shield,hp:e.hp}))")
+            if not live:return
+            e=min(live,key=lambda e:e['x']);x=e['x']-26
+            page.evaluate(f"observer.s.hp=observer.s.maxHp||100;observer.s.stamina=100;observer.p.crescentCool=0;observer.p.x={x};observer.s.x={x};observer.p.face=1;observer.p.vx=0")
+            page.wait_for_function("observer.p.action===''",timeout=3000)
+            if e['shield'] and tag not in shots_taken:
+                shots_taken.add(tag);page.keyboard.press('KeyJ');page.wait_for_timeout(160);shot(tag+'-warden-clang')
+                assert page.evaluate(f"observer.enemies.find(e=>e.hp>0&&e.shield).hp")==e['hp'],'a plain cut does nothing to the shield'
+                assert 'Crescent' in page.evaluate("document.getElementById('notice').textContent"),'Daffa calls for Crescent Break'
+                page.wait_for_function("observer.p.action===''",timeout=3000);page.wait_for_timeout(300)
+                page.evaluate("(()=>{const e=observer.enemies.find(e=>e.hp>0&&e.shield);observer.p.x=observer.s.x=e.x-58;observer.p.face=1;observer.p.crescentCool=0;e.state='idle';observer.s.stamina=100})()");page.keyboard.press('KeyL');page.wait_for_timeout(230);shot(tag+'-warden-break')
+                page.wait_for_function("observer.p.action===''",timeout=3000)
+                assert page.evaluate("observer.enemies.filter(e=>e.hp>0&&e.kind==='warden'&&!e.shield).length")>=1,'Crescent Break splits the shield'
+                continue
+            page.keyboard.press('KeyL' if e['shield'] else 'KeyJ');page.wait_for_timeout(120)
+            if e['kind']=='shade' and tag+'s' not in shots_taken:shots_taken.add(tag+'s');shot(tag+'-shade')
+            page.wait_for_timeout(260)
+        raise AssertionError('the engine creatures were not cleared')
+    shots_taken=set()
+    def board_at(kind,x,y):
+        box=page.locator(f'.capitalBoard.{kind} canvas').bounding_box();return box['x']+x*box['width']/320,box['y']+y*box['height']/204
+    def play_threads():
+        page.wait_for_selector('.capitalBoard.threads canvas');page.wait_for_timeout(300)
+        info=page.evaluate("async()=>{const m=await import('/capital-puzzles.js'),b=await import('/capital-boards.js');return {sol:m.threadsSearch().solution,V:b.THREAD_VIEW,cols:m.THREADS.cols}}")
+        V=info['V'];C=info['cols'];cell=lambda i:(V['x']+(i%C+.5)*V['cell'],V['y']+(i//C+.5)*V['cell'])
+        for k,path in enumerate(info['sol']):
+            if k==2:
+                for i in path:board_tap('threads',*cell(i))   # one thread laid square by square
+            else:
+                page.mouse.move(*board_at('threads',*cell(path[0])));page.mouse.down()
+                for i in path[1:]:page.mouse.move(*board_at('threads',*cell(i)),steps=2)
+                page.mouse.up()
+            if k==1:shot_board('07c-threads-laying')
+            if k==2:assert page.evaluate("observer.ui.screen==='forestBoard'")
+        page.wait_for_timeout(1500);shot_board('07d-threads-run')
+        page.wait_for_function("observer.ui.screen!=='forestBoard'",timeout=8000)
+    def play_seal():
+        page.wait_for_selector('.capitalBoard.seal canvas');page.wait_for_timeout(300)
+        K=page.evaluate("import('/capital-puzzles.js').then(m=>m.SEAL)")
+        tab=[(56,30),(264,30),(56,90),(264,90)];card=lambda k:(4+K['cards'].index(k)*52+24,160)
+        # a wrong answer first: the seal holds and says how many ring true
+        wrong=['survey','dial','receiver','givers']
+        for i,k in enumerate(wrong):board_tap('seal',*card(k));board_tap('seal',*tab[i])
+        page.wait_for_timeout(1500);shot_board('07g-seal-wrong');assert page.evaluate("observer.ui.screen==='forestBoard'")
+        assert '1' in page.locator('.capitalBoard.seal .boardFeedback').text_content()
+        for i in range(4):board_tap('seal',*tab[i])
+        for i,q in enumerate(K['questions']):
+            board_tap('seal',*card(K['answers'][q]));board_tap('seal',*tab[i])
+            if i==1:shot_board('07h-seal-placing')
+        page.wait_for_timeout(1700);shot_board('07i-seal-true')
+        page.wait_for_function("observer.ui.screen!=='forestBoard'",timeout=8000)
+        for ph in ('hand','truth','crack','fall'):
+            page.wait_for_function(f"observer.forest.ride?.phase==='{ph}'||observer.s.flags.iii_seal",timeout=12000);page.wait_for_timeout(500 if ph!='fall' else 250);shot('07j-seal-'+ph)
+        page.wait_for_function("observer.s.flags.iii_seal",timeout=12000)
+    SHOTS={'iii_keeper':'03','iii_gendis':'03','iii_sekar':'03','iii_plate':'03','iii_crate':'03','iii_receiver':'03','iii_guards':'05','iii_tarno':'05','iii_ratna':'06','iii_harsa':'06','iii_portraits':'06','iii_wisesa':'06','iii_pranata':'06','iii_catalogue':'06','iii_ink':'06','iii_sluice':'07','iii_loom':'07','iii_seal':'07'}
+    TALK=('iii_sluice','iii_keeper','iii_receiver','iii_guards','iii_tarno','iii_harsa','iii_portraits','iii_wisesa','iii_pranata')
     # Visit every map in story order and finish each objective group.
     seen=[];state=[]
     info_carts=lambda:page.evaluate("import('/capital-puzzles.js').then(m=>m.YARD.carts)")
@@ -160,6 +217,8 @@ def run(browser):
          const p=pending(s);if(p.length)return {act:'do',id:p[0].id,x:p[0].actor?p[0].x-22:p[0].board==='catalogue'||p[0].board==='ink'?p[0].x+26:p[0].x}
          const l=routeLink(s);return l?{act:'go',to:l.to,x:l.x}:{act:'none',goal:targetMap(s)}}""")
         if nxt['act']=='none':break
+        scene=page.evaluate('observer.s.scene')
+        if scene.startswith('engine') and page.evaluate('observer.enemies.some(e=>e.hp>0)'):fight('07-'+scene)
         page.evaluate(f"observer.p.x={nxt['x']};observer.s.x={nxt['x']}");page.wait_for_timeout(80)
         if nxt['act']=='go':
             page.keyboard.press('KeyE');page.wait_for_timeout(150);settle();scene=page.evaluate('observer.s.scene')
@@ -185,6 +244,14 @@ def run(browser):
                     if n==19:shot('06k-files-admission')
                     page.keyboard.press('KeyE');page.wait_for_timeout(60)
                 talk_through()
+            if nxt['id']=='iii_loom':
+                play_threads();page.wait_for_function('observer.cine.running&&!observer.forest.ride',timeout=8000)
+                for n in range(30):
+                    if not page.evaluate('observer.cine.running'):break
+                    if n==5:shot('07e-threads-inheritance')
+                    page.keyboard.press('KeyE');page.wait_for_timeout(60)
+                talk_through()
+            if nxt['id']=='iii_seal':play_seal();page.wait_for_timeout(300);shot('07k-seal-open');talk_through();assert page.evaluate('observer.s.secondSeal')
             if nxt['id']=='iii_ink':play_ink();page.wait_for_timeout(200);shot('06l-ink-talk');talk_through()
             assert page.evaluate(f"observer.s.flags['{nxt['id']}']"),nxt
         if page.evaluate('observer.s.complete'):break

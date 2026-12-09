@@ -366,3 +366,14 @@ Next three steps:
 1. A7 Engine: Lily Warden and Ash Shade creature atlases and combat in `engineChannels`/`engineThreads`.
 2. The Threads of the Flow board (unique solution, Inheritance revealed in full) and the Second Seal evidence board (2/3).
 3. Road creatures for Dawn Rush on the royal road; keep each map inside its time budget (`CHAPTER_III.md` §3).
+
+## 2026-12-09 — Chapter III A7 implemented (Claude Code)
+A7 is in (see `CHAPTER_III.md` Part A). The Engine runs: `engineChannels` (two shades and a warden, then the outflow marks at x 488) → `engineThreads` (the loom board at x 300, then a warden and two shades before the way on) → `engineSeal` (a shade and a warden, the seal board at x 540, the cutscene, 2/3) → the conduit stair to `palaceThrone`.
+- Lily Warden: 150 HP, slow; while shielded every cut and Dawn Rush rings off (`clang`, no damage) and Daffa's assist skips it; Crescent Break splits the shield (−20 HP, `shield-break`), after which it fights bare (`lilywardenbare` atlas). Ash Shade: 64 HP, quick.
+- Threads of the Flow: the Crown → 7-C Sendang, the Hall of Healing → 8-A, the court mages → 6-D, the Upper City → 8-B; 7-A drawn as a spent, frayed line. Once it runs, each thread shows what it carries (years · death, fevers, spell-burn, aches · grief).
+- Inheritance: named by Daffa ("My mother had a word for this"), as the givers' old way turned inside out. It still does not reveal how his mother died.
+- Second Seal answers: the blueprint (who drew the Engine), the 7-C receiver (who carries it), the portraits (who lives on years not his), the givers' register (who was struck out). Distractors: the Heartwood survey and the dispatch dial.
+Next three steps:
+1. A8: the Crown boss in `palaceThrone` (three phases: wounds drain to 7-C; cut the lily conduits; wounds stay and Najwa lands the decisive blow), the king chained.
+2. A8: `palacePrison` (the givers' prison), the letter to Harun, the night outside the walls and the living map pointing to the ash lands.
+3. A9: Chapter III music cues, road creatures for Dawn Rush, a full ID read-through, the regression, docs, then `main`.

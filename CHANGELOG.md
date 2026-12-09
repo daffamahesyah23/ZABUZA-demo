@@ -192,3 +192,12 @@
 - `Capital.beside()`: a short `stage` ride that walks Daffa to Najwa's side before a close conversation.
 - New NPC Pranata (atlas, portrait, voice, marker, Indonesian speaker name); catalogue cabinet and drafting lectern props.
 - `tests/capital.py` pulls two wrong drawers, solves the three slips, checks Daffa's staging, and lights the blueprint.
+
+## 2026-12-09 — Chapter III: the Engine (branch only)
+- New creatures: the Lily Warden (marble and brass, lily shield; a plain cut or Dawn Rush rings off the shield, Crescent Break splits it; Daffa calls for it) and the Ash Shade (low and quick, crumbles to ash). Atlases from the new `tools/paint_chapter3_creatures.py`; `clang` and `shield-break` SFX; Daffa's assist skips a shielded warden. Kills made with Dawn Rush are now saved (`combat.js`).
+- Enemies on `engineChannels`, `engineThreads` and `engineSeal`; arrival lines `iiiChannels`, `iiiHall`, `iiiHeart`.
+- `engineChannels`: the outflow marks (`iiiSluice`: the lines stamped over the outflows, 7-B bricked up, water and roots carry it).
+- `engineThreads`: the Threads of the Flow board (`ThreadsBoard`; 7×5 loom, four threads, one way to fill it, drag or tap) and `iiiThreads`, where Inheritance is named and explained through Daffa's mother's word for it.
+- `engineSeal`: the Second Seal board (`SealBoard`; four questions, six things seen, one true answer; the seal tells how many ring true) and the breaking cutscene (`second-seal.js`: hand, ring, four runes, Crescent Break, the stone face falls away as ash); banner "SECOND SEAL BROKEN · 2 / 3 SEALS", `s.secondSeal`, `iiiSealOpen`, the open door drawn afterwards.
+- Rules `THREADS`/`threadsSearch` and `SEAL`/`sealSearch` in `capital-puzzles.js`, validators in `tests/capital-rules.mjs`. Boards gain pointer drag (`drag`) in the shared `CapitalBoard`.
+- `tests/capital.py` fights through the three Engine maps (clang, shield break, shade), lays the threads (dragged and tapped), answers the seal wrongly once and then truly, and captures the cutscene.

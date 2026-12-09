@@ -1,6 +1,6 @@
 // Chapter III boards (CHAPTER_III.md §5), painted procedurally on a 320×204 canvas in the shared board frame.
 // Rules live in capital-puzzles.js so tests/capital-rules.mjs can check them.
-import {SPRING,pour,springSolved,YARD,reach,slide,yardSolved,cells,CATALOGUE,catalogueFits,INK,inkLight,onPage} from './capital-puzzles.js'
+import {SPRING,pour,springSolved,YARD,reach,slide,yardSolved,cells,CATALOGUE,catalogueFits,INK,inkLight,onPage,THREADS,threadNear,threadLinked,threadsSolved,SEAL,sealRight} from './capital-puzzles.js'
 const W=320,H=204
 class CapitalBoard{
  constructor(game,o,done,k,title,help,place){
@@ -15,8 +15,9 @@ class CapitalBoard{
   const actions=el('footer',''),btn=(label,fn)=>{const n=el('button',label,actions);n.type='button';n.onclick=e=>{e.stopPropagation();fn()};return n}
   btn(this.tr('Reset','Ulangi'),()=>{if(this.finishing)return;this.reset();this.say('');this.g.fx('pipe-turn')})
   btn(this.tr('Step away','Tinggalkan'),()=>this.close())
-  canvas.addEventListener('pointerdown',e=>{if(!this.finishing&&e.isPrimary)this.tap(...this.point(e))})
-  canvas.addEventListener('pointermove',e=>{this.hover=this.point(e)})
+  canvas.addEventListener('pointerdown',e=>{if(!this.finishing&&e.isPrimary){this.pressed=true;canvas.setPointerCapture?.(e.pointerId);this.tap(...this.point(e))}})
+  canvas.addEventListener('pointermove',e=>{this.hover=this.point(e);if(this.pressed&&!this.finishing)this.drag?.(...this.hover)})
+  for(const end of ['pointerup','pointercancel'])canvas.addEventListener(end,()=>{this.pressed=false})
   host.replaceChildren(wrap);this.wrap=wrap
   this.loop=this.loop.bind(this);this.last=performance.now();requestAnimationFrame(this.loop)
  }
@@ -387,5 +388,152 @@ export class InkBoard extends CapitalBoard{
   const ly=V.y+this.lampY*V.cell+V.cell/2;c.fillStyle='rgba(255,214,140,.22)';c.beginPath();c.arc(V.x-14,ly,13*flick,0,7);c.fill()
   R(c,BRASS[0],V.x-24,ly-8,16,16);R(c,BRASS[2],V.x-23,ly-7,14,14);R(c,BRASS[4],V.x-23,ly-7,14,1);R(c,'#fff2c8',V.x-10,ly-4,4,8);R(c,'#ffd88a',V.x-11,ly-3,2,6)
   c.textAlign='left';c.fillStyle='#c9a45c';c.fillText(this.tr('LAMP','LAMPU'),6,cy(this.lamp)+3)
+ }
+}
+
+// ── THREADS OF THE FLOW (the Engine's Hall of Threads) ─────────────────────
+// The great loom's channel bed seen from above: a 7×5 grid of stone channels, four brass valves on the city side and
+// four receiving plates on the far side. Drag a thread from a valve through the channels (or tap square by square);
+// threads cannot share a channel, and the loom runs only when every channel carries one.
+export const THREAD_VIEW={x:92,y:30,cell:24}
+const THREAD_COL=['#f0c860','#7ad8a0','#b890f0','#f09080']
+const THREAD_FROM=[['THE CROWN','SANG MAHKOTA'],['HALL OF HEALING','BALAI WARAS'],['COURT MAGES','PENYIHIR ISTANA'],['UPPER CITY','KOTA ATAS']]
+const THREAD_TO=[['7-C','SENDANG'],['8-A','PESISIR'],['6-D','LEMBAH'],['8-B','HULU']]
+const THREAD_TO_EN=[['7-C','SENDANG'],['8-A','THE COAST'],['6-D','THE VALE'],['8-B','UPRIVER']]
+const THREAD_CARRY=[['years · death','umur · kematian'],['fevers','demam'],['spell-burn','luka sihir'],['aches · grief','nyeri · duka']]
+export class ThreadsBoard extends CapitalBoard{
+ constructor(g,o,done){super(g,o,done,'threads',['Threads of the Flow','Benang Aliran'],
+  ['The great loom has come unstrung. Join each brass valve on the city side to the receiving plate of its colour with one thread, through the channels. Drag from a valve, or tap square by square. Threads cannot share a channel, and the loom runs only when every channel carries a thread.',
+   'Alat tenun raksasa ini benangnya lepas. Sambungkan tiap katup kuningan di sisi kota ke pelat penerima yang warnanya sama dengan satu benang, lewat saluran-saluran. Tarik dari katup, atau ketuk kotak demi kotak. Benang nggak boleh berbagi saluran, dan alat tenun baru jalan kalau semua saluran terisi benang.'],
+  ['Beneath Puspakencana','Di Bawah Puspakencana']);this.hold=3.4}
+ reset(){this.paths=THREADS.pairs.map(()=>[]);this.active=-1;this.changes=0;this.run=null}
+ at(x,y){const V=THREAD_VIEW,cx=Math.floor((x-V.x)/V.cell),cy=Math.floor((y-V.y)/V.cell);return cx>=0&&cy>=0&&cx<THREADS.cols&&cy<THREADS.rows?cy*THREADS.cols+cx:-1}
+ endOf(i){return THREADS.pairs.findIndex(p=>p.includes(i))}
+ owner(i){return this.paths.findIndex(p=>p.includes(i))}
+ tap(x,y){if(this.run)return;const i=this.at(x,y);if(i<0)return
+  const e=this.endOf(i)
+  if(e>=0){const p=this.paths[e];if(p.length&&p[p.length-1]===i&&!threadLinked(p,e)){this.active=e;return}
+   // the far end of the thread being laid finishes it rather than starting over
+   if(e===this.active&&p.length&&p[0]!==i&&!threadLinked(p,e)&&threadNear(p[p.length-1],i)){this.drag(x,y);return}this.paths[e]=[i];this.active=e;this.g.fx('pipe-turn');this.changed();return}
+  const k=this.owner(i);if(k>=0){this.paths[k]=this.paths[k].slice(0,this.paths[k].indexOf(i)+1);this.active=k;this.changed();return}
+  this.drag(x,y)}
+ drag(x,y){if(this.run||this.active<0)return;const i=this.at(x,y),k=this.active,p=this.paths[k];if(i<0||!p.length)return
+  const head=p[p.length-1];if(i===head)return
+  if(p.includes(i)){this.paths[k]=p.slice(0,p.indexOf(i)+1);this.changed();return}
+  if(threadLinked(p,k)||!threadNear(head,i))return
+  const e=this.endOf(i);if(e>=0&&(e!==k||i===p[0]))return
+  // a thread pushed through another cuts that one short where it crossed
+  const o=this.owner(i);if(o>=0&&o!==k)this.paths[o]=this.paths[o].slice(0,this.paths[o].indexOf(i))
+  p.push(i);this.g.fx(e===k?'ember':'move');this.changed()}
+ changed(){this.changes++
+  if(threadsSolved(this.paths)){this.run={t:0};this.active=-1;this.g.fx('rune');this.say('');return}
+  const linked=this.paths.filter((p,k)=>threadLinked(p,k)).length,filled=this.paths.reduce((a,p)=>a+p.length,0)
+  if(linked===4)this.say(this.tr('Every valve is joined, but some channels run dry. The loom will not turn.','Semua katup sudah tersambung, tapi masih ada saluran yang kering. Alat tenunnya nggak mau berputar.'))
+  else if(this.changes>=40&&this.changes%20===0)this.say(this.tr('Daffa: The corners can only be filled one way. Start where a thread has no choice.','Daffa: Sudut-sudutnya cuma bisa diisi satu cara. Mulai dari tempat yang benangnya nggak punya pilihan.'))
+  else if(filled<THREADS.cols*THREADS.rows)this.say('')}
+ tick(dt){if(this.run){this.run.t+=dt;if(this.run.t>1.6&&!this.finishing)this.win(['The loom shudders and turns. Every thread runs out of the city, and every one of them ends in a village.','Alat tenun bergetar lalu berputar. Semua benang mengalir keluar dari kota, dan semuanya berakhir di desa.'])}}
+ draw(c){const V=THREAD_VIEW,t=this.t,N=THREADS.cols,cx=i=>V.x+(i%N)*V.cell+V.cell/2,cy=i=>V.y+Math.floor(i/N)*V.cell+V.cell/2,run=this.run?Math.min(1,this.run.t/1.2):0
+  // dark masonry around the channel bed
+  R(c,'#10161a',0,0,W,H);for(let y=0;y<H;y+=8)for(let x=(y/8)%2*8;x<W;x+=16){const h=hash(x*31+y*7);R(c,h>.5?'#161e22':'#131a1e',x,y,15,7)}
+  R(c,BRASS[0],V.x-4,V.y-4,N*V.cell+8,THREADS.rows*V.cell+8);R(c,BRASS[2],V.x-3,V.y-3,N*V.cell+6,1)
+  // the channels: dark water, a slow glint running along each
+  for(let i=0;i<N*THREADS.rows;i++){const x=V.x+(i%N)*V.cell,y=V.y+Math.floor(i/N)*V.cell,hot=this.hover&&this.at(...this.hover)===i
+   R(c,'#0a1216',x,y,V.cell,V.cell);R(c,hot?'#1c3440':'#12242c',x+1,y+1,V.cell-2,V.cell-2)
+   const w=Math.floor((t*6+i*3)%18);R(c,'rgba(140,200,220,.16)',x+3+w%14,y+6+(i%3)*5,4,1)}
+  // the threads: a glow, a bright core, and once the loom runs, beads of light flowing from the city outward
+  this.paths.forEach((p,k)=>{if(!p.length)return;const col=THREAD_COL[k],linked=threadLinked(p,k)
+   for(const [w,a] of [[7,linked?.28:.16],[3,.9]]){c.strokeStyle=col;c.globalAlpha=a;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.beginPath();p.forEach((v,j)=>j?c.lineTo(cx(v),cy(v)):c.moveTo(cx(v),cy(v)));if(p.length===1)c.lineTo(cx(p[0])+.1,cy(p[0]));c.stroke()}
+   c.globalAlpha=1;c.lineWidth=1
+   if(run&&linked){const q=p[0]===THREADS.pairs[k][0]?p:p.slice().reverse()
+    for(let b=0;b<3;b++){const s=((t*2.2+b*q.length/3)%q.length),j=Math.floor(s),f=s-j,a=q[j],n=q[Math.min(q.length-1,j+1)];R(c,'#fffbe6',cx(a)+(cx(n)-cx(a))*f-1,cy(a)+(cy(n)-cy(a))*f-1,3,3)}}})
+  // valves and receiving plates
+  c.font='8px Pixel';c.textAlign='center'
+  THREADS.pairs.forEach(([a,b],k)=>{const col=THREAD_COL[k],on=this.active===k
+   c.fillStyle='rgba(0,0,0,.5)';c.beginPath();c.arc(cx(a)+1,cy(a)+2,9,0,7);c.fill();c.fillStyle=on?BRASS[4]:BRASS[2];c.beginPath();c.arc(cx(a),cy(a),9,0,7);c.fill();c.fillStyle='#1a1208';c.beginPath();c.arc(cx(a),cy(a),6,0,7);c.fill()
+   c.fillStyle=col;c.beginPath();c.arc(cx(a),cy(a),4+(on?Math.sin(t*8)*.8:0),0,7);c.fill();R(c,'#fffbe6',cx(a)-2,cy(a)-2,2,2)
+   R(c,'rgba(0,0,0,.5)',cx(b)-9,cy(b)-6,20,14);R(c,BRASS[1],cx(b)-10,cy(b)-8,20,15);R(c,BRASS[3],cx(b)-9,cy(b)-7,18,1);R(c,col,cx(b)-9,cy(b)+4,18,2)
+   c.fillStyle='#1a1208';c.fillText(THREAD_TO[k][0],cx(b),cy(b)+2)
+   // the labels in the margins: where each thread starts, where it ends, and once it runs, what it carries
+   const ly=V.y+Math.floor(a/N)*V.cell,ry=V.y+Math.floor(b/N)*V.cell
+   c.textAlign='right';c.fillStyle=col;c.fillText(this.tr(...THREAD_FROM[k]),V.x-8,ly+11)
+   if(run){c.globalAlpha=run;c.fillStyle='#d8ccb0';c.fillText(this.tr(...THREAD_CARRY[k]),V.x-8,ly+20);c.globalAlpha=1}
+   c.textAlign='left';c.fillStyle=col;c.fillText(THREAD_TO[k][0],V.x+N*V.cell+8,ry+11);c.fillStyle='#a89878';c.fillText(this.tr(THREAD_TO_EN[k][1],THREAD_TO[k][1]),V.x+N*V.cell+8,ry+20);c.textAlign='center'})
+  // a dead thread, frayed: the line that was spent before any of these
+  c.textAlign='left';c.fillStyle='#5a5a56';c.fillText(this.tr('7-A · SPENT','7-A · HABIS'),V.x+N*V.cell+8,V.y+11);for(let k=0;k<5;k++)R(c,'#4a4a46',V.x+N*V.cell+2+k*1.2,V.y+2+k*2,1,2)
+  c.textAlign='center';c.fillStyle='#8a7a5a';c.fillText(this.tr('THE CITY','KOTA'),46,V.y-12);c.fillText(this.tr('THE LINES','JALUR'),V.x+N*V.cell+34,V.y-12)
+  const filled=this.paths.reduce((a,p)=>a+p.length,0);c.fillStyle='#a89878';c.fillText(this.tr('channels ','saluran ')+filled+' / '+N*THREADS.rows,V.x+N*V.cell/2,H-30)
+  if(run){c.fillStyle=`rgba(255,240,200,${.15*run*(1+Math.sin(t*5))})`;c.fillRect(V.x,V.y,N*V.cell,THREADS.rows*V.cell)}
+ }
+}
+
+// ── THE SECOND SEAL (the Engine's heart) ────────────────────────────────────
+// Empu Sangga's test of truth: the round seal with its open hand, four questions carved on tablets around it, and six
+// things they have seen on the way. Tap a thing, then the question it answers; tap a placed thing to take it back.
+// The seal weighs all four at once, and tells only how many ring true.
+const SEAL_Q={maker:['Who drew the Engine, before his name was scraped away?','Siapa penggambar Engine yang namanya dikerok?'],
+ carries:['Who carries what the city casts off?','Siapa yang menanggung apa yang dibuang kota?'],
+ lives:['Who lives on years that are not his own?','Siapa yang hidup dari umur yang bukan miliknya?'],
+ struck:['Who was struck out for giving freely?','Siapa yang dicoret karena memberi dengan tulus?']}
+const SEAL_CARD={portraits:[['Portraits of the Crown','Lukisan Sang Mahkota'],['The same face in every frame, never a day older.','Wajah yang sama di setiap bingkai, nggak menua sehari pun.']],
+ survey:[['Heartwood survey','Survei Heartwood'],['A guide from Arunika, paid and sent home.','Pemandu dari Arunika, dibayar lalu dipulangkan.']],
+ blueprint:[['Engine blueprint','Cetak biru Engine'],['Maker: Empu Sangga. Scraped, and still there.','Pembuat: Empu Sangga. Dikerok, tapi masih ada.']],
+ dial:[['Dispatch dial','Piringan pengirim'],['“7-B: severed. Rerouted to 7-C.”','“7-B: terputus. Dialihkan ke 7-C.”']],
+ receiver:[['Receiver from the spring','Penerima dari mata air'],['Brass, stamped 7-C, at the bottom of Sendang’s source pool.','Kuningan, bercap 7-C, di dasar kolam sumber Sendang.']],
+ givers:[['Register of givers','Register pemberi'],['A giver who fled with her infant son. Struck out.','Seorang pemberi yang kabur bersama bayi laki-lakinya. Dicoret.']]}
+const SEAL_SHORT={portraits:['The portraits','Lukisan Mahkota'],survey:['The survey','Survei Heartwood'],blueprint:['The blueprint','Cetak biru'],dial:['The dial','Piringan'],receiver:['The receiver','Penerima 7-C'],givers:['The givers','Register pemberi']}
+const TABLETS=[{x:4,y:6},{x:212,y:6},{x:4,y:66},{x:212,y:66}],CARD_W=48,CARD_Y=132
+function sealIcon(c,k,x,y){const P=(a,b,w,h,col)=>R(c,col,x+a,y+b,w,h)
+ if(k==='portraits'){P(0,0,16,18,BRASS[2]);P(2,2,12,14,'#3a2a2a');P(5,4,6,6,'#d8b890');P(4,10,8,6,'#7a2a30');P(5,2,6,2,BRASS[4])}
+ else if(k==='survey'){P(1,0,14,18,'#7a2a30');P(2,1,12,16,'#9a3a40');P(4,4,8,1,'#e0c090');P(4,7,8,1,'#e0c090');P(4,10,6,1,'#e0c090')}
+ else if(k==='blueprint'){P(0,1,16,16,'#e8dcc0');P(2,4,12,1,INKBLUE);P(3,4,1,8,INKBLUE);P(3,12,10,1,INKBLUE);P(8,4,1,5,INKBLUE);P(2,14,12,2,'#c2b28e')}
+ else if(k==='dial'){c.fillStyle=BRASS[1];c.beginPath();c.arc(x+8,y+9,8,0,7);c.fill();c.fillStyle='#efe4cc';c.beginPath();c.arc(x+8,y+9,6,0,7);c.fill();P(8,4,1,5,'#2a1c14');P(8,9,3,1,'#2a1c14');P(6,13,4,2,'#7ae08a')}
+ else if(k==='receiver'){P(2,4,12,12,BRASS[1]);P(3,5,10,10,BRASS[3]);P(6,0,4,4,BRASS[2]);P(5,8,6,4,'#2a1c14');P(3,15,10,2,'rgba(60,150,150,.8)')}
+ else{P(1,0,14,18,'#2a3a5a');P(2,1,12,16,'#3a4e74');mark(c,'register',x+4,y+4,'#e0c090')}}
+export class SealBoard extends CapitalBoard{
+ constructor(g,o,done){super(g,o,done,'seal',['The Second Seal','Segel Kedua'],
+  ['Four questions are carved around the seal, in the same hand as the Hall of the Givers. Answer each with something you have seen on the way: tap a thing, then its question. Tap a placed thing to take it back. The seal weighs all four answers at once.',
+   'Empat pertanyaan terukir di sekeliling segel, dengan tulisan tangan yang sama seperti di Aula Para Pemberi. Jawab masing-masing dengan sesuatu yang sudah kalian lihat di perjalanan: ketuk satu benda, lalu pertanyaannya. Ketuk benda yang sudah dipasang untuk mengambilnya lagi. Segel menimbang keempat jawaban sekaligus.'],
+  ['Beneath Puspakencana','Di Bawah Puspakencana']);this.hold=3}
+ reset(){this.placed=[null,null,null,null];this.sel=null;this.tries=0;this.weigh=null;this.open=null}
+ cardAt(x,y){return y>=CARD_Y&&y<CARD_Y+64?SEAL.cards.findIndex((_,i)=>x>=4+i*52&&x<4+i*52+CARD_W):-1}
+ tabletAt(x,y){return TABLETS.findIndex(T=>x>=T.x&&x<T.x+104&&y>=T.y&&y<T.y+56)}
+ tap(x,y){if(this.weigh||this.open)return
+  const ci=this.cardAt(x,y)
+  if(ci>=0){const k=SEAL.cards[ci];if(this.placed.includes(k)){this.placed[this.placed.indexOf(k)]=null;this.sel=k}else this.sel=this.sel===k?null:k
+   this.g.fx('paper');this.say(this.sel?this.tr(...SEAL_CARD[this.sel][1]):'');return}
+  const ti=this.tabletAt(x,y);if(ti<0)return
+  if(!this.sel){if(this.placed[ti]){this.placed[ti]=null;this.g.fx('pipe-turn')}return}
+  const was=this.placed.indexOf(this.sel);if(was>=0)this.placed[was]=null
+  this.placed[ti]=this.sel;this.sel=null;this.g.fx('stone');this.say('')
+  if(this.placed.every(Boolean)){this.weigh={t:0,right:sealRight(this.placed).filter(Boolean).length};this.tries++;this.g.fx('rumble')}}
+ tick(dt){const w=this.weigh
+  if(w){w.t+=dt;if(w.t>1.1){this.weigh=null
+   if(w.right===4){this.open={t:0};this.g.fx('rune')}
+   else{this.g.fx('wrong');this.say(this.tr(`The seal holds. ${w.right} of the four ring true.`,`Segelnya bertahan. ${w.right} dari empat jawaban berdengung benar.`)+(this.tries>=3?this.tr(' Daffa: What did each place show us? The archive, the spring, the square…',' Daffa: Tiap tempat nunjukin kita apa? Arsip, mata air, alun-alun…'):''))}}}
+  if(this.open){this.open.t+=dt;if(this.open.t>1.4&&!this.finishing)this.win(['The four answers ring true together. The open hand on the seal begins to glow.','Keempat jawaban berdengung bersama. Tangan terbuka di segel mulai bercahaya.'])}}
+ draw(c){const t=this.t,w=this.weigh,glow=this.open?Math.min(1,this.open.t/1.2):0,shake=w?Math.round(Math.sin(t*60)*Math.min(1,w.t*2)):0
+  R(c,'#14110e',0,0,W,H);for(let y=0;y<126;y+=9)for(let x=(y/9)%2*10;x<W;x+=20){const h=hash(x*13+y*29);R(c,h>.5?'#1d1915':'#191612',x,y,19,8)}
+  // the seal: a ring of dressed stone, the disc, the open hand at its crown, four runes that answer the tablets
+  const sx=160+shake,sy=66
+  c.fillStyle='#2a2520';c.beginPath();c.arc(sx,sy,50,0,7);c.fill();c.fillStyle='#4a4238';c.beginPath();c.arc(sx,sy,47,0,7);c.fill();c.fillStyle='#2e2924';c.beginPath();c.arc(sx,sy,40,0,7);c.fill()
+  c.fillStyle='#3a342c';c.beginPath();c.arc(sx,sy,38,0,7);c.fill()
+  for(let a=0;a<24;a++){const r=a*Math.PI/12;R(c,'#5a5246',sx+Math.cos(r)*44-1,sy+Math.sin(r)*44-1,2,2)}
+  mark(c,'register',sx-4,sy-50,glow?'#fff2c0':'#8a8070');R(c,'#2a2520',sx-7,sy-53,1,1)
+  const RUNES=[[-30,-24],[30,-24],[-30,24],[30,24]]
+  RUNES.forEach(([dx,dy],i)=>{const on=this.placed[i],lit=glow||(w&&w.t>.5&&i<w.right)
+   R(c,'#1a1612',sx+dx-4,sy+dy-4,8,8);R(c,lit?(Math.floor(t*10)%2?'#fff2c0':'#ffd27a'):on?'#8a6a3a':'#2a241e',sx+dx-3,sy+dy-3,6,6)})
+  if(glow){const g=c.createRadialGradient(sx,sy,2,sx,sy,60);g.addColorStop(0,`rgba(255,230,160,${.7*glow})`);g.addColorStop(1,'rgba(255,230,160,0)');c.fillStyle=g;c.fillRect(sx-60,sy-60,120,120)}
+  // the tablets
+  c.font='8px Pixel'
+  SEAL.questions.forEach((q,i)=>{const T=TABLETS[i],hot=this.hover&&this.tabletAt(...this.hover)===i,k=this.placed[i]
+   R(c,'#0c0a08',T.x+2,T.y+2,104,56);R(c,'#4a4238',T.x,T.y,104,56);R(c,hot&&this.sel?'#6a5e4e':'#5a5044',T.x+1,T.y+1,102,54);R(c,'#7a6e5c',T.x+1,T.y+1,102,1)
+   c.textAlign='left';c.fillStyle='#ece0c4';wrap(c,['I','II','III','IV'][i]+'. '+this.tr(...SEAL_Q[q]),T.x+5,T.y+11,96,9)
+   R(c,'#2a241e',T.x+5,T.y+36,94,16);if(k){R(c,'#3a3028',T.x+6,T.y+37,92,14);sealIcon(c,k,T.x+7,T.y+36);c.fillStyle='#e6c78e';c.save();c.beginPath();c.rect(T.x+24,T.y+37,74,14);c.clip();c.fillText(this.tr(...SEAL_SHORT[k]),T.x+26,T.y+47);c.restore()}
+   else{c.fillStyle='#6a5e4e';c.textAlign='center';c.fillText('· · ·',T.x+52,T.y+47)}})
+  // the things they have seen, laid out on the floor stones
+  R(c,'#0e0c0a',0,126,W,H-126);R(c,'#2a241e',0,126,W,1)
+  SEAL.cards.forEach((k,i)=>{const x=4+i*52,used=this.placed.includes(k),sel=this.sel===k,y=CARD_Y-(sel?4:0),hot=this.hover&&this.cardAt(...this.hover)===i
+   c.globalAlpha=used?.35:1;R(c,'#000',x+1,y+2,CARD_W,60);R(c,sel?BRASS[3]:hot?'#5a4e40':'#3e352c',x,y,CARD_W,60);R(c,sel?'#3a2a14':'#2a241e',x+2,y+2,CARD_W-4,56)
+   sealIcon(c,k,x+16,y+6);c.fillStyle=sel?'#fff2c0':'#d8ccb0';c.textAlign='center';wrap(c,this.tr(...SEAL_CARD[k][0]),x+CARD_W/2,y+34,CARD_W-4,9);c.globalAlpha=1})
  }
 }

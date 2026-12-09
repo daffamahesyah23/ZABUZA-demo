@@ -1,11 +1,12 @@
 // Chapter III runtime (CHAPTER_III.md), driven by Forest: the title, the lessons, rides and boards of the capital
 // arc, and its completion. Story data lives in capital-story.js and capital-lines.js.
 import {RushLesson} from './capital-lesson.js'
-import {SpringBoard,YardBoard,DialBoard,CatalogueBoard,InkBoard} from './capital-boards.js'
+import {SpringBoard,YardBoard,DialBoard,CatalogueBoard,InkBoard,ThreadsBoard,SealBoard} from './capital-boards.js'
+import {SecondSeal,drawOpenSeal} from './second-seal.js'
 import {drawCapitalProp} from './capital-art.js'
 const $=id=>document.getElementById(id)
 // Pak Tarno's cart at the Puspakencana grain yard, where it stops for the guard, and where they climb out above.
-const CART={x:232,gate:860,square:470}
+const CART={x:232,gate:860,square:470},SEAL_FOCUS=500
 // a cart wheel turning on its axle: an iron tyre, a felloe and six spokes
 function wheel(c,x,y,a){x=Math.round(x);y=Math.round(y)
  c.fillStyle='#1e1812';c.beginPath();c.arc(x,y,7.5,0,7);c.fill();c.fillStyle='#6a4a2e';c.beginPath();c.arc(x,y,6,0,7);c.fill();c.fillStyle='#2a1c12';c.beginPath();c.arc(x,y,4.5,0,7);c.fill()
@@ -20,7 +21,7 @@ export class Capital{
   if(s.scene==='royalroad'&&!s.flags.iii_open){g.keys.clear();g.p.face=1;g.d.face=1
    f.banner(f.tr('CHAPTER III','BAB III'),f.tr('The Unwilting Crown','Mahkota yang Tak Layu'),()=>f.say('iiiOpen',()=>g.flag('iii_open'),{focus:g.p.x+40}),{fade:true});return true}
   // first arrivals: a few words as they walk in
-  for(const [scene,flag,key,focus] of [['sendang','iii_sendang','iiiSendang',260],['sendangSpring','iii_spring','iiiSpring',420],['capitalGate','iii_gate','iiiGate',520],['capitalSquare','iii_square','iiiSquare',620],['capitalHealing','iii_healing','iiiHealing',300],['capitalArchive','iii_archive','iiiArchive',900]])
+  for(const [scene,flag,key,focus] of [['sendang','iii_sendang','iiiSendang',260],['sendangSpring','iii_spring','iiiSpring',420],['capitalGate','iii_gate','iiiGate',520],['capitalSquare','iii_square','iiiSquare',620],['capitalHealing','iii_healing','iiiHealing',300],['capitalArchive','iii_archive','iiiArchive',900],['engineChannels','iii_engine','iiiChannels',300],['engineThreads','iii_hall','iiiHall',360],['engineSeal','iii_heart','iiiHeart',480]])
    if(s.scene===scene&&!s.flags[flag]){g.keys.clear();f.say(key,()=>g.flag(flag),{focus});return true}
   return false}
  // true when Capital took the interaction
@@ -31,6 +32,9 @@ export class Capital{
   if(o.board==='dial'){new DialBoard(g,o,()=>{f.complete(o);f.say('iiiDial',null,{focus:o.x})});return true}
   if(o.board==='catalogue'){new CatalogueBoard(g,o,()=>{f.complete(o);this.beside(()=>f.say('iiiFiles',null,{focus:g.p.x+10}))});return true}
   if(o.board==='ink'){new InkBoard(g,o,()=>{f.complete(o);f.say('iiiInk',null,{focus:o.x-60})});return true}
+  if(o.board==='threads'){new ThreadsBoard(g,o,()=>{f.complete(o);this.beside(()=>f.say('iiiThreads',null,{focus:g.p.x+10}))});return true}
+  // the Second Seal: the four answers, then Najwa breaks it (second-seal.js); complete() raises the banner
+  if(o.board==='seal'){new SealBoard(g,o,()=>{g.keys.clear();$('prompt').hidden=true;f.ride=new SecondSeal(g,()=>{f.ride=null;f.complete(o)})});return true}
   if(o.lesson){$('prompt').hidden=true;g.keys.clear();g.p.vx=0;f.say('iiiSpar',()=>{this.lesson=new RushLesson(this,o);this.lesson.begin()},{focus:g.d.x});return true}
   return false}
  tick(dt){const g=this.g,f=this.f,a=this.lesson;if(!a)return
@@ -60,6 +64,7 @@ export class Capital{
    const r=this.f.ride?.kind==='cart'?this.f.ride:null,x=r?r.cx:this.cartX
    if(x<1120){drawCapitalProp(c,'cart',x,gy-7,{});wheel(c,x,gy-7,x/7)
     if(r&&r.phase!=='board'&&r.phase!=='climb')g.render.actor('tarno',x+41,gy,r.phase==='check'?'idle':'walk',1)}}
+  if(s.scene==='engineSeal'){if(this.f.ride instanceof SecondSeal)this.f.ride.draw(c);else if(s.secondSeal||s.flags.iii_seal)drawOpenSeal(c,t)}
   this.lesson?.draw(c,t)
  }
  // Under the tarp and through the gate: Najwa and Daffa climb in, the cart rolls to the inner gate, the guard waves
@@ -85,5 +90,6 @@ export class Capital{
  guarded(){const g=this.g,f=this.f,t=performance.now();if(t-(this.hinted||0)<6000)return;this.hinted=t
   g.notify(g.s.flags.ii_training?f.tr('Daffa: The shield eats every cut. Crescent Break, Najwa! (L)','Daffa: Perisainya nelen semua tebasan. Crescent Break, Najwa! (L)'):f.tr('Daffa: The shield eats every cut!','Daffa: Perisainya nelen semua tebasan!'))}
  complete(o){const g=this.g,s=this.s,f=this.f,id=o.id.slice(4)
+  if(id==='seal'){s.secondSeal=true;g.fx('stone-gate');f.banner(f.tr('SECOND SEAL BROKEN','SEGEL KEDUA PECAH'),f.tr('2 / 3 SEALS','2 / 3 SEGEL'),()=>f.say('iiiSealOpen',null,{focus:SEAL_FOCUS}))}
   if(id==='end'){s.complete=true;s.chapter3Complete=true;s.x=Math.round(g.p.x);f.banner(f.tr('CHAPTER 3 COMPLETED','BAB 3 SELESAI'),'')}}
 }

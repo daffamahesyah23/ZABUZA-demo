@@ -76,3 +76,32 @@ export function inkSearch(K=INK){const n=K.lenses.length,solutions=[],routes=new
  for(let lamp=0;lamp<K.rows;lamp++)for(let m=0;m<1<<n;m++){const turns=[...Array(n)].map((_,i)=>m>>i&1)
   if(inkSolved(lamp,turns,K)){solutions.push({lamp,turns});routes.add(JSON.stringify(inkLight(lamp,turns,K).path))}}
  return {configs:K.rows<<n,solutions,routes:routes.size}}
+// 5. Threads of the Flow (the Engine's Hall of Threads): the great loom's channels, 7×5 squares. Four valves on the
+//    city side, each to be joined to its receiving line by one thread through neighbouring squares. Threads cannot
+//    share a square, and the Engine runs only when every square carries a thread. Cells are numbered row by row.
+//    Pairs: the Crown → 7-C, the Hall of Healing → 8-A, the court mages → 6-D, the Upper City → 8-B.
+export const THREADS={cols:7,rows:5,pairs:[[0,26],[8,33],[15,12],[22,19]]}
+export const threadNear=(a,b,K=THREADS)=>Math.abs(a%K.cols-b%K.cols)+Math.abs(Math.floor(a/K.cols)-Math.floor(b/K.cols))===1
+export const threadLinked=(path,k,K=THREADS)=>{const [a,b]=K.pairs[k];return path.length>1&&((path[0]===a&&path[path.length-1]===b)||(path[0]===b&&path[path.length-1]===a))&&path.every((v,i)=>!i||threadNear(path[i-1],v,K))}
+export function threadsSolved(paths,K=THREADS){const seen=new Set()
+ for(let k=0;k<K.pairs.length;k++){if(!threadLinked(paths[k]||[],k,K))return false;for(const v of paths[k]){if(seen.has(v))return false;seen.add(v)}}
+ return seen.size===K.cols*K.rows}
+// Every way of laying the threads that fills the loom (paths may touch themselves): the count, up to `limit`.
+export function threadsSearch(K=THREADS,limit=3){const N=K.cols*K.rows,own=new Array(N).fill(-1),P=K.pairs.length,paths=K.pairs.map(p=>[p[0]]);let count=0,first=null
+ K.pairs.forEach(([a,b],k)=>{own[a]=k;own[b]=k})
+ const nb=i=>{const x=i%K.cols,o=[];if(x>0)o.push(i-1);if(x<K.cols-1)o.push(i+1);if(i>=K.cols)o.push(i-K.cols);if(i<N-K.cols)o.push(i+K.cols);return o}
+ const rec=k=>{if(count>=limit)return;if(k===P){if(own.every(v=>v>=0)){count++;first=first||paths.map(p=>p.slice())}return}
+  const h=paths[k][paths[k].length-1],end=K.pairs[k][1]
+  for(const j of nb(h)){if(j===end){paths[k].push(j);rec(k+1);paths[k].pop();continue}
+   if(own[j]!==-1)continue;own[j]=k;paths[k].push(j);rec(k);paths[k].pop();own[j]=-1}}
+ rec(0);return {count,solution:first}}
+// 6. The Second Seal (the Engine's heart): Empu Sangga's test of truth. Four questions carved round the seal, six
+//    things they have seen. Each question takes one; the seal opens only on the true answer to all four.
+export const SEAL={questions:['maker','carries','lives','struck'],cards:['portraits','survey','blueprint','dial','receiver','givers'],
+ answers:{maker:'blueprint',carries:'receiver',lives:'portraits',struck:'givers'}}
+export const sealRight=(placed,K=SEAL)=>K.questions.map((q,i)=>placed[i]===K.answers[q])
+export const sealSolved=(placed,K=SEAL)=>sealRight(placed,K).every(Boolean)
+export function sealSearch(K=SEAL){let placements=0,solved=0
+ const rec=(i,used,placed)=>{if(i===K.questions.length){placements++;if(sealSolved(placed,K))solved++;return}
+  for(const c of K.cards)if(!used.has(c)){used.add(c);placed.push(c);rec(i+1,used,placed);placed.pop();used.delete(c)}}
+ rec(0,new Set(),[]);return {placements,solved}}

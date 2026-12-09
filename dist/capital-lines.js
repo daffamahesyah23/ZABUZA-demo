@@ -231,6 +231,51 @@ export const capitalLines={
   ['Daffa','There’s a service stair past the last shelf. I can hear water.','Ada tangga servis lewat rak terakhir. Aku bisa dengar suara air.'],
   ['Najwa','Then we follow the water down.','Kalau gitu kita ikutin airnya ke bawah.']
  ],
+ iiiChannels:[
+  ['Najwa','All this, under the archive. It looks like a temple built for water.','Semua ini, di bawah arsip. Kayak kuil yang dibangun khusus buat air.'],
+  ['Daffa','Royal lilies on every pillar. Whatever this is, the Crown is proud of it.','Lili kerajaan di setiap pilar. Apa pun ini, Sang Mahkota bangga banget sama ini.'],
+  ['Daffa','Careful. Something’s moving in the channels.','Hati-hati. Ada yang gerak di saluran.']
+ ],
+ iiiSluice:[
+  ['Najwa','Every outflow has a line stamped over it. 6-D. 8-A. 8-B. 7-C.','Tiap pintu buang ada cap jalurnya. 6-D. 8-A. 8-B. 7-C.'],
+  ['Najwa','And this one’s bricked up. 7-B. The mortar is still wet.','Yang ini udah ditembok. 7-B. Semennya masih basah.'],
+  ['Daffa','That’s us. That’s what we cut in the Heartwood.','Itu kita. Itu yang kita potong di Heartwood.'],
+  ['Najwa','The water carries it. Rivers, reservoirs, the old channels. And roots drink from the water.','Airnya yang bawa. Sungai, waduk, saluran-saluran tua. Terus akar minum dari air itu.'],
+  ['Daffa','So that’s why the guardian. Its roots ran into every stream in Everwold.','Jadi itu sebabnya guardian itu. Akarnya nyambung ke semua aliran di Everwold.'],
+  ['Najwa','Those things in the water fell apart like ash, Daffa.','Makhluk-makhluk di air tadi hancurnya kayak abu, Daffa.'],
+  ['Daffa','I saw. Let’s keep going before I think about it too hard.','Aku lihat. Ayo jalan terus sebelum aku kepikiran terlalu jauh.']
+ ],
+ iiiHall:[
+  ['Najwa','Threads. Thousands of them, out of the walls and down into the water.','Benang. Ribuan, keluar dari dinding terus turun ke air.'],
+  ['Daffa','And every one of them is humming.','Dan semuanya berdengung.']
+ ],
+ iiiThreads:[
+  ['Najwa','Every thread starts up in the city. The Crown. The Hall of Healing. The court. The houses.','Semua benang mulainya di kota. Sang Mahkota. Balai Waras. Istana. Rumah-rumah.'],
+  ['Daffa','And every one ends at a line from the register. Sendang. The coast. The vale.','Dan semuanya berakhir di jalur dari register. Sendang. Pesisir. Lembah.'],
+  ['Najwa','Wisesa’s fevers don’t go away. They come down here, and they get sent.','Demam yang disembuhin Wisesa nggak hilang. Turun ke sini, terus dikirim.'],
+  ['Daffa','Look at the Crown’s thread. “Years. Death.”','Lihat benangnya Sang Mahkota. “Umur. Kematian.”'],
+  ['Najwa','That’s why he never ages. And that’s the Ashening. Suri never caught anything. Somebody’s death was put in her.','Makanya dia nggak pernah menua. Dan itu Ashening. Suri nggak ketularan apa-apa. Kematian orang lain dimasukin ke badannya.'],
+  ['Daffa','…My mother had a word for this. Inheritance.','…Ibuku punya sebutan buat ini. Inheritance.'],
+  ['Daffa','The old way, she said. You take on someone’s pain because you love them, and you choose to. That’s what givers did.','Cara lama, katanya. Kamu nanggung sakitnya orang lain karena kamu sayang dia, dan kamu sendiri yang memilih. Itu yang dilakukan para pemberi.'],
+  ['Najwa','“What is given in good faith must be received with open hands.” The Hall of the Givers.','“Apa yang diberikan dengan tulus harus diterima dengan tangan terbuka.” Aula Para Pemberi.'],
+  ['Daffa','This is the same thing turned inside out. Nobody here gives anything. It’s taken, from people who were put on a line the day they were born.','Ini hal yang sama, tapi dibalik. Di sini nggak ada yang memberi. Semuanya dirampas, dari orang-orang yang udah dikasih jalur sejak hari mereka lahir.'],
+  ['Najwa','“Order is what keeps a city like this one well.” That’s what Pranata meant, and he doesn’t even know it.','“Ketertiban itu yang bikin kota kayak gini tetap sehat.” Itu maksud Pranata, dan dia sendiri nggak sadar.'],
+  ['Najwa','And the people upstairs, Bu Ratna, Ki Harsa… they think they’re just lucky.','Terus orang-orang di atas, Bu Ratna, Ki Harsa… mereka kira mereka cuma beruntung.'],
+  ['Daffa','The threads go deeper. Whatever the smith hid down here, it’s at the bottom.','Benangnya masuk lebih dalam. Apa pun yang disembunyikan si empu di bawah sini, adanya di dasar.']
+ ],
+ iiiHeart:[
+  ['Najwa','A seal. Here, in the middle of the Engine.','Segel. Di sini, di tengah-tengah Engine.'],
+  ['Daffa','The open hand. Same as the door in the Hall of the Givers.','Tangan terbuka. Sama kayak pintu di Aula Para Pemberi.'],
+  ['Najwa','He built it into the Engine itself. They could never pull it out without breaking their own machine.','Dia nanem segelnya di dalam Engine sendiri. Mereka nggak bakal bisa nyabut tanpa ngerusak mesin mereka sendiri.'],
+  ['Daffa','And they’ve set lily guards on it. Somebody up there knows it’s here.','Dan mereka nempatin penjaga lili di sini. Berarti ada orang di atas yang tahu segel ini ada.']
+ ],
+ iiiSealOpen:[
+  ['Najwa','Two of three.','Dua dari tiga.'],
+  ['Daffa','Those questions weren’t asking what we knew. They were asking whether we’d look.','Pertanyaan-pertanyaan tadi bukan nanya kita tahu apa. Tapi nanya kita berani lihat atau nggak.'],
+  ['Najwa','At what all of this costs, and who pays it. Without looking away.','Lihat harga semua ini, dan siapa yang bayar. Tanpa buang muka.'],
+  ['Daffa','The stair behind it climbs. Toward the palace.','Tangga di baliknya naik. Ke arah istana.'],
+  ['Najwa','Then that’s where the first thread starts. Let’s go and see him.','Berarti di sana benang pertama mulai. Ayo kita temui dia.']
+ ],
  iiiEnd:[
   ['Najwa','Look at it. All those lights, and nobody inside knows.','Lihat deh. Lampunya banyak banget, dan nggak ada satu pun di dalam sana yang tahu.'],
   ['Daffa','Maybe that’s how they sleep so well.','Mungkin karena itu mereka bisa tidur nyenyak.']

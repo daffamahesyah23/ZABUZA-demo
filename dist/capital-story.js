@@ -31,6 +31,10 @@ export const capitalSequence=[
  ...on('capitalArchive',[obj('pranata',860,'Talk to the archivist','Bicara dengan juru tulis',null,{actor:'pranata',script:'iiiPranata'})],
   [obj('catalogue',640,'Find the three files in the catalogue','Cari tiga berkas di katalog',null,{art:'catalogue',board:'catalogue',promptHeight:44})],
   [obj('ink',290,'Read the scraped blueprint','Baca cetak biru yang dikerok',null,{art:'lectern',board:'ink',promptHeight:42})]),
+ // The Engine: the waterworks under the archive, the Hall of Threads, and the Second Seal at its heart.
+ ...on('engineChannels',[obj('sluice',488,'Read the marks on the outflows','Baca tanda di pintu-pintu buang',null,{script:'iiiSluice',promptHeight:56})]),
+ ...on('engineThreads',[obj('loom',300,'Restring the great loom','Pasang ulang benang alat tenun raksasa',null,{board:'threads',promptHeight:66})]),
+ ...on('engineSeal',[obj('seal',540,'Answer the Second Seal','Jawab Segel Kedua',null,{board:'seal',promptHeight:70})]),
  ...on('capitalNight',[obj('end',540,'Rest outside the walls','Beristirahat di luar tembok',null,{script:'iiiEnd'})])
 ]
 export const capitalPlaces={royalroad:'Jalan Kerajaan Lama',sendang:'Desa Sendang',sendangSpring:'Mata Air Sendang',capitalGate:'Gerbang Puspakencana',capitalSquare:'Kota Atas',
@@ -45,9 +49,9 @@ export const capitalMaps={
  capitalSquare:map('The Upper City','Puspakencana',312,[link('capitalHealing',1050,'Hall of Healing','Balai Waras',true),link('capitalArchive',30,'The Royal Archive','Arsip Kerajaan',true)],{start:540}),
  capitalHealing:map('Hall of Healing','Puspakencana',310,[link('capitalSquare',30,'The Upper City','Kota Atas',true)],{start:60}),
  capitalArchive:map('The Royal Archive','Puspakencana',310,[link('capitalSquare',1050,'The Upper City','Kota Atas',true),link('engineChannels',30,'Take the service stair down','Turuni tangga servis')],{start:1000}),
- engineChannels:map('The Engine: Waterworks','Beneath Puspakencana',312,[link('engineThreads',1050,'Go deeper','Masuk lebih dalam')],{combat:true,start:60}),
- engineThreads:map('The Engine: Hall of Threads','Beneath Puspakencana',312,[link('engineSeal',1050,'Go deeper','Masuk lebih dalam')],{combat:true,start:60}),
- engineSeal:map('The Engine: Second Seal','Beneath Puspakencana',312,[link('palaceThrone',1050,'Climb the conduit stair','Naiki tangga saluran')],{combat:true,start:60}),
+ engineChannels:map('The Engine: Waterworks','Beneath Puspakencana',312,[link('engineThreads',1050,'Go deeper','Masuk lebih dalam')],{combat:true,start:60,enemies:[['shade',360],['shade',620],['warden',820]]}),
+ engineThreads:map('The Engine: Hall of Threads','Beneath Puspakencana',312,[link('engineSeal',1050,'Go deeper','Masuk lebih dalam')],{combat:true,start:60,enemies:[['warden',640],['shade',820],['shade',930]]}),
+ engineSeal:map('The Engine: Second Seal','Beneath Puspakencana',312,[link('palaceThrone',1050,'Climb the conduit stair','Naiki tangga saluran')],{combat:true,start:60,enemies:[['shade',400],['warden',700]]}),
  palaceThrone:map('The Throne Hall','The Palace',312,[link('palacePrison',30,'Down to the old cells','Turun ke sel lama')],{combat:true,start:60}),
  palacePrison:map('The Givers’ Prison','The Palace',312,[link('capitalNight',1050,'Leave the city','Tinggalkan kota')],{start:60}),
  capitalNight:map('Outside the Walls','Night',308,[],{start:120})
