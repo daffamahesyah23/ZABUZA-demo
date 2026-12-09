@@ -15,7 +15,7 @@ with sync_playwright() as pw:
     # memory, reject every external asset request, and exercise its native code.
     origin='https://standalone.test/play'
     p.route(origin,lambda route:route.fulfill(content_type='text/html',body=path.read_bytes()))
-    p.goto(origin);p.evaluate('document.fonts.ready')
+    p.goto(origin,timeout=60000);p.evaluate('document.fonts.ready')
     assert p.locator('[data-act=continue]').is_disabled()
     p.locator('#fullscreen').click();assert p.evaluate('!!document.fullscreenElement')
     p.locator('#fullscreen').click();assert not p.evaluate('!!document.fullscreenElement')

@@ -3,7 +3,8 @@ import {scenes,scripts,route,objective} from './story.js'
 import {sound} from './audio.js'
 import {Player,Companion,clamp,basicAttackCooldown,terrain} from './movement.js'
 import {spawnEnemies,updateEnemies,spawnBoss,updateBoss} from './combat.js'
-import {settings,load,fresh,save,item,consume,count,tonic,receiveGuardianTonics,guardianRetryState} from './progression.js'
+import {chapterThree} from './edition.js'
+import {edition,settings,load,fresh,save,item,consume,count,tonic,receiveGuardianTonics,guardianRetryState} from './progression.js'
 import {GuardianSequence} from './encounter.js'
 import {Sanctuary} from './sanctuary.js'
 import {Cinema} from './cinema.js'
@@ -29,7 +30,7 @@ class Game{
  notify(message){$('notice').textContent=message;$('notice').classList.add('show');this.noticeTime=3.2}
  persist(){if(this.mode==='play'&&this.s&&this.s.hp>0&&!save(this.s))this.notify('Browser storage is unavailable. Keep this tab open.')}
  async start(cont){
-  if(this.busy)return;this.ui.close();this.s=cont?load():fresh();if(!this.s)this.s=fresh()
+  if(this.busy)return;this.ui.close();const begin=edition==='chapter3'?chapterThree:fresh;this.s=cont?load():begin();if(!this.s)this.s=begin()
   this.mode='play';$('game').classList.add('play')
   await this.travel(this.s.complete&&this.s.chapter===1?'night':this.s.scene,cont)
  }

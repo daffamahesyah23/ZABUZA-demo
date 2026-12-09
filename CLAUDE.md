@@ -176,6 +176,7 @@ The game is buildless and static. `dist/` holds all runtime code and assets. It 
 | `forest-art.js` | Chapter II pixel props, `propFor`, `dock`. |
 | `heartwood-boards.js`, `hall-gate.js`, `heart-core.js` | Heartwood trial boards; the per-hall portcullis gates (`HALL_GATES`: which trial flags open which gate); the chamber's animated golden core. A hall's forward exit stands at its last gate and shows only once that gate is open. |
 | `seal-break.js` | The First Seal cutscene (`SealBreak` ride) and the broken disc drawn afterwards. |
+| `edition.js`, `bab3/index.html` | The Chapter III page on Pages (`…/bab3/`): `data-edition="chapter3"` makes New Journey start on `royalroad` with Chapters I–II done (`chapterThree()`), with its own slots (`zabuza.chapter3.v1`, `.2`, `.3`). The page is generated from `index.html` by `tools/make_chapter3_page.py`; rerun it after editing `index.html` (`tests/chapter3_page.py` checks it). |
 | `keepsakes.js` | **Unused legacy** (removed optional studies). |
 
 **Save shape.**
@@ -236,6 +237,8 @@ python3 tests/feedback.py         # writes qa/13–15
 python3 tests/forest.py           # Chapter II from a completed Chapter I save, writes qa/forest/
 python3 tests/forest-retry.py     # boss deaths, tonic guarantee, touch boards
 python3 tests/scenery_registration.py
+python3 tools/make_chapter3_page.py --check && python3 tests/chapter3_page.py   # the Chapter III page
+python3 tests/capital.py          # Chapter III from the Overlook (LANG_ID=id for Indonesian), writes qa/capital/
 mkdir -p work && python3 tools/package_game.py --offline work/standalone.html && python3 tests/display.py work/standalone.html
 ```
 

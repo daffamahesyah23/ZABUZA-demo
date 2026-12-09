@@ -1,9 +1,11 @@
 import {scenes} from './story.js'
-const slot='zabuza.chapter1.v1', prefs='zabuza.settings.v1'
+// The Chapter III page (bab3/) keeps its own three slots, apart from the full journey's.
+export const edition=globalThis.document?.documentElement?.dataset.edition||''
+const slot=edition==='chapter3'?'zabuza.chapter3.v1':'zabuza.chapter1.v1', prefs='zabuza.settings.v1', chosen=edition==='chapter3'?'zabuza.chapter3.selectedSlot':'zabuza.selectedSlot'
 let selected=1
-try{const saved=Number(localStorage.getItem('zabuza.selectedSlot'));if([1,2,3].includes(saved))selected=saved}catch{}
+try{const saved=Number(localStorage.getItem(chosen));if([1,2,3].includes(saved))selected=saved}catch{}
 export function activeSlot(){return selected}
-export function selectSlot(n){if(![1,2,3].includes(n))return;selected=n;try{localStorage.setItem('zabuza.selectedSlot',String(n))}catch{}}
+export function selectSlot(n){if(![1,2,3].includes(n))return;selected=n;try{localStorage.setItem(chosen,String(n))}catch{}}
 const keyFor=n=>n===1?slot:slot+'.'+n
 export const tonic='Field tonic'
 export const seedOrder=['seed','rain','sun']
