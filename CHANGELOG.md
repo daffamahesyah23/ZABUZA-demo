@@ -284,3 +284,13 @@
   - Chapters I–II are unchanged.
 - R8 lore: after the Second Seal, Najwa asks why the palace guards a seal at all; Daffa says nothing in the archive told them. It stays open for Chapter IV. The archive's registers already carry the Engine, Inheritance, invisible-but-visible-here threads, 7-A/7-B/7-C, "lucky we cut it in time", and the guardian as Arunika's wellspring bound to carry 7-B and to stand against the First Seal's trial.
 - `tests/capital.py`: `play_seal()` for the Keeper; the six throne guards; the conduit's first L only cracks it. `tests/capital-rules.mjs` drops the seal rules. Captures in `qa/capital/07g–07j`, `08-throne-guards`, `08k-conduit-crack`.
+
+## 2026-12-09 — Seal Keeper redrawn after the user's reference (pixelcore method)
+- The user asked for the Second Seal's guardian to look much more like their reference, using pixelcore. `seal-keeper.js` `paint()` is rewritten:
+  - Every part is a shape, a form (per-px normals: capsules for limbs, domes for pauldrons and knees, barrels for the cuirass and helm, flat planes for the face plate and sabatons) and a material ramp (white plate, gold, maroon, dark under-suit).
+  - The light is computed: a key from the upper left, plus the shield's core, the blade, the open chest and the visor landing on nearby plate. Each part's border drops one step.
+  - Emitters: seams cut into the plate with a groove; a crackling greatsword of light with sparks in held steps; a kite shield with a glowing rim, stars and a turning spiral core; a T visor.
+  - A flame aura round the feet and off the shoulders, after the reference's.
+  - Proportions follow the reference: long legs (hips at about half height), a two-horned great helm, spiked pauldrons, the sword held low and back, the tall shield in front.
+  - The kingdom's white, gold and maroon replace the reference's navy and cyan; red in phase 2.
+- It is not traced: the reference is a watermarked stock piece by another artist. Pose list, hit boxes and mechanics are unchanged; idle-family sword angles are lowered (128°).

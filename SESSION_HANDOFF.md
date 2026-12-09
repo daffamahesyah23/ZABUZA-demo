@@ -454,3 +454,4 @@ Next three steps:
   1. The user replays the Engine → Seal Keeper → Throne Hall on Pages and judges the Keeper's look and difficulty, the Crown's length at 1,500 HP, and the 3-hit conduits.
   2. If the user wants the balance pass in Chapters I–II as well, widen `late` in `combat.js` `updateEnemies`.
   3. Regenerate the ZIP at the next release.
+- (later) Seal Keeper redrawn with the pixelcore method after the user's reference (see `CHANGELOG.md`). Next: the user judges it on Pages; if they want it closer still, the open levers are a more frontal stance and a larger shield core.
