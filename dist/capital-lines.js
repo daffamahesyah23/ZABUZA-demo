@@ -246,7 +246,7 @@ export const capitalLines={
   ['Najwa','And this one’s bricked up. 7-B. The mortar is still wet.','Yang ini udah ditembok. 7-B. Semennya masih basah.'],
   ['Daffa','That’s us. That’s what we cut in the Heartwood.','Itu kita. Itu yang kita potong di Heartwood.'],
   ['Najwa','The water carries it. Rivers, reservoirs, the old channels. And roots drink from the water.','Airnya yang bawa. Sungai, waduk, saluran-saluran tua. Terus akar minum dari air itu.'],
-  ['Daffa','So that’s why the guardian. Its roots ran into every stream in Everwold.','Jadi itu sebabnya guardian itu. Akarnya nyambung ke semua aliran di Everwold.'],
+  ['Daffa','So that’s why the guardian. Its roots ran into every stream in Everwold.','Jadi itu sebabnya penjaga itu. Akarnya nyambung ke semua aliran di Everwold.'],
   ['Najwa','Those things in the water fell apart like ash, Daffa.','Makhluk-makhluk di air tadi hancurnya kayak abu, Daffa.'],
   ['Daffa','I saw. Let’s keep going before I think about it too hard.','Aku lihat. Ayo jalan terus sebelum aku kepikiran terlalu jauh.']
  ],

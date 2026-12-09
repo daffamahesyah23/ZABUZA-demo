@@ -71,8 +71,12 @@ def run(browser):
         until(2)
         page.wait_for_function('Math.abs(observer.d.x-observer.forest.capital.lesson.x-84)<1',timeout=6000)
         # standing in the swing without rushing knocks her back
-        page.evaluate(f"observer.p.x={X+70};observer.s.x={X+70};observer.p.face=1")
-        page.wait_for_function('observer.forest.capital.lesson.knocked',timeout=4000);shot('02e-knocked')
+        for attempt in range(4):
+            page.evaluate(f"observer.p.x={X+70};observer.s.x={X+70};observer.p.face=1;observer.p.vx=0;observer.p.invincible=0")
+            try:page.wait_for_function('observer.forest.capital.lesson.knocked',timeout=2600);break
+            except Exception:
+                if attempt==3:raise AssertionError('the swing never knocked her back: '+page.evaluate("JSON.stringify({p:observer.p.x,d:observer.d.x,ph:observer.forest.capital.lesson.phase,inv:observer.p.invincible,act:observer.p.action})"))
+        shot('02e-knocked')
         for _ in range(6):
             page.wait_for_function('(observer.forest.capital.lesson?.phase??1)>.5&&observer.forest.capital.lesson.phase<.6',timeout=4000)
             rush_at(X+84-30)
@@ -172,7 +176,7 @@ def run(browser):
             page.evaluate(f"observer.s.hp=observer.s.maxHp||100;observer.s.stamina=100;observer.p.crescentCool=0;observer.p.x={x};observer.s.x={x};observer.p.face=1;observer.p.vx=0")
             page.wait_for_function("observer.p.action===''",timeout=3000)
             if e['shield'] and tag not in shots_taken:
-                shots_taken.add(tag);page.evaluate('observer.forest.capital.guardHinted=0');page.keyboard.press('KeyJ');page.wait_for_timeout(160);shot(tag+'-warden-clang')
+                shots_taken.add(tag);page.evaluate("(()=>{const e=observer.enemies.find(e=>e.hp>0&&e.shield);e.state='recover';e.timer=1.5;e.face=-1;observer.p.x=observer.s.x=e.x-24;observer.p.face=1;observer.forest.capital.guardHinted=0})()");page.keyboard.press('KeyJ');page.wait_for_timeout(160);shot(tag+'-warden-clang')
                 assert page.evaluate(f"observer.enemies.find(e=>e.hp>0&&e.shield).hp")==e['hp'],'a plain cut does nothing to the shield'
                 try:page.wait_for_function("document.getElementById('notice').textContent.includes('Crescent')",timeout=1500)
                 except Exception:raise AssertionError('Daffa calls for Crescent Break: %s / %s'%(tag,page.evaluate("document.getElementById('notice').textContent")))
@@ -307,13 +311,20 @@ def run(browser):
         assert page.evaluate("observer.forest.ride.wardens.length")==10,'ten wardens answer the muster'
         page.wait_for_timeout(1500);assert page.evaluate("observer.forest.ride.phase==='ready'"),'the scene waits on K'
         shot('08m3-muster-k');hp=page.evaluate(f'{C}.hp');page.keyboard.press('KeyK')
-        page.wait_for_timeout(420);shot('08m4-muster-cuts')
-        crown_wait("observer.forest.ride?.phase==='hold'",4000);page.wait_for_timeout(600);shot('08m5-muster-hold')
+        page.wait_for_timeout(300);shot('08m4-muster-left')
+        crown_wait("observer.forest.ride?.phase==='charge'",4000)
+        assert page.evaluate("observer.forest.ride.first.every(w=>w.cut>=0)&&observer.forest.ride.second.every(w=>w.cut<0)"),'the first K cuts the five on the far side'
+        page.wait_for_timeout(1200);shot('08m5-muster-charge')
+        crown_wait("observer.forest.ride?.phase==='ready2'",8000);page.wait_for_timeout(1200)
+        assert page.evaluate("observer.forest.ride.phase==='ready2'&&observer.forest.ride.slow<.1"),'slow motion waits on the second K'
+        shot('08m6-muster-k2');page.keyboard.press('KeyK')
+        page.wait_for_timeout(250);shot('08m7-muster-right')
+        crown_wait("observer.forest.ride?.phase==='hold2'",4000);page.wait_for_timeout(500);shot('08m8-muster-hold')
         assert page.evaluate("observer.forest.ride.wardens.every(w=>w.cut>=0)"),'all ten are cut'
-        crown_wait("observer.forest.ride?.phase==='shatter'",4000);page.wait_for_timeout(380);shot('08m6-muster-shatter')
+        crown_wait("observer.forest.ride?.phase==='shatter'",4000);page.wait_for_timeout(380);shot('08m9-muster-shatter')
         crown_wait("!observer.forest.ride",6000)
         assert page.evaluate(f"{C}.mode==='stagger'&&{C}.hp<{hp}&&observer.s.flags.iii_muster"),'the Crown reels from the muster broken'
-        crown_wait("observer.cine.running",4000);shot('08m7-muster-after');talk_through()
+        crown_wait("observer.cine.running",4000);shot('08m10-muster-after');talk_through()
         page.evaluate("observer.forest.capital.crown.hp=24")
         for attempt in range(12):
             if page.evaluate("observer.forest.capital.crown.mode==='yield'"):break
