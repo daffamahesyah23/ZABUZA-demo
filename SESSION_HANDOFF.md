@@ -373,6 +373,7 @@ A7 is in (see `CHAPTER_III.md` Part A). The Engine runs: `engineChannels` (two s
 - Threads of the Flow: the Crown → 7-C Sendang, the Hall of Healing → 8-A, the court mages → 6-D, the Upper City → 8-B; 7-A drawn as a spent, frayed line. Once it runs, each thread shows what it carries (years · death, fevers, spell-burn, aches · grief).
 - Inheritance: named by Daffa ("My mother had a word for this"), as the givers' old way turned inside out. It still does not reveal how his mother died.
 - Second Seal answers: the blueprint (who drew the Engine), the 7-C receiver (who carries it), the portraits (who lives on years not his), the givers' register (who was struck out). Distractors: the Heartwood survey and the dispatch dial.
+Verified 2026-12-09: `capital-rules`, `mechanics`, `forest-rules`, `tests/capital.py` in EN and ID (12 maps to CHAPTER 3 COMPLETED), `forest.py`, `forest-retry.py`, `chapter.py` all PASS.
 Next three steps:
 1. A8: the Crown boss in `palaceThrone` (three phases: wounds drain to 7-C; cut the lily conduits; wounds stay and Najwa lands the decisive blow), the king chained.
 2. A8: `palacePrison` (the givers' prison), the letter to Harun, the night outside the walls and the living map pointing to the ash lands.

@@ -459,7 +459,7 @@ export class ThreadsBoard extends CapitalBoard{
    if(run){c.globalAlpha=run;c.fillStyle='#d8ccb0';c.fillText(this.tr(...THREAD_CARRY[k]),V.x-8,ly+20);c.globalAlpha=1}
    c.textAlign='left';c.fillStyle=col;c.fillText(THREAD_TO[k][0],V.x+N*V.cell+8,ry+11);c.fillStyle='#a89878';c.fillText(this.tr(THREAD_TO_EN[k][1],THREAD_TO[k][1]),V.x+N*V.cell+8,ry+20);c.textAlign='center'})
   // a dead thread, frayed: the line that was spent before any of these
-  c.textAlign='left';c.fillStyle='#5a5a56';c.fillText(this.tr('7-A · SPENT','7-A · HABIS'),V.x+N*V.cell+8,V.y+11);for(let k=0;k<5;k++)R(c,'#4a4a46',V.x+N*V.cell+2+k*1.2,V.y+2+k*2,1,2)
+  c.textAlign='left';c.fillStyle='#5a5a56';c.fillText(this.tr('7-A · SPENT','7-A · HABIS'),V.x+N*V.cell+12,V.y+11);for(let k=0;k<4;k++)R(c,'#4a4a46',V.x+N*V.cell+3+k,V.y+3+k*2,1,2)
   c.textAlign='center';c.fillStyle='#8a7a5a';c.fillText(this.tr('THE CITY','KOTA'),46,V.y-12);c.fillText(this.tr('THE LINES','JALUR'),V.x+N*V.cell+34,V.y-12)
   const filled=this.paths.reduce((a,p)=>a+p.length,0);c.fillStyle='#a89878';c.fillText(this.tr('channels ','saluran ')+filled+' / '+N*THREADS.rows,V.x+N*V.cell/2,H-30)
   if(run){c.fillStyle=`rgba(255,240,200,${.15*run*(1+Math.sin(t*5))})`;c.fillRect(V.x,V.y,N*V.cell,THREADS.rows*V.cell)}
