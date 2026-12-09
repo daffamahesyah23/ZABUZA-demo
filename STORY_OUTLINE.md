@@ -958,3 +958,11 @@ Tidak ada NPC Bab 1–2 yang muncul; Suri dan Harun cuma lewat surat.
 - **Koreksi user (2026-12-09):** Ashening bukan "kematian yang bukan milikmu". Ashening adalah badan yang dituangi penderitaan orang lain sampai melebihi yang bisa ditanggungnya, lalu terbakar pelan-pelan tanpa api menjadi abu. Ini menggantikan definisi lama di §3 dan bagian C.3 ("terutama kematian orang lain"). Satu-satunya kematian yang dipindahkan adalah kematian raja, dan itu tersangkut di Empu Sangga.
 - Dialog Bab 3 disesuaikan: Najwa tidak lagi bilang "kematian orang lain dimasukin ke badannya" (`iiiThreads`, `capital-lines.js`).
 - Sesuai dialog Bab 3: "Demam yang disembuhin Wisesa nggak hilang. Turun ke sini, terus dikirim."
+
+### Keputusan user (2026-12-09): raja tahu
+- **Ashening** = warga desa menanggung penderitaan rakyat ibu kota (lihat "asal dan isi Ashening").
+- **Raja tahu** bahwa ia hidup ratusan tahun karena Empu Sangga menyegel dirinya sendiri: kematian raja yang ditimpakan ke si empu tersangkut di tubuh yang waktunya beku.
+- Akibatnya:
+  - Raja yakin dirinya tidak bisa mati ("Kematianku sudah lama diberikan. Ia sudah punya tempat").
+  - Kerajaan punya kepentingan pribadi menjaga segel tetap utuh: merusak ujian Heartwood, menutup jalan, menjaga segel 2 dengan Penjaga Lili. Yang mereka takutkan bukan cuma Zabuza ditemukan, tapi Empu Sangga dibebaskan dan kematian raja pulang.
+  - Raja tidak pernah merusak segel 3 secara paksa, karena dialah yang akan rugi.
