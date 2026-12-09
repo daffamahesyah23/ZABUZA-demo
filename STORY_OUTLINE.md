@@ -943,3 +943,17 @@ Tidak ada NPC Bab 1–2 yang muncul; Suri dan Harun cuma lewat surat.
 - **Engine diputus:** kematian raja pulang ke raja, bersama semua umur yang ia buang. Raja menua ratusan tahun dalam sekejap dan menjadi abu di selnya.
 - **Ending tetap:** Empu Sangga habis bersama Zabuza karena sisa hidupnya tertambat di pedang, dan ia memberikannya untuk menyembuhkan semua korban. Lepasnya kematian raja dari tubuhnya tidak menyelamatkannya.
 - Menggantikan usulan "Empu Sangga menanggung kematian raja" yang sebelumnya ditolak: masalahnya (Ashening membakar dalam hitungan tahun, kebutuhan penerima baru, arti pengorbanan di ending) terjawab oleh waktu yang beku.
+
+### Keputusan user (2026-12-09): asal dan isi Ashening
+- **Asal Ashening adalah raja.** Raja orang pertama yang memindahkan kematiannya (ke Empu Sangga, Ashening pertama). Seluruh aliran Engine berjalan atas perintahnya: register, kode jalur, alat penerima.
+- **Isi Ashening warga desa** adalah penderitaan rakyat ibu kota yang dibuang lewat aliran itu, bukan kematian raja.
+
+| Dari siapa | Apa yang dibuang | Penerimanya kena apa |
+|---|---|---|
+| Rakyat ibu kota | Kematian dini (sakit parah, wabah, luka berat), "disembuhkan" di Balai Waras | **Ashening** |
+| Rakyat ibu kota | Sakit ringan, demam biasa | Sering sakit dan lelah, masih bisa ditanggung |
+| Raja | Umur (penuaan) | Penerimanya menua lebih cepat dan lemah |
+| Raja | Kematiannya | Tidak ke desa: tersangkut di Empu Sangga yang waktunya beku |
+
+- Rakyat ibu kota tetap mati tua secara wajar ("wafat di ranjangnya sendiri di usia sembilan puluh"). Yang mereka buang cuma kematian yang datang terlalu cepat. Cuma raja yang tidak bisa mati sama sekali.
+- Sesuai dialog Bab 3: "Demam yang disembuhin Wisesa nggak hilang. Turun ke sini, terus dikirim" dan "Kematian orang lain dimasukin ke badannya."
