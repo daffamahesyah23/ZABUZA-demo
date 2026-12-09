@@ -984,7 +984,16 @@ Tidak ada NPC Bab 1–2 yang muncul; Suri dan Harun cuma lewat surat.
 - **Teluknaga (Bab 1): sudah banyak warga yang kena Ashening**, Suri salah satunya. Tabib desa sudah kewalahan.
 - **Arunika (Bab 2): baru satu orang**, Nada, yang paling tua dan paling lemah. Warga lain masih di tahap ringan (lihat keputusan sebelumnya).
 - Alasannya, dari kanon yang sudah ada:
-  1. Ujung penerima di Teluknaga dipasang lebih dulu oleh "tabib" kerajaan; alat pengukur di Arunika dipasang belakangan.
+  1. ~~Ujung penerima di Teluknaga dipasang lebih dulu oleh "tabib" kerajaan; alat pengukur di Arunika dipasang belakangan.~~ **Dibatalkan** (lihat koreksi di bawah).
   2. Teluknaga ada di hilir, di muara tempat semua aliran berkumpul. Aliran mengikuti air, jadi beban 7-B paling banyak menumpuk di sana. Arunika di hulu, dekat Heartwood.
 - Di game Bab 1 cuma Suri yang ditampilkan; "banyak" belum disebut di dialog (tidak bertentangan). Satu baris tabib bisa ditambahkan nanti kalau user minta.
 - (Pembaruan 2026-12-09) Atas permintaan user, baris tabib sudah ditambahkan, bersama tiga warga Teluknaga yang kena (Mak Sumi, Ayu, Pak Karta). Di Bab 2 juga ada baris Nada: di Teluknaga sudah banyak yang kena, Suri salah satunya.
+
+### Koreksi user (2026-12-09): perbedaan Teluknaga–Arunika bukan soal urutan pasang
+- User: Arunika sudah didatangi kerajaan puluhan tahun lalu, dan 7-B itu satu jalur. Kalau Teluknaga disebut "dipasang lebih dulu", jadinya bentrok.
+- Alasan no. 1 di atas dibatalkan. 7-B disiapkan 40-an tahun lalu dan **dinyalakan sekaligus** dari ibu kota beberapa tahun lalu, jadi semua titik di jalur itu mulai menerima di waktu yang sama.
+- Bedanya **cuma letak**:
+  - Beban masuk lewat guardian Heartwood, menjalar lewat akarnya ke air, lalu ikut sungai ke hilir.
+  - Arunika ada di hulu, dekat simpulnya. Arus di sana lewat saja, jadi bebannya belum mengendap.
+  - Teluknaga ada di muara, tempat semua aliran berkumpul dan mengendap. Bebannya paling berat di sana.
+- Di game tidak ada baris yang menyebut urutan pasang. Baris Pak Karta ("Semuanya di sini, di sepanjang air") sudah sesuai dengan alasan letak ini.
