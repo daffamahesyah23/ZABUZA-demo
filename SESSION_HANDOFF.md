@@ -389,3 +389,15 @@ Next three steps:
 1. A9: Chapter III music cues (`palaceThrone` still uses the `rootbound` cue; prison and night reuse Chapter II cues), road creatures for Dawn Rush on the royal road.
 2. A9: a full Indonesian read-through of Chapter III, the user's playtest of pacing (≈1 hour; throne ≈8 min), then balance.
 3. A9: full regression (`capital.py` EN and ID, `forest.py`, `forest-retry.py`, `chapter.py`, `display.py` on the offline build), docs, the ZIP, then `main`.
+
+## 2026-12-09 — Chapter III A9 in part (Claude Code)
+- Score: `royalroad`, `sendang`, `capital`, `archive`, `engine`, `crown`, `givers` in `score.py`; mapped in `audio.js`.
+- Road boars (`boar` kind, `roadboar` atlas) after the lesson; Daffa's `iiiBoars`.
+- Lily Warden: a Dawn Rush begun in front that carries Najwa through it dazes it 1.5 s with its back bare (`combat.js` shield branch, `Capital.flanked`). Crescent Break still splits the shield. The shield hint has its own timer (`guardHinted`).
+- The Royal Muster (`dist/muster.js`, a `stage` ride with `cinematic`, `hideNajwa`, `zoom`, `onK`): triggered from `Crown.wound` in phase 3 at ≤50 % HP, once per Crown instance (every attempt); words only the first time (`iii_muster`). Rise → close → raise → K → cut the five away from the Crown → they crumble while the other five charge, slowing to 0.04× as they close (ripple, blue dusk) → K → cut them toward the Crown → hold → shatter → Crown stagger 2.6 s, −18 % HP. Hooks: `main.js` K before the ride lock; `render.js` ride zoom (tight camera) and hidden Najwa; HUD and ability buttons hidden via `.cine` and `ride.cinematic`.
+- The judgment-break idea was removed at the user's request.
+Verified 2026-12-09: capital-rules, mechanics, forest-rules, `tests/capital.py` EN and ID PASS.
+Next three steps:
+1. Regression: `forest.py`, `forest-retry.py`, `chapter.py` (scratch copy), `display.py` on the offline build.
+2. Docs final pass (CHAPTER_III Part A A9 to [~]), regenerate the ZIP last.
+3. Merge to `main` (Pages) once all pass; ask the user to playtest the Muster and the Crown fight's length.
