@@ -973,3 +973,9 @@ Tidak ada NPC Bab 1–2 yang muncul; Suri dan Harun cuma lewat surat.
 - Segel 3 dibuka: umur dan kematian raja mulai bekerja di tubuh si empu, jadi ia cepat menua dan nyaris abu.
 - Engine diputus: umur dan kematian raja pulang sekaligus. Raja menua ratusan tahun dalam sekejap dan menjadi abu di selnya.
 - Di game, Daffa bilang di Aula Benang bahwa setiap benang berakhir di jalur register. Benang raja adalah pengecualiannya; satu baris penyesuaian masih menunggu keputusan user.
+
+### Keputusan user (2026-12-09): kenapa kasus Ashening sedikit di Bab 1–2
+- Jalur 7-B baru dinyalakan beberapa tahun lalu, dan penderitaan butuh waktu untuk menumpuk. Bebannya terbagi ke semua warga di jalur itu.
+- Kebanyakan warga masih di tahap ringan: sering demam, gampang lelah, sakit tanpa sebab jelas. Mereka tidak menyebutnya Ashening karena kelihatannya cuma sakit biasa.
+- Ashening baru muncul kalau badan seseorang tidak sanggup lagi menampung. Yang lebih dulu tumbang adalah yang paling lemah, misalnya orang tua seperti Nada, atau yang memang sedang sakit.
+- Tidak dipakai: usulan bahwa alat pengukur juga menakar dosis per rumah supaya kasus sengaja dibuat sedikit.
