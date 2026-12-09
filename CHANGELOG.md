@@ -239,3 +239,4 @@
 
 ## 2026-12-09 — Route from the Second Seal to the palace
 - User decision: there is no stair behind the Second Seal. `iiiSealOpen` no longer says "The stair behind it climbs"; Najwa sees the Crown's thread coming down the conduits and they follow it back up the keepers' way, knowing the palace felt the seal break. The `engineSeal` exit reads "Follow the Crown’s thread up" / "Ikuti benang Sang Mahkota ke atas" (was "Climb the conduit stair"). Recorded in `STORY_OUTLINE.md`. `dist/bab3/index.html` regenerated.
+- Lore correction (user): Ashening is other people's sickness poured into a body past what it can hold, not someone's death; only the king is deathless. `iiiThreads`: Najwa's line now reads "And all the other threads… that's the Ashening… Other people's sickness was poured into her, more than one body can hold." Recorded in `STORY_OUTLINE.md`; `dist/bab3/index.html` regenerated.

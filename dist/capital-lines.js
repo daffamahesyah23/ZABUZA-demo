@@ -267,7 +267,7 @@ export const capitalLines={
   ['Daffa','And every one ends at a line from the register. Sendang. The coast. The vale.','Dan semuanya berakhir di jalur dari register. Sendang. Pesisir. Lembah.'],
   ['Najwa','Wisesa’s fevers don’t go away. They come down here, and they get sent.','Demam yang disembuhin Wisesa nggak hilang. Turun ke sini, terus dikirim.'],
   ['Daffa','Look at the Crown’s thread. “Years. Death.”','Lihat benangnya Sang Mahkota. “Umur. Kematian.”'],
-  ['Najwa','That’s why he never ages. And that’s the Ashening. Suri never caught anything. Somebody’s death was put in her.','Makanya dia nggak pernah menua. Dan itu Ashening. Suri nggak ketularan apa-apa. Kematian orang lain dimasukin ke badannya.'],
+  ['Najwa','That’s why he never ages. And all the other threads… that’s the Ashening. Suri never caught anything. Other people’s sickness was poured into her, more than one body can hold.','Makanya dia nggak pernah menua. Terus benang-benang lainnya… itu Ashening. Suri nggak ketularan apa-apa. Sakitnya orang lain dituang ke badannya, lebih dari yang bisa ditanggung satu badan.'],
   ['Najwa','…That’s why her ash stopped but never healed. Cutting the binding only stopped the next one being sent.','…Makanya abu Suri berhenti tapi nggak sembuh. Motong pengikatnya cuma nyetop kiriman berikutnya.'],
   ['Najwa','What was already put in her stays. It doesn’t come back on its own. Somebody up here is living on what it cost her.','Yang udah terlanjur masuk ke dia, tetap di situ. Nggak bakal balik sendiri. Ada orang di atas sini yang hidup dari harga yang dia bayar.'],
   ['Daffa','…Unless something can cut it back out.','…Kecuali ada yang bisa motong itu keluar lagi.'],

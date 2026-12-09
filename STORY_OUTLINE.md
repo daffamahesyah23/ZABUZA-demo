@@ -946,14 +946,15 @@ Tidak ada NPC Bab 1–2 yang muncul; Suri dan Harun cuma lewat surat.
 
 ### Keputusan user (2026-12-09): asal dan isi Ashening
 - **Asal Ashening adalah raja.** Raja orang pertama yang memindahkan kematiannya (ke Empu Sangga, Ashening pertama). Seluruh aliran Engine berjalan atas perintahnya: register, kode jalur, alat penerima.
-- **Isi Ashening warga desa** adalah penderitaan rakyat ibu kota yang dibuang lewat aliran itu, bukan kematian raja.
+- **Isi Ashening warga desa** adalah penderitaan rakyat ibu kota (sakit, luka, demam) yang dibuang lewat aliran itu. Bukan kematian: rakyat ibu kota tidak membuang kematiannya, dan cuma raja yang abadi.
 
 | Dari siapa | Apa yang dibuang | Penerimanya kena apa |
 |---|---|---|
-| Rakyat ibu kota | Kematian dini (sakit parah, wabah, luka berat), "disembuhkan" di Balai Waras | **Ashening** |
-| Rakyat ibu kota | Sakit ringan, demam biasa | Sering sakit dan lelah, masih bisa ditanggung |
+| Rakyat ibu kota | Sakit, luka, demam, wabah, "disembuhkan" di Balai Waras | Sedikit: sering sakit dan lelah. Menumpuk melebihi yang bisa ditanggung satu badan: **Ashening** |
 | Raja | Umur (penuaan) | Penerimanya menua lebih cepat dan lemah |
 | Raja | Kematiannya | Tidak ke desa: tersangkut di Empu Sangga yang waktunya beku |
 
-- Rakyat ibu kota tetap mati tua secara wajar ("wafat di ranjangnya sendiri di usia sembilan puluh"). Yang mereka buang cuma kematian yang datang terlalu cepat. Cuma raja yang tidak bisa mati sama sekali.
-- Sesuai dialog Bab 3: "Demam yang disembuhin Wisesa nggak hilang. Turun ke sini, terus dikirim" dan "Kematian orang lain dimasukin ke badannya."
+- Rakyat ibu kota tetap mati secara wajar ("wafat di ranjangnya sendiri di usia sembilan puluh"). Mereka cuma membuang sakitnya, bukan kematiannya. **Cuma raja yang abadi.**
+- **Koreksi user (2026-12-09):** Ashening bukan "kematian yang bukan milikmu". Ashening adalah badan yang dituangi penderitaan orang lain sampai melebihi yang bisa ditanggungnya, lalu terbakar pelan-pelan tanpa api menjadi abu. Ini menggantikan definisi lama di §3 dan bagian C.3 ("terutama kematian orang lain"). Satu-satunya kematian yang dipindahkan adalah kematian raja, dan itu tersangkut di Empu Sangga.
+- Dialog Bab 3 disesuaikan: Najwa tidak lagi bilang "kematian orang lain dimasukin ke badannya" (`iiiThreads`, `capital-lines.js`).
+- Sesuai dialog Bab 3: "Demam yang disembuhin Wisesa nggak hilang. Turun ke sini, terus dikirim."
