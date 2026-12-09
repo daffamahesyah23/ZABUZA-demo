@@ -113,7 +113,7 @@ export class Renderer{
   }
   if(!g.level)return
   const {p,s,level,cine}=g
-  const focus=g.encounter.stage?g.encounter.focus:cine.running&&cine.focus!==null?cine.focus:p.x+p.face*31
+  const focus=g.encounter.stage?g.encounter.focus:cine.running&&cine.focus!==null?cine.focus:g.forest.active&&g.forest.ride?.focus!=null?g.forest.ride.focus:p.x+p.face*31
   const reveal=s.scene==='meadow'&&p.x<480?1+.07*Math.max(0,1-p.x/480):1
   const closeup={fatal:2.2,line:1.76,advance:2.18,core:3.65,fracture:1.8}
   const desired=g.encounter.stage?(closeup[g.encounter.stage]||1.1):cine.running?(cine.mode==='ending'&&cine.finishWait?1:['throne','throneReveal'].includes(cine.mode)?1.21:cine.mode==='tablet'?1.15:cine.mode==='overlook'?1+Math.max(0,.04-cine.elapsed*.01):1.055):reveal
@@ -169,7 +169,7 @@ export class Renderer{
   const sleeping=g.forest.ride?.kind==='wake',riding=['cross','gate','guide'].includes(g.forest.ride?.kind)
   if((s.flags.tree||s.scene==='night')&&!sleeping){
    // During a scripted walk (boarding the raft, a cave gate, Daffa's lead) the steps win over the talking pose.
-   const companion=g.d,stepping=riding&&['walk','jump'].includes(companion.state);const state=s.complete&&!g.forest.active||g.forest.training?.seated?'sit':g.encounter.stage||stepping?companion.state:cine.running?(cine.mode==='ending'?'sit':cine.mode==='block'?(cine.elapsed<.72?'run':'guard'):cine.who==='Daffa'?'talk':'idle'):companion.state
+   const companion=g.d,stepping=riding&&['walk','jump'].includes(companion.state);const state=s.complete&&!g.forest.active||g.forest.training?.seated||g.forest.capital.camping?'sit':g.encounter.stage||stepping?companion.state:cine.running?(cine.mode==='ending'?'sit':cine.mode==='block'?(cine.elapsed<.72?'run':'guard'):cine.who==='Daffa'?'talk':'idle'):companion.state
    const stride=['walk','run'].includes(state)&&(!cine.running||stepping)&&!g.encounter.stage
    const poseProgress=stride?(companion.distance/47)%1:state==='light'&&!g.encounter.stage?1-companion.timer/.31:undefined
    this.actor('daffa',companion.x,companion.y,state,cine.running&&!g.encounter.stage?direction(companion.x,p.x):companion.face,{progress:poseProgress})
@@ -184,6 +184,7 @@ export class Renderer{
   const cut=!cine.running&&!g.encounter.stage&&pose==='light'&&!rush?comboPose(p):null;p.comboShow=pose==='light'&&!cine.running&&!g.encounter.stage&&!!g.forest.active&&!!s.flags.ii_training
   if(!sleeping&&!(cine.running&&cine.mode==='opening'&&cine.elapsed<3.35))this.actor('najwa',p.x+(cut?.dx||0),p.y,pose,face,{weapon:s.equipped,progress:rush?rush.progress:cut?cut.progress:g.encounter.stage==='core'&&g.encounter.pulse>0?1-g.encounter.pulse/.27:!g.encounter.stage&&!cine.running&&p.action?Math.min(1,p.actionTime/p.duration):undefined});c.globalAlpha=1
   if(!cine.running){drawCrescent(c,p);drawCombo(c,p);drawRush(c,p,g.config.reduced)}
+  if(g.forest.active)g.forest.capital.front(c,t)
   if(cine.mode==='tablet'&&cine.running&&cine.index>=2&&cine.index<=5){c.save();c.translate(350,204);c.scale(1.8,1.8);drawProp(c,'unknownSword',0,0,{time:t,active:true});c.restore()}
   if(cine.running&&cine.mode==='throne'&&cine.index>=2&&cine.index<=5){
    c.save();c.translate(403,gy-26);c.scale(1.85,1.85)
@@ -201,6 +202,6 @@ export class Renderer{
   for(const part of this.parts){if(!g.ui.screen){const step=cine.running&&cine.mode==='block'&&cine.elapsed<1.25?dt*.27:dt;part.life-=step;part.x+=part.vx*step;part.y+=part.vy*step;part.vy+=120*step}c.fillStyle=part.color;c.fillRect(Math.round(part.x),Math.round(part.y),2,2)}
   this.parts=this.parts.filter(a=>a.life>0)
   c.translate(Math.round(this.cam),0);drawForeground(c,level.art,this.cam,g.time,g.config.reduced);c.restore()
-  if(g.forest.active)g.forest.ride?.over?.(c)
+  if(g.forest.active){g.forest.ride?.over?.(c);g.forest.capital.over(c)}
  }
 }

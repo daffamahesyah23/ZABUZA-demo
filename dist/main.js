@@ -146,7 +146,7 @@ class Game{
  }
  damage(amount,dir){const p=this.p;if(p.invincible>0||this.s.hp<=0)return
   this.s.hp=Math.max(0,this.s.hp-amount);this.fx('hurt');this.shake=.12;p.invincible=.82;p.start('hurt',.23);p.x=clamp(p.x+dir*8,18,this.level.width-16);this.render.burst(p.x,p.y-21,'#c78670',5)
-  if(!this.s.hp){if(this.s.scene==='chamber'&&!this.s.flags.ii_liberated)save(this.forestRetry());if(this.s.scene==='arena'&&this.s.flags.guardianTonicsGiven)save(guardianRetryState(this.s));p.start('defeat',1);p.state='defeat';p.actionTime=.9;this.keys.clear();this.fx('defeat');this.ui.open('defeat')}this.sync()
+  if(!this.s.hp){if(this.s.scene==='chamber'&&!this.s.flags.ii_liberated)save(this.forestRetry());if(this.s.scene==='palaceThrone'&&!this.s.flags.iii_crown)save(this.crownRetry());if(this.s.scene==='arena'&&this.s.flags.guardianTonicsGiven)save(guardianRetryState(this.s));p.start('defeat',1);p.state='defeat';p.actionTime=.9;this.keys.clear();this.fx('defeat');this.ui.open('defeat')}this.sync()
  }
  impact(x,y){this.freeze=.045;this.shake=.09;this.fx('hit');this.render.burst(x,y)}
  respond(code){if(!this.ui.screen&&!this.busy)return this.encounter?.respond(code)}
@@ -182,7 +182,9 @@ class Game{
   this.sync()
  }
  forestRetry(){const s={...this.s,scene:'heartwoodWorks',checkpoint:'heartwoodWorks',x:1350,hp:100,stamina:100,inventory:{...this.s.inventory}};guarantee(s);return s}
- retry(){this.ui.close();if(this.s.scene==='chamber'&&!this.s.flags.ii_liberated){this.s=this.forestRetry();this.travel('heartwoodWorks',true);return}if(this.s.scene==='arena'&&this.s.flags.guardianTonicsGiven)this.s=guardianRetryState(this.s);this.s.hp=100;this.s.stamina=100;if(this.forest.active)this.s.x=this.s.forestStepX??this.level.start??43;this.travel(this.s.checkpoint,this.forest.active)}
+ // the Throne Hall: back at its door with the tonics guaranteed; the fight resumes at the phase already reached
+ crownRetry(){const s={...this.s,scene:'palaceThrone',checkpoint:'palaceThrone',x:70,hp:100,stamina:100,inventory:{...this.s.inventory},flags:{...this.s.flags}};guarantee(s);return s}
+ retry(){this.ui.close();if(this.s.scene==='chamber'&&!this.s.flags.ii_liberated){this.s=this.forestRetry();this.travel('heartwoodWorks',true);return}if(this.s.scene==='palaceThrone'&&!this.s.flags.iii_crown){this.s=this.crownRetry();this.travel('palaceThrone',true);return}if(this.s.scene==='arena'&&this.s.flags.guardianTonicsGiven)this.s=guardianRetryState(this.s);this.s.hp=100;this.s.stamina=100;if(this.forest.active)this.s.x=this.s.forestStepX??this.level.start??43;this.travel(this.s.checkpoint,this.forest.active)}
  toMenu(persist=true){if(persist)this.persist();this.cine.cancel();this.keys.clear();this.encounter?.finish();this.mode='menu';this.ui.menu();sound.scene('menu')}
  input(){
   const press=(code,repeat=false)=>{
@@ -236,7 +238,7 @@ class Game{
    if(this.cine.mode==='guardian'&&this.cine.elapsed<2&&this.time>(this.nextDust||0)){this.render.burst(this.boss.x+Math.sin(this.time*15)*19,this.boss.y-68,'#a8a18a',3);this.nextDust=this.time+.27}
    if(this.cine.mode==='ending'&&this.cine.finishWait)this.p.x+=(this.d.x-12-this.p.x)*Math.min(1,dt*.9);this.cine.tick(dt);this.sync();return}
   this.p.update(dt,this.keys,this.s,this.level,this.fx);this.doorTime=Math.max(0,this.doorTime-dt)
-  if(this.s.flags.tree&&(!this.s.complete||this.forest.active))this.d.update(dt,this.p,this.level,this.enemies,this.fx,this.forest.king&&this.forest.king.mode!=='peace'&&this.forest.king.phase===1?this.forest.king:this.boss,this.forest.active&&!this.s.flags.ii_repaired)
+  if(this.s.flags.tree&&(!this.s.complete||this.forest.active)&&!this.forest.capital.camp())this.d.update(dt,this.p,this.level,this.enemies,this.fx,this.forest.assist()||this.boss,this.forest.active&&!this.s.flags.ii_repaired)
   updateEnemies(dt,this);if(!this.ui.screen){if(this.forest.active)this.forest.tick(dt);else updateBoss(dt,this)}
   if(this.ui.screen||this.cine.running||this.encounter.stage){$('prompt').hidden=true;return}
   if(this.s.scene==='meadow'&&this.s.kills.length&&!this.s.flags.banter){this.say('banter',()=>this.flag('banter'),{focus:this.d.x});return}

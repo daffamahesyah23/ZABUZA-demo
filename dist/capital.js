@@ -4,9 +4,13 @@ import {RushLesson} from './capital-lesson.js'
 import {SpringBoard,YardBoard,DialBoard,CatalogueBoard,InkBoard,ThreadsBoard,SealBoard} from './capital-boards.js'
 import {SecondSeal,drawOpenSeal} from './second-seal.js'
 import {drawCapitalProp} from './capital-art.js'
+import {Crown,THRONE,drawConduit,drawCrownFrame} from './crown.js'
+import {drawProp} from './props.js'
 const $=id=>document.getElementById(id)
 // Pak Tarno's cart at the Puspakencana grain yard, where it stops for the guard, and where they climb out above.
 const CART={x:232,gate:860,square:470},SEAL_FOCUS=500
+// The Givers' Prison: the middle cell's open gap (the user's painting), where the Crown kneels, and its new door.
+const CELL={x:548,floor:274,gap:514,w:49,top:138},ease=k=>1-(1-Math.min(1,Math.max(0,k)))**3
 // a cart wheel turning on its axle: an iron tyre, a felloe and six spokes
 function wheel(c,x,y,a){x=Math.round(x);y=Math.round(y)
  c.fillStyle='#1e1812';c.beginPath();c.arc(x,y,7.5,0,7);c.fill();c.fillStyle='#6a4a2e';c.beginPath();c.arc(x,y,6,0,7);c.fill();c.fillStyle='#2a1c12';c.beginPath();c.arc(x,y,4.5,0,7);c.fill()
@@ -15,9 +19,19 @@ function wheel(c,x,y,a){x=Math.round(x);y=Math.round(y)
 export class Capital{
  constructor(f){this.f=f;this.g=f.g;this.lesson=null}
  get s(){return this.g.s}
- enter(){this.lesson=null;this.cartX=CART.x}
- goal(){return this.lesson?this.lesson.stage<0?this.f.tr('Spar with Daffa','Latihan tanding sama Daffa'):this.lesson.goal:''}
+ enter(){const g=this.g,s=this.s;this.lesson=null;this.cartX=CART.x;this.crown=null;this.camping=false
+  if(s.scene==='palaceThrone'&&!s.flags.iii_crown){const c=this.crown=new Crown(g)
+   // a retry, or a reload mid-fight, resumes at the phase already reached
+   if(s.flags.iii_throne){c.x=THRONE.floor;c.y=g.level.ground}
+   if(s.flags.iii_cut){c.phase=3;for(const k of c.conduits)k.live=false}else if(s.flags.iii_drain)c.phase=2}}
+ goal(){const f=this.f,c=this.crown
+  if(c&&!this.s.flags.iii_crown&&c.mode!=='intro'&&c.mode!=='descend'){if(c.mode==='yield')return f.tr('Land the decisive blow (J)','Daratkan pukulan penentu (J)')
+   if(c.phase===2)return f.tr('Cut the lily conduits with Crescent Break','Putus saluran lili dengan Crescent Break')+' · '+(3-c.live.length)+'/3'
+   if(c.phase===3)return f.tr('Bring the Crown to his knees','Buat Sang Mahkota berlutut')}
+  return this.lesson?this.lesson.stage<0?f.tr('Spar with Daffa','Latihan tanding sama Daffa'):this.lesson.goal:''}
  after(){const g=this.g,s=this.s,f=this.f
+  if(this.crown){g.keys.clear();if(!s.flags.iii_throne)this.crownIntro();else{g.p.face=1;f.say('iiiCrownAgain',()=>this.crown.begin(),{focus:Math.round((g.p.x+this.crown.x)/2)+60})}return true}
+  if(s.scene==='palacePrison'&&s.flags.iii_crown&&!s.flags.iii_prison){g.keys.clear();g.p.x=s.x=436;g.d.x=404;g.p.face=g.d.face=1;f.say('iiiPrison',()=>g.flag('iii_prison'),{focus:CELL.x-10});return true}
   if(s.scene==='royalroad'&&!s.flags.iii_open){g.keys.clear();g.p.face=1;g.d.face=1
    f.banner(f.tr('CHAPTER III','BAB III'),f.tr('The Unwilting Crown','Mahkota yang Tak Layu'),()=>f.say('iiiOpen',()=>g.flag('iii_open'),{focus:g.p.x+40}),{fade:true});return true}
   // first arrivals: a few words as they walk in
@@ -27,6 +41,9 @@ export class Capital{
  // true when Capital took the interaction
  interact(o){const g=this.g,f=this.f
   if(this.lesson){g.notify(this.goal());return true}
+  if(o.link&&this.crown&&!this.s.flags.iii_crown){g.notify(f.tr('Not while the Crown still stands.','Nggak selama Sang Mahkota masih berdiri.'));return true}
+  if(o.id==='iii_lock'){this.lockCell(o);return true}
+  if(o.id==='iii_end'){this.openMap(o);return true}
   if(o.board==='spring'){new SpringBoard(g,o,()=>f.complete(o));return true}
   if(o.board==='yard'){new YardBoard(g,o,()=>{f.complete(o);f.say('iiiYardDone',()=>this.startCart(),{focus:CART.x})});return true}
   if(o.board==='dial'){new DialBoard(g,o,()=>{f.complete(o);f.say('iiiDial',null,{focus:o.x})});return true}
@@ -37,6 +54,8 @@ export class Capital{
   if(o.board==='seal'){new SealBoard(g,o,()=>{g.keys.clear();$('prompt').hidden=true;f.ride=new SecondSeal(g,()=>{f.ride=null;f.complete(o)})});return true}
   if(o.lesson){$('prompt').hidden=true;g.keys.clear();g.p.vx=0;f.say('iiiSpar',()=>{this.lesson=new RushLesson(this,o);this.lesson.begin()},{focus:g.d.x});return true}
   return false}
+ // Outside the walls Daffa sits by the fire, as he did the night the journey began.
+ camp(){const g=this.g,d=g.d;this.camping=g.s.scene==='capitalNight';if(!this.camping)return false;d.x=352;d.y=g.level.ground;d.vx=0;d.face=-1;d.state='sit';return true}
  tick(dt){const g=this.g,f=this.f,a=this.lesson;if(!a)return
   a.tick(dt)
   if(a.done){this.lesson=null;f.complete(a.o)
@@ -64,9 +83,97 @@ export class Capital{
    const r=this.f.ride?.kind==='cart'?this.f.ride:null,x=r?r.cx:this.cartX
    if(x<1120){drawCapitalProp(c,'cart',x,gy-7,{});wheel(c,x,gy-7,x/7)
     if(r&&r.phase!=='board'&&r.phase!=='climb')g.render.actor('tarno',x+41,gy,r.phase==='check'?'idle':'walk',1)}}
+  if(s.scene==='palaceThrone'){if(this.crown)this.crown.draw(c,t);else for(const x of [250,560,1010])drawConduit(c,x,gy,t,{live:false})
+   // the threads the Crown shows them as he takes the floor: from his staff to each conduit's lily
+   const r=this.f.ride;if(r?.threads&&this.crown){const cr=this.crown,sx=cr.x+cr.face*-2,sy=cr.y-82;for(const [i,k] of cr.conduits.entries()){const a=Math.max(0,Math.min(1,(r.threads-i*.3)/.3));if(!a)continue
+    const pt=u=>[Math.round(sx+(k.x-sx)*u),Math.round(sy+(gy-82-sy)*u-Math.sin(Math.PI*u)*30)]
+    for(let u=0;u<=a;u+=.012){const [x,y]=pt(u);c.fillStyle='#3a1a10';c.fillRect(x-1,y-1,4,4)}
+    for(let u=0;u<=a;u+=.012){const [x,y]=pt(u);c.fillStyle=(u*60-g.time*24|0)%4?'#e0bd6a':'#fffaf0';c.fillRect(x,y,2,2)}
+    if(a<1){const [x,y]=pt(a);c.fillStyle='#ffffff';c.fillRect(x-1,y-1,4,4)}}}}
+  if(s.scene==='palacePrison'&&s.flags.iii_crown){c.save();c.filter='brightness(0.7) sepia(0.2)';drawCrownFrame(c,'chained',Math.floor(t*2.5)%4,CELL.x,CELL.floor,-1);c.restore()
+   const r=this.f.ride,k=r?.door!=null?r.door:s.flags.iii_lock?1:0;if(k>0)this.drawDoor(c,k)}
+  if(s.scene==='capitalNight'){drawProp(c,'campfire',330,gy,{time:t,active:true});const k=.3+.06*Math.sin(t*9)+.04*Math.sin(t*23),gr=c.createRadialGradient(330,gy-10,2,330,gy-10,60);gr.addColorStop(0,`rgba(255,170,90,${k})`);gr.addColorStop(1,'rgba(255,170,90,0)');c.save();c.globalCompositeOperation='lighter';c.fillStyle=gr;c.fillRect(270,gy-70,120,80);c.restore()}
   if(s.scene==='engineSeal'){if(this.f.ride instanceof SecondSeal)this.f.ride.draw(c);else if(s.secondSeal||s.flags.iii_seal)drawOpenSeal(c,t)}
   this.lesson?.draw(c,t)
  }
+ // drawn over the actors: the Crown's falling seals, waves and marks
+ front(c,t){this.crown?.front(c,t)}
+ // screen-space, over everything: the living map, and the Crown's flash
+ over(c){const r=this.f.ride;if(r?.map)this.drawMap(c,r);const cr=this.crown;if(cr?.flash>0){c.fillStyle=`rgba(255,250,232,${Math.min(.9,cr.flash)})`;c.fillRect(0,0,640,360)}}
+ hud(){const c=this.crown;return c&&!this.s.flags.iii_crown&&['approach','chase','warn','attack','recover','drain','stagger','yield'].includes(c.mode)?c:null}
+ // The Throne Hall's opening: they walk in; the Crown speaks from the top of his steps; he glides down them and lifts
+ // the staff, and threads of light run from it to the three conduits; then his title.
+ crownIntro(){const g=this.g,f=this.f,c=this.crown,p=g.p,d=g.d,gy=g.level.ground;$('prompt').hidden=true;p.x=g.s.x=70;d.x=40;p.face=d.face=1
+  f.ride={kind:'stage',t:0,phase:'walk',tick:dt=>{const r=f.ride;r.t+=dt;p.vx=d.vx=0;p.y=d.y=gy;c.t+=dt;c.anim+=dt
+   if(g.cine.running){g.cine.tick(dt);p.state=d.state='idle';return}
+   if(r.phase==='walk'){const go=(a,to)=>{const gap=to-a.x;a.x+=Math.sign(gap)*Math.min(Math.abs(gap),74*dt);a.face=1;a.state=Math.abs(gap)>1?'walk':'idle';return Math.abs(gap)<=1}
+    const a=go(p,500),b=go(d,468);if(a&&b){r.phase='talk';f.say('iiiCrownMeet',()=>{r.phase='descend';r.t=0;g.fx('whoosh')},{focus:720})}}
+   else if(r.phase==='descend'){const k=Math.min(1,r.t/1.9);c.mode='descend';c.face=-1;c.y=THRONE.top+(gy-THRONE.top)*ease(k);c.x=THRONE.x+(THRONE.floor-THRONE.x)*ease(k);r.focus=c.x-110
+    if(Math.random()<dt*20)c.chips(c.x+10,c.y-2,1,['#e0bd6a','#fff0b0'],{up:20,spread:20,life:.6,grav:0})
+    if(k>=1){r.phase='raise';r.t=0;c.mode='intro';g.shake=.2;g.fx('thud')}}
+   else if(r.phase==='raise'){c.turnPose=['cast',Math.min(6,Math.floor(r.t*7))];r.threads=Math.max(0,r.t-.6)
+    for(const [i,k] of c.conduits.entries())if(r.t>=.9+i*.3&&!k.shown){k.shown=true;k.lit=1;g.fx('rune')}
+    if(r.t>=2.6){f.ride=null;c.turnPose=null;g.flag('iii_throne');g.shake=.3;g.fx('boss');f.banner(f.tr('THE CROWN','SANG MAHKOTA'),f.tr('He Who Does Not Wilt','Yang Tak Pernah Layu'),()=>c.begin())}}
+   p.state=r.phase==='walk'?p.state:'idle';if(r.phase!=='walk')d.state='idle'}}}
+ // a phase turns: three wounds carried to 7-C (Daffa's warning), or the last conduit cut (the wounds stay)
+ crownTurn(n){const g=this.g,f=this.f,c=this.crown;g.keys.clear();g.p.vx=0;c.turnPose=n===2?['drain',3]:['hurt',3];if(n===3){g.shake=.4;g.fx('boss')}
+  f.say(n===2?'iiiCrownDrain':'iiiCrownBleeds',()=>{c.turnPose=null;c.phase=n;if(n===3){c.hp=c.max;c.poise=0}c.mode='approach';c.timer=1.2;c.anim=0;g.flag(n===2?'iii_drain':'iii_cut');g.notify(this.goal())},{focus:Math.round((g.p.x+c.x)/2)})}
+ conduitHint(phase){const g=this.g,f=this.f,t=performance.now();if(t-(this.hinted||0)<6000)return;this.hinted=t
+  g.notify(phase===1?f.tr('The conduit hums and turns the blade aside.','Saluran itu berdengung dan menangkis tebasanmu.'):f.tr('Daffa: Only Crescent Break cuts a conduit! (L)','Daffa: Cuma Crescent Break yang bisa motong saluran! (L)'))}
+ crownYield(){const g=this.g,f=this.f;g.notify(f.tr('He is down on one knee. Now, Najwa! (J)','Dia berlutut. Sekarang, Najwa! (J)'))}
+ // The decisive blow has landed: the shards settle, he speaks from his knee, and the fade takes them down to the cells.
+ crownFallen(){const g=this.g,f=this.f,c=this.crown,p=g.p,d=g.d,gy=g.level.ground;g.keys.clear();$('prompt').hidden=true
+  f.ride={kind:'stage',t:0,tick:dt=>{const r=f.ride;r.t+=dt;p.vx=d.vx=0;p.y=d.y=gy;c.tick(dt)
+   if(g.cine.running){g.cine.tick(dt);return}
+   p.actionTime+=dt;if(p.action&&p.actionTime>=p.duration)p.action='';p.state=p.action||'idle'
+   if(r.t>=2&&!r.said){r.said=true;p.face=Math.sign(c.x-p.x)||1;d.face=Math.sign(c.x-d.x)||1;f.say('iiiCrownFall',()=>{const o=g.level.things.find(o=>o.id==='iii_crown');f.ride={kind:'gone'};f.complete(o);f.go('palacePrison',436)},{focus:c.x-40})}}}}
+ drawDoor(c,k){const x0=Math.round(CELL.gap-CELL.w+CELL.w*k),gy=CELL.floor+6
+  for(let x=x0+3;x<x0+CELL.w;x+=8){c.fillStyle='#1e1a18';c.fillRect(x,CELL.top,3,gy-CELL.top);c.fillStyle='#5e564e';c.fillRect(x,CELL.top,1,gy-CELL.top);c.fillStyle='#2e2824';c.fillRect(x+2,CELL.top,1,gy-CELL.top)}
+  for(const y of [CELL.top+2,CELL.top+72,gy-4]){c.fillStyle='#2a2420';c.fillRect(x0,y,CELL.w,4);c.fillStyle='#6a6058';c.fillRect(x0,y,CELL.w,1)}
+  c.fillStyle='#3a3028';c.fillRect(x0+CELL.w-9,CELL.top+64,8,14);c.fillStyle='#8a7a5a';c.fillRect(x0+CELL.w-8,CELL.top+65,6,1);c.fillStyle='#120e0c';c.fillRect(x0+CELL.w-6,CELL.top+70,2,4)}
+ // Najwa slides the cell door shut on him
+ lockCell(o){const g=this.g,f=this.f,p=g.p,d=g.d,gy=g.level.ground;g.keys.clear();$('prompt').hidden=true;p.vx=0
+  f.ride={kind:'stage',t:0,phase:'walk',door:0,tick:dt=>{const r=f.ride;r.t+=dt;p.vx=d.vx=0;p.y=d.y=gy
+   if(g.cine.running){g.cine.tick(dt);return}
+   if(r.phase==='walk'){const gap=CELL.gap-14-p.x;p.x+=Math.sign(gap)*Math.min(Math.abs(gap),70*dt);p.face=1;p.state=Math.abs(gap)>1?'walk':'idle';if(Math.abs(gap)<=1){r.phase='slide';r.t=0;g.fx('stone-gate')}}
+   else if(r.phase==='slide'){r.door=ease(r.t/1);p.state='idle';if(r.t>=1){r.phase='shut';r.door=1;g.fx('clang');g.shake=.25;g.flag('iii_lock')
+     f.say('iiiLocked',()=>{f.ride=null;f.complete(o)},{focus:p.x,lead:.6})}}}}}
+ // The Ancient Map, outside the walls: it unfolds, the two dark marks of the broken seals, the third drifting west to
+ // the ash lands; then the camera turns to the smoke on the plain, and to the city's lights.
+ openMap(o){const g=this.g,f=this.f,p=g.p,d=g.d;g.keys.clear();$('prompt').hidden=true;p.vx=0;g.fx('pickup')
+  f.ride={kind:'stage',t:0,phase:'open',map:true,tick:dt=>{const r=f.ride;r.t+=dt;p.vx=d.vx=0;p.state=d.state='idle'
+   if(g.cine.running){g.cine.tick(dt);return}
+   if(r.phase==='open'&&r.t>=3.4){r.phase='talk';f.say('iiiMap',()=>{r.phase='close';r.t=0;g.fx('rustle')},{lead:.1})}
+   else if(r.phase==='close'&&r.t>=.6){r.map=false;r.phase='look';r.t=0;r.focus=200}
+   else if(r.phase==='look'&&r.t>=2.2){r.phase='end';f.say('iiiEnd',()=>{f.ride=null;f.complete(o)},{focus:820})}
+   if(r.phase==='open'&&r.t>=1.4&&!r.hum){r.hum=true;g.fx('portal-hum')}}}}
+ drawMap(c,r){const g=this.g,t=g.time,W=300,H=176,X=170,Y=34
+  const k=r.phase==='open'?ease(r.t/.7):r.phase==='close'?1-ease(r.t/.5):1;if(k<=0)return
+  c.save();c.fillStyle=`rgba(8,10,16,${.55*k})`;c.fillRect(0,0,640,360)
+  const h=Math.max(2,Math.round(H*k)),y0=Math.round(Y+(H-h)/2);c.beginPath();c.rect(X,y0,W,h);c.clip()
+  c.fillStyle='#cdb88c';c.fillRect(X,Y,W,H);c.fillStyle='#dcc89c';c.fillRect(X+4,Y+4,W-8,H-8)
+  for(let i=0;i<60;i++){const x=X+((i*73)%W),y=Y+((i*41)%H);c.fillStyle='rgba(120,90,50,.12)';c.fillRect(x,y,3,2)}
+  c.fillStyle='#7a5a32';c.fillRect(X,Y,W,2);c.fillRect(X,Y+H-2,W,2);c.fillRect(X,Y,2,H);c.fillRect(X+W-2,Y,2,H);c.fillStyle='#a8844e';c.fillRect(X+5,Y+5,W-10,1);c.fillRect(X+5,Y+H-6,W-10,1)
+  // the sea to the east, the rivers, the hills
+  c.fillStyle='#9eaab0';for(let y=Y+8;y<Y+H-8;y+=3){const e=X+W-48+Math.round(Math.sin(y*.09)*10);c.fillRect(e,y,X+W-8-e,2)}
+  c.fillStyle='#7a6a4a';for(let u=0;u<1;u+=.01){c.fillRect(Math.round(X+60+u*170),Math.round(Y+120-u*40+Math.sin(u*9)*8),2,1);c.fillRect(Math.round(X+150+u*80),Math.round(Y+40+u*60+Math.sin(u*7)*5),1,1)}
+  for(const [hx,hy] of [[X+100,Y+60],[X+112,Y+66],[X+172,Y+126],[X+183,Y+121]]){c.fillStyle='#8a7650';c.fillRect(hx-4,hy,9,1);c.fillRect(hx-2,hy-2,5,2);c.fillRect(hx,hy-3,1,1)}
+  // the ash lands to the west: grey stipple under drifting smoke
+  for(let i=0;i<120;i++){const x=X+12+((i*37)%70),y=Y+70+((i*53)%70);c.fillStyle=i%3?'rgba(90,86,80,.55)':'rgba(60,56,52,.6)';c.fillRect(x,y,2,1)}
+  for(let i=0;i<5;i++){const x=X+20+i*14+Math.round(Math.sin(t*.8+i)*3),y=Y+64-((t*6+i*9)%20);c.fillStyle='rgba(120,116,110,.35)';c.fillRect(x,y,6,3)}
+  // places
+  const tr=(en,id)=>this.f.tr(en,id);c.font='8px Pixel';c.textAlign='center';c.fillStyle='#4a3420'
+  const place=(x,y,label)=>{c.fillStyle='#4a3420';c.fillRect(x-1,y-1,3,3);c.fillText(label,x,y+10)}
+  place(X+236,Y+136,'Teluknaga');place(X+204,Y+104,'Arunika');place(X+150,Y+46,'Puspakencana');c.fillStyle='#5a5048';c.fillText(tr('The Ash Lands','Tanah Abu'),X+48,Y+150)
+  c.fillStyle='#6a4a28';c.textAlign='right';c.fillText('Everwold',X+179,Y+78);c.textAlign='center'
+  // the two broken seals: dark rings with a crack
+  for(const [x,y] of [[X+186,Y+74],[X+150,Y+30]]){c.strokeStyle='#2a1c14';c.beginPath();c.arc(x,y,5,0,Math.PI*2);c.stroke();c.fillStyle='#2a1c14';c.fillRect(x-1,y-4,1,3);c.fillRect(x,y-1,2,1);c.fillRect(x+1,y,1,3)}
+  // the third mark: it wakes at the centre and drifts west, leaving a thread of light
+  const u=r.phase==='open'?Math.min(1,Math.max(0,(r.t-1.4)/1.8)):1,e=ease(u),sx=X+128,sy=Y+92,ex=X+50,ey=Y+108,mx=Math.round(sx+(ex-sx)*e),my=Math.round(sy+(ey-sy)*e-Math.sin(Math.PI*e)*10)
+  if(r.phase!=='open'||r.t>=1.2){for(let v=0;v<e;v+=.02){const x=sx+(ex-sx)*v,y=sy+(ey-sy)*v-Math.sin(Math.PI*v)*10;c.fillStyle='rgba(255,200,120,.75)';c.fillRect(Math.round(x),Math.round(y),1,1)}
+   const pulse=.6+.4*Math.sin(t*6),gr=c.createRadialGradient(mx,my,1,mx,my,14);gr.addColorStop(0,`rgba(255,180,100,${.8*pulse})`);gr.addColorStop(1,'rgba(255,180,100,0)');c.fillStyle=gr;c.fillRect(mx-14,my-14,28,28)
+   c.fillStyle='#fff0c0';c.fillRect(mx-1,my-1,3,3);c.fillStyle='#c8302a';c.fillRect(mx,my,1,1)}
+  c.restore()}
  // Under the tarp and through the gate: Najwa and Daffa climb in, the cart rolls to the inner gate, the guard waves
  // Pak Tarno on, and the fade carries them up into the city.
  startCart(){const g=this.g,f=this.f;g.keys.clear();g.p.vx=g.d.vx=0;f.spot.iii_tarno=-9999
@@ -91,5 +198,6 @@ export class Capital{
   g.notify(g.s.flags.ii_training?f.tr('Daffa: The shield eats every cut. Crescent Break, Najwa! (L)','Daffa: Perisainya nelen semua tebasan. Crescent Break, Najwa! (L)'):f.tr('Daffa: The shield eats every cut!','Daffa: Perisainya nelen semua tebasan!'))}
  complete(o){const g=this.g,s=this.s,f=this.f,id=o.id.slice(4)
   if(id==='seal'){s.secondSeal=true;g.fx('stone-gate');f.banner(f.tr('SECOND SEAL BROKEN','SEGEL KEDUA PECAH'),f.tr('2 / 3 SEALS','2 / 3 SEGEL'),()=>f.say('iiiSealOpen',null,{focus:SEAL_FOCUS}))}
+  if(id==='crown')s.exp+=400
   if(id==='end'){s.complete=true;s.chapter3Complete=true;s.x=Math.round(g.p.x);f.banner(f.tr('CHAPTER 3 COMPLETED','BAB 3 SELESAI'),'')}}
 }

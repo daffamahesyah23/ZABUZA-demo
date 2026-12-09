@@ -35,7 +35,11 @@ export const capitalSequence=[
  ...on('engineChannels',[obj('sluice',488,'Read the marks on the outflows','Baca tanda di pintu-pintu buang',null,{script:'iiiSluice',promptHeight:56})]),
  ...on('engineThreads',[obj('loom',300,'Restring the great loom','Pasang ulang benang alat tenun raksasa',null,{board:'threads',promptHeight:66})]),
  ...on('engineSeal',[obj('seal',540,'Answer the Second Seal','Jawab Segel Kedua',null,{board:'seal',promptHeight:70})]),
- ...on('capitalNight',[obj('end',540,'Rest outside the walls','Beristirahat di luar tembok',null,{script:'iiiEnd'})])
+ // The Throne Hall: the Crown (crown.js). The Givers' Prison: the cell door. Outside the walls: Harun's letter, the map.
+ ...on('palaceThrone',[obj('crown',720,'Bring down the Crown','Jatuhkan Sang Mahkota',null,{fight:true})]),
+ ...on('palacePrison',[obj('lock',522,'Close the cell door','Tutup pintu sel',null,{promptHeight:92})]),
+ ...on('capitalNight',[obj('letter',372,'Write to Pak Harun','Tulis surat untuk Pak Harun','letter',{script:'iiiLetter',transient:true})],
+  [obj('end',600,'Open the Ancient Map','Buka Peta Kuno',null,{promptHeight:40})])
 ]
 export const capitalPlaces={royalroad:'Jalan Kerajaan Lama',sendang:'Desa Sendang',sendangSpring:'Mata Air Sendang',capitalGate:'Gerbang Puspakencana',capitalSquare:'Kota Atas',
  capitalHealing:'Balai Waras',capitalArchive:'Arsip Kerajaan',engineChannels:'Engine: Saluran Air',engineThreads:'Engine: Aula Benang',engineSeal:'Engine: Segel Kedua',

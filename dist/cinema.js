@@ -1,4 +1,5 @@
 import {drawPortrait} from './actors.js'
+import {drawCrownPortrait} from './crown.js'
 const portraitKind={Fatih:'fatih',Ilham:'ilham',Sari:'sari',Danu:'danu',Nisa:'nisa','Pak Wiryo':'wiryo',Gendis:'gendis','Mbok Sekar':'sekar',Guard:'guard','Pak Tarno':'tarno','Ki Harsa':'harsa','Bu Ratna':'ratna','Tabib Wisesa':'wisesa','Archivist Pranata':'pranata',Merchant:'trader','Old Harun':'harun',Bayu:'bayu',Abiyan:'abiyan',Nada:'nada',Najwa:'najwa',Daffa:'daffa',Healer:'healer',Raihan:'edrin',Suri:'suri',Tsuraya:'mina',Rani:'rani',Toma:'edrin'}
 const $=id=>document.getElementById(id)
 export class Cinema{
@@ -16,9 +17,9 @@ export class Cinema{
   if(this.index>=this.lines.length){if(this.tail){this.wait=this.tail;this.finishWait=true;$('caption').hidden=true;return}this.end();return}
   const [name,source]=this.lines[this.index];const line=this.g.language.line(this.script,this.index,source);this.who=name;this.text=line;this.length=this.g.config.instant?line.length:0;this.clock=0
   $('caption').hidden=false;$('speaker').textContent=this.g.language.text(name);$('line').textContent=line.slice(0,this.length);$('advance').textContent=this.length===line.length?'◆':'···'
-  $('portrait').hidden=this.mode==='opening'||!portraitKind[name];this.portrait()
+  $('portrait').hidden=this.mode==='opening'||!portraitKind[name]&&name!=='The Crown';this.portrait()
  }
- portrait(){if($('portrait').hidden||!portraitKind[this.who])return;const c=$('portrait').getContext('2d');c.clearRect(0,0,50,50);drawPortrait(c,portraitKind[this.who],0,0,50,this.g.time)}
+ portrait(){if(!$('portrait').hidden&&this.who==='The Crown'){const c=$('portrait').getContext('2d');c.clearRect(0,0,50,50);drawCrownPortrait(c,50);return}if($('portrait').hidden||!portraitKind[this.who])return;const c=$('portrait').getContext('2d');c.clearRect(0,0,50,50);drawPortrait(c,portraitKind[this.who],0,0,50,this.g.time)}
  tick(dt){if(!this.running)return;this.elapsed+=dt
   if(this.stageX!==null){const p=this.g.p;p.x+=(this.stageX-p.x)*Math.min(1,dt*8);p.face=Math.sign(this.focus-p.x)||1}
   if(this.wait>0){this.wait-=dt;if(this.wait<=0){this.wait=0;if(this.finishWait)this.end();else this.show()}return}

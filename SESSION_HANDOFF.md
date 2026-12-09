@@ -378,3 +378,13 @@ Next three steps:
 1. A8: the Crown boss in `palaceThrone` (three phases: wounds drain to 7-C; cut the lily conduits; wounds stay and Najwa lands the decisive blow), the king chained.
 2. A8: `palacePrison` (the givers' prison), the letter to Harun, the night outside the walls and the living map pointing to the ash lands.
 3. A9: Chapter III music cues, road creatures for Dawn Rush, a full ID read-through, the regression, docs, then `main`.
+
+## 2026-12-09 — Chapter III A8 implemented (Claude Code)
+A8 is in (see `CHAPTER_III.md` Part A). `palaceThrone` → `palacePrison` → `capitalNight` → CHAPTER 3 COMPLETED.
+- The Crown (`dist/crown.js`, `bosses/crown.png` from `tools/paint_crown.py`): 760 HP; phase 1 every wound streams to the nearest live conduit ("→ 7-C", heals after 1.3 s), three drains open `iiiCrownDrain`; phase 2 only Crescent Break cuts a conduit (plain cuts clang, a hint shows), all three open `iiiCrownBleeds` at full HP; phase 3 wounds stay, he staggers at 130 poise, kneels at 1 HP, and a J or L from Najwa is the decisive blow. Daffa assists only in phase 3 (`Forest.assist()`), never below 1 HP.
+- Retry: death at the throne saves `crownRetry()` (flags kept, tonics `max(5,reserve,count)`), the fight resumes in the phase reached after `iiiCrownAgain`.
+- Hooks: `Capital.front` (after actors), `Capital.over` (screen space), `ride.focus` steers the camera, `Capital.camp()` seats Daffa by the fire at night.
+Next three steps:
+1. A9: Chapter III music cues (`palaceThrone` still uses the `rootbound` cue; prison and night reuse Chapter II cues), road creatures for Dawn Rush on the royal road.
+2. A9: a full Indonesian read-through of Chapter III, the user's playtest of pacing (≈1 hour; throne ≈8 min), then balance.
+3. A9: full regression (`capital.py` EN and ID, `forest.py`, `forest-retry.py`, `chapter.py`, `display.py` on the offline build), docs, the ZIP, then `main`.

@@ -207,6 +207,81 @@ def run(browser):
         for ph in ('hand','truth','crack','fall'):
             page.wait_for_function(f"observer.forest.ride?.phase==='{ph}'||observer.s.flags.iii_seal",timeout=12000);page.wait_for_timeout(500 if ph!='fall' else 250);shot('07j-seal-'+ph)
         page.wait_for_function("observer.s.flags.iii_seal",timeout=12000)
+    def crown_wait(expr,timeout=15000):page.wait_for_function(expr,timeout=timeout)
+    def at_crown(dx=-40,face=1):
+        page.evaluate(f"(()=>{{const c=observer.forest.capital.crown,p=observer.p;observer.s.hp=100;observer.s.stamina=100;p.crescentCool=0;p.rushCool=0;p.x=observer.s.x=c.x+({dx});p.face={face};p.vx=0;p.invincible=1}})()")
+        page.wait_for_function("observer.p.action===''",timeout=4000)
+    def play_crown():
+        # The Throne Hall: they walk in, the Crown speaks from his steps, glides down and lifts the staff, then his title.
+        crown_wait("observer.forest.ride?.phase==='walk'||observer.cine.running")
+        page.wait_for_timeout(500);shot('08a-throne-walk')
+        crown_wait("observer.cine.running")
+        for n in range(30):
+            if not page.evaluate('observer.cine.running'):break
+            if n==4:shot('08b-crown-speaks')
+            page.keyboard.press('KeyE');page.wait_for_timeout(50)
+        crown_wait("observer.forest.ride?.phase==='descend'");page.wait_for_timeout(900);shot('08c-crown-descends')
+        crown_wait("observer.forest.ride?.phase==='raise'");page.wait_for_timeout(1500);shot('08d-crown-threads')
+        crown_wait("observer.ui.screen==='forestTitle'");page.wait_for_timeout(400);shot('08e-crown-title')
+        crown_wait("observer.forest.capital.crown.mode==='approach'&&!observer.ui.screen")
+        assert page.evaluate("!document.getElementById('bossHud').hidden"),'the Crown has a health bar'
+        # Phase 1: every blow runs out of him to a conduit, "→ 7-C", and he is whole again.
+        full=page.evaluate('observer.forest.capital.crown.max')
+        for i in range(3):
+            crown_wait("['approach','recover','chase','drain'].includes(observer.forest.capital.crown.mode)")
+            at_crown();page.keyboard.press('KeyJ');page.wait_for_timeout(120)
+            crown_wait("observer.forest.capital.crown.drained>=%d"%(i+1),4000)
+            if i==0:
+                assert page.evaluate('observer.forest.capital.crown.hp')<full,'the blow lands'
+                page.wait_for_timeout(350);shot('08f-crown-wound-runs')
+                page.wait_for_timeout(950);shot('08g-crown-to-7c')
+                assert page.evaluate('observer.forest.capital.crown.hp')==full,'the wound runs to 7-C and he is whole again'
+            page.wait_for_timeout(900)
+        crown_wait("observer.cine.running")
+        assert page.evaluate("observer.forest.capital.crown.mode==='turn'")
+        shot('08h-daffa-stop');talk_through()
+        assert page.evaluate("observer.forest.capital.crown.phase===2&&observer.s.flags.iii_drain")
+        assert 'Crescent' in page.evaluate("document.getElementById('goal').textContent")
+        # Phase 2: a plain cut rings off a conduit; then a death, the retry at the hall's door, the phase kept.
+        k0=page.evaluate("observer.forest.capital.crown.conduits[0].x")
+        page.evaluate(f"observer.s.hp=100;observer.p.x=observer.s.x={k0-30};observer.p.face=1;observer.p.invincible=1");page.keyboard.press('KeyJ');page.wait_for_timeout(200)
+        assert page.evaluate("observer.forest.capital.crown.conduits[0].live"),'only Crescent Break cuts a conduit'
+        crown_wait("observer.forest.capital.crown.hazards.some(h=>h.kind==='stamp'&&h.age<0)||observer.forest.capital.crown.hazards.some(h=>h.kind==='rise')",20000)
+        page.evaluate("observer.p.invincible=2");page.wait_for_timeout(500);shot('08i-crown-seals')
+        page.evaluate("observer.s.inventory['Field tonic']=1;observer.p.invincible=0;observer.damage(999,1)")
+        crown_wait("observer.ui.screen==='defeat'");shot('08j-defeat')
+        page.locator('[data-act=retry]').click()
+        crown_wait("observer.s.scene==='palaceThrone'&&!observer.busy&&observer.forest.capital.crown")
+        assert page.evaluate("observer.s.inventory['Field tonic']>=5"),'the tonics are guaranteed again on retry'
+        assert page.evaluate("observer.forest.capital.crown.phase===2"),'the retry keeps the phase reached'
+        talk_through();crown_wait("observer.forest.capital.crown.mode==='approach'&&!observer.cine.running")
+        for i in range(3):
+            crown_wait("observer.forest.capital.crown.conduits[%d].live"%i)
+            kx=page.evaluate("observer.forest.capital.crown.conduits[%d].x"%i)
+            for attempt in range(6):
+                page.wait_for_function("observer.p.action===''&&!observer.cine.running",timeout=6000)
+                page.evaluate(f"(()=>{{const p=observer.p;observer.s.hp=100;observer.s.stamina=100;p.crescentCool=0;p.x=observer.s.x={kx-48};p.face=1;p.vx=0;p.invincible=1}})()")
+                page.keyboard.press('KeyL');page.wait_for_timeout(260)
+                if i==0 and attempt==0:shot('08k-conduit-cut')
+                if not page.evaluate("observer.forest.capital.crown.conduits[%d].live"%i):break
+            assert not page.evaluate("observer.forest.capital.crown.conduits[%d].live"%i),'Crescent Break cuts conduit %d'%i
+        crown_wait("observer.cine.running");shot('08l-wound-stays');talk_through()
+        assert page.evaluate("observer.forest.capital.crown.phase===3&&observer.s.flags.iii_cut")
+        # Phase 3: the wounds stay.
+        crown_wait("['approach','recover','chase'].includes(observer.forest.capital.crown.mode)")
+        hp=page.evaluate('observer.forest.capital.crown.hp');at_crown();page.keyboard.press('KeyJ');page.wait_for_timeout(1300)
+        assert page.evaluate('observer.forest.capital.crown.hp')<hp,'a wound stays in the third phase'
+        page.wait_for_timeout(200);shot('08m-crown-phase3')
+        page.evaluate("observer.forest.capital.crown.hp=24")
+        for attempt in range(12):
+            if page.evaluate("observer.forest.capital.crown.mode==='yield'"):break
+            crown_wait("['approach','recover','chase','warn','stagger','yield'].includes(observer.forest.capital.crown.mode)")
+            at_crown();page.keyboard.press('KeyJ');page.wait_for_timeout(450)
+        crown_wait("observer.forest.capital.crown.ready");shot('08n-crown-kneels')
+        at_crown(-36);page.keyboard.press('KeyJ')
+        crown_wait("observer.forest.capital.crown.mode==='fallen'",4000);page.wait_for_timeout(250);shot('08o-decisive-blow')
+        crown_wait("observer.cine.running",8000);page.wait_for_timeout(200);shot('08p-crown-fallen');talk_through()
+        crown_wait("observer.s.scene==='palacePrison'&&!observer.busy",20000)
     SHOTS={'iii_keeper':'03','iii_gendis':'03','iii_sekar':'03','iii_plate':'03','iii_crate':'03','iii_receiver':'03','iii_guards':'05','iii_tarno':'05','iii_ratna':'06','iii_harsa':'06','iii_portraits':'06','iii_wisesa':'06','iii_pranata':'06','iii_catalogue':'06','iii_ink':'06','iii_sluice':'07','iii_loom':'07','iii_seal':'07'}
     TALK=('iii_sluice','iii_keeper','iii_receiver','iii_guards','iii_tarno','iii_harsa','iii_portraits','iii_wisesa','iii_pranata')
     # Visit every map in story order and finish each objective group.
@@ -223,6 +298,9 @@ def run(browser):
         if nxt['act']=='go':
             page.keyboard.press('KeyE');page.wait_for_timeout(150);settle();scene=page.evaluate('observer.s.scene')
             if scene not in seen:seen.append(scene);page.wait_for_timeout(200);shot(f'{len(seen)+2:02d}-{scene}')
+            if scene=='palaceThrone':
+                play_crown();scene='palacePrison';seen.append(scene);page.wait_for_timeout(200);crown_wait('observer.cine.running');shot('09a-prison');talk_through();assert page.evaluate('observer.s.flags.iii_prison')
+                continue
             talk_through()
         else:
             if nxt['id'] in SHOTS:shot(SHOTS[nxt['id']]+'-'+nxt['id'][4:]+'-near')
@@ -252,6 +330,17 @@ def run(browser):
                     page.keyboard.press('KeyE');page.wait_for_timeout(60)
                 talk_through()
             if nxt['id']=='iii_seal':play_seal();page.wait_for_timeout(300);shot('07k-seal-open');talk_through();assert page.evaluate('observer.s.secondSeal')
+            if nxt['id']=='iii_lock':
+                page.wait_for_function("observer.forest.ride?.phase==='slide'",timeout=6000);page.wait_for_timeout(500);shot('09b-cell-door')
+                page.wait_for_function('observer.cine.running',timeout=6000);talk_through();page.wait_for_function('!observer.forest.ride',timeout=6000);shot('09c-cell-locked')
+            if nxt['id']=='iii_letter':shot('09d-letter-written')
+            if nxt['id']=='iii_end':
+                page.wait_for_function("observer.forest.ride?.map",timeout=6000);page.wait_for_timeout(3300);shot('09e-living-map')
+                for n in range(12):
+                    if page.evaluate('observer.cine.running'):page.keyboard.press('KeyE');page.wait_for_timeout(60)
+                    else:page.wait_for_timeout(200)
+                    if page.evaluate("observer.forest.ride?.phase==='look'"):break
+                page.wait_for_timeout(1400);shot('09f-ash-lands');page.wait_for_function('observer.cine.running',timeout=6000);talk_through()
             if nxt['id']=='iii_ink':play_ink();page.wait_for_timeout(200);shot('06l-ink-talk');talk_through()
             assert page.evaluate(f"observer.s.flags['{nxt['id']}']"),nxt
         if page.evaluate('observer.s.complete'):break

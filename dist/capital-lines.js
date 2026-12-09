@@ -279,6 +279,79 @@ export const capitalLines={
  iiiEnd:[
   ['Najwa','Look at it. All those lights, and nobody inside knows.','Lihat deh. Lampunya banyak banget, dan nggak ada satu pun di dalam sana yang tahu.'],
   ['Daffa','Maybe that’s how they sleep so well.','Mungkin karena itu mereka bisa tidur nyenyak.']
+ ],
+ // The Throne Hall: the Crown waits at the top of his steps, in the light of the dome.
+ iiiCrownMeet:[
+  ['The Crown','Two travellers from 7-B. You have walked a long way to stand on my floor.','Dua pengembara dari 7-B. Jauh sekali kalian berjalan, hanya untuk berdiri di lantaiku.'],
+  ['Najwa','You felt the seal break.','Kamu ngerasain segelnya pecah.'],
+  ['The Crown','The whole palace felt it. Every lamp in the city flickered, for the first time in a hundred years.','Seluruh istana merasakannya. Semua lampu di kota berkedip, untuk pertama kalinya dalam seratus tahun.'],
+  ['Najwa','We’ve seen where it all goes. The fevers, the ash, the years. Sendang. Arunika. Teluknaga.','Kami udah lihat semuanya dibuang ke mana. Demamnya, abunya, umurnya. Sendang. Arunika. Teluknaga.'],
+  ['The Crown','And you have seen my city. Children who are never hungry. Old men who die in their own beds at ninety, smiling.','Dan kalian sudah melihat kotaku. Anak-anak yang tak pernah lapar. Orang tua yang wafat di ranjangnya sendiri di usia sembilan puluh, sambil tersenyum.'],
+  ['The Crown','A kingdom is a body, girl. Some limbs carry the weight so that the heart may keep beating. That is not cruelty. That is how a body is made.','Kerajaan itu sebuah tubuh, Nak. Sebagian anggota memikul beban supaya jantungnya tetap berdetak. Itu bukan kekejaman. Memang begitulah tubuh dibuat.'],
+  ['Daffa','Try telling that to the limbs.','Coba bilang gitu ke anggota tubuh yang disuruh mikul.'],
+  ['The Crown','I have never needed to. No one asks a hand whether it wishes to hold.','Aku tak pernah perlu. Tak ada yang bertanya pada tangan apakah ia mau menggenggam.'],
+  ['Najwa','Then we’re asking for them. Cut the threads. Let them go.','Kalau gitu kami yang nanya buat mereka. Putus benangnya. Lepasin mereka.'],
+  ['The Crown','Come and take them from me. You will find that I do not wilt.','Datang dan ambil sendiri dariku. Kalian akan tahu, aku tidak layu.']
+ ],
+ iiiCrownAgain:[
+  ['The Crown','Back again. You will tire long before I do.','Kembali lagi. Kau akan lelah jauh sebelum aku.']
+ ],
+ // after three of her blows have run out of him and down into the floor
+ iiiCrownDrain:[
+  ['Daffa','Najwa, stop! Look at the conduits!','Najwa, berhenti! Lihat saluran-saluran itu!'],
+  ['Daffa','Every blow you land… Sendang carries it.','Setiap pukulanmu… Sendang yang nanggung.'],
+  ['Najwa','The lilies light up every time. It runs straight down into the floor. Into 7-C.','Lilinya nyala tiap kali. Langsung ngalir ke lantai. Ke 7-C.'],
+  ['The Crown','Now you understand. Strike me, and somewhere in Sendang a child begins to cough. Strike me harder.','Sekarang kau mengerti. Pukul aku, dan di suatu tempat di Sendang seorang anak mulai batuk. Ayo, pukul lebih keras.'],
+  ['Najwa','Then I won’t strike you. I’ll cut what you’re hiding behind.','Kalau gitu aku nggak mukul kamu. Aku potong yang kamu jadiin tameng.'],
+  ['Daffa','Three conduits. Crescent Break, nothing less. I’ve got your back.','Tiga saluran. Pakai Crescent Break, yang lain nggak mempan. Punggungmu aku yang jaga.']
+ ],
+ // the last conduit cut: the wounds stay
+ iiiCrownBleeds:[
+  ['Najwa','The light stopped.','Cahayanya berhenti.'],
+  ['The Crown','…It stays. The wound stays.','…Ia menetap. Lukanya menetap.'],
+  ['The Crown','I have not felt a wound since before your grandmother’s grandmother was born.','Aku belum pernah merasakan luka sejak sebelum nenek dari nenekmu lahir.'],
+  ['Daffa','Welcome. This is what it feels like for the rest of us.','Selamat datang. Begini rasanya jadi kami semua.'],
+  ['The Crown','You think a wound will end me? My death was given away long ago. It already has somewhere to go.','Kau kira luka bisa mengakhiriku? Kematianku sudah lama diberikan. Ia sudah punya tempat untuk dibuang.'],
+  ['Najwa','I don’t need you dead. I need you down.','Aku nggak butuh kamu mati. Aku cuma butuh kamu jatuh.']
+ ],
+ // the decisive blow: the staff shattered, the Crown on one knee
+ iiiCrownFall:[
+  ['The Crown','…On my knees. In my own hall.','…Berlutut. Di aulaku sendiri.'],
+  ['Najwa','You can’t die. Fine. Then you can wait where you put everyone else.','Kamu nggak bisa mati. Ya udah. Kalau gitu tunggulah di tempat kamu naruh semua orang.'],
+  ['The Crown','Lock me away, if it comforts you. The Engine has never needed my hand on it. It turned before I was born, and it will turn tomorrow.','Kurung aku, kalau itu menghiburmu. Engine tak pernah butuh tanganku. Ia sudah berputar sebelum aku lahir, dan besok pun ia tetap berputar.'],
+  ['The Crown','And by morning, every soldier in Puspakencana will know your faces.','Dan besok pagi, setiap prajurit di Puspakencana akan hafal wajah kalian.'],
+  ['Daffa','Let them look. We’ve been 7-B our whole lives. We’re used to being written down.','Biarin aja. Seumur hidup kami ini 7-B. Kami udah biasa dicatat.'],
+  ['Najwa','Pranata’s register said there are old cells under the palace. The ones they kept for givers.','Register Pranata bilang ada sel-sel tua di bawah istana. Yang dulu disiapin buat para pemberi.'],
+  ['Daffa','…','…']
+ ],
+ // The Givers' Prison: the Crown kneels under the shackles on the wall of the middle cell.
+ iiiPrison:[
+  ['Najwa','An open hand carved on every pillar. And the shackles are still on the walls.','Ada ukiran tangan terbuka di tiap pilar. Belenggunya juga masih nempel di dinding.'],
+  ['The Crown','They held well. The givers always pulled at them. Not one ever broke.','Belenggu itu kuat. Para pemberi selalu menariknya. Tak satu pun pernah patah.'],
+  ['Najwa','Daffa.','Daffa.'],
+  ['Daffa','…','…'],
+  ['Najwa','I’ll close it.','Biar aku yang nutup.']
+ ],
+ iiiLocked:[
+  ['Daffa','These were waiting for her. She ran before they could use them.','Belenggu ini dulu nungguin dia. Dia kabur sebelum sempat dipakai.'],
+  ['Najwa','And she carried you all the way to Teluknaga.','Dan dia berhasil bawa kamu sampai ke Teluknaga.'],
+  ['Daffa','…Let’s get out of here. I want to see the sky.','…Ayo keluar dari sini. Aku pengen lihat langit.']
+ ],
+ // Outside the walls, at night: a letter for Pak Harun, then the map.
+ iiiLetter:[
+  ['Najwa','Pak Harun asked if we saw anyone else in the Heartwood. I owe him a better answer than “no one”.','Pak Harun nanya, kami lihat orang lain nggak di Heartwood. Aku utang jawaban yang lebih baik dari “nggak ada”.'],
+  ['Letter to Harun','Pak Harun. We found Darma’s name in the royal archive. Forty years ago he guided the kingdom’s expedition into the Heartwood.','Pak Harun. Kami nemu nama Darma di arsip kerajaan. Empat puluh tahun lalu dia jadi pemandu ekspedisi kerajaan ke Heartwood.'],
+  ['Letter to Harun','He watched them fit a binding to the guardian’s chest. They paid him and sent him home. He went back in anyway.','Dia lihat sendiri mereka masang pengikat di dada penjaga. Mereka bayar dia, terus nyuruh pulang. Tapi dia masuk lagi.'],
+  ['Letter to Harun','Not for the sword. He went back to take it off. He wasn’t reckless, Pak. He went back to set right his mistake.','Bukan buat nyari pedang. Dia balik buat nyopot alat itu. Dia nggak nekat, Pak. Dia kembali buat memperbaiki kesalahannya.'],
+  ['Letter to Harun','The guardian is free now, and the binding is broken. I think he would want you to know it’s finished. Najwa, and Daffa.','Penjaganya udah bebas, pengikatnya udah patah. Kurasa dia pengen Bapak tahu kalau semuanya udah selesai. Najwa, dan Daffa.'],
+  ['Daffa','Pak Wiryo’s waystation is on the road past Sendang. He’ll get it to Arunika.','Pos singgah Pak Wiryo ada di jalan lewat Sendang. Dia pasti nyampein ke Arunika.']
+ ],
+ iiiMap:[
+  ['Najwa','Daffa. The map’s moving again.','Daffa. Petanya gerak lagi.'],
+  ['Daffa','Two marks gone dark. And the third one…','Dua tanda udah padam. Terus yang ketiga…'],
+  ['Najwa','It’s drifting west. Past the river mouths, to where the smoke is.','Geser ke barat. Lewat muara-muara sungai, ke arah asap itu.'],
+  ['Daffa','The ash lands. Nobody goes there.','Tanah Abu. Nggak ada yang pernah ke sana.'],
+  ['Najwa','Everything the Engine throws away has to land somewhere.','Semua yang dibuang Engine pasti jatuh di suatu tempat.']
  ]
 }
 // What Chapter III's people say once their part is done.

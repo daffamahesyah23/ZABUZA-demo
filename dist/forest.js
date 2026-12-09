@@ -163,6 +163,7 @@ export class Forest{
   const g=this.g,s=g.s;this.training=null;this.yard=null;this.ride=null;this.king=null;this.gateMotion=null;this.spot={}
   if(s.scene==='chamber'){if(!s.flags.ii_liberated)guarantee(s);this.king=new Rootbound(g);if(s.flags.ii_liberated){this.king.x=s.forestKingX||820;sound.scene('sealed')}}
   if(s.scene==='heartwoodWorks'&&s.flags.ii_stock&&!s.flags.ii_liberated&&s.x>=1150)guarantee(s)
+  if(s.scene==='palaceThrone'&&!s.flags.iii_crown)guarantee(s)
   this.caves.enter();this.capital.enter()
  }
  after(){
@@ -201,7 +202,9 @@ export class Forest{
  }
  updateHud(){
   const g=this.g,b=this.king,show=this.active&&b&&b.mode!=='peace'&&!g.cine.running&&!g.ui.screen&&!g.busy
-  if(this.active){$('bossHud').hidden=!show;if(show){$('bossHud').querySelector('span').textContent='The Rootbound King';$('bossHud').querySelector('i').style.width=(100*b.hp/b.max)+'%'}}
+  const cr=this.active&&!g.cine.running&&!g.ui.screen&&!g.busy?this.capital.hud():null
+  if(this.active){$('bossHud').hidden=!show&&!cr;if(show){$('bossHud').querySelector('span').textContent='The Rootbound King';$('bossHud').querySelector('i').style.width=(100*b.hp/b.max)+'%'}
+   else if(cr){$('bossHud').querySelector('span').textContent=this.tr('The Crown','Sang Mahkota');$('bossHud').querySelector('i').style.width=(100*cr.hp/cr.max)+'%'}}
   {const r=$('rush');r.hidden=!this.active||!(g.s.flags.iii_rush||this.capital.lesson);r.disabled=(g.p?.rushCool||0)>0||g.s?.stamina<20;const cool=Math.ceil(g.p?.rushCool||0);const name=cool?cool+' s':this.tr('Rush','Terjang');if(!r.hidden&&r.lastElementChild.textContent!==name)r.lastElementChild.textContent=name}
   const btn=$('crescent');btn.hidden=!this.active||!(g.s.flags.ii_training||this.training);btn.disabled=(g.p?.crescentCool||0)>0||g.s?.stamina<25;const cool=Math.ceil(g.p?.crescentCool||0);const name=cool?cool+' s':this.tr('Crescent','Sabit');if(!btn.hidden&&btn.lastElementChild.textContent!==name)btn.lastElementChild.textContent=name
  }
@@ -290,6 +293,8 @@ export class Forest{
   s.forestStepX=Math.round(g.p.x);g.flag(o.id);g.fx(o.pickup||pickups[id]?'pickup':'puzzle')
   if(id==='records')this.say('recordsDone',null,{focus:o.x})
  }
+ // who Daffa may strike beside Najwa: the Rootbound King's first phase, the Crown's last (glancing blows only)
+ assist(){const k=this.king;if(k&&k.mode!=='peace'&&k.phase===1)return k;const c=this.capital.crown;return c&&c.phase===3&&c.fighting&&!this.g.s.flags.iii_crown?c:null}
  freeKing(){
   const g=this.g;g.s.forestKingX=this.king.x;g.s.exp+=350;g.flag('ii_liberated');g.fx('victory');sound.scene('sealed');this.say('peace',null,{focus:this.king.x,lead:.7})
  }
@@ -306,7 +311,7 @@ export class Forest{
   if(g.s.scene==='ferrybank'){
    p.x=g.s.flags.ii_cross?Math.max(RIVER.landing[0]+10,p.x):Math.min(RIVER.jetty[1]-6,p.x);g.s.x=p.x
   }
-  this.king?.tick(dt);this.caves.tick(dt)
+  this.king?.tick(dt);this.capital.crown?.tick(dt);this.caves.tick(dt)
   if(g.ui.screen||g.cine.running)return
   if(p.striking&&p.action==='heavy'){
    for(const o of pending(g.s))if(o.root&&Math.abs(o.x-p.x)<75&&(o.x-p.x)*p.face>-14){g.impact(o.x,g.level.ground-19);g.fx('root-split');this.complete(o);if(o.id==='ii_hardened')this.say('roots');break}

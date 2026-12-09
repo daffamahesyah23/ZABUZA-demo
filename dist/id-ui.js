@@ -7,6 +7,8 @@ Merchant|Pedagang
 Guard|Penjaga
 Archivist Pranata|Juru Tulis Pranata
 Old Harun|Pak Harun
+The Crown|Sang Mahkota
+Letter to Harun|Surat untuk Harun
 Sari|Bu Sari
 Danu|Pak Danu
 The Forest That Remembers|Hutan yang Mengingat
