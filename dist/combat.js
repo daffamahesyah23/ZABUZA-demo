@@ -1,7 +1,9 @@
 import {clamp,terrain,RUSH} from './movement.js'
-const types={bark:[108,39,9],slime:[72,36,7],wolf:[112,112,10],wisp:[80,48,8]}
+// [hp, speed, damage]. Chapter III: the Lily Warden (slow, its lily shield turns every cut but Crescent Break) and
+// the Ash Shade (low and quick along the channels).
+const types={bark:[108,39,9],slime:[72,36,7],wolf:[112,112,10],wisp:[80,48,8],warden:[150,30,12],shade:[64,84,7]}
 export function spawnEnemies(level,s){
- return (level.enemies||[]).flatMap(([kind,x],i)=>s.kills.includes(s.scene+'.'+i)?[]:[{kind,id:s.scene+'.'+i,x,home:x,y:level.ground,hp:types[kind][0],max:types[kind][0],state:'idle',timer:i*.23,face:-1,flash:0,cycle:0,glide:1.1+i*.2}])
+ return (level.enemies||[]).flatMap(([kind,x],i)=>s.kills.includes(s.scene+'.'+i)?[]:[{kind,id:s.scene+'.'+i,x,home:x,y:level.ground,hp:types[kind][0],max:types[kind][0],state:'idle',timer:i*.23,face:-1,flash:0,cycle:0,glide:1.1+i*.2,shield:kind==='warden'}])
 }
 export function updateEnemies(dt,g){
  const {p,s,level}=g
@@ -42,12 +44,17 @@ export function updateEnemies(dt,g){
   }
   e.x=clamp(e.x,16,level.width-16);e.y=terrain(level,e.x)-height
   // Dawn Rush cuts everything it passes through, on either side of her, along its short path.
-  if(p.striking&&p.action==='rush'&&!p.hit.has(e.id)&&Math.abs(p.y-e.y)<52&&(e.x-Math.min(p.x,p.rushFrom))>-RUSH.area/2&&(e.x-Math.max(p.x,p.rushFrom))<RUSH.area/2){
+  // A shielded Lily Warden turns every cut and the rush that meets its face; Crescent Break splits the shield.
+  if(e.shield&&p.striking&&!p.hit.has(e.id)&&Math.abs(p.y-e.y)<52&&Math.abs(e.x-p.x)<(p.action==='heavy'?74:p.action==='rush'?RUSH.area:45)&&(p.action==='rush'||(e.x-p.x)*p.face>=-11)){
+   p.hit.add(e.id)
+   if(p.action==='heavy'){e.shield=false;e.hp-=20;e.flash=.3;e.state='recover';e.timer=.9;e.x=clamp(e.x+p.face*18,16,level.width-16);g.impact(e.x,e.y-24);g.fx('shield-break')}
+   else{e.flash=.05;e.state='recover';e.timer=.3;e.x=clamp(e.x+p.face*6,16,level.width-16);g.fx('clang');g.forest?.capital.guarded(e)}
+  }else if(p.striking&&p.action==='rush'&&!p.hit.has(e.id)&&Math.abs(p.y-e.y)<52&&(e.x-Math.min(p.x,p.rushFrom))>-RUSH.area/2&&(e.x-Math.max(p.x,p.rushFrom))<RUSH.area/2){
    p.hit.add(e.id);e.hp-=(e.kind==='bark'?8:16)*RUSH.power*(s.equipped==='Ancient Iron Sword'?1.25:1);e.x=clamp(e.x+p.face*16,16,level.width-16);e.flash=.15;e.state='recover';e.timer=.45;g.impact(e.x,e.y-18)
   }else if(p.striking&&p.action!=='rush'&&!p.hit.has(e.id)&&Math.abs(p.y-e.y)<52&&(e.x-p.x)*p.face>=-11&&Math.abs(e.x-p.x)<(p.action==='heavy'?74:45)){
    p.hit.add(e.id);e.hp-=(p.action==='heavy'?35.2:e.kind==='bark'?8:16)*(s.equipped==='Ancient Iron Sword'?1.25:1);e.x=clamp(e.x+p.face*12,16,level.width-16);e.flash=.15;e.state='recover';e.timer=p.action==='heavy'?.55:.24;g.impact(e.x,e.y-18)
-   if(e.hp<=0){s.kills.push(e.id);s.exp+=8;g.persist()}
   }
+  if(e.hp<=0&&!s.kills.includes(e.id)){s.kills.push(e.id);s.exp+=e.kind==='warden'?14:8;g.persist()}
  }
 }
 export function spawnBoss(){return {x:548,y:300,hp:1460,max:1460,walkDistance:0,state:'sleep',timer:1.8,phase:1,face:-1,turn:0,move:'slam',splinters:[],waves:[],flash:0,blocked:false,finale:false}}

@@ -351,6 +351,9 @@ function fx(key = '') {
     case 'whoosh': noise(.45,.36,500,3600,.6);tone(300,900,.35,.06,'sine');break;
     case 'cart-roll': noise(.32,.22,380,160,.9);tone(70,58,.28,.12,'triangle');tone(410,520,.09,.025,'sawtooth','sfx',.16);break;
     case 'thud': noise(.2,.5,600,90,.8);tone(90,45,.2,.26,'triangle');break;
+    // A lily warden's shield turning a blade: a bright ring of brass over a dull knock, then the plate shattering under Crescent Break.
+    case 'clang': tone(1180,1140,.32,.07,'triangle');tone(1770,1720,.22,.035,'sine','sfx',.01);noise(.09,.3,3400,1600,.9);tone(160,110,.08,.12,'triangle');break;
+    case 'shield-break': noise(.32,.55,3600,500,.9);tone(1320,420,.3,.1,'triangle');tone(880,300,.26,.07,'sawtooth','sfx',.05);stoneKnock(.12,.45);break;
     case 'rustle': noise(.8,.15,2500,4200,.5);noise(.5,.1,3200,2200,.6,'sfx',.3);break;
     // Harun's key: the bit scraping into the lock, the wards giving, the root lattice creaking and burning away.
     case 'key-insert': noise(.2,.3,3200,1500,.8);tone(1400,1100,.08,.05,'square','sfx',.12);break;

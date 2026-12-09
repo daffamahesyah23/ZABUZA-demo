@@ -81,6 +81,9 @@ export class Capital{
   f.ride={kind:'stage',t:0,tick:dt=>{const r=f.ride;r.t+=dt;p.vx=d.vx=0;p.y=d.y=gy;const k=Math.sign(to-d.x)
    if(Math.abs(to-d.x)>1.5&&r.t<2.5){d.x+=k*72*dt;d.face=k;d.state='walk';d.distance=(d.distance||0)+72*dt;p.face=Math.sign(d.x-p.x)||1;p.state='idle';return}
    d.x=to;d.state='idle';d.face=Math.sign(p.x-d.x)||-1;p.face=-d.face;f.ride=null;then()}}}
+ // A warden's shield turned the blade: Daffa calls the answer, at most once every few seconds.
+ guarded(){const g=this.g,f=this.f,t=performance.now();if(t-(this.hinted||0)<6000)return;this.hinted=t
+  g.notify(g.s.flags.ii_training?f.tr('Daffa: The shield eats every cut. Crescent Break, Najwa! (L)','Daffa: Perisainya nelen semua tebasan. Crescent Break, Najwa! (L)'):f.tr('Daffa: The shield eats every cut!','Daffa: Perisainya nelen semua tebasan!'))}
  complete(o){const g=this.g,s=this.s,f=this.f,id=o.id.slice(4)
   if(id==='end'){s.complete=true;s.chapter3Complete=true;s.x=Math.round(g.p.x);f.banner(f.tr('CHAPTER 3 COMPLETED','BAB 3 SELESAI'),'')}}
 }

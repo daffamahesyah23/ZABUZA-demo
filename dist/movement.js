@@ -68,7 +68,7 @@ export class Companion{
    this.timer=Math.max(0,this.timer-dt)
    if(this.target&&this.timer<=.17){
     const e=this.target
-    if(e.hp>1&&Math.abs(e.x-this.x)<=46&&Math.abs(this.y-e.y)<52)e.hp-=Math.min(1,e.hp-1)
+    if(e.hp>1&&!e.shield&&Math.abs(e.x-this.x)<=46&&Math.abs(this.y-e.y)<52)e.hp-=Math.min(1,e.hp-1)
     this.target=null
    }
    if(this.timer>0)return
