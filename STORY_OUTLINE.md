@@ -916,3 +916,10 @@ Tidak ada NPC Bab 1–2 yang muncul; Suri dan Harun cuma lewat surat.
 ### Keputusan user (2026-12-08): durasi Bab 3
 - Bab 3 harus bisa **diselesaikan dalam sekitar 1 jam** waktu main. Jumlah map, puzzle, pertarungan dan dialog disesuaikan dengan target ini.
 - 13 latar Bab 3 dari user sudah diterima (`art-inbox/latar_bab3/`) dan dipasang ke `dist/assets/backgrounds/ch3/`.
+
+### Keputusan user (2026-12-09): jalan dari segel 2 ke istana
+- **Tidak ada tangga atau lorong di balik segel 2.** Segel itu pintu ujian, bukan pintu ke jalan rahasia. Pecahnya tidak membuka jalan ke istana. (Usulan sebelumnya, "lorong kerja Empu Sangga yang bercabang ke istana dan ke jantung Engine", tidak dipakai.)
+- Najwa dan Daffa naik ke istana lewat **jalan para penjaga saluran milik kerajaan**, dengan mengikuti **benang Sang Mahkota**. Benang itu yang paling terang dan turun langsung lewat saluran-saluran lili dari istana. Jalur ini sudah ada dan dipakai kerajaan; ia tidak ada hubungannya dengan segel.
+- Pecahnya segel terasa sampai ke atas (§ fight raja), jadi raja tahu mereka datang.
+- Apa yang dibuka segel 2 untuk Bab 4 (jalan ke jantung Engine) tetap terbuka, dan sengaja tidak disebut di teks Bab 3.
+- Di game: `iiiSealOpen` (`capital-lines.js`) dan link `engineSeal` → `palaceThrone` ("Follow the Crown’s thread up" / "Ikuti benang Sang Mahkota ke atas", `capital-story.js`).

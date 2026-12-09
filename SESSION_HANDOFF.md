@@ -427,3 +427,11 @@ Next three steps:
 1. The user replays Chapter III's opening on Pages (both entry points) and confirms Pak Wiryo's portrait after the deploy.
 2. Tune the lesson's timings (stand time 2.6 s, Daffa's charge 150 px/s, flash at 120 px) from the user's feel.
 3. The user's playtest of the rest of Chapter III (pacing, Crown balance).
+
+## 2026-12-09 — Second Seal route
+- The user asked why a stair to the palace was behind a seal nobody had broken, and chose: no stair behind the seal. Dialogue `iiiSealOpen` and the `engineSeal` exit label changed (see `CHANGELOG.md`, `STORY_OUTLINE.md` "jalan dari segel 2 ke istana").
+- Also explained to the user this session (not yet recorded as decisions, awaiting their yes): threads are invisible outside the Engine and visible where they are spun; light loads vs deaths (only a death causes Ashening); the machine can be broken by any blade but the bindings only by Zabuza.
+- Next three steps:
+  1. If the user wants it on Pages, fast-forward `main` to this branch (and regenerate the ZIP first if releasing).
+  2. Ask/record the three lore points above in `STORY_OUTLINE.md` once the user confirms.
+  3. Offer the clearer puzzle boards discussed (Spring Pools level numbers, Register Catalogue wording, village lines on the board).

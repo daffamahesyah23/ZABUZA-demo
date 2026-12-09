@@ -58,7 +58,7 @@ export const capitalMaps={
  capitalArchive:map('The Royal Archive','Puspakencana',310,[link('capitalSquare',1050,'The Upper City','Kota Atas',true),link('engineChannels',30,'Take the service stair down','Turuni tangga servis')],{start:1000}),
  engineChannels:map('The Engine: Waterworks','Beneath Puspakencana',312,[link('engineThreads',1050,'Go deeper','Masuk lebih dalam')],{combat:true,start:60,enemies:[['shade',360],['shade',620],['warden',820]]}),
  engineThreads:map('The Engine: Hall of Threads','Beneath Puspakencana',312,[link('engineSeal',1050,'Go deeper','Masuk lebih dalam')],{combat:true,start:60,enemies:[['warden',640],['shade',820],['shade',930]]}),
- engineSeal:map('The Engine: Second Seal','Beneath Puspakencana',312,[link('palaceThrone',1050,'Climb the conduit stair','Naiki tangga saluran')],{combat:true,start:60,enemies:[['shade',400],['warden',700]]}),
+ engineSeal:map('The Engine: Second Seal','Beneath Puspakencana',312,[link('palaceThrone',1050,'Follow the Crown’s thread up','Ikuti benang Sang Mahkota ke atas')],{combat:true,start:60,enemies:[['shade',400],['warden',700]]}),
  palaceThrone:map('The Throne Hall','The Palace',312,[link('palacePrison',30,'Down to the old cells','Turun ke sel lama')],{combat:true,start:60}),
  palacePrison:map('The Givers’ Prison','The Palace',312,[link('capitalNight',1050,'Leave the city','Tinggalkan kota')],{start:60}),
  capitalNight:map('Outside the Walls','Night',308,[],{start:120})

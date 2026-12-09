@@ -236,3 +236,6 @@
 - Sendang dialogue: benevolent pretext (measures for fair sharing, sembako and reserve medicine "because the capital cares"); Najwa only wonders why Suri's ash stopped; she realises at the Threads of the Flow that what was put in Suri stays until something cuts it back out (Zabuza). Mbok Sekar warns of the boars.
 - The 7-C plate and crate are re-readable.
 - `actors.js` appends the deploy revision (`data-rev`, stamped in `pages.yml`) to atlas and portrait URLs.
+
+## 2026-12-09 — Route from the Second Seal to the palace
+- User decision: there is no stair behind the Second Seal. `iiiSealOpen` no longer says "The stair behind it climbs"; Najwa sees the Crown's thread coming down the conduits and they follow it back up the keepers' way, knowing the palace felt the seal break. The `engineSeal` exit reads "Follow the Crown’s thread up" / "Ikuti benang Sang Mahkota ke atas" (was "Climb the conduit stair"). Recorded in `STORY_OUTLINE.md`. `dist/bab3/index.html` regenerated.

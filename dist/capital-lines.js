@@ -290,7 +290,8 @@ export const capitalLines={
   ['Najwa','Two of three.','Dua dari tiga.'],
   ['Daffa','Those questions weren’t asking what we knew. They were asking whether we’d look.','Pertanyaan-pertanyaan tadi bukan nanya kita tahu apa. Tapi nanya kita berani lihat atau nggak.'],
   ['Najwa','At what all of this costs, and who pays it. Without looking away.','Lihat harga semua ini, dan siapa yang bayar. Tanpa buang muka.'],
-  ['Daffa','The stair behind it climbs. Toward the palace.','Tangga di baliknya naik. Ke arah istana.'],
+  ['Najwa','Daffa, look. The Crown’s thread. The brightest one. It comes straight down the conduits, from up there.','Daffa, lihat. Benangnya Sang Mahkota. Yang paling terang. Turunnya langsung lewat saluran, dari atas sana.'],
+  ['Daffa','Then we follow it back up, the way the keepers go. And whoever’s up there just felt that seal break.','Berarti kita ikutin ke atas, lewat jalan para penjaga saluran. Dan siapa pun yang di atas pasti barusan ngerasain segelnya pecah.'],
   ['Najwa','Then that’s where the first thread starts. Let’s go and see him.','Berarti di sana benang pertama mulai. Ayo kita temui dia.']
  ],
  iiiEnd:[
