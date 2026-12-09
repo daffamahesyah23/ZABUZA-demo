@@ -979,3 +979,11 @@ Tidak ada NPC Bab 1–2 yang muncul; Suri dan Harun cuma lewat surat.
 - Kebanyakan warga masih di tahap ringan: sering demam, gampang lelah, sakit tanpa sebab jelas. Mereka tidak menyebutnya Ashening karena kelihatannya cuma sakit biasa.
 - Ashening baru muncul kalau badan seseorang tidak sanggup lagi menampung. Yang lebih dulu tumbang adalah yang paling lemah, misalnya orang tua seperti Nada, atau yang memang sedang sakit.
 - Tidak dipakai: usulan bahwa alat pengukur juga menakar dosis per rumah supaya kasus sengaja dibuat sedikit.
+
+### Keputusan user (2026-12-09): Teluknaga banyak, Arunika satu
+- **Teluknaga (Bab 1): sudah banyak warga yang kena Ashening**, Suri salah satunya. Tabib desa sudah kewalahan.
+- **Arunika (Bab 2): baru satu orang**, Nada, yang paling tua dan paling lemah. Warga lain masih di tahap ringan (lihat keputusan sebelumnya).
+- Alasannya, dari kanon yang sudah ada:
+  1. Ujung penerima di Teluknaga dipasang lebih dulu oleh "tabib" kerajaan; alat pengukur di Arunika dipasang belakangan.
+  2. Teluknaga ada di hilir, di muara tempat semua aliran berkumpul. Aliran mengikuti air, jadi beban 7-B paling banyak menumpuk di sana. Arunika di hulu, dekat Heartwood.
+- Di game Bab 1 cuma Suri yang ditampilkan; "banyak" belum disebut di dialog (tidak bertentangan). Satu baris tabib bisa ditambahkan nanti kalau user minta.
