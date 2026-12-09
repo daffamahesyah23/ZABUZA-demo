@@ -28,6 +28,7 @@ jobs:
           test -f dist/index.html
           test -f dist/main.js
           touch dist/.nojekyll
+          python3 tools/make_chapter3_page.py
       - name: Upload game
         uses: actions/upload-pages-artifact@v3
         with:

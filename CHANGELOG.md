@@ -225,3 +225,4 @@
 - README: Chapters I–III, the K key, the Chapter III page.
 - `package_game.py`: the source ZIP leaves out `art-inbox/` and `qa/` (raw paintings and test captures; 123 MB with them, over GitHub's 100 MB file limit). ZIP regenerated (47 MB).
 
+- Fix (user report: `/bab3` still opened in Najwa's room): a browser that had cached the full journey's older `main.js` (Pages caches modules for 10 minutes) started the Chapter III page on it. `bab3/index.html` now loads every module and the style sheet as `?v=<hash>` through an import map, so a stale copy can never run there; the Pages workflow regenerates the page before each deploy. `tests/chapter3_page.py` checks that every module the page loads carries its version.

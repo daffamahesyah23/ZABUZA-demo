@@ -3,10 +3,13 @@
 
 The page loads the same modules and assets from the parent folder; data-edition="chapter3" makes a new journey begin on
 the royal road with Chapters I-II behind it, and keeps its own save slots (progression.js, edition.js).
+Every module and the style sheet carry ?v=<hash of the file>, through an import map, so a browser that cached an older
+main.js from the full journey (Pages caches for 10 minutes) cannot start the Chapter III page on it. Rerun after any
+change to dist/*.js, style.css or index.html; the Pages workflow also reruns it before each deploy.
   python3 tools/make_chapter3_page.py           write it
   python3 tools/make_chapter3_page.py --check   exit 1 if it is out of date
 """
-import re,sys
+import hashlib,json,re,sys
 from pathlib import Path
 DIST=Path(__file__).resolve().parents[1]/'dist'
 def build():
@@ -15,7 +18,11 @@ def build():
     html=re.sub(r'(href|src)="(?!https?:|#|/|\.\./|data:)([^"]+)"',r'\1="../\2"',html)
     html=html.replace('<title>ZABUZA</title>','<title>ZABUZA · Chapter III</title>',1)
     html=html.replace('<span>CHAPTER I</span>','<span>CHAPTER III</span>',1)
-    for need in ('data-edition="chapter3"','src="../main.js"','href="../style.css"','<span>CHAPTER III</span>'):
+    tag=lambda p:hashlib.sha1(p.read_bytes()).hexdigest()[:10]
+    modules={'../'+p.name:'../'+p.name+'?v='+tag(p) for p in sorted(DIST.glob('*.js'))}
+    html=html.replace('href="../style.css"','href="../style.css?v='+tag(DIST/'style.css')+'"',1)
+    html=html.replace('<script type="module" src="../main.js"></script>','<script type="importmap">'+json.dumps({'imports':modules},separators=(',',':'))+'</script><script type="module" src="'+modules['../main.js']+'"></script>',1)
+    for need in ('data-edition="chapter3"','<script type="importmap">','src="../main.js?v=','href="../style.css?v=','<span>CHAPTER III</span>'):
         assert need in html,need
     return html
 if __name__=='__main__':

@@ -410,3 +410,4 @@ Next three steps:
 1. The user's playtest of Chapter III on Pages (both entry points); collect pacing and balance notes.
 2. Balance from the playtest (Crown HP 760, Muster −18 %, boar and warden numbers), each with `capital.py` EN and ID.
 3. Chapter IV planning from `STORY_OUTLINE.md` once the user is ready.
+- Fix 2026-12-09: `bab3/` opened in the bedroom for the user because the browser reused a cached pre-release `main.js`. The page now imports every module with `?v=<sha1>` via an import map (`make_chapter3_page.py`, also run in `pages.yml`). After any change to `dist/*.js`, `style.css` or `index.html`, rerun `python3 tools/make_chapter3_page.py` (the check fails otherwise).
