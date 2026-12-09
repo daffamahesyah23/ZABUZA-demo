@@ -248,3 +248,8 @@
   - Atlases `karta.png`, `sumi.png`, `ayu.png` and portrait columns 28–30 (`portraits.png` now 775 px wide) from `tools/paint_chapter2_npcs.py --write --only karta,sumi,ayu`; `actors.js`, `render.js` (names, Sumi sits), `cinema.js` (portraits), `audio.js` (voices).
 - Chapter II `nada`: Najwa says that back home a lot of people have it, Suri among them; Nada didn't think it had reached that far or that many, and says she's the only one in Arunika like this, the others just tire easily and their fevers stay too long.
 - Lore read-through of Chapters I–II against the new canon (Ashening = others' sickness, not death; Teluknaga first and downstream): only Nada's two English lines needed a change ("taken" read like death). Everything else agrees (healer, Tsuraya, shop, classification, records, device, gather).
+
+## 2026-12-09 — Dispatch lines take turns; Threads of the Flow removed
+- User decision: only one dispatch line runs at a time. `iiiSluice` now shows 6-D dry with ash and 8-A/8-B still sealed, with only 7-C running. In `iiiThreads`, Daffa says almost every thread runs down 7-C to Sendang. The dispatch dial greys 6-D and pales 8-A/8-B.
+- The Threads of the Flow board is removed at the user's request (`capital-boards.js`, `capital-puzzles.js`, `capital.js`, `tests/capital-rules.mjs`, `tests/capital.py`; captures 07c/07d deleted). The loom in the Hall of Threads is a reading point, "Follow the threads" / "Telusuri benang-benangnya", that plays `iiiThreads`. `dist/bab3/index.html` regenerated.
+- `STORY_OUTLINE.md`: the Teluknaga–Arunika difference is position downstream, not install order (the install-order reason is withdrawn).

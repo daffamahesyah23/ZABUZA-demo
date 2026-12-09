@@ -99,7 +99,7 @@ The ground values are first estimates. They get measured in game.
 | 2 | Grain Yard | capitalGate | Slide carts until the empty cart reaches the gate (BFS, minimum moves) |
 | 3 | Register Catalogue | capitalArchive | Deduce shelf codes from the catalogue rules (enumerate) |
 | 4 | Erased Ink | capitalArchive | Turn lenses until the lamp's light reads the scraped name (optics) |
-| 5 | Threads of the Flow | engineThreads | Join each city node to its receiving region along the water (unique solution) |
+| ~~5~~ | ~~Threads of the Flow~~ | engineThreads | **Removed 2026-12-09 at the user's request** (only one dispatch line runs at a time, so there was nothing to join). The loom is now a reading point (`iii_loom`, "Follow the threads") that plays `iiiThreads`. |
 | 6 | Second Seal | engineSeal | Place four pieces of evidence under four questions (one mapping) |
 
 ---
@@ -127,3 +127,8 @@ The ground values are first estimates. They get measured in game.
 - Najwa no longer knows in Sendang that what was taken stays taken; she wonders why Suri's ash only stopped. She realises it at the Threads of the Flow, and ties it to the blade that returns what was taken.
 - The 7-C plate and crate can be read again (`reread`: their words alone).
 - Atlas and portrait images carry the deploy revision (`data-rev`, stamped by `pages.yml`; `actors.js`), so a browser holding an older portrait strip fetches the new one (the user saw no face for Pak Wiryo; locally the portraits draw).
+
+### 2026-12-09 — one dispatch line at a time; Threads of the Flow removed
+- User decision: the dispatch lines take turns. Only one runs at a time, until it is spent. 6-D and 7-A are spent, 7-B was severed, 7-C (Sendang) is the one running now, and 8-A/8-B are held in reserve and have never been used.
+- `iiiSluice`: 6-D is dry and crusted with ash, 8-A and 8-B are still sealed, and only 7-C runs. `iiiThreads`: almost every thread runs down 7-C to Sendang (this leaves the Crown's own thread free to go elsewhere, toward Empu Sangga). The dispatch dial draws 6-D grey like 7-A, and 8-A/8-B pale.
+- The Threads of the Flow board is removed (`ThreadsBoard`, `THREADS`, its rules test and browser step). Chapter III now has five boards.

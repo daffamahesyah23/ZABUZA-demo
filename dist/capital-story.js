@@ -34,7 +34,7 @@ export const capitalSequence=[
   [obj('ink',290,'Read the scraped blueprint','Baca cetak biru yang dikerok',null,{art:'lectern',board:'ink',promptHeight:42})]),
  // The Engine: the waterworks under the archive, the Hall of Threads, and the Second Seal at its heart.
  ...on('engineChannels',[obj('sluice',488,'Read the marks on the outflows','Baca tanda di pintu-pintu buang',null,{script:'iiiSluice',promptHeight:56})]),
- ...on('engineThreads',[obj('loom',300,'Restring the great loom','Pasang ulang benang alat tenun raksasa',null,{board:'threads',promptHeight:66})]),
+ ...on('engineThreads',[obj('loom',300,'Follow the threads','Telusuri benang-benangnya',null,{script:'iiiThreads',promptHeight:66})]),
  ...on('engineSeal',[obj('seal',540,'Answer the Second Seal','Jawab Segel Kedua',null,{board:'seal',promptHeight:70})]),
  // The Throne Hall: the Crown (crown.js). The Givers' Prison: the cell door. Outside the walls: Harun's letter, the map.
  ...on('palaceThrone',[obj('crown',720,'Bring down the Crown','Jatuhkan Sang Mahkota',null,{fight:true})]),

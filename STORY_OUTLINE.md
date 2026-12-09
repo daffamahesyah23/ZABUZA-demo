@@ -863,7 +863,7 @@ Tidak ada NPC Bab 1–2 yang muncul; Suri dan Harun cuma lewat surat.
 | 2 | Lumbung Gerobak | Gerbang | Geser blok | BFS, langkah minimum |
 | 3 | Katalog Register | Arsip | Deduksi kode rak | Enumerasi aturan |
 | 4 | Tinta yang Dihapus | Arsip | Lensa dan cahaya | Jalur optik |
-| 5 | Benang Aliran | Engine | Sambung jalur | Enumerasi sambungan |
+| ~~5~~ | ~~Benang Aliran~~ | Engine | **Dihapus 2026-12-09** (permintaan user) | — |
 | 6 | Segel Kedua | Engine | Bukti → pertanyaan | Satu pemetaan benar |
 
 ### Yang perlu diputuskan user
@@ -997,3 +997,10 @@ Tidak ada NPC Bab 1–2 yang muncul; Suri dan Harun cuma lewat surat.
   - Arunika ada di hulu, dekat simpulnya. Arus di sana lewat saja, jadi bebannya belum mengendap.
   - Teluknaga ada di muara, tempat semua aliran berkumpul dan mengendap. Bebannya paling berat di sana.
 - Di game tidak ada baris yang menyebut urutan pasang. Baris Pak Karta ("Semuanya di sini, di sepanjang air") sudah sesuai dengan alasan letak ini.
+
+### Keputusan user (2026-12-09): jalur kiriman bergiliran, satu per satu
+- Kerajaan memasang dan menandai desa jauh-jauh hari, tapi giliran sebuah desa baru tiba belakangan. **Yang jalan cuma satu jalur pada satu waktu**, sampai jalur itu habis, lalu pindah ke jalur berikutnya.
+- Urutan sejauh ini: … → 6-D (habis) → 7-A (habis) → 7-B Arunika dan Teluknaga (dinyalakan beberapa tahun lalu, diputus Najwa) → 7-C Sendang (aktif). 8-A dan 8-B masih cadangan dan belum pernah dipakai.
+- Di game: pintu buang 6-D kering dan berkerak abu, 8-A dan 8-B masih disegel, cuma 7-C yang mengalir. Hampir semua benang di Aula Benang turun lewat 7-C, sedangkan benang Sang Mahkota dibiarkan tidak disebut ujungnya, sesuai catatan soal Empu Sangga.
+- Puzzle Benang Aliran dihapus. Benang-benangnya sekarang cuma dibaca lewat dialog.
+- Masih usulan: buku besar "Jalur Kiriman" di Arsip yang menunjukkan berapa banyak desa yang sudah kena secara bergiliran (lihat obrolan 2026-12-09). Menunggu keputusan user soal angka.

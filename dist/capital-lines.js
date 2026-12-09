@@ -250,7 +250,8 @@ export const capitalLines={
   ['Daffa','Careful. Something’s moving in the channels.','Hati-hati. Ada yang gerak di saluran.']
  ],
  iiiSluice:[
-  ['Najwa','Every outflow has a line stamped over it. 6-D. 8-A. 8-B. 7-C.','Tiap pintu buang ada cap jalurnya. 6-D. 8-A. 8-B. 7-C.'],
+  ['Najwa','Every outflow has a line stamped over it. 6-D is dry, crusted with ash. 8-A and 8-B are still sealed. They’ve never been used.','Tiap pintu buang ada cap jalurnya. 6-D kering, keraknya abu. 8-A sama 8-B masih disegel. Belum pernah dipakai.'],
+  ['Najwa','Only 7-C is running.','Cuma 7-C yang ngalir.'],
   ['Najwa','And this one’s bricked up. 7-B. The mortar is still wet.','Yang ini udah ditembok. 7-B. Semennya masih basah.'],
   ['Daffa','That’s us. That’s what we cut in the Heartwood.','Itu kita. Itu yang kita potong di Heartwood.'],
   ['Najwa','The water carries it. Rivers, reservoirs, the old channels. And roots drink from the water.','Airnya yang bawa. Sungai, waduk, saluran-saluran tua. Terus akar minum dari air itu.'],
@@ -264,7 +265,7 @@ export const capitalLines={
  ],
  iiiThreads:[
   ['Najwa','Every thread starts up in the city. The Crown. The Hall of Healing. The court. The houses.','Semua benang mulainya di kota. Sang Mahkota. Balai Waras. Istana. Rumah-rumah.'],
-  ['Daffa','And every one ends at a line from the register. Sendang. The coast. The vale.','Dan semuanya berakhir di jalur dari register. Sendang. Pesisir. Lembah.'],
+  ['Daffa','And almost all of them run down the same channel. 7-C. Sendang.','Dan hampir semuanya turun lewat saluran yang sama. 7-C. Sendang.'],
   ['Najwa','Wisesa’s fevers don’t go away. They come down here, and they get sent.','Demam yang disembuhin Wisesa nggak hilang. Turun ke sini, terus dikirim.'],
   ['Daffa','Look at the Crown’s thread. “Years. Death.”','Lihat benangnya Sang Mahkota. “Umur. Kematian.”'],
   ['Najwa','That’s why he never ages. And all the other threads… that’s the Ashening. Suri never caught anything. Other people’s sickness was poured into her, more than one body can hold.','Makanya dia nggak pernah menua. Terus benang-benang lainnya… itu Ashening. Suri nggak ketularan apa-apa. Sakitnya orang lain dituang ke badannya, lebih dari yang bisa ditanggung satu badan.'],

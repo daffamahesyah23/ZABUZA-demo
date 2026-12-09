@@ -239,21 +239,6 @@ def run(browser):
     shots_taken=set()
     def board_at(kind,x,y):
         box=page.locator(f'.capitalBoard.{kind} canvas').bounding_box();return box['x']+x*box['width']/320,box['y']+y*box['height']/204
-    def play_threads():
-        page.wait_for_selector('.capitalBoard.threads canvas');page.wait_for_timeout(300)
-        info=page.evaluate("async()=>{const m=await import('/capital-puzzles.js'),b=await import('/capital-boards.js');return {sol:m.threadsSearch().solution,V:b.THREAD_VIEW,cols:m.THREADS.cols}}")
-        V=info['V'];C=info['cols'];cell=lambda i:(V['x']+(i%C+.5)*V['cell'],V['y']+(i//C+.5)*V['cell'])
-        for k,path in enumerate(info['sol']):
-            if k==2:
-                for i in path:board_tap('threads',*cell(i))   # one thread laid square by square
-            else:
-                page.mouse.move(*board_at('threads',*cell(path[0])));page.mouse.down()
-                for i in path[1:]:page.mouse.move(*board_at('threads',*cell(i)),steps=2)
-                page.mouse.up()
-            if k==1:shot_board('07c-threads-laying')
-            if k==2:assert page.evaluate("observer.ui.screen==='forestBoard'")
-        page.wait_for_timeout(1500);shot_board('07d-threads-run')
-        page.wait_for_function("observer.ui.screen!=='forestBoard'",timeout=8000)
     def play_seal():
         page.wait_for_selector('.capitalBoard.seal canvas');page.wait_for_timeout(300)
         K=page.evaluate("import('/capital-puzzles.js').then(m=>m.SEAL)")
@@ -415,7 +400,7 @@ def run(browser):
                     page.keyboard.press('KeyE');page.wait_for_timeout(60)
                 talk_through()
             if nxt['id']=='iii_loom':
-                play_threads();page.wait_for_function('observer.cine.running&&!observer.forest.ride',timeout=8000)
+                page.wait_for_function('observer.cine.running',timeout=8000)
                 for n in range(30):
                     if not page.evaluate('observer.cine.running'):break
                     if n==5:shot('07e-threads-inheritance')

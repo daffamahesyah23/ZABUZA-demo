@@ -1,7 +1,7 @@
 // Chapter III runtime (CHAPTER_III.md), driven by Forest: the title, the lessons, rides and boards of the capital
 // arc, and its completion. Story data lives in capital-story.js and capital-lines.js.
 import {RushLesson} from './capital-lesson.js'
-import {SpringBoard,YardBoard,DialBoard,CatalogueBoard,InkBoard,ThreadsBoard,SealBoard} from './capital-boards.js'
+import {SpringBoard,YardBoard,DialBoard,CatalogueBoard,InkBoard,SealBoard} from './capital-boards.js'
 import {SecondSeal,drawOpenSeal} from './second-seal.js'
 import {drawCapitalProp} from './capital-art.js'
 import {Crown,THRONE,STAFF_TIP,drawThread,drawConduit,drawCrownFrame} from './crown.js'
@@ -52,7 +52,6 @@ export class Capital{
   if(o.board==='dial'){new DialBoard(g,o,()=>{f.complete(o);f.say('iiiDial',null,{focus:o.x})});return true}
   if(o.board==='catalogue'){new CatalogueBoard(g,o,()=>{f.complete(o);this.beside(()=>f.say('iiiFiles',null,{focus:g.p.x+10}))});return true}
   if(o.board==='ink'){new InkBoard(g,o,()=>{f.complete(o);f.say('iiiInk',null,{focus:o.x-60})});return true}
-  if(o.board==='threads'){new ThreadsBoard(g,o,()=>{f.complete(o);this.beside(()=>f.say('iiiThreads',null,{focus:g.p.x+10}))});return true}
   // the Second Seal: the four answers, then Najwa breaks it (second-seal.js); complete() raises the banner
   if(o.board==='seal'){new SealBoard(g,o,()=>{g.keys.clear();$('prompt').hidden=true;f.ride=new SecondSeal(g,()=>{f.ride=null;f.complete(o)})});return true}
   if(o.lesson){$('prompt').hidden=true;g.keys.clear();g.p.vx=0;f.say('iiiSpar',()=>{this.lesson=new RushLesson(this,o);this.lesson.begin()},{focus:g.d.x});return true}

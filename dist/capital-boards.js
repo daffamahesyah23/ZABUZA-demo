@@ -1,6 +1,6 @@
 // Chapter III boards (CHAPTER_III.md §5), painted procedurally on a 320×204 canvas in the shared board frame.
 // Rules live in capital-puzzles.js so tests/capital-rules.mjs can check them.
-import {SPRING,pour,springSolved,YARD,reach,slide,yardSolved,cells,CATALOGUE,catalogueFits,INK,inkLight,onPage,THREADS,threadNear,threadLinked,threadsSolved,SEAL,sealRight} from './capital-puzzles.js'
+import {SPRING,pour,springSolved,YARD,reach,slide,yardSolved,cells,CATALOGUE,catalogueFits,INK,inkLight,onPage,SEAL,sealRight} from './capital-puzzles.js'
 const W=320,H=204
 class CapitalBoard{
  constructor(game,o,done,k,title,help,place){
@@ -218,7 +218,7 @@ export class DialBoard extends CapitalBoard{
   c.font='8px Pixel';c.textAlign='center'
   SECT.forEach(([name,a],i)=>{const shown=t>.4+i*.25;const x=cx+Math.sin(a)*44,y=cy-Math.cos(a)*44+3
    c.strokeStyle='#8a8a84';c.beginPath();c.moveTo(cx+Math.sin(a-.45)*58,cy-Math.cos(a-.45)*58);c.lineTo(cx+Math.sin(a-.45)*50,cy-Math.cos(a-.45)*50);c.stroke()
-   c.fillStyle=!shown?'#b8c4c0':name==='7-B'?'#9a2a24':name==='7-C'?'#2e6a3a':name==='7-A'?'#7a7a76':'#4a5a56';c.fillText(name,x,y)
+   c.fillStyle=!shown?'#b8c4c0':name==='7-B'?'#9a2a24':name==='7-C'?'#2e6a3a':name==='7-A'||name==='6-D'?'#7a7a76':'#a8b4b0';c.fillText(name,x,y)
    if(name==='7-B'&&t>2){c.strokeStyle='#c4483a';c.lineWidth=2;c.beginPath();c.moveTo(x-12,y-8);c.lineTo(x+12,y+2);c.stroke();c.lineWidth=1}})
   // the needle: it swept off 7-B and lies on 7-C, trembling
   const settle=Math.min(1,Math.max(0,(t-1)/1.4)),a=-.9+.9*(1-(1-settle)**3)+Math.sin(t*23)*.02
@@ -388,81 +388,6 @@ export class InkBoard extends CapitalBoard{
   const ly=V.y+this.lampY*V.cell+V.cell/2;c.fillStyle='rgba(255,214,140,.22)';c.beginPath();c.arc(V.x-14,ly,13*flick,0,7);c.fill()
   R(c,BRASS[0],V.x-24,ly-8,16,16);R(c,BRASS[2],V.x-23,ly-7,14,14);R(c,BRASS[4],V.x-23,ly-7,14,1);R(c,'#fff2c8',V.x-10,ly-4,4,8);R(c,'#ffd88a',V.x-11,ly-3,2,6)
   c.textAlign='left';c.fillStyle='#c9a45c';c.fillText(this.tr('LAMP','LAMPU'),6,cy(this.lamp)+3)
- }
-}
-
-// ── THREADS OF THE FLOW (the Engine's Hall of Threads) ─────────────────────
-// The great loom's channel bed seen from above: a 7×5 grid of stone channels, four brass valves on the city side and
-// four receiving plates on the far side. Drag a thread from a valve through the channels (or tap square by square);
-// threads cannot share a channel, and the loom runs only when every channel carries one.
-export const THREAD_VIEW={x:92,y:30,cell:24}
-const THREAD_COL=['#f0c860','#7ad8a0','#b890f0','#f09080']
-const THREAD_FROM=[['THE CROWN','SANG MAHKOTA'],['HALL OF HEALING','BALAI WARAS'],['COURT MAGES','PENYIHIR ISTANA'],['UPPER CITY','KOTA ATAS']]
-const THREAD_TO=[['7-C','SENDANG'],['8-A','PESISIR'],['6-D','LEMBAH'],['8-B','HULU']]
-const THREAD_TO_EN=[['7-C','SENDANG'],['8-A','THE COAST'],['6-D','THE VALE'],['8-B','UPRIVER']]
-const THREAD_CARRY=[['years · death','umur · kematian'],['fevers','demam'],['spell-burn','luka sihir'],['aches · grief','nyeri · duka']]
-export class ThreadsBoard extends CapitalBoard{
- constructor(g,o,done){super(g,o,done,'threads',['Threads of the Flow','Benang Aliran'],
-  ['The great loom has come unstrung. Join each brass valve on the city side to the receiving plate of its colour with one thread, through the channels. Drag from a valve, or tap square by square. Threads cannot share a channel, and the loom runs only when every channel carries a thread.',
-   'Alat tenun raksasa ini benangnya lepas. Sambungkan tiap katup kuningan di sisi kota ke pelat penerima yang warnanya sama dengan satu benang, lewat saluran-saluran. Tarik dari katup, atau ketuk kotak demi kotak. Benang nggak boleh berbagi saluran, dan alat tenun baru jalan kalau semua saluran terisi benang.'],
-  ['Beneath Puspakencana','Di Bawah Puspakencana']);this.hold=3.4}
- reset(){this.paths=THREADS.pairs.map(()=>[]);this.active=-1;this.changes=0;this.run=null}
- at(x,y){const V=THREAD_VIEW,cx=Math.floor((x-V.x)/V.cell),cy=Math.floor((y-V.y)/V.cell);return cx>=0&&cy>=0&&cx<THREADS.cols&&cy<THREADS.rows?cy*THREADS.cols+cx:-1}
- endOf(i){return THREADS.pairs.findIndex(p=>p.includes(i))}
- owner(i){return this.paths.findIndex(p=>p.includes(i))}
- tap(x,y){if(this.run)return;const i=this.at(x,y);if(i<0)return
-  const e=this.endOf(i)
-  if(e>=0){const p=this.paths[e];if(p.length&&p[p.length-1]===i&&!threadLinked(p,e)){this.active=e;return}
-   // the far end of the thread being laid finishes it rather than starting over
-   if(e===this.active&&p.length&&p[0]!==i&&!threadLinked(p,e)&&threadNear(p[p.length-1],i)){this.stroke(x,y);return}this.paths[e]=[i];this.active=e;this.g.fx('pipe-turn');this.changed();return}
-  const k=this.owner(i);if(k>=0){this.paths[k]=this.paths[k].slice(0,this.paths[k].indexOf(i)+1);this.active=k;this.changed();return}
-  this.stroke(x,y)}
- stroke(x,y){if(this.run||this.active<0)return;const i=this.at(x,y),k=this.active,p=this.paths[k];if(i<0||!p.length)return
-  const head=p[p.length-1];if(i===head)return
-  if(p.includes(i)){this.paths[k]=p.slice(0,p.indexOf(i)+1);this.changed();return}
-  if(threadLinked(p,k)||!threadNear(head,i))return
-  const e=this.endOf(i);if(e>=0&&(e!==k||i===p[0]))return
-  // a thread pushed through another cuts that one short where it crossed
-  const o=this.owner(i);if(o>=0&&o!==k)this.paths[o]=this.paths[o].slice(0,this.paths[o].indexOf(i))
-  p.push(i);this.g.fx(e===k?'ember':'move');this.changed()}
- changed(){this.changes++
-  if(threadsSolved(this.paths)){this.run={t:0};this.active=-1;this.g.fx('rune');this.say('');return}
-  const linked=this.paths.filter((p,k)=>threadLinked(p,k)).length,filled=this.paths.reduce((a,p)=>a+p.length,0)
-  if(linked===4)this.say(this.tr('Every valve is joined, but some channels run dry. The loom will not turn.','Semua katup sudah tersambung, tapi masih ada saluran yang kering. Alat tenunnya nggak mau berputar.'))
-  else if(this.changes>=40&&this.changes%20===0)this.say(this.tr('Daffa: The corners can only be filled one way. Start where a thread has no choice.','Daffa: Sudut-sudutnya cuma bisa diisi satu cara. Mulai dari tempat yang benangnya nggak punya pilihan.'))
-  else if(filled<THREADS.cols*THREADS.rows)this.say('')}
- tick(dt){if(this.run){this.run.t+=dt;if(this.run.t>1.6&&!this.finishing)this.win(['The loom shudders and turns. Every thread runs out of the city, and every one of them ends in a village.','Alat tenun bergetar lalu berputar. Semua benang mengalir keluar dari kota, dan semuanya berakhir di desa.'])}}
- draw(c){const V=THREAD_VIEW,t=this.t,N=THREADS.cols,cx=i=>V.x+(i%N)*V.cell+V.cell/2,cy=i=>V.y+Math.floor(i/N)*V.cell+V.cell/2,run=this.run?Math.min(1,this.run.t/1.2):0
-  // dark masonry around the channel bed
-  R(c,'#10161a',0,0,W,H);for(let y=0;y<H;y+=8)for(let x=(y/8)%2*8;x<W;x+=16){const h=hash(x*31+y*7);R(c,h>.5?'#161e22':'#131a1e',x,y,15,7)}
-  R(c,BRASS[0],V.x-4,V.y-4,N*V.cell+8,THREADS.rows*V.cell+8);R(c,BRASS[2],V.x-3,V.y-3,N*V.cell+6,1)
-  // the channels: dark water, a slow glint running along each
-  for(let i=0;i<N*THREADS.rows;i++){const x=V.x+(i%N)*V.cell,y=V.y+Math.floor(i/N)*V.cell,hot=this.hover&&this.at(...this.hover)===i
-   R(c,'#0a1216',x,y,V.cell,V.cell);R(c,hot?'#1c3440':'#12242c',x+1,y+1,V.cell-2,V.cell-2)
-   const w=Math.floor((t*6+i*3)%18);R(c,'rgba(140,200,220,.16)',x+3+w%14,y+6+(i%3)*5,4,1)}
-  // the threads: a glow, a bright core, and once the loom runs, beads of light flowing from the city outward
-  this.paths.forEach((p,k)=>{if(!p.length)return;const col=THREAD_COL[k],linked=threadLinked(p,k)
-   for(const [w,a] of [[7,linked?.28:.16],[3,.9]]){c.strokeStyle=col;c.globalAlpha=a;c.lineWidth=w;c.lineCap='round';c.lineJoin='round';c.beginPath();p.forEach((v,j)=>j?c.lineTo(cx(v),cy(v)):c.moveTo(cx(v),cy(v)));if(p.length===1)c.lineTo(cx(p[0])+.1,cy(p[0]));c.stroke()}
-   c.globalAlpha=1;c.lineWidth=1
-   if(run&&linked){const q=p[0]===THREADS.pairs[k][0]?p:p.slice().reverse()
-    for(let b=0;b<3;b++){const s=((t*2.2+b*q.length/3)%q.length),j=Math.floor(s),f=s-j,a=q[j],n=q[Math.min(q.length-1,j+1)];R(c,'#fffbe6',cx(a)+(cx(n)-cx(a))*f-1,cy(a)+(cy(n)-cy(a))*f-1,3,3)}}})
-  // valves and receiving plates
-  c.font='8px Pixel';c.textAlign='center'
-  THREADS.pairs.forEach(([a,b],k)=>{const col=THREAD_COL[k],on=this.active===k
-   c.fillStyle='rgba(0,0,0,.5)';c.beginPath();c.arc(cx(a)+1,cy(a)+2,9,0,7);c.fill();c.fillStyle=on?BRASS[4]:BRASS[2];c.beginPath();c.arc(cx(a),cy(a),9,0,7);c.fill();c.fillStyle='#1a1208';c.beginPath();c.arc(cx(a),cy(a),6,0,7);c.fill()
-   c.fillStyle=col;c.beginPath();c.arc(cx(a),cy(a),4+(on?Math.sin(t*8)*.8:0),0,7);c.fill();R(c,'#fffbe6',cx(a)-2,cy(a)-2,2,2)
-   R(c,'rgba(0,0,0,.5)',cx(b)-9,cy(b)-6,20,14);R(c,BRASS[1],cx(b)-10,cy(b)-8,20,15);R(c,BRASS[3],cx(b)-9,cy(b)-7,18,1);R(c,col,cx(b)-9,cy(b)+4,18,2)
-   c.fillStyle='#1a1208';c.fillText(THREAD_TO[k][0],cx(b),cy(b)+2)
-   // the labels in the margins: where each thread starts, where it ends, and once it runs, what it carries
-   const ly=V.y+Math.floor(a/N)*V.cell,ry=V.y+Math.floor(b/N)*V.cell
-   c.textAlign='right';c.fillStyle=col;c.fillText(this.tr(...THREAD_FROM[k]),V.x-8,ly+11)
-   if(run){c.globalAlpha=run;c.fillStyle='#d8ccb0';c.fillText(this.tr(...THREAD_CARRY[k]),V.x-8,ly+20);c.globalAlpha=1}
-   c.textAlign='left';c.fillStyle=col;c.fillText(THREAD_TO[k][0],V.x+N*V.cell+8,ry+11);c.fillStyle='#a89878';c.fillText(this.tr(THREAD_TO_EN[k][1],THREAD_TO[k][1]),V.x+N*V.cell+8,ry+20);c.textAlign='center'})
-  // a dead thread, frayed: the line that was spent before any of these
-  c.textAlign='left';c.fillStyle='#5a5a56';c.fillText(this.tr('7-A · SPENT','7-A · HABIS'),V.x+N*V.cell+12,V.y+11);for(let k=0;k<4;k++)R(c,'#4a4a46',V.x+N*V.cell+3+k,V.y+3+k*2,1,2)
-  c.textAlign='center';c.fillStyle='#8a7a5a';c.fillText(this.tr('THE CITY','KOTA'),46,V.y-12);c.fillText(this.tr('THE LINES','JALUR'),V.x+N*V.cell+34,V.y-12)
-  const filled=this.paths.reduce((a,p)=>a+p.length,0);c.fillStyle='#a89878';c.fillText(this.tr('channels ','saluran ')+filled+' / '+N*THREADS.rows,V.x+N*V.cell/2,H-30)
-  if(run){c.fillStyle=`rgba(255,240,200,${.15*run*(1+Math.sin(t*5))})`;c.fillRect(V.x,V.y,N*V.cell,THREADS.rows*V.cell)}
  }
 }
 

@@ -46,16 +46,6 @@ import {INK,inkLight,inkSolved,inkSearch,onPage} from '../dist/capital-puzzles.j
  assert.ok(INK.blocks.every(([x,y])=>!onPage(x,y))&&INK.lenses.every(([x,y])=>!onPage(x,y)),'nothing stands on the page')
  const glare=inkLight(lamp,turns.map((t,i)=>i===1?1-t:t));assert.notEqual(glare.end,'name')
  console.log('PASS Erased Ink: '+configs+' desk settings, '+solutions.length+' read the name, by one route of '+path.length+' squares in '+moves+' changes')}
-// Threads of the Flow: exactly one way fills the loom, even letting a thread touch itself; each city valve sits on the
-// city side and each receiving line on the far side; a solution passes the rules and a broken one does not.
-import {THREADS,threadsSolved,threadsSearch} from '../dist/capital-puzzles.js'
-{const K=THREADS,{count,solution}=threadsSearch()
- assert.equal(count,1,'one way to lay the threads');assert.ok(threadsSolved(solution))
- assert.ok(K.pairs.every(([a,b])=>a%K.cols<=1&&b%K.cols>=K.cols-2),'valves on the city side, lines on the far side')
- assert.equal(new Set(K.pairs.flat()).size,K.pairs.length*2)
- assert.ok(!threadsSolved(solution.map((p,i)=>i?p:p.slice(0,-1))),'an unfinished thread does not run the Engine')
- const gap=solution.map(p=>p.slice());gap[0]=[0,1];assert.ok(!threadsSolved(gap))
- console.log('PASS Threads of the Flow: '+K.cols+'×'+K.rows+' loom, '+K.pairs.length+' threads, one way to fill it ('+solution.map(p=>p.length).join('+')+' squares)')}
 // Second Seal: of every way to lay four of the six things under the four questions, one answers all four truly.
 import {SEAL,sealSolved,sealSearch} from '../dist/capital-puzzles.js'
 {const {placements,solved}=sealSearch()
