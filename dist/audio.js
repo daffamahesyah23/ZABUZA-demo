@@ -2,8 +2,8 @@
 // are synthesized here so dialogue, weather, footsteps, and music can mix separately.
 const cues = {
   forge:'forge',dawn:'hillside',ferrybank:'hillside',everwold:'everwold',cave1:'caves',cave2:'caves',cave3:'caves',supplies:'supplies',arunika:'arunika',arunikaHomes:'arunika',arunikaWater:'arunika',arunikaForge:'arunika',arunikaDistrict:'abandoned',heartwood:'underroot',heartwoodShrine:'underroot',heartwoodScales:'underroot',heartwoodWorks:'underroot',heartwoodPath:'heartwood',chamber:'rootbound',sealed:'first-seal',overlook:'overlook',
-  // Chapter III: interim cues until its own score is written (CHAPTER_III.md A9).
-  royalroad:'hillside',sendang:'arunika',sendangSpring:'arunika',capitalGate:'overlook',capitalSquare:'overlook',capitalHealing:'overlook',capitalArchive:'supplies',engineChannels:'underroot',engineThreads:'underroot',engineSeal:'first-seal',palaceThrone:'rootbound',palacePrison:'abandoned',capitalNight:'promise',
+  // Chapter III has its own score; the night outside the walls returns to the campfire theme of the first night.
+  royalroad:'royalroad',sendang:'sendang',sendangSpring:'sendang',capitalGate:'capital',capitalSquare:'capital',capitalHealing:'capital',capitalArchive:'archive',engineChannels:'engine',engineThreads:'engine',engineSeal:'engine',palaceThrone:'crown',palacePrison:'givers',capitalNight:'promise',
   menu: 'promise', title: 'promise', bedroom: 'morning', village: 'morning',
   tree: 'lonely-minutes', healer: 'ash', shop: 'legend', meadow: 'meadow', ridge: 'meadow', trail: 'meadow',
   exterior: 'sanctuary', sequence: 'sanctuary', light: 'sanctuary', passage: 'sanctuary',

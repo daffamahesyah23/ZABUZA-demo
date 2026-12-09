@@ -4,7 +4,7 @@ import {RushLesson} from './capital-lesson.js'
 import {SpringBoard,YardBoard,DialBoard,CatalogueBoard,InkBoard,ThreadsBoard,SealBoard} from './capital-boards.js'
 import {SecondSeal,drawOpenSeal} from './second-seal.js'
 import {drawCapitalProp} from './capital-art.js'
-import {Crown,THRONE,drawConduit,drawCrownFrame} from './crown.js'
+import {Crown,THRONE,CAST_TIP,drawConduit,drawCrownFrame} from './crown.js'
 import {drawProp} from './props.js'
 const $=id=>document.getElementById(id)
 // Pak Tarno's cart at the Puspakencana grain yard, where it stops for the guard, and where they climb out above.
@@ -85,11 +85,19 @@ export class Capital{
     if(r&&r.phase!=='board'&&r.phase!=='climb')g.render.actor('tarno',x+41,gy,r.phase==='check'?'idle':'walk',1)}}
   if(s.scene==='palaceThrone'){if(this.crown)this.crown.draw(c,t);else for(const x of [250,560,1010])drawConduit(c,x,gy,t,{live:false})
    // the threads the Crown shows them as he takes the floor: from his staff to each conduit's lily
-   const r=this.f.ride;if(r?.threads&&this.crown){const cr=this.crown,sx=cr.x+cr.face*-2,sy=cr.y-82;for(const [i,k] of cr.conduits.entries()){const a=Math.max(0,Math.min(1,(r.threads-i*.3)/.3));if(!a)continue
+   const r=this.f.ride;if(r?.threads&&this.crown){const cr=this.crown,[tx,ty]=CAST_TIP[cr.turnPose?.[0]==='cast'?cr.turnPose[1]:4],sx=cr.x+cr.face*tx,sy=cr.y+ty
+   // the staff's lily glows where the threads leave it
+   {const gr=c.createRadialGradient(sx+1,sy+1,1,sx+1,sy+1,10);gr.addColorStop(0,`rgba(255,255,255,${.7*Math.min(1,r.threads*3)})`);gr.addColorStop(1,'rgba(255,255,255,0)');c.save();c.globalCompositeOperation='lighter';c.fillStyle=gr;c.fillRect(sx-9,sy-9,20,20);c.restore()}
+   for(const [i,k] of cr.conduits.entries()){const a=Math.max(0,Math.min(1,(r.threads-i*.3)/.3));if(!a)continue
     const pt=u=>[Math.round(sx+(k.x-sx)*u),Math.round(sy+(gy-82-sy)*u-Math.sin(Math.PI*u)*30)]
-    for(let u=0;u<=a;u+=.012){const [x,y]=pt(u);c.fillStyle='#3a1a10';c.fillRect(x-1,y-1,4,4)}
-    for(let u=0;u<=a;u+=.012){const [x,y]=pt(u);c.fillStyle=(u*60-g.time*24|0)%4?'#e0bd6a':'#fffaf0';c.fillRect(x,y,2,2)}
-    if(a<1){const [x,y]=pt(a);c.fillStyle='#ffffff';c.fillRect(x-1,y-1,4,4)}}}}
+    // a soft white glow, a white outline, and a yellow-white core that shimmers toward the lily
+    const step=1/(Math.abs(k.x-sx)+Math.abs(gy-82-sy)+40)
+    c.save();c.globalCompositeOperation='lighter'
+    for(let u=0;u<=a;u+=step*2){const [x,y]=pt(u);c.fillStyle='rgba(255,255,255,.035)';c.fillRect(x-4,y-4,10,10)}
+    c.restore()
+    for(let u=0;u<=a;u+=step){const [x,y]=pt(u);c.fillStyle='rgba(255,255,255,.8)';c.fillRect(x-1,y-1,4,4)}
+    for(let u=0;u<=a;u+=step){const [x,y]=pt(u);c.fillStyle=(u*60-g.time*24|0)%4?'#fff1b8':'#fffdf2';c.fillRect(x,y,2,2)}
+    if(a<1){const [x,y]=pt(a),gr=c.createRadialGradient(x+1,y+1,1,x+1,y+1,12);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(1,'rgba(255,255,255,0)');c.save();c.globalCompositeOperation='lighter';c.fillStyle=gr;c.fillRect(x-11,y-11,24,24);c.restore();c.fillStyle='#ffffff';c.fillRect(x-1,y-1,4,4)}}}}
   if(s.scene==='palacePrison'&&s.flags.iii_crown){c.save();c.filter='brightness(0.7) sepia(0.2)';drawCrownFrame(c,'chained',Math.floor(t*2.5)%4,CELL.x,CELL.floor,-1);c.restore()
    const r=this.f.ride,k=r?.door!=null?r.door:s.flags.iii_lock?1:0;if(k>0)this.drawDoor(c,k)}
   if(s.scene==='capitalNight'){drawProp(c,'campfire',330,gy,{time:t,active:true});const k=.3+.06*Math.sin(t*9)+.04*Math.sin(t*23),gr=c.createRadialGradient(330,gy-10,2,330,gy-10,60);gr.addColorStop(0,`rgba(255,170,90,${k})`);gr.addColorStop(1,'rgba(255,170,90,0)');c.save();c.globalCompositeOperation='lighter';c.fillStyle=gr;c.fillRect(270,gy-70,120,80);c.restore()}

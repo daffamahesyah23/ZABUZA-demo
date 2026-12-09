@@ -132,11 +132,56 @@ SCORES = {
          "Gb2/Gb3 Bb3 Db4 F4", "Ab2/Ab3 C4 Eb4 F4", "Eb2/G3 Bb3 C4 Eb4", "F2/F3 A3 C4 Eb4"],
         ["F4:1 Bb4:1 D5:2", "C5:1.5 A4:.5 F4:2", "G4:1 Bb4:1 D5:1 F5:1", "Eb5:3 r:1",
          "Db5:1.5 Bb4:.5 F5:2", "Eb5:1 C5:1 Ab4:2", "Bb4:1 C5:1 Eb5:1 G5:1", "F5:3 r:1"]),
+    # ---- Chapter III: The Unwilting Crown ----
+    # The Old Royal Road: a horn in A mixolydian over a walking lute, two travellers with somewhere to be.
+    "royalroad": (100, 4, "horn", "lute",
+        ["A2/E3 A3 C#4 E4", "G2/D3 G3 B3 D4", "D3/F#3 A3 D4 E4", "A2/E3 G3 C#4 E4",
+         "F#2/A3 C#4 E4 F#4", "D3/F#3 A3 C#4 E4", "G2/B3 D4 E4 G4", "E2/G#3 B3 D4 E4"],
+        ["E4:1 A4:1 C#5:1.5 B4:.5", "D5:2 B4:1 G4:1", "A4:1 D5:1 F#5:1 E5:1", "E5:2 r:1 C#5:1",
+         "C#5:1.5 E5:.5 F#5:1 E5:1", "D5:1 C#5:1 A4:2", "B4:1 D5:1 G5:1 E5:1", "E5:3 r:1"]),
+    # Sendang: a flute and harp in E aeolian, three-four; the spring village that now pays for the city.
+    "sendang": (76, 3, "flute", "harp",
+        ["E2/B3 E4 F#4 G4", "C3/G3 C4 E4 G4", "A2/A3 C4 E4 G4", "B2/F#3 A3 B3 D#4",
+         "E2/G3 B3 D4 E4", "G2/G3 B3 D4 F#4", "A2/E3 A3 C4 E4", "B2/F#3 A3 B3 D#4"],
+        ["B4:1.5 G4:.5 E5:1", "E5:2 D5:1", "C5:1 E5:1 A4:1", "B4:2 r:1",
+         "G5:1.5 F#5:.5 E5:1", "D5:1 B4:2", "C5:1 A4:1 E5:1", "D#5:2 r:1"]),
+    # Puspakencana: a gilded court waltz in E flat that keeps turning to C flat, the capital beautiful and wrong.
+    "capital": (88, 3, "strings", "harp",
+        ["Eb2/G3 Bb3 D4 Eb4", "Ab2/Ab3 C4 Eb4 G4", "Bb2/F3 Bb3 D4 F4", "Eb2/G3 Bb3 Eb4 G4",
+         "Cb3/Gb3 Cb4 Eb4 Gb4", "Ab2/Ab3 C4 Eb4 F4", "F2/A3 C4 Eb4 F4", "Bb2/F3 Ab3 Bb3 D4"],
+        ["G5:1 Bb5:1 G5:1", "Eb5:2 C5:1", "D5:1 F5:1 Bb5:1", "G5:2 r:1",
+         "Gb5:1 Eb5:1 Cb5:1", "C5:2 Ab4:1", "A4:1 C5:1 Eb5:1", "D5:2 r:1"]),
+    # The Royal Archive: a breathy vessel flute in D dorian over sparse marimba and a clock that never stops.
+    "archive": (66, 4, "bottle", "marimba",
+        ["D2/A3 C4 E4 F4", "G2/A3 B3 D4 F4", "C3/G3 C4 E4 G4", "A2/G3 A3 C4 E4",
+         "Bb2/F3 A3 D4 F4", "G2/F3 Bb3 D4 E4", "E2/G#3 B3 D4 E4", "A2/G3 A3 C#4 E4"],
+        ["r:1 A4:1 C5:1 D5:1", "B4:3 r:1", "r:1 E5:1 D5:1 C5:1", "A4:3 r:1",
+         "r:1 F5:1.5 E5:.5 D5:1", "D5:2 Bb4:2", "G#4:1 B4:1 D5:1 E5:1", "C#5:3 r:1"]),
+    # The Engine: a low cello in F sharp phrygian over a marimba ostinato that runs like a mill, toms and ticks.
+    "engine": (104, 4, "cello", "marimba",
+        ["F#2/C#3 F#3 A3 C#4", "G2/D3 G3 B3 D4", "F#2/C#3 F#3 A3 C#4", "E2/B2 E3 G3 B3",
+         "D2/A2 D3 F#3 A3", "E2/B2 E3 G3 B3", "G2/D3 G3 B3 D4", "C#2/G#2 C#3 E#3 G#3"],
+        ["F#3:1.5 G3:.5 A3:1 F#3:1", "G3:2 B3:1 D4:1", "C#4:1.5 B3:.5 A3:1 G3:1", "F#3:3 r:1",
+         "A3:1 D4:1 F#4:1.5 E4:.5", "E4:2 G3:2", "B3:1 D4:1 G4:1 F#4:1", "E#4:3 r:1"]),
+    # The Crown: a horn in C minor that turns the capital's waltz into a march, kettledrums, toms and a driving bass.
+    "crown": (132, 4, "horn", "strings",
+        ["C2/G3 C4 Eb4 G4", "Ab1/Ab3 C4 Eb4 G4", "Bb1/F3 Bb3 D4 F4", "G1/G3 B3 D4 F4",
+         "C2/G3 C4 Eb4 G4", "Db2/Ab3 Db4 F4 Ab4", "Ab1/Ab3 C4 Eb4 F4", "G1/G3 B3 D4 F4"],
+        ["G4:.5 C5:.5 Eb5:1 D5:.5 C5:.5 G4:1", "Ab4:1.5 C5:.5 Eb5:1 G5:1", "F5:1 D5:.5 Bb4:.5 F5:1 D5:1", "B4:2 G4:1 D5:1",
+         "Eb5:.5 G5:.5 C6:1 Bb5:.5 G5:.5 Eb5:1", "Db5:1.5 F5:.5 Ab5:2", "G5:.75 F5:.25 Eb5:1 C5:1 Eb5:1", "D5:2 B4:1 r:1"]),
+    # The Givers' Prison: a cello lament in B flat minor over bells, three-four, for the ones who were struck out.
+    "givers": (56, 3, "cello", "bell",
+        ["Bb1/F3 Bb3 Db4 F4", "Gb2/Gb3 Bb3 Db4 F4", "Eb2/Gb3 Bb3 Db4 Eb4", "F2/F3 A3 C4 Eb4",
+         "Bb1/F3 Bb3 Db4 F4", "Db2/F3 Ab3 Db4 F4", "Gb2/Gb3 Bb3 Eb4 F4", "F2/F3 A3 C4 F4"],
+        ["F4:2 Db4:1", "Bb3:2 r:1", "Eb4:1 Gb4:1 F4:1", "A3:2 r:1",
+         "F4:1 Bb4:1.5 Ab4:.5", "F4:3", "Gb4:1 F4:1 Eb4:1", "C4:2 r:1"]),
 }
 
 CHAPTER_TWO = ('hillside','everwold','caves','supplies','forge','heartwood','underroot','rootbound','first-seal','overlook')
+CHAPTER_THREE = ('royalroad','sendang','capital','archive','engine','crown','givers')
 # Sustained string pads under the Chapter II cues.
-PADS = {'everwold':.024,'caves':.03,'supplies':.034,'forge':.03,'heartwood':.042,'underroot':.03,'rootbound':.036,'first-seal':.03,'overlook':.05}
+PADS = {'everwold':.024,'caves':.03,'supplies':.034,'forge':.03,'heartwood':.042,'underroot':.03,'rootbound':.036,'first-seal':.03,'overlook':.05,
+        'royalroad':.026,'sendang':.03,'capital':.04,'archive':.026,'engine':.03,'crown':.04,'givers':.036}
 # Struck percussion: (beat offset, velocity, kind) for every bar.
 PERCUSSION = {
     'supplies':[(0,.1,'snare'),(.75,.04,'snare'),(1,.06,'snare'),(2,.09,'snare'),(2.75,.04,'snare'),(3,.06,'snare')],
@@ -144,6 +189,11 @@ PERCUSSION = {
     'rootbound':[(0,.32,'tom'),(.75,.14,'tom'),(1.5,.22,'tom'),(2,.3,'tom'),(2.75,.14,'tom'),(3,.18,'tom'),(3.5,.12,'tom'),(1,.07,'snare'),(3,.09,'snare')],
     'overlook':[(0,.12,'timpani')],
     'caves':[],
+    'royalroad':[(0,.07,'tom'),(2,.05,'tom')],
+    'capital':[(0,.09,'timpani')],
+    'archive':[(0,.05,'tick'),(1,.035,'tick'),(2,.045,'tick'),(3,.035,'tick')],
+    'engine':[(0,.16,'tom'),(1.5,.1,'tom'),(2,.13,'tom'),(1,.05,'tick'),(3,.05,'tick'),(3.5,.03,'tick')],
+    'crown':[(0,.2,'timpani'),(0,.26,'tom'),(.75,.12,'tom'),(1.5,.2,'tom'),(2,.26,'tom'),(2.75,.12,'tom'),(3.5,.14,'tom'),(1,.08,'snare'),(3,.1,'snare')],
 }
 
 
@@ -210,6 +260,9 @@ def render(key, spec, folder):
         elif kind == 'snare':
             hit = sosfilt(butter(2,[900,5200],fs=RATE,btype='band',output='sos'),rng.normal(size=len(t)))*np.exp(-t*26)*1.6
             hit += .3*np.sin(TAU*190*t)*np.exp(-t*30)
+        elif kind == 'tick':
+            hit = sosfilt(butter(2,[2400,6000],fs=RATE,btype='band',output='sos'),rng.normal(size=len(t)))*np.exp(-t*90)*2.2
+            hit += .5*np.sin(TAU*1650*t)*np.exp(-t*70)
         elif kind == 'anvil':
             hit = sum(a*np.sin(TAU*f*t)*np.exp(-t*d) for f,a,d in ((1870,1,6),(2710,.6,8),(4130,.35,11),(5590,.2,15),(980,.25,5)))
         else:
@@ -225,8 +278,8 @@ def render(key, spec, folder):
         bass, chord = chords[n].split('/')
         harmony = chord.split()
         dynamics = .87+.13*np.sin(np.pi*(i+.5)/bars)
-        play(base, 'piano' if key == 'hillside' else 'cello' if key in {'ash','legend','sanctuary','guardian','meadow','abandoned','arunika',*CHAPTER_TWO} else 'piano',bass, meter*.86,.135*dynamics,-.15)
-        if key == 'rootbound':
+        play(base, 'piano' if key == 'hillside' else 'cello' if key in {'ash','legend','sanctuary','guardian','meadow','abandoned','arunika',*CHAPTER_TWO,*CHAPTER_THREE} else 'piano',bass, meter*.86,.135*dynamics,-.15)
+        if key in ('rootbound','crown'):
             for off in (0,.5,1,1.5,2,2.5,3,3.5):
                 play(base+off,'cello',note_number(bass)+12,.3,.09,-.4)
         if key == 'guardian':
@@ -297,10 +350,17 @@ def render(key, spec, folder):
             'underroot':[(0,3),(2.5,1)] if n%2==0 else [(1,2),(3,0)],
             'rootbound':[(0,0),(.5,1),(1,2),(1.5,1),(2,3),(2.5,2),(3,1),(3.5,2)],
             'first-seal':[(0,3),(1.5,1)] if n%2==0 else [(1,2)],
-            'overlook':[(0,0),(1,1),(1.5,2),(2,3),(3,2)]
+            'overlook':[(0,0),(1,1),(1.5,2),(2,3),(3,2)],
+            'royalroad':[(0,0),(.5,2),(1,1),(1.5,3),(2,0),(2.5,2),(3,1),(3.5,2)],
+            'sendang':[(0,0),(.5,2),(1,1),(1.5,3),(2,2),(2.5,1)],
+            'capital':[(1,1),(1,2),(2,1),(2,3)] if n%2==0 else [(1,0),(1,2),(2,1),(2,2),(2.5,3)],
+            'archive':[(0,0),(1,2),(2,1),(3,3)] if n%2==0 else [(.5,1),(2,3)],
+            'engine':[(0,0),(.5,2),(1,1),(1.5,2),(2,0),(2.5,2),(3,1),(3.5,3)],
+            'crown':[(0,1),(.75,0),(1.5,2),(2,0),(3,2),(3.5,1)],
+            'givers':[(0,3),(1.5,1)] if n%2==0 else [(1,2)]
         }[key]
         for off,j in figures:
-            play(base+off,comp,harmony[j],.67 if comp!='bell' else 1.2, .10 if key in ('guardian','rootbound') else .06 if key in ('caves','first-seal') else .083, -.38+j*.20)
+            play(base+off,comp,harmony[j],.67 if comp!='bell' else 1.2, .10 if key in ('guardian','rootbound','crown') else .06 if key in ('caves','first-seal','givers','archive') else .083, -.38+j*.20)
 
         pos = 0
         for event in lines[n].split():
@@ -312,11 +372,11 @@ def render(key, spec, folder):
                     # every sound comes back a little late: the phrase again, a beat and a half behind, far away
                     play(base+pos+1.5,lead,pitch,span*.8,.06*dynamics,.7)
                     play(base+pos+3,lead,pitch,span*.6,.025*dynamics,-.7)
-                if i>=len(chords) and key in ('meadow','guardian','legend','heartwood','overlook','everwold') and span>=1:
+                if i>=len(chords) and key in ('meadow','guardian','legend','heartwood','overlook','everwold','royalroad','capital','crown') and span>=1:
                     play(base+pos+.035,'flute',note_number(pitch)+12,span*.8,.049,.32)
             pos += span
         assert abs(pos-meter) < .01, (key, n, pos)
-        if i>=len(chords) and key in ('morning','lonely-minutes','promise','ash','arunika','hillside','first-seal'):
+        if i>=len(chords) and key in ('morning','lonely-minutes','promise','ash','arunika','hillside','first-seal','sendang','givers'):
             play(base+meter-.5,'harp',harmony[(n+1)%4],.4,.065,.66)
 
     # Circular early reflections preserve the tail over the exact loop boundary.

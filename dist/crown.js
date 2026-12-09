@@ -22,6 +22,8 @@ function glow(c,x,y,r,a,rgb='255,226,150'){if(a<=0)return;const g=c.createRadial
 // The king's head for the dialogue portrait, cut from the atlas's first idle frame.
 export function drawCrownPortrait(c,size=50){if(!sheet.complete||!sheet.naturalWidth)return;c.save();c.imageSmoothingEnabled=false
  c.fillStyle='#2a1418';c.fillRect(0,0,size,size);c.drawImage(sheet,AX-13,AY-66,26,26,0,0,size,size);c.restore()}
+// Where the staff's lily blooms in each frame of the cast row (from tools/paint_crown.py), from the feet, facing right.
+export const CAST_TIP=[[13,-65],[10,-72],[7,-80],[6,-84],[6,-83],[6,-84],[6,-83],[8,-76]]
 // One frame of the atlas at a foot position. `white` draws the hit flash.
 let flashSheet=null
 function whiteSheet(){if(flashSheet||!sheet.complete||!sheet.naturalWidth||typeof document==='undefined')return flashSheet
