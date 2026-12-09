@@ -1,6 +1,6 @@
 // Chapter III boards (CHAPTER_III.md §5), painted procedurally on a 320×204 canvas in the shared board frame.
 // Rules live in capital-puzzles.js so tests/capital-rules.mjs can check them.
-import {SPRING,pour,springSolved,YARD,reach,slide,yardSolved,cells,INK,inkLight,SEAL,sealRight} from './capital-puzzles.js'
+import {SPRING,pour,springSolved,YARD,reach,slide,yardSolved,cells,INK,inkLight} from './capital-puzzles.js'
 const W=320,H=204
 class CapitalBoard{
  constructor(game,o,done,k,title,help,place){
@@ -237,15 +237,6 @@ export class DialBoard extends CapitalBoard{
 }
 
 const BRASS=['#5a4218','#8a6a2a','#b08a3a','#c9a24a','#e0bd6a']
-// a 9×9 class mark: a compass for surveys, a gear for works, the lily for designations, an open hand for givers
-function mark(c,kind,x,y,col){x=Math.round(x);y=Math.round(y);const P=(a,b,w=1,h=1)=>R(c,col,x+a,y+b,w,h)
- if(kind==='survey'){P(2,0,5);P(2,8,5);P(0,2,1,5);P(8,2,1,5);P(1,1);P(7,1);P(1,7);P(7,7);P(4,2,1,3);P(3,4,3,1);P(4,6)}
- else if(kind==='works'){P(3,0,3);P(3,8,3);P(0,3,1,3);P(8,3,1,3);P(1,1,2,2);P(6,1,2,2);P(1,6,2,2);P(6,6,2,2);P(2,2,5,5);R(c,'rgba(0,0,0,.55)',x+3,y+3,3,3)}
- else if(kind==='designation'){P(4,0,1,7);P(3,1,3,1);P(1,2,2,1);P(6,2,2,1);P(0,3,1,2);P(8,3,1,2);P(1,5,2,1);P(6,5,2,1);P(2,7,5,1);P(3,8,3,1)}
- else{P(1,1,1,4);P(3,0,1,5);P(5,0,1,5);P(7,1,1,4);P(1,5,7,2);P(2,7,5,2);P(0,3,1,2)}}
-function wrap(c,text,x,y,w,lh){const words=text.split(' ');let line='',n=0
- for(const word of words){const t=line?line+' '+word:word;if(c.measureText(t).width>w&&line){c.fillText(line,x,y+n*lh);n++;line=word}else line=t}
- if(line)c.fillText(line,x,y+n*lh);return n+1}
 
 // ── ERASED INK (Royal Archive), the sunbeam desk ────────────────────────────
 // The drafting desk under the west window, seen from above. Tap the window to set its shutter (the sun comes in
@@ -301,77 +292,5 @@ export class InkBoard extends CapitalBoard{
   for(const [up,y] of [[true,50],[false,H-50]]){const on=up?this.sheet>0:this.sheet<INK.sheets-1,hv=this.hover&&this.hover[0]>=ARROW.x&&(this.hover[1]<H/2)===up
    R(c,'#1a120c',ARROW.x,y-14,ARROW.w,28);c.fillStyle=!on?'#5a4a3a':hv?BRASS[4]:BRASS[2];c.beginPath();const cx=ARROW.x+ARROW.w/2
    if(up){c.moveTo(cx,y-8);c.lineTo(cx+7,y+5);c.lineTo(cx-7,y+5)}else{c.moveTo(cx,y+8);c.lineTo(cx+7,y-5);c.lineTo(cx-7,y-5)}c.fill()}
- }
-}
-
-// ── THE SECOND SEAL (the Engine's heart) ────────────────────────────────────
-// Empu Sangga's test of truth: the round seal with its open hand, four questions carved on tablets around it, and six
-// things they have seen on the way. Tap a thing, then the question it answers; tap a placed thing to take it back.
-// The seal weighs all four at once, and tells only how many ring true.
-const SEAL_Q={maker:['Who drew the Engine, before his name was scraped away?','Siapa penggambar Engine yang namanya dikerok?'],
- carries:['Who carries what the city casts off?','Siapa yang menanggung apa yang dibuang kota?'],
- lives:['Who lives on years that are not his own?','Siapa yang hidup dari umur yang bukan miliknya?'],
- struck:['Who was struck out for giving freely?','Siapa yang dicoret karena memberi dengan tulus?']}
-const SEAL_CARD={portraits:[['Portraits of the Crown','Lukisan Sang Mahkota'],['The same face in every frame, never a day older.','Wajah yang sama di setiap bingkai, nggak menua sehari pun.']],
- survey:[['Heartwood survey','Survei Heartwood'],['A guide from Arunika, paid and sent home.','Pemandu dari Arunika, dibayar lalu dipulangkan.']],
- blueprint:[['Engine blueprint','Cetak biru Engine'],['Maker: Empu Sangga. Scraped, and still there.','Pembuat: Empu Sangga. Dikerok, tapi masih ada.']],
- dial:[['Dispatch dial','Piringan pengirim'],['“7-B: severed. Rerouted to 7-C.”','“7-B: terputus. Dialihkan ke 7-C.”']],
- receiver:[['Receiver from the spring','Penerima dari mata air'],['Brass, stamped 7-C, at the bottom of Sendang’s source pool.','Kuningan, bercap 7-C, di dasar kolam sumber Sendang.']],
- givers:[['Register of givers','Register pemberi'],['A giver who fled with her infant son. Struck out.','Seorang pemberi yang kabur bersama bayi laki-lakinya. Dicoret.']]}
-const SEAL_SHORT={portraits:['The portraits','Lukisan Mahkota'],survey:['The survey','Survei Heartwood'],blueprint:['The blueprint','Cetak biru'],dial:['The dial','Piringan'],receiver:['The receiver','Penerima 7-C'],givers:['The givers','Register pemberi']}
-const TABLETS=[{x:4,y:6},{x:212,y:6},{x:4,y:66},{x:212,y:66}],CARD_W=48,CARD_Y=132
-function sealIcon(c,k,x,y){const P=(a,b,w,h,col)=>R(c,col,x+a,y+b,w,h)
- if(k==='portraits'){P(0,0,16,18,BRASS[2]);P(2,2,12,14,'#3a2a2a');P(5,4,6,6,'#d8b890');P(4,10,8,6,'#7a2a30');P(5,2,6,2,BRASS[4])}
- else if(k==='survey'){P(1,0,14,18,'#7a2a30');P(2,1,12,16,'#9a3a40');P(4,4,8,1,'#e0c090');P(4,7,8,1,'#e0c090');P(4,10,6,1,'#e0c090')}
- else if(k==='blueprint'){P(0,1,16,16,'#e8dcc0');P(2,4,12,1,INKBLUE);P(3,4,1,8,INKBLUE);P(3,12,10,1,INKBLUE);P(8,4,1,5,INKBLUE);P(2,14,12,2,'#c2b28e')}
- else if(k==='dial'){c.fillStyle=BRASS[1];c.beginPath();c.arc(x+8,y+9,8,0,7);c.fill();c.fillStyle='#efe4cc';c.beginPath();c.arc(x+8,y+9,6,0,7);c.fill();P(8,4,1,5,'#2a1c14');P(8,9,3,1,'#2a1c14');P(6,13,4,2,'#7ae08a')}
- else if(k==='receiver'){P(2,4,12,12,BRASS[1]);P(3,5,10,10,BRASS[3]);P(6,0,4,4,BRASS[2]);P(5,8,6,4,'#2a1c14');P(3,15,10,2,'rgba(60,150,150,.8)')}
- else{P(1,0,14,18,'#2a3a5a');P(2,1,12,16,'#3a4e74');mark(c,'register',x+4,y+4,'#e0c090')}}
-export class SealBoard extends CapitalBoard{
- constructor(g,o,done){super(g,o,done,'seal',['The Second Seal','Segel Kedua'],
-  ['Four questions are carved around the seal, in the same hand as the Hall of the Givers. Answer each with something you have seen on the way: tap a thing, then its question. Tap a placed thing to take it back. The seal weighs all four answers at once.',
-   'Empat pertanyaan terukir di sekeliling segel, dengan tulisan tangan yang sama seperti di Aula Para Pemberi. Jawab masing-masing dengan sesuatu yang sudah kalian lihat di perjalanan: ketuk satu benda, lalu pertanyaannya. Ketuk benda yang sudah dipasang untuk mengambilnya lagi. Segel menimbang keempat jawaban sekaligus.'],
-  ['Beneath Puspakencana','Di Bawah Puspakencana']);this.hold=3}
- reset(){this.placed=[null,null,null,null];this.sel=null;this.tries=0;this.weigh=null;this.open=null}
- cardAt(x,y){return y>=CARD_Y&&y<CARD_Y+64?SEAL.cards.findIndex((_,i)=>x>=4+i*52&&x<4+i*52+CARD_W):-1}
- tabletAt(x,y){return TABLETS.findIndex(T=>x>=T.x&&x<T.x+104&&y>=T.y&&y<T.y+56)}
- tap(x,y){if(this.weigh||this.open)return
-  const ci=this.cardAt(x,y)
-  if(ci>=0){const k=SEAL.cards[ci];if(this.placed.includes(k)){this.placed[this.placed.indexOf(k)]=null;this.sel=k}else this.sel=this.sel===k?null:k
-   this.g.fx('paper');this.say(this.sel?this.tr(...SEAL_CARD[this.sel][1]):'');return}
-  const ti=this.tabletAt(x,y);if(ti<0)return
-  if(!this.sel){if(this.placed[ti]){this.placed[ti]=null;this.g.fx('pipe-turn')}return}
-  const was=this.placed.indexOf(this.sel);if(was>=0)this.placed[was]=null
-  this.placed[ti]=this.sel;this.sel=null;this.g.fx('stone');this.say('')
-  if(this.placed.every(Boolean)){this.weigh={t:0,right:sealRight(this.placed).filter(Boolean).length};this.tries++;this.g.fx('rumble')}}
- tick(dt){const w=this.weigh
-  if(w){w.t+=dt;if(w.t>1.1){this.weigh=null
-   if(w.right===4){this.open={t:0};this.g.fx('rune')}
-   else{this.g.fx('wrong');this.say(this.tr(`The seal holds. ${w.right} of the four ring true.`,`Segelnya bertahan. ${w.right} dari empat jawaban berdengung benar.`)+(this.tries>=3?this.tr(' Daffa: What did each place show us? The archive, the spring, the square…',' Daffa: Tiap tempat nunjukin kita apa? Arsip, mata air, alun-alun…'):''))}}}
-  if(this.open){this.open.t+=dt;if(this.open.t>1.4&&!this.finishing)this.win(['The four answers ring true together. The open hand on the seal begins to glow.','Keempat jawaban berdengung bersama. Tangan terbuka di segel mulai bercahaya.'])}}
- draw(c){const t=this.t,w=this.weigh,glow=this.open?Math.min(1,this.open.t/1.2):0,shake=w?Math.round(Math.sin(t*60)*Math.min(1,w.t*2)):0
-  R(c,'#14110e',0,0,W,H);for(let y=0;y<126;y+=9)for(let x=(y/9)%2*10;x<W;x+=20){const h=hash(x*13+y*29);R(c,h>.5?'#1d1915':'#191612',x,y,19,8)}
-  // the seal: a ring of dressed stone, the disc, the open hand at its crown, four runes that answer the tablets
-  const sx=160+shake,sy=66
-  c.fillStyle='#2a2520';c.beginPath();c.arc(sx,sy,50,0,7);c.fill();c.fillStyle='#4a4238';c.beginPath();c.arc(sx,sy,47,0,7);c.fill();c.fillStyle='#2e2924';c.beginPath();c.arc(sx,sy,40,0,7);c.fill()
-  c.fillStyle='#3a342c';c.beginPath();c.arc(sx,sy,38,0,7);c.fill()
-  for(let a=0;a<24;a++){const r=a*Math.PI/12;R(c,'#5a5246',sx+Math.cos(r)*44-1,sy+Math.sin(r)*44-1,2,2)}
-  mark(c,'register',sx-4,sy-50,glow?'#fff2c0':'#8a8070');R(c,'#2a2520',sx-7,sy-53,1,1)
-  const RUNES=[[-30,-24],[30,-24],[-30,24],[30,24]]
-  RUNES.forEach(([dx,dy],i)=>{const on=this.placed[i],lit=glow||(w&&w.t>.5&&i<w.right)
-   R(c,'#1a1612',sx+dx-4,sy+dy-4,8,8);R(c,lit?(Math.floor(t*10)%2?'#fff2c0':'#ffd27a'):on?'#8a6a3a':'#2a241e',sx+dx-3,sy+dy-3,6,6)})
-  if(glow){const g=c.createRadialGradient(sx,sy,2,sx,sy,60);g.addColorStop(0,`rgba(255,230,160,${.7*glow})`);g.addColorStop(1,'rgba(255,230,160,0)');c.fillStyle=g;c.fillRect(sx-60,sy-60,120,120)}
-  // the tablets
-  c.font='8px Pixel'
-  SEAL.questions.forEach((q,i)=>{const T=TABLETS[i],hot=this.hover&&this.tabletAt(...this.hover)===i,k=this.placed[i]
-   R(c,'#0c0a08',T.x+2,T.y+2,104,56);R(c,'#4a4238',T.x,T.y,104,56);R(c,hot&&this.sel?'#6a5e4e':'#5a5044',T.x+1,T.y+1,102,54);R(c,'#7a6e5c',T.x+1,T.y+1,102,1)
-   c.textAlign='left';c.fillStyle='#ece0c4';wrap(c,['I','II','III','IV'][i]+'. '+this.tr(...SEAL_Q[q]),T.x+5,T.y+11,96,9)
-   R(c,'#2a241e',T.x+5,T.y+36,94,16);if(k){R(c,'#3a3028',T.x+6,T.y+37,92,14);sealIcon(c,k,T.x+7,T.y+36);c.fillStyle='#e6c78e';c.save();c.beginPath();c.rect(T.x+24,T.y+37,74,14);c.clip();c.fillText(this.tr(...SEAL_SHORT[k]),T.x+26,T.y+47);c.restore()}
-   else{c.fillStyle='#6a5e4e';c.textAlign='center';c.fillText('· · ·',T.x+52,T.y+47)}})
-  // the things they have seen, laid out on the floor stones
-  R(c,'#0e0c0a',0,126,W,H-126);R(c,'#2a241e',0,126,W,1)
-  SEAL.cards.forEach((k,i)=>{const x=4+i*52,used=this.placed.includes(k),sel=this.sel===k,y=CARD_Y-(sel?4:0),hot=this.hover&&this.cardAt(...this.hover)===i
-   c.globalAlpha=used?.35:1;R(c,'#000',x+1,y+2,CARD_W,60);R(c,sel?BRASS[3]:hot?'#5a4e40':'#3e352c',x,y,CARD_W,60);R(c,sel?'#3a2a14':'#2a241e',x+2,y+2,CARD_W-4,56)
-   sealIcon(c,k,x+16,y+6);c.fillStyle=sel?'#fff2c0':'#d8ccb0';c.textAlign='center';wrap(c,this.tr(...SEAL_CARD[k][0]),x+CARD_W/2,y+34,CARD_W-4,9);c.globalAlpha=1})
  }
 }

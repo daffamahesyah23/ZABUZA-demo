@@ -208,7 +208,7 @@ export class Forest{
   const g=this.g,b=this.king,show=this.active&&b&&b.mode!=='peace'&&!g.cine.running&&!g.ui.screen&&!g.busy
   const cr=this.active&&!g.cine.running&&!g.ui.screen&&!g.busy?this.capital.hud():null
   if(this.active){$('bossHud').hidden=!show&&!cr;if(show){$('bossHud').querySelector('span').textContent='The Rootbound King';$('bossHud').querySelector('i').style.width=(100*b.hp/b.max)+'%'}
-   else if(cr){$('bossHud').querySelector('span').textContent=this.tr('The Crown','Sang Mahkota');$('bossHud').querySelector('i').style.width=(100*cr.hp/cr.max)+'%'}}
+   else if(cr){$('bossHud').querySelector('span').textContent=cr.title||this.tr('The Crown','Sang Mahkota');$('bossHud').querySelector('i').style.width=(100*cr.hp/cr.max)+'%'}}
   {const r=$('rush');r.hidden=!this.active||!(g.s.flags.iii_rush||this.capital.lesson);r.disabled=(g.p?.rushCool||0)>0||g.s?.stamina<20;const cool=Math.ceil(g.p?.rushCool||0);const name=cool?cool+' s':this.tr('Rush','Terjang');if(!r.hidden&&r.lastElementChild.textContent!==name)r.lastElementChild.textContent=name}
   const btn=$('crescent');btn.hidden=!this.active||!(g.s.flags.ii_training||this.training);btn.disabled=(g.p?.crescentCool||0)>0||g.s?.stamina<25;const cool=Math.ceil(g.p?.crescentCool||0);const name=cool?cool+' s':this.tr('Crescent','Sabit');if(!btn.hidden&&btn.lastElementChild.textContent!==name)btn.lastElementChild.textContent=name
  }
@@ -318,7 +318,7 @@ export class Forest{
   if(g.s.scene==='ferrybank'){
    p.x=g.s.flags.ii_cross?Math.max(RIVER.landing[0]+10,p.x):Math.min(RIVER.jetty[1]-6,p.x);g.s.x=p.x
   }
-  this.king?.tick(dt);this.capital.crown?.tick(dt);this.caves.tick(dt)
+  this.king?.tick(dt);this.capital.crown?.tick(dt);this.capital.keeper?.tick(dt);this.caves.tick(dt)
   if(g.ui.screen||g.cine.running)return
   if(p.striking&&p.action==='heavy'){
    for(const o of pending(g.s))if(o.root&&Math.abs(o.x-p.x)<75&&(o.x-p.x)*p.face>-14){g.impact(o.x,g.level.ground-19);g.fx('root-split');this.complete(o);if(o.id==='ii_hardened')this.say('roots');break}

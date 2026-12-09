@@ -33,9 +33,3 @@ import {INK,inkLight,inkSolved,inkSearch,inkName} from '../dist/capital-puzzles.
  assert.ok([...Array(INK.sheets).keys()].some(k=>inkLight(angle,k).end==='rake'),'low light can miss the name and rake the drawing')
  const moves=(angle!==INK.start.angle)+Math.abs(sheet-INK.start.sheet);assert.ok(moves>=3,'a few changes from the start: '+moves)
  console.log('PASS Erased Ink: '+configs+' desk settings, 1 reads the name (low sun, sheet '+sheet+'), '+moves+' moves from the start')}
-// Second Seal: of every way to lay four of the six things under the four questions, one answers all four truly.
-import {SEAL,sealSolved,sealSearch} from '../dist/capital-puzzles.js'
-{const {placements,solved}=sealSearch()
- assert.equal(solved,1,'one true answer');assert.ok(SEAL.questions.every(q=>SEAL.cards.includes(SEAL.answers[q])))
- assert.equal(new Set(Object.values(SEAL.answers)).size,4);assert.ok(sealSolved(SEAL.questions.map(q=>SEAL.answers[q])))
- console.log('PASS Second Seal: '+placements+' placements, '+solved+' true')}

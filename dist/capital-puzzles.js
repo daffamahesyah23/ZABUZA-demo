@@ -54,13 +54,3 @@ export const inkSolved=(angle,sheet,K=INK)=>inkLight(angle,sheet,K).end==='name'
 export function inkSearch(K=INK){const solutions=[]
  for(let angle=0;angle<K.angles.length;angle++)for(let sheet=0;sheet<K.sheets;sheet++)if(inkSolved(angle,sheet,K))solutions.push({angle,sheet})
  return {configs:K.angles.length*K.sheets,solutions}}
-// 5. The Second Seal (the Engine's heart): Empu Sangga's test of truth. Four questions carved round the seal, six
-//    things they have seen. Each question takes one; the seal opens only on the true answer to all four.
-export const SEAL={questions:['maker','carries','lives','struck'],cards:['portraits','survey','blueprint','dial','receiver','givers'],
- answers:{maker:'blueprint',carries:'receiver',lives:'portraits',struck:'givers'}}
-export const sealRight=(placed,K=SEAL)=>K.questions.map((q,i)=>placed[i]===K.answers[q])
-export const sealSolved=(placed,K=SEAL)=>sealRight(placed,K).every(Boolean)
-export function sealSearch(K=SEAL){let placements=0,solved=0
- const rec=(i,used,placed)=>{if(i===K.questions.length){placements++;if(sealSolved(placed,K))solved++;return}
-  for(const c of K.cards)if(!used.has(c)){used.add(c);placed.push(c);rec(i+1,used,placed);placed.pop();used.delete(c)}}
- rec(0,new Set(),[]);return {placements,solved}}

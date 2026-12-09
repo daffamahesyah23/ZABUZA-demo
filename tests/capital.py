@@ -241,29 +241,49 @@ def run(browser):
     def board_at(kind,x,y):
         box=page.locator(f'.capitalBoard.{kind} canvas').bounding_box();return box['x']+x*box['width']/320,box['y']+y*box['height']/204
     def play_seal():
-        page.wait_for_selector('.capitalBoard.seal canvas');page.wait_for_timeout(300)
-        K=page.evaluate("import('/capital-puzzles.js').then(m=>m.SEAL)")
-        tab=[(56,30),(264,30),(56,90),(264,90)];card=lambda k:(4+K['cards'].index(k)*52+24,160)
-        # a wrong answer first: the seal holds and says how many ring true
-        wrong=['survey','dial','receiver','givers']
-        for i,k in enumerate(wrong):board_tap('seal',*card(k));board_tap('seal',*tab[i])
-        page.wait_for_timeout(1500);shot_board('07g-seal-wrong');assert page.evaluate("observer.ui.screen==='forestBoard'")
-        assert '1' in page.locator('.capitalBoard.seal .boardFeedback').text_content()
-        for i in range(4):board_tap('seal',*tab[i])
-        for i,q in enumerate(K['questions']):
-            board_tap('seal',*card(K['answers'][q]));board_tap('seal',*tab[i])
-            if i==1:shot_board('07h-seal-placing')
-        page.wait_for_timeout(1700);shot_board('07i-seal-true')
-        page.wait_for_function("observer.ui.screen!=='forestBoard'",timeout=8000)
+        # The Second Seal's keeper (seal-keeper.js): woken as they walk up to the door, then fought. Its plate turns a
+        # plain cut; it vents after a slam and the open chest takes every blow; at half strength its lamp burns red.
+        K='observer.forest.capital.keeper'
+        advance_until(f"{K}.fighting");page.wait_for_timeout(400);shot('07g-keeper-fight')
+        def at_keeper():
+            page.evaluate(f"(()=>{{const k={K},p=observer.p;observer.s.hp=100;observer.s.stamina=100;p.crescentCool=0;p.rushCool=0;p.x=observer.s.x=k.x-40;p.face=1;p.vx=0;p.invincible=3}})()")
+            page.wait_for_function("observer.p.action===''",timeout=4000)
+        at_keeper();page.evaluate(f"(()=>{{const k={K};k.mode='recover';k.timer=2;k.open=0}})()");hp=page.evaluate(f'{K}.hp');page.keyboard.press('KeyJ')
+        page.wait_for_function(f"{K}.hp<{hp}",timeout=2000);lost=hp-page.evaluate(f'{K}.hp')
+        assert lost<10,'the plate turns a plain cut (%s)'%lost
+        page.wait_for_function("document.getElementById('notice').textContent.includes('Crescent')",timeout=2000)
+        # a slam, then the vent: the open chest takes a full blow
+        page.wait_for_function("observer.p.action===''",timeout=3000)
+        page.evaluate(f"(()=>{{const k={K};k.move='slam';k.mode='warn';k.timer=k.warnTime=.3;k.anim=0;observer.p.invincible=4}})()")
+        page.wait_for_function(f"{K}.mode==='vent'&&{K}.open>.9",timeout=4000);shot('07h-keeper-vent')
+        at_keeper();page.evaluate(f"{K}.timer=2");hp=page.evaluate(f'{K}.hp');page.keyboard.press('KeyJ')
+        page.wait_for_function(f"{K}.hp<{hp}",timeout=2000);assert hp-page.evaluate(f'{K}.hp')>=24,'the open chest takes a full blow'
+        # half strength: the lamp burns red
+        page.wait_for_function("observer.p.action===''",timeout=3000)
+        page.evaluate(f"(()=>{{const k={K};k.hp=Math.round(k.max*.5)+4;k.mode='recover';k.timer=2}})()");at_keeper();page.keyboard.press('KeyL')
+        page.wait_for_function('observer.cine.running',timeout=4000);talk_through();assert page.evaluate('observer.s.flags.iii_sealrage')
+        page.evaluate(f"(()=>{{const k={K};k.move='gaze';k.mode='warn';k.timer=k.warnTime=.5;k.anim=0;observer.p.invincible=4}})()")
+        page.wait_for_function(f"{K}.hazards.some(h=>h.kind==='beam'&&h.reach>120)",timeout=4000);shot('07i-keeper-sweep')
+        # beaten: it kneels, speaks the smith's word, steps aside, and Najwa breaks the seal
+        page.wait_for_function(f"{K}.mode!=='attack'",timeout=4000)
+        page.evaluate(f"(()=>{{const k={K};k.hp=12;k.mode='recover';k.timer=2;k.hazards=[]}})()");at_keeper();page.keyboard.press('KeyL')
+        advance_until(f"{K}.mode==='down'");page.wait_for_timeout(900);shot('07j-keeper-down')
+        advance_until("observer.cine.running");page.wait_for_timeout(200);shot('07j-keeper-word')
         for ph in ('hand','truth','crack','fall'):
-            page.wait_for_function(f"observer.forest.ride?.phase==='{ph}'||observer.s.flags.iii_seal",timeout=12000);page.wait_for_timeout(500 if ph!='fall' else 250);shot('07j-seal-'+ph)
+            advance_until(f"observer.forest.ride?.phase==='{ph}'||observer.s.flags.iii_seal");page.wait_for_timeout(500 if ph!='fall' else 250);shot('07j-seal-'+ph)
         page.wait_for_function("observer.s.flags.iii_seal",timeout=12000)
     def crown_wait(expr,timeout=15000):page.wait_for_function(expr,timeout=timeout)
     def at_crown(dx=-40,face=1):
         page.evaluate(f"(()=>{{const c=observer.forest.capital.crown,p=observer.p;observer.s.hp=100;observer.s.stamina=100;p.crescentCool=0;p.rushCool=0;p.x=observer.s.x=c.x+({dx});p.face={face};p.vx=0;p.invincible=1}})()")
         page.wait_for_function("observer.p.action===''",timeout=4000)
     def play_crown():
-        # The Throne Hall: they walk in, the Crown speaks from his steps, glides down and lifts the staff, then his title.
+        # The Throne Hall: six guards first, while the Crown watches from his throne; no intro while one stands.
+        crown_wait("observer.cine.running");page.wait_for_timeout(300);shot('08-throne-guards')
+        assert page.evaluate("observer.enemies.filter(e=>e.hp>0&&e.kind==='soldier').length")==6,'six guards stand before the throne'
+        talk_through();page.wait_for_timeout(400)
+        assert not page.evaluate("observer.s.flags.iii_throne||!!observer.forest.ride"),'the Crown waits while his guards stand'
+        fight('throne')
+        # Then they walk up from where she stands, the Crown speaks from his steps, glides down and lifts the staff, then his title.
         crown_wait("observer.forest.ride?.phase==='walk'||observer.cine.running")
         page.wait_for_timeout(500);shot('08a-throne-walk')
         crown_wait("observer.cine.running")
@@ -313,7 +333,10 @@ def run(browser):
                 page.wait_for_function("observer.p.action===''&&!observer.cine.running",timeout=6000)
                 page.evaluate(f"(()=>{{const p=observer.p;observer.s.hp=100;observer.s.stamina=100;p.crescentCool=0;p.x=observer.s.x={kx-48};p.face=1;p.vx=0;p.invincible=1}})()")
                 page.keyboard.press('KeyL');page.wait_for_timeout(260)
-                if i==0 and attempt==0:shot('08k-conduit-cut')
+                if i==0 and attempt==0:
+                    shot('08k-conduit-crack')
+                    assert page.evaluate("observer.forest.capital.crown.conduits[0].live&&observer.forest.capital.crown.conduits[0].hits===1"),'one Crescent Break only cracks a conduit'
+                if i==0 and attempt==2:shot('08k-conduit-cut')
                 if not page.evaluate("observer.forest.capital.crown.conduits[%d].live"%i):break
             assert not page.evaluate("observer.forest.capital.crown.conduits[%d].live"%i),'Crescent Break cuts conduit %d'%i
         crown_wait("observer.cine.running");shot('08l-wound-stays');talk_through()
@@ -367,7 +390,7 @@ def run(browser):
     info_carts=lambda:page.evaluate("import('/capital-puzzles.js').then(m=>m.YARD.carts)")
     for step in range(80):
         nxt=page.evaluate("""async()=>{const {pending,routeLink,targetMap}=await import('/forest-story.js');const s=observer.s
-         const p=pending(s);if(p.length)return {act:'do',id:p[0].id,x:p[0].actor?p[0].x-22:p[0].board==='ink'?p[0].x+26:p[0].x}
+         const p=pending(s);if(p.length)return {act:'do',id:p[0].id,x:p[0].actor?p[0].x-22:p[0].board==='ink'?p[0].x+26:p[0].id==='iii_seal'?380:p[0].x}
          const l=routeLink(s);return l?{act:'go',to:l.to,x:l.x}:{act:'none',goal:targetMap(s)}}""")
         if nxt['act']=='none':break
         scene=page.evaluate('observer.s.scene')
@@ -391,7 +414,7 @@ def run(browser):
             if nxt['id'] in TALK:
                 for _ in range(4):page.keyboard.press('KeyE');page.wait_for_timeout(40)
                 shot(SHOTS[nxt['id']]+'-'+nxt['id'][4:]+'-talk')
-            if nxt['id'] not in ('iii_lock','iii_end'):talk_through()
+            if nxt['id'] not in ('iii_lock','iii_end','iii_seal'):talk_through()
             if nxt['id']=='iii_rush':play_lesson();play_boars()
             if nxt['id']=='iii_pools':play_spring();talk_through()
             if nxt['id']=='iii_yard':state[:]=info_carts();play_yard();ride_cart()

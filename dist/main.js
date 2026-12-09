@@ -147,7 +147,7 @@ class Game{
  }
  damage(amount,dir){const p=this.p;if(p.invincible>0||this.s.hp<=0)return
   this.s.hp=Math.max(0,this.s.hp-amount);this.fx('hurt');this.shake=.12;p.invincible=.82;p.start('hurt',.23);p.x=clamp(p.x+dir*8,18,this.level.width-16);this.render.burst(p.x,p.y-21,'#c78670',5)
-  if(!this.s.hp){if(this.s.scene==='chamber'&&!this.s.flags.ii_liberated)save(this.forestRetry());if(this.s.scene==='palaceThrone'&&!this.s.flags.iii_crown)save(this.crownRetry());if(this.s.scene==='arena'&&this.s.flags.guardianTonicsGiven)save(guardianRetryState(this.s));p.start('defeat',1);p.state='defeat';p.actionTime=.9;this.keys.clear();this.fx('defeat');this.ui.open('defeat')}this.sync()
+  if(!this.s.hp){if(this.s.scene==='chamber'&&!this.s.flags.ii_liberated)save(this.forestRetry());if(this.s.scene==='palaceThrone'&&!this.s.flags.iii_crown)save(this.crownRetry());if(this.s.scene==='engineSeal'&&this.s.flags.iii_sealwake&&!this.s.flags.iii_seal)save(this.keeperRetry());if(this.s.scene==='arena'&&this.s.flags.guardianTonicsGiven)save(guardianRetryState(this.s));p.start('defeat',1);p.state='defeat';p.actionTime=.9;this.keys.clear();this.fx('defeat');this.ui.open('defeat')}this.sync()
  }
  impact(x,y){this.freeze=.045;this.shake=.09;this.fx('hit');this.render.burst(x,y)}
  respond(code){if(!this.ui.screen&&!this.busy)return this.encounter?.respond(code)}
@@ -184,8 +184,10 @@ class Game{
  }
  forestRetry(){const s={...this.s,scene:'heartwoodWorks',checkpoint:'heartwoodWorks',x:1350,hp:100,stamina:100,inventory:{...this.s.inventory}};guarantee(s);return s}
  // the Throne Hall: back at its door with the tonics guaranteed; the fight resumes at the phase already reached
+ // the Engine's heart: back at the stair with the tonics guaranteed; the Keeper waits awake, at the phase reached
+ keeperRetry(){const s={...this.s,scene:'engineSeal',checkpoint:'engineSeal',x:60,hp:100,stamina:100,inventory:{...this.s.inventory},flags:{...this.s.flags}};guarantee(s);return s}
  crownRetry(){const s={...this.s,scene:'palaceThrone',checkpoint:'palaceThrone',x:70,hp:100,stamina:100,inventory:{...this.s.inventory},flags:{...this.s.flags}};guarantee(s);return s}
- retry(){this.ui.close();if(this.s.scene==='chamber'&&!this.s.flags.ii_liberated){this.s=this.forestRetry();this.travel('heartwoodWorks',true);return}if(this.s.scene==='palaceThrone'&&!this.s.flags.iii_crown){this.s=this.crownRetry();this.travel('palaceThrone',true);return}if(this.s.scene==='arena'&&this.s.flags.guardianTonicsGiven)this.s=guardianRetryState(this.s);this.s.hp=100;this.s.stamina=100;if(this.forest.active)this.s.x=this.s.forestStepX??this.level.start??43;this.travel(this.s.checkpoint,this.forest.active)}
+ retry(){this.ui.close();if(this.s.scene==='chamber'&&!this.s.flags.ii_liberated){this.s=this.forestRetry();this.travel('heartwoodWorks',true);return}if(this.s.scene==='palaceThrone'&&!this.s.flags.iii_crown){this.s=this.crownRetry();this.travel('palaceThrone',true);return}if(this.s.scene==='engineSeal'&&this.s.flags.iii_sealwake&&!this.s.flags.iii_seal){this.s=this.keeperRetry();this.travel('engineSeal',true);return}if(this.s.scene==='arena'&&this.s.flags.guardianTonicsGiven)this.s=guardianRetryState(this.s);this.s.hp=100;this.s.stamina=100;if(this.forest.active)this.s.x=this.s.forestStepX??this.level.start??43;this.travel(this.s.checkpoint,this.forest.active)}
  toMenu(persist=true){if(persist)this.persist();this.cine.cancel();this.keys.clear();this.encounter?.finish();this.mode='menu';this.ui.menu();sound.scene('menu')}
  input(){
   const press=(code,repeat=false)=>{

@@ -11,11 +11,13 @@ export class Muster{
  constructor(g,f,crown,done){this.g=g;this.f=f;this.crown=crown;this.done=done;this.kind='stage';this.cinematic=true;this.t=0;this.phase='rise';this.hideNajwa=true;this.parts=[];this.flash=.8;this.bars=0;this.clock=0;this.slow=1;this.ripple=-1
   const p=g.p,W=g.level.width;p.action='';p.state='idle';p.rushCool=0;g.s.stamina=Math.max(g.s.stamina,20)
   // the Crown stands beyond the ring; the first cut goes away from him, the second back toward him
-  this.dir=Math.sign(crown.x-p.x)||1;this.px=clamp(Math.round(crown.x-this.dir*236),226,W-226);p.x=g.s.x=this.px;p.vx=0;p.face=-this.dir;p.invincible=99;this.nx=this.px;this.face=-this.dir
+  // she stays where she stands (no jump across the hall): the ring forms round her, pressed closer on a side near a wall
+  this.dir=Math.sign(crown.x-p.x)||1;this.px=Math.round(p.x);p.vx=0;p.face=-this.dir;p.invincible=99;this.nx=this.px;this.face=-this.dir
+  const room=s=>clamp((s<0?this.px-24:W-24-this.px)/(SIDE[4]+CLOSE),.3,1)
   document.getElementById('game').classList.add('cine')
-  this.wardens=[];for(let i=0;i<5;i++)for(const s of [-1,1])this.wardens.push({x:this.px+s*SIDE[i],side:s,ring:i,group:s===-this.dir?0:1,rise:.15+(4-i)*.26+(s>0?.13:0),face:-s,cut:-1,split:0,pose:'idle'})
+  this.wardens=[];for(let i=0;i<5;i++)for(const s of [-1,1])this.wardens.push({x:this.px+s*SIDE[i]*room(s),k:room(s),side:s,ring:i,group:s===-this.dir?0:1,rise:.15+(4-i)*.26+(s>0?.13:0),face:-s,cut:-1,split:0,pose:'idle'})
   this.first=this.wardens.filter(w=>w.group===0).sort((a,b)=>a.ring-b.ring);this.second=this.wardens.filter(w=>w.group===1)
-  this.focus=this.px;this.zoom=1.08;g.d.x=clamp(this.px-this.dir*296,30,W-30);g.d.face=this.dir;g.d.vx=0;g.d.state='guard';g.fx('portal-flash');g.shake=.3
+  this.focus=this.px;this.zoom=1.08;g.d.face=Math.sign(this.px-g.d.x)||this.dir;g.d.vx=0;g.d.state='guard';g.fx('portal-flash');g.shake=.3
   this.tap=e=>{if(this.waiting){e.preventDefault?.();this.onK()}};document.getElementById('world')?.addEventListener('pointerdown',this.tap)
  }
  get najwaX(){return this.nx}
@@ -30,7 +32,7 @@ export class Muster{
   if(this.phase==='rise'){this.bars=Math.min(1,T/.6);this.zoom=1.08+.1*ease(T/2.4)
    for(const w of this.wardens){w.pose='idle';if(T>=w.rise&&!w.up){w.up=true;g.fx('rune');this.burst(w.x,gy-10,8,[GOLD[2],MARBLE[3],GOLD[1]],90)}}
    if(T>=2.6)this.go('close',()=>g.fx('rumble'))}
-  else if(this.phase==='close'){const k=ease(T/.9);for(const w of this.wardens){w.x=this.px+w.side*(SIDE[w.ring]-CLOSE*k);w.pose=T<.9?'walk':'idle'}
+  else if(this.phase==='close'){const k=ease(T/.9);for(const w of this.wardens){w.x=this.px+w.side*(SIDE[w.ring]-CLOSE*k)*w.k;w.pose=T<.9?'walk':'idle'}
    if(T>=1)this.go('raise',()=>g.fx('portal-hum'))}
   else if(this.phase==='raise'){this.zoom=1.18+.14*ease(T/.6);for(const w of this.wardens){w.pose='attack';w.prog=.35*ease(T/.6)}if(T>=.6)this.go('ready',()=>g.fx('rush-charge'))}
   else if(this.phase==='ready'){this.zoom=1.32+.01*Math.sin(T*3)}

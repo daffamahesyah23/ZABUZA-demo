@@ -40,7 +40,7 @@ export const capitalSequence=[
  // The Engine: the waterworks under the archive, the Hall of Threads, and the Second Seal at its heart.
  ...on('engineChannels',[obj('sluice',488,'Read the marks on the outflows','Baca tanda di pintu-pintu buang',null,{script:'iiiSluice',promptHeight:56})]),
  ...on('engineThreads',[obj('loom',300,'Follow the threads','Telusuri benang-benangnya',null,{script:'iiiThreads',promptHeight:66})]),
- ...on('engineSeal',[obj('seal',540,'Answer the Second Seal','Jawab Segel Kedua',null,{board:'seal',promptHeight:70})]),
+ ...on('engineSeal',[obj('seal',540,'Get past the Second Seal’s keeper','Lewati penjaga Segel Kedua',null,{fight:true})]),
  // The Throne Hall: the Crown (crown.js). The Givers' Prison: the cell door. Outside the walls: Harun's letter, the map.
  ...on('palaceThrone',[obj('crown',720,'Bring down the Crown','Jatuhkan Sang Mahkota',null,{fight:true})]),
  ...on('palacePrison',[obj('lock',522,'Close the cell door','Tutup pintu sel',null,{promptHeight:92})]),
@@ -71,8 +71,12 @@ export const capitalFolk=[
  // the Royal Archive: guards between the rows. In uniform the two are just more of them, until one of them reads.
  // Once the alarm is raised (iii_alarm) they come at Najwa as soldiers (capital.js ARCHIVE_GUARDS) and are gone.
  ...[[190,1,'Quiet shift. Nobody reads anything up here but the dust.','Jaga yang sepi. Di sini nggak ada yang baca apa-apa selain debu.'],
+  [280,-1,'Third bell and the lamps still aren’t trimmed. Don’t tell the captain.','Udah lonceng ketiga, lampunya belum juga dirapiin. Jangan bilang kapten.'],
   [470,-1,'Don’t touch the shelves. Not our job, not our business.','Jangan sentuh raknya. Bukan tugas kita, bukan urusan kita.'],
+  [560,1,'Eyes front. The archivist counts the books twice a day.','Mata ke depan. Juru arsipnya ngitung bukunya dua kali sehari.'],
+  [660,-1,'Keep your voice down. Every whisper carries under these arches.','Pelanin suaramu. Bisik-bisik aja kedengeran di bawah lengkungan ini.'],
   [740,1,'Morning. Relief’s early today.','Pagi. Gantian jaganya cepet hari ini.'],
+  [900,1,'The far shelves are sealed registers. Even we don’t open those.','Rak paling ujung itu register bersegel. Kita aja nggak pernah buka.'],
   [1010,-1,'The service stair’s behind me. Nobody goes down there but the Engine’s own wardens.','Tangga servis ada di belakangku. Nggak ada yang turun ke sana selain penjaga Engine sendiri.']]
   .map(([x,face,en,id])=>folk('capitalArchive','guard',x,face,['the guard','penjaga'],[['Guard',en,id]],{hide:s=>!!s.flags.iii_alarm}))
 ]
@@ -89,11 +93,11 @@ export const capitalMaps={
  capitalGate:map('Puspakencana Gate','Puspakencana',312,[link('capitalSquare',1050,'Through the inner gate','Lewat gerbang dalam')],{start:60}),
  capitalSquare:map('The Upper City','Puspakencana',312,[link('capitalHealing',1050,'Hall of Healing','Balai Waras',true)],{start:540}),
  capitalHealing:map('Hall of Healing','Puspakencana',310,[link('capitalSquare',30,'The Upper City','Kota Atas',true),link('capitalArchive',1050,'The records corridor','Lorong catatan')],{start:60}),
- capitalArchive:map('The Royal Archive','Puspakencana',310,[link('capitalHealing',30,'Hall of Healing','Balai Waras',true),link('engineChannels',1050,'Take the service stair down','Turuni tangga servis')],{start:60,combat:true,enemiesAfter:'iii_alarm',enemies:[['soldier',364],['soldier',190],['soldier',740],['soldier',1010]]}),
- engineChannels:map('The Engine: Waterworks','Beneath Puspakencana',312,[link('engineThreads',1050,'Go deeper','Masuk lebih dalam')],{combat:true,start:60,enemies:[['shade',360],['shade',620],['warden',820]]}),
- engineThreads:map('The Engine: Hall of Threads','Beneath Puspakencana',312,[link('engineSeal',1050,'Go deeper','Masuk lebih dalam')],{combat:true,start:60,enemies:[['warden',640],['shade',820],['shade',930]]}),
- engineSeal:map('The Engine: Second Seal','Beneath Puspakencana',312,[link('palaceThrone',1050,'Follow the Crown’s thread up','Ikuti benang Sang Mahkota ke atas')],{combat:true,start:60,enemies:[['shade',400],['warden',700]]}),
- palaceThrone:map('The Throne Hall','The Palace',312,[link('palacePrison',30,'Down to the old cells','Turun ke sel lama')],{combat:true,start:60}),
+ capitalArchive:map('The Royal Archive','Puspakencana',310,[link('capitalHealing',30,'Hall of Healing','Balai Waras',true),link('engineChannels',1050,'Take the service stair down','Turuni tangga servis')],{start:60,combat:true,enemiesAfter:'iii_alarm',enemies:[['soldier',364],['soldier',190],['soldier',280],['soldier',560],['soldier',660],['soldier',740],['soldier',900],['soldier',1010]]}),
+ engineChannels:map('The Engine: Waterworks','Beneath Puspakencana',312,[link('engineThreads',1050,'Go deeper','Masuk lebih dalam')],{combat:true,start:60,enemies:[['shade',360],['soldier',560],['shade',620],['warden',820],['soldier',900]]}),
+ engineThreads:map('The Engine: Hall of Threads','Beneath Puspakencana',312,[link('engineSeal',1050,'Go deeper','Masuk lebih dalam')],{combat:true,start:60,enemies:[['soldier',460],['warden',640],['soldier',760],['shade',820],['shade',930]]}),
+ engineSeal:map('The Engine: Second Seal','Beneath Puspakencana',312,[link('palaceThrone',1050,'Follow the Crown’s thread up','Ikuti benang Sang Mahkota ke atas')],{combat:true,start:60,enemies:[['soldier',220],['shade',270],['soldier',300]]}),
+ palaceThrone:map('The Throne Hall','The Palace',312,[link('palacePrison',30,'Down to the old cells','Turun ke sel lama')],{combat:true,start:60,enemies:[['soldier',250],['soldier',320],['soldier',390],['soldier',560],['soldier',630],['soldier',700]]}),
  palacePrison:map('The Givers’ Prison','The Palace',312,[link('capitalNight',1050,'Leave the city','Tinggalkan kota')],{start:60}),
  capitalNight:map('Outside the Walls','Night',308,[],{start:120})
 }

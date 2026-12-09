@@ -1,17 +1,18 @@
 // Chapter III runtime (CHAPTER_III.md), driven by Forest: the title, the lessons, rides and boards of the capital
 // arc, and its completion. Story data lives in capital-story.js and capital-lines.js.
 import {RushLesson} from './capital-lesson.js'
-import {SpringBoard,YardBoard,DialBoard,InkBoard,SealBoard} from './capital-boards.js'
+import {SpringBoard,YardBoard,DialBoard,InkBoard} from './capital-boards.js'
 import {SecondSeal,drawOpenSeal} from './second-seal.js'
 import {drawCapitalProp} from './capital-art.js'
 import {Crown,THRONE,STAFF_TIP,drawThread,drawConduit,drawCrownFrame} from './crown.js'
 import {Muster} from './muster.js'
+import {Keeper} from './seal-keeper.js'
 import {drawProp} from './props.js'
 import {spawnEnemies} from './combat.js'
 const $=id=>document.getElementById(id)
 // Pak Tarno's cart at the Puspakencana grain yard, where it stops for the guard, and where they climb out above.
 // The cart stops short of the inner gate so Pak Tarno, at its shafts, stands clear of the guard he talks to.
-const CART={x:232,gate:790,square:80},HALL={g1:250,g2:282,wisesa:430},DISGUISED=new Set(['capitalSquare','capitalHealing','capitalArchive','engineChannels','engineThreads','engineSeal','palaceThrone','palacePrison']),GATE_GUARD=905,SEAL_FOCUS=500
+const CART={x:232,gate:790,square:80},HALL={g1:250,g2:282,wisesa:430},DISGUISED=new Set(['capitalSquare','capitalHealing','capitalArchive','engineChannels','engineThreads','engineSeal','palaceThrone','palacePrison']),GATE_GUARD=905,SEAL_FOCUS=500,KEEPER={home:560,aside:660,wake:330}
 // The Givers' Prison: the middle cell's open gap (the user's painting), where the Crown kneels, and its new door.
 const CELL={x:548,floor:274,gap:514,w:49,top:138},ease=k=>1-(1-Math.min(1,Math.max(0,k)))**3
 // a cart wheel turning on its axle: an iron tyre, a felloe and six spokes
@@ -22,7 +23,11 @@ function wheel(c,x,y,a){x=Math.round(x);y=Math.round(y)
 export class Capital{
  constructor(f){this.f=f;this.g=f.g;this.lesson=null}
  get s(){return this.g.s}
- enter(){const g=this.g,s=this.s;this.lesson=null;this.cartX=CART.x;this.crown=null;this.camping=false
+ enter(){const g=this.g,s=this.s;this.lesson=null;this.cartX=CART.x;this.crown=null;this.camping=false;this.keeper=null
+  // the Second Seal's keeper: kneeling before the door until woken; beaten, it kneels aside for good
+  if(s.scene==='engineSeal'){const k=this.keeper=new Keeper(g,KEEPER.home)
+   if(s.flags.iii_seal){k.x=KEEPER.aside;k.face=-1;k.mode='still'}
+   else if(s.flags.iii_sealwake){k.mode='intro';k.wake=1;k.pose=k.to=k.from=k.pose;k.setPose('idle',.01);if(s.flags.iii_sealrage){k.phase=2;k.hp=Math.round(k.max*.5);k.red=1}}}
   if(s.scene==='palaceThrone'&&!s.flags.iii_crown){const c=this.crown=new Crown(g)
    // a retry, or a reload mid-fight, resumes at the phase already reached
    if(s.flags.iii_throne){c.x=THRONE.floor;c.y=g.level.ground}
@@ -31,9 +36,12 @@ export class Capital{
   if(c&&!this.s.flags.iii_crown&&c.mode!=='intro'&&c.mode!=='descend'){if(c.mode==='yield')return f.tr('Land the decisive blow (J)','Daratkan pukulan penentu (J)')
    if(c.phase===2)return f.tr('Cut the lily conduits with Crescent Break','Putus saluran lili dengan Crescent Break')+' · '+(3-c.live.length)+'/3'
    if(c.phase===3)return f.tr('Bring the Crown to his knees','Buat Sang Mahkota berlutut')}
+  const k=this.keeper;if(k&&k.fighting&&!this.s.flags.iii_seal)return f.tr('Strike the Keeper’s core when it vents','Serang inti Penjaga saat dia membuang uap')
   return this.lesson?this.lesson.stage<0?f.tr('Spar with Daffa','Latihan tanding sama Daffa'):this.lesson.goal:''}
  after(){const g=this.g,s=this.s,f=this.f
-  if(this.crown){g.keys.clear();if(!s.flags.iii_throne)this.crownIntro();else{g.p.face=1;f.say('iiiCrownAgain',()=>this.crown.begin(),{focus:Math.round((g.p.x+this.crown.x)/2)+60})}return true}
+  if(this.keeper&&s.flags.iii_sealwake&&!s.flags.iii_seal){g.keys.clear();g.p.face=1;f.say('iiiKeeperAgain',()=>this.keeper.begin(),{focus:Math.round((g.p.x+this.keeper.x)/2)});return true}
+  // the Throne Hall: six of the palace guard stand between them and the steps; the Crown watches from his throne
+  if(this.crown){g.keys.clear();if(!s.flags.iii_throne){if(g.enemies.some(e=>e.hp>0))f.say('iiiThroneGuards',null,{focus:620});else this.crownIntro()}else{g.p.face=1;f.say('iiiCrownAgain',()=>this.crown.begin(),{focus:Math.round((g.p.x+this.crown.x)/2)+60})}return true}
   if(s.scene==='palacePrison'&&s.flags.iii_crown&&!s.flags.iii_prison){g.keys.clear();g.p.x=s.x=436;g.d.x=404;g.p.face=g.d.face=1;f.say('iiiPrison',()=>g.flag('iii_prison'),{focus:CELL.x-10});return true}
   // Chapter III opens in Sendang: the title, a black card for the weeks on the road, then they ask where they are
   if(s.scene==='sendang'&&!s.flags.iii_open){g.keys.clear();g.p.face=1;g.d.face=1
@@ -51,6 +59,7 @@ export class Capital{
  // true when Capital took the interaction
  interact(o){const g=this.g,f=this.f
   if(this.lesson){g.notify(this.goal());return true}
+  if(o.link&&this.keeper&&this.s.flags.iii_sealwake&&!this.s.flags.iii_seal){g.notify(f.tr('Not while the Keeper still stands.','Nggak selama Penjaga itu masih berdiri.'));return true}
   if(o.link&&this.crown&&!this.s.flags.iii_crown){g.notify(f.tr('Not while the Crown still stands.','Nggak selama Sang Mahkota masih berdiri.'));return true}
   if(o.id==='iii_lock'){this.lockCell(o);return true}
   if(o.id==='iii_end'){this.openMap(o);return true}
@@ -62,7 +71,6 @@ export class Capital{
   if(o.shelf){this.shelfAlarm(o);return true}
   if(o.board==='ink'){new InkBoard(g,o,()=>{f.complete(o);f.say('iiiInk',null,{focus:o.x-60})});return true}
   // the Second Seal: the four answers, then Najwa breaks it (second-seal.js); complete() raises the banner
-  if(o.board==='seal'){new SealBoard(g,o,()=>{g.keys.clear();$('prompt').hidden=true;f.ride=new SecondSeal(g,()=>{f.ride=null;f.complete(o)})});return true}
   if(o.lesson){$('prompt').hidden=true;g.keys.clear();g.p.vx=0;f.say('iiiSpar',()=>{this.lesson=new RushLesson(this,o);this.lesson.begin()},{focus:g.d.x});return true}
   return false}
  // Outside the walls Daffa sits by the fire, as he did the night the journey began.
@@ -73,6 +81,10 @@ export class Capital{
   if(s.scene==='royalroad'&&s.flags.iii_boars&&!s.flags.iii_goodgirl&&!f.ride&&!g.cine.running&&!g.ui.screen&&g.enemies.length&&!g.enemies.some(e=>e.hp>0)){g.keys.clear();f.say('iiiGoodGirl',()=>g.flag('iii_goodgirl'),{focus:Math.round((g.p.x+g.d.x)/2)});return}
   // the archive's guards are down: Daffa hurries her on and the first shelf is done
   if(s.scene==='capitalArchive'&&s.flags.iii_alarm&&!s.flags.iii_shelf1&&!f.ride&&!g.cine.running&&!g.ui.screen&&!g.enemies.some(e=>e.hp>0)){const o=g.level.things.find(t=>t.id==='iii_shelf1');g.keys.clear();f.say('iiiShelf1Done',()=>f.complete(o),{focus:Math.round((g.p.x+g.d.x)/2)});return}
+  // the guards down, the Crown rises from his throne
+  if(s.scene==='palaceThrone'&&this.crown&&!s.flags.iii_throne&&!f.ride&&!g.cine.running&&!g.ui.screen&&g.enemies.length&&!g.enemies.some(e=>e.hp>0)){g.keys.clear();this.crownIntro();return}
+  // the Second Seal's keeper wakes once the palace's guards are down and Najwa walks up to the door
+  const k=this.keeper;if(k){if(s.scene==='engineSeal'&&k.mode==='dormant'&&s.flags.iii_heart&&!s.flags.iii_seal&&!f.ride&&!g.cine.running&&!g.ui.screen&&g.p.x>=KEEPER.wake&&!g.enemies.some(e=>e.hp>0)){this.keeperWake();return}}
   if(!a)return
   a.tick(dt)
   // the herd comes out of the long grass only once the lesson is over (combat.js `enemiesAfter`)
@@ -125,30 +137,58 @@ export class Capital{
   if(s.scene==='palacePrison'&&s.flags.iii_crown){c.save();c.filter='brightness(0.7) sepia(0.2)';drawCrownFrame(c,'chained',Math.floor(t*2.5)%4,CELL.x,CELL.floor,-1);c.restore()
    const r=this.f.ride,k=r?.door!=null?r.door:s.flags.iii_lock?1:0;if(k>0)this.drawDoor(c,k)}
   if(s.scene==='capitalNight'){drawProp(c,'campfire',330,gy,{time:t,active:true});const k=.3+.06*Math.sin(t*9)+.04*Math.sin(t*23),gr=c.createRadialGradient(330,gy-10,2,330,gy-10,60);gr.addColorStop(0,`rgba(255,170,90,${k})`);gr.addColorStop(1,'rgba(255,170,90,0)');c.save();c.globalCompositeOperation='lighter';c.fillStyle=gr;c.fillRect(270,gy-70,120,80);c.restore()}
-  if(s.scene==='engineSeal'){if(this.f.ride instanceof SecondSeal)this.f.ride.draw(c);else if(s.secondSeal||s.flags.iii_seal)drawOpenSeal(c,t)}
+  if(s.scene==='engineSeal'){if(this.f.ride instanceof SecondSeal)this.f.ride.draw(c);else if(s.secondSeal||s.flags.iii_seal)drawOpenSeal(c,t);this.keeper?.draw(c,t)}
   this.lesson?.draw(c,t);if(this.f.ride instanceof Muster)this.f.ride.draw(c,t)
  }
  // drawn over the actors: the Crown's falling seals, waves and marks
- front(c,t){this.crown?.front(c,t);if(this.f.ride instanceof Muster)this.f.ride.front(c,t)
+ front(c,t){this.crown?.front(c,t);this.keeper?.front(c,t);if(this.f.ride instanceof Muster)this.f.ride.front(c,t)
   // a warden left reeling by a rush: three gold sparks circling over its helm
   for(const e of this.g.enemies)if(e.hp>0&&e.dazed>0)for(let i=0;i<3;i++){const a=t*7+i*2.09,x=Math.round(e.x+Math.cos(a)*9),y=Math.round(e.y-50+Math.sin(a)*3);c.fillStyle=Math.sin(a)>0?'#fff0b0':'#c9a24a';c.fillRect(x,y,2,2)}}
  // screen-space, over everything: the living map, and the Crown's flash
  over(c){const r=this.f.ride;if(r?.map)this.drawMap(c,r);const cr=this.crown;if(cr?.flash>0){c.fillStyle=`rgba(255,250,232,${Math.min(.9,cr.flash)})`;c.fillRect(0,0,640,360)}}
- hud(){const c=this.crown;return c&&!this.s.flags.iii_crown&&['approach','chase','warn','attack','recover','drain','stagger','yield'].includes(c.mode)?c:null}
+ hud(){const k=this.keeper;if(k&&!this.s.flags.iii_seal&&k.fighting)return k
+  const c=this.crown;return c&&!this.s.flags.iii_crown&&['approach','chase','warn','attack','recover','drain','stagger','yield'].includes(c.mode)?c:null}
  // The Throne Hall's opening: they walk in; the Crown speaks from the top of his steps; he glides down them and lifts
  // the staff, and threads of light run from it to the three conduits; then his title.
- crownIntro(){const g=this.g,f=this.f,c=this.crown,p=g.p,d=g.d,gy=g.level.ground;$('prompt').hidden=true;p.x=g.s.x=70;d.x=40;p.face=d.face=1
-  f.ride={kind:'stage',t:0,phase:'walk',tick:dt=>{const r=f.ride;r.t+=dt;p.vx=d.vx=0;p.y=d.y=gy;c.t+=dt;c.anim+=dt
+ crownIntro(){const g=this.g,f=this.f,c=this.crown,p=g.p,d=g.d,gy=g.level.ground;$('prompt').hidden=true
+  f.ride={kind:'stage',t:0,phase:'walk',tick:dt=>{const r=f.ride;r.t+=dt;p.vx=d.vx=0;p.y=d.y=gy;c.cineTick(dt)
    if(g.cine.running){g.cine.tick(dt);p.state=d.state='idle';return}
-   if(r.phase==='walk'){const go=(a,to)=>{const gap=to-a.x;a.x+=Math.sign(gap)*Math.min(Math.abs(gap),74*dt);a.face=1;a.state=Math.abs(gap)>1?'walk':'idle';return Math.abs(gap)<=1}
+   if(r.phase==='walk'){const go=(a,to)=>{const gap=to-a.x;a.x+=Math.sign(gap)*Math.min(Math.abs(gap),74*dt);a.face=Math.abs(gap)>1?Math.sign(gap):1;a.state=Math.abs(gap)>1?'walk':'idle';return Math.abs(gap)<=1}
     const a=go(p,500),b=go(d,468);if(a&&b){r.phase='talk';f.say('iiiCrownMeet',()=>{r.phase='descend';r.t=0;g.fx('whoosh')},{focus:720})}}
-   else if(r.phase==='descend'){const k=Math.min(1,r.t/1.9);c.mode='descend';c.face=-1;c.y=THRONE.top+(gy-THRONE.top)*ease(k);c.x=THRONE.x+(THRONE.floor-THRONE.x)*ease(k);r.focus=c.x-110
-    if(Math.random()<dt*20)c.chips(c.x+10,c.y-2,1,['#e0bd6a','#fff0b0'],{up:20,spread:20,life:.6,grav:0})
-    if(k>=1){r.phase='raise';r.t=0;c.mode='intro';g.shake=.2;g.fx('thud')}}
+   // he rises off the throne into the dome's light, glides down over the steps leaving held afterimages, and the marble rings where he lands
+   else if(r.phase==='descend'){const T=2.4,k=Math.min(1,r.t/T),lift=ease(r.t/.55),u=ease((r.t-.55)/(T-.55));c.mode='descend';c.face=-1
+    if(!r.col){r.col=1;c.cfx.push({kind:'column',follow:true,age:0,life:T+1.6})}
+    c.x=THRONE.x+(THRONE.floor-THRONE.x)*u;c.y=(THRONE.top-9*lift)*(1-u)+gy*u-Math.sin(Math.PI*u)*12;r.focus=c.x-110
+    if(u>0&&u<1&&(r.gh=(r.gh||0)+dt)>=.08){r.gh=0;c.ghost()}
+    if(Math.random()<dt*18)c.motes(1,c.x,c.y-20,30)
+    if(k>=1){r.phase='raise';r.t=0;c.mode='intro';c.y=gy;g.shake=.25;g.fx('thud');c.cfx.push({kind:'ring',x:c.x,age:0,life:.9})
+     c.chips(c.x,gy-2,14,['#e8e4d8','#c9a24a','#fff0b0'],{up:50,spread:90,life:.7})}}
    else if(r.phase==='raise'){c.turnPose=['cast',Math.min(6,Math.floor(r.t*7))];r.threads=Math.max(0,r.t-.6)
-    for(const [i,k] of c.conduits.entries())if(r.t>=.9+i*.3&&!k.shown){k.shown=true;k.lit=1;g.fx('rune')}
+    if(!r.sig){r.sig=1;c.cfx.push({kind:'sigil',x:c.x,age:0,life:2.8})}
+    for(const [i,k] of c.conduits.entries())if(r.t>=.9+i*.3&&!k.shown){k.shown=true;k.lit=1;g.fx('rune');c.cfx.push({kind:'burst',x:k.x,y:gy-82,age:0,life:.7})}
     if(r.t>=2.6){f.ride=null;c.turnPose=null;g.flag('iii_throne');g.shake=.3;g.fx('boss');f.banner(f.tr('THE CROWN','SANG MAHKOTA'),f.tr('He Who Does Not Wilt','Yang Tak Pernah Layu'),()=>c.begin())}}
    p.state=r.phase==='walk'?p.state:'idle';if(r.phase!=='walk')d.state='idle'}}}
+ // The Second Seal's keeper: it wakes as they come up to the door (the lamp, the steam, the knees), stands, and asks
+ keeperWake(){const g=this.g,f=this.f,k=this.keeper,p=g.p,d=g.d,gy=g.level.ground;g.keys.clear();$('prompt').hidden=true;p.vx=0
+  f.ride={kind:'stage',t:0,phase:'look',cinematic:true,focus:Math.round((p.x+k.x)/2)+30,tick:dt=>{const r=f.ride;r.t+=dt;p.vx=d.vx=0;p.y=d.y=gy;k.tick(dt)
+   if(g.cine.running){g.cine.tick(dt);p.state=d.state='idle';return}
+   p.state=d.state='idle';p.face=1;d.face=1
+   if(r.phase==='look'){if(r.t>=.6){r.phase='rise';r.t=0;k.rise();g.fx('portal-hum')}}
+   else if(r.phase==='rise'){r.focus=Math.round(k.x-60);if(k.mode==='intro'){r.phase='talk';f.say('iiiKeeperWake',()=>{f.ride=null;g.flag('iii_sealwake');g.shake=.3;g.fx('boss');f.banner(f.tr('THE SEAL KEEPER','PENJAGA SEGEL'),f.tr('Forged by Empu Sangga','Tempaan Empu Sangga'),()=>k.begin())},{focus:Math.round((p.x+k.x)/2)})}}}}}
+ // at half strength the lamp burns red
+ keeperTurn(){const g=this.g,f=this.f,k=this.keeper;g.keys.clear();g.p.vx=0;g.shake=.4;g.fx('boss')
+  f.say('iiiKeeperRage',()=>{k.mode='approach';k.timer=1;k.anim=0;g.flag('iii_sealrage');g.notify(this.goal())},{focus:Math.round((g.p.x+k.x)/2)})}
+ // the first vent: Daffa points at the light
+ keeperVent(){const g=this.g,f=this.f;if(this.ventTold)return;this.ventTold=true;g.notify(f.tr('Daffa: Its chest is open, hit the light!','Daffa: Dadanya kebuka, serang cahayanya!'))}
+ keeperHint(){const g=this.g,f=this.f,t=performance.now();if(t-(this.keeperHinted||0)<6000)return;this.keeperHinted=t
+  g.notify(f.tr('Daffa: The brass turns your blade! Crescent Break (L), or wait for it to vent!','Daffa: Kuningannya nangkis pedangmu! Pakai Crescent Break (L), atau tunggu dia buang uap!'))}
+ // beaten, it kneels with its hatch open on the hand, speaks the smith's word, and steps aside from the door
+ keeperDown(){const g=this.g,f=this.f,k=this.keeper,p=g.p,d=g.d,gy=g.level.ground;g.keys.clear();$('prompt').hidden=true;p.vx=0
+  f.ride={kind:'stage',t:0,phase:'fall',cinematic:true,focus:Math.round(k.x-40),tick:dt=>{const r=f.ride;r.t+=dt;p.vx=d.vx=0;p.y=d.y=gy;k.tick(dt)
+   if(g.cine.running){g.cine.tick(dt);p.state=d.state='idle';return}
+   p.state=d.state='idle';p.face=Math.sign(k.x-p.x)||1;d.face=Math.sign(k.x-d.x)||1
+   if(r.phase==='fall'&&r.t>=1.6){r.phase='talk';f.say('iiiKeeperDown',()=>{r.phase='aside';k.mode='walkaside';k.aside=KEEPER.aside;k.wake=.6},{focus:Math.round((p.x+k.x)/2)})}
+   else if(r.phase==='aside'&&k.mode==='bow'&&k.anim>=.8){const o=g.level.things.find(o=>o.id==='iii_seal');f.ride=new SecondSeal(g,()=>{f.ride=null;f.complete(o)})}}}}
  // a phase turns: three wounds carried to 7-C (Daffa's warning), or the last conduit cut (the wounds stay)
  crownTurn(n){const g=this.g,f=this.f,c=this.crown;g.keys.clear();g.p.vx=0;c.turnPose=n===2?['drain',3]:['hurt',3];if(n===3){g.shake=.4;g.fx('boss')}
   f.say(n===2?'iiiCrownDrain':'iiiCrownBleeds',()=>{c.turnPose=null;c.phase=n;if(n===3){c.hp=c.max;c.poise=0}c.mode='approach';c.timer=1.2;c.anim=0;g.flag(n===2?'iii_drain':'iii_cut');g.notify(this.goal())},{focus:Math.round((g.p.x+c.x)/2)})}

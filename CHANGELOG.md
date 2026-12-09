@@ -253,3 +253,34 @@
 - User decision: only one dispatch line runs at a time. `iiiSluice` now shows 6-D dry with ash and 8-A/8-B still sealed, with only 7-C running. In `iiiThreads`, Daffa says almost every thread runs down 7-C to Sendang. The dispatch dial greys 6-D and pales 8-A/8-B.
 - The Threads of the Flow board is removed at the user's request (`capital-boards.js`, `capital-puzzles.js`, `capital.js`, `tests/capital-rules.mjs`, `tests/capital.py`; captures 07c/07d deleted). The loom in the Hall of Threads is a reading point, "Follow the threads" / "Telusuri benang-benangnya", that plays `iiiThreads`. `dist/bab3/index.html` regenerated.
 - `STORY_OUTLINE.md`: the Teluknaga–Arunika difference is position downstream, not install order (the install-order reason is withdrawn).
+
+## 2026-12-09 — Chapter III revision R1–R8 (the user's long list): Engine, Seal Keeper, Throne Hall, balance
+- R1–R5 landed in earlier commits (`c933037`…`f8a1ab7`): Sendang and the road; the gate pan and Pak Tarno; the Upper City; the Hall of Healing with the guard disguise (`tools/paint_armour.py`); the archive with guards and three shelves in turn. Maps are gated by objectives (`forest-story.js` `ahead()`), and every objective with no art shows the amber "!".
+- R5 follow-up: the archive has eight guards (x 190, 280, 470, 560, 660, 740, 900, 1010).
+- R6, the Engine:
+  - more enemies on all three Engine maps (soldiers with the shades and wardens);
+  - the Second Seal puzzle is gone (`SealBoard`, `SEAL`, `sealRight`, its rules test and its captures removed);
+  - in its place, the **Seal Keeper** (`dist/seal-keeper.js`), a robot guard forged by Empu Sangga to keep the second seal. It's procedural and original, inspired by the user's reference (a horned knight with a greatsword, a kite shield with a glowing core, seams and an aura) but recoloured to the kingdom's white, gold and maroon. Not traced, because the reference carries a stock watermark.
+  - 900 HP. Moves: Shield Bash, Sword Slam (shockwaves, then it vents and opens its chest core), Light Shards, and in phase 2 the Lamp Sweep.
+  - Plain cuts barely mark it; Crescent Break, Dawn Rush and the open core do.
+  - It wakes when Najwa walks in (`iii_sealwake`), turns red at half HP (`iii_sealrage`), kneels at zero, steps aside and bows, and then the Second Seal breaks as before.
+  - A death retries at the map's door, full HP and the tonic guarantee, phase kept.
+  - New lines: `iiiKeeperWake`, `iiiKeeperAgain`, `iiiKeeperRage`, `iiiKeeperDown`. `iiiHeart` and `iiiSealOpen` revised.
+- R7, the Throne Hall:
+  - Six palace guards stand before the throne (`iiiThroneGuards`). The Crown's intro starts once they're down, and Najwa and Daffa walk up from where they stand (no teleport).
+  - The Royal Muster no longer moves Najwa: the warden ring forms around where she is, squeezed near the walls (`muster.js` `room()`).
+  - The Crown: 1,500 HP (was 760). Damage: slash 10, stamp 9, wave 7, big wave 9 (was 15/14/11/14).
+  - Each lily conduit takes three Crescent Breaks. Each hit cracks a line of light down the column with a "1 / 3" mark, and the third cuts it.
+- Crown cutscene polish (#93, pixelcore approach: light with a cause, motion in held steps). In `crown.js`:
+  - `cfx` layer, aged by `cineTick()` during stage rides;
+  - he rises off the throne into a light column from the dome and glides down over the steps, leaving held afterimages, with motes in the column;
+  - the marble rings where he lands, and a sigil turns under the raised staff;
+  - a burst on each conduit's lily as its thread arrives;
+  - at the decisive blow, the cut line, rays, a ring and the column, and then his light rises off him in motes.
+- R8 balance (Chapter III only, `s.chapter>=3`):
+  - Najwa's blade does 1.3× damage to ordinary enemies;
+  - every ordinary enemy rests 0.6 s after a strike (was 0.21);
+  - the Crown's and the Seal Keeper's recoveries are longer.
+  - Chapters I–II are unchanged.
+- R8 lore: after the Second Seal, Najwa asks why the palace guards a seal at all; Daffa says nothing in the archive told them. It stays open for Chapter IV. The archive's registers already carry the Engine, Inheritance, invisible-but-visible-here threads, 7-A/7-B/7-C, "lucky we cut it in time", and the guardian as Arunika's wellspring bound to carry 7-B and to stand against the First Seal's trial.
+- `tests/capital.py`: `play_seal()` for the Keeper; the six throne guards; the conduit's first L only cracks it. `tests/capital-rules.mjs` drops the seal rules. Captures in `qa/capital/07g–07j`, `08-throne-guards`, `08k-conduit-crack`.

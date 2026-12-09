@@ -446,3 +446,11 @@ Next three steps:
 1. The user reviews the three villagers on Pages (placement, look, lines).
 2. If wanted, the Hall of Threads line about the king's thread (still open in `STORY_OUTLINE.md`).
 3. Regenerate the ZIP at the next release.
+
+## 2026-12-09 — Chapter III R6–R8 and the Crown cutscene (Claude Code)
+- R6: the Seal Keeper boss replaces the Second Seal puzzle. R7: six throne guards; no teleport into the Crown intro or the Muster; Crown 1,500 HP with lower damage; conduits take 3 Crescent Breaks. R8: Chapter III balance (blade 1.3×, enemies rest 0.6 s after a strike, longer boss recoveries) and the open question of why the palace guards a seal. Crown cutscene polish. Details in `CHANGELOG.md`.
+- Map gating, "!" marks and prompt placement were already done in R1 (`c933037`).
+- Next three steps:
+  1. The user replays the Engine → Seal Keeper → Throne Hall on Pages and judges the Keeper's look and difficulty, the Crown's length at 1,500 HP, and the 3-hit conduits.
+  2. If the user wants the balance pass in Chapters I–II as well, widen `late` in `combat.js` `updateEnemies`.
+  3. Regenerate the ZIP at the next release.

@@ -9,6 +9,8 @@ export function spawnEnemies(level,s){
 }
 export function updateEnemies(dt,g){
  const {p,s,level}=g
+ // Chapter III (the user's balance pass): Najwa's blade bites harder, and everything that attacks rests longer between blows
+ const late=s.chapter>=3,bite=late?1.3:1,rest=late?.6:.21
  for(const e of g.enemies){
   if(e.hp<=0)continue
   e.timer-=dt;e.flash-=dt
@@ -46,24 +48,24 @@ export function updateEnemies(dt,g){
    if(!e.connected&&Math.abs(p.x-e.x)<33&&Math.abs(p.y-(terrain(level,e.x)-height))<34&&(p.x-e.x)*e.face>=-13){
     e.connected=true;g.damage(damage,e.face)
    }
-   if(e.timer<=0){e.state='recover';e.timer=e.kind==='wisp'?.25:.21}
+   if(e.timer<=0){e.state='recover';e.timer=e.kind==='wisp'?Math.max(.25,rest):rest}
   }
   e.x=clamp(e.x,16,level.width-16);e.y=terrain(level,e.x)-height
   // Dawn Rush cuts everything it passes through, on either side of her, along its short path.
   // A shielded Lily Warden turns every cut and the rush that meets its face; Crescent Break splits the shield.
   // The shield guards only the side the warden faces. A Dawn Rush begun in front of it that carries Najwa through it
   // cuts past the shield's edge and leaves it reeling with her at its bare back; a cut from behind lands as on anything.
-  const sword=s.equipped==='Ancient Iron Sword'?1.25:1,rushing=p.action==='rush',fromFront=Math.sign((rushing?p.rushFrom:p.x)-e.x)===e.face
+  const sword=(s.equipped==='Ancient Iron Sword'?1.25:1)*bite,rushing=p.action==='rush',fromFront=Math.sign((rushing?p.rushFrom:p.x)-e.x)===e.face
   const through=rushing&&fromFront&&(e.x-p.rushFrom)*p.face>2&&(e.x-p.rushFrom)*p.face<RUSH.reach+10
   if(e.shield&&p.striking&&!p.hit.has(e.id)&&Math.abs(p.y-e.y)<52&&Math.abs(e.x-p.x)<(p.action==='heavy'?74:rushing?RUSH.area:45)&&(rushing||(e.x-p.x)*p.face>=-11)&&(p.action==='heavy'||fromFront)){
    p.hit.add(e.id)
    if(through){e.hp-=16*RUSH.power*.5*sword;e.dazed=1.5;e.turn=0;e.state='idle';e.flash=.2;g.impact(e.x,e.y-20);g.fx('clang');g.fx('slash');g.forest?.capital.flanked?.(e)}
-   else if(p.action==='heavy'){e.shield=false;e.hp-=20;e.flash=.3;e.state='recover';e.timer=.9;e.x=clamp(e.x+p.face*18,16,level.width-16);g.impact(e.x,e.y-24);g.fx('shield-break')}
+   else if(p.action==='heavy'){e.shield=false;e.hp-=20*bite;e.flash=.3;e.state='recover';e.timer=.9;e.x=clamp(e.x+p.face*18,16,level.width-16);g.impact(e.x,e.y-24);g.fx('shield-break')}
    else{e.flash=.05;e.state='recover';e.timer=.3;e.x=clamp(e.x+p.face*6,16,level.width-16);g.fx('clang');g.forest?.capital.guarded(e)}
   }else if(p.striking&&p.action==='rush'&&!p.hit.has(e.id)&&Math.abs(p.y-e.y)<52&&(e.x-Math.min(p.x,p.rushFrom))>-RUSH.area/2&&(e.x-Math.max(p.x,p.rushFrom))<RUSH.area/2){
-   p.hit.add(e.id);e.hp-=(e.kind==='bark'?8:16)*RUSH.power*(s.equipped==='Ancient Iron Sword'?1.25:1);e.x=clamp(e.x+p.face*16,16,level.width-16);e.flash=.15;e.state='recover';e.timer=.45;g.impact(e.x,e.y-18)
+   p.hit.add(e.id);e.hp-=(e.kind==='bark'?8:16)*RUSH.power*sword;e.x=clamp(e.x+p.face*16,16,level.width-16);e.flash=.15;e.state='recover';e.timer=.45;g.impact(e.x,e.y-18)
   }else if(p.striking&&p.action!=='rush'&&!p.hit.has(e.id)&&Math.abs(p.y-e.y)<52&&(e.x-p.x)*p.face>=-11&&Math.abs(e.x-p.x)<(p.action==='heavy'?74:45)){
-   p.hit.add(e.id);e.hp-=(p.action==='heavy'?35.2:e.kind==='bark'?8:16)*(s.equipped==='Ancient Iron Sword'?1.25:1);e.x=clamp(e.x+p.face*12,16,level.width-16);e.flash=.15;e.state='recover';e.timer=p.action==='heavy'?.55:.24;g.impact(e.x,e.y-18)
+   p.hit.add(e.id);e.hp-=(p.action==='heavy'?35.2:e.kind==='bark'?8:16)*sword;e.x=clamp(e.x+p.face*12,16,level.width-16);e.flash=.15;e.state='recover';e.timer=p.action==='heavy'?.55:.24;g.impact(e.x,e.y-18)
   }
   if(e.hp<=0&&!s.kills.includes(e.id)){s.kills.push(e.id);s.exp+=e.kind==='warden'?14:8;g.persist()}
  }

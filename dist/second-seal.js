@@ -1,5 +1,5 @@
-// Breaking the Second Seal (the Engine, engineSeal): the round stone door in the user's painting (disc centre 540,148,
-// radius about 98; the open-hand plaque above it at 540,40). Once the four answers ring true, Najwa walks to the steps:
+// Breaking the Second Seal (the Engine, engineSeal): the round stone door in the user’s painting (disc centre 540,148,
+// radius about 98; the open-hand plaque above it at 540,40). Once its Keeper (seal-keeper.js) kneels aside, Najwa walks to the steps:
 // the hand plaque wakes, light runs round the ring, the four truth runes kindle, she drives Crescent Break into the
 // step, cracks run out from the centre and the stone face falls away as ash. Afterwards the door stays open and dark
 // with a little warm light beyond (drawOpenSeal).

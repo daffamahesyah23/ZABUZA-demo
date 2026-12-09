@@ -78,12 +78,14 @@ function bakeConduit(kind){if(conduitArt[kind])return conduitArt[kind];if(typeof
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=(y*W+x)*4;if(a[i+3])continue
   if([[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>{const u=x+dx,v=y+dy;return u>=0&&v>=0&&u<W&&v<H&&a[(v*W+u)*4+3]})){o[i]=36;o[i+1]=22;o[i+2]=16;o[i+3]=255}}
  c.putImageData(new ImageData(o,W,H),0,0);return conduitArt[kind]=k}
-export function drawConduit(c,x,gy,t,{live=true,lit=0,ward=0,cut=0,dim=false}={}){x=Math.round(x)
+export function drawConduit(c,x,gy,t,{live=true,lit=0,ward=0,cut=0,dim=false,crack=0}={}){x=Math.round(x)
  const art=bakeConduit(live?(dim?'dim':'live'):'cut');if(art)c.drawImage(art,x-20,gy-99)
  if(live){const b=gy-74,k=.5+.2*Math.sin(t*2.3+x)
   if(!dim){glow(c,x,b-6,14+lit*14,Math.min(1,.35*k+lit*.7));if(Math.floor(t*3+x)%9===0){c.fillStyle='#ffffff';c.fillRect(x-1,b-8,1,1)}}
   // light running down the column into the floor
   if(lit>0){const y=Math.round(b+(gy-17-b)*clamp((1-lit)*1.6,0,1));c.fillStyle='#fff6d0';c.fillRect(x-1,b,3,Math.max(0,y-b));c.fillStyle='#ffffff';c.fillRect(x,b,1,Math.max(0,y-b));glow(c,x,y,12,.9)}
+  // each Crescent Break leaves a crack of light down the column
+  if(crack>0){c.fillStyle=Math.floor(t*8)%2?'#fffbe8':'#ffe2a0';for(let i=0;i<crack;i++){let cx=x-1+i*2,cy=b+8+i*14;for(let j=0;j<9;j++){c.fillRect(cx,cy,1,2);cy+=2;cx+=(j+i)%3===0?1:(j+i)%3===1?-1:0}}}
   if(ward>0){c.strokeStyle=`rgba(255,240,190,${ward})`;c.lineWidth=2;c.beginPath();c.ellipse(x,gy-46,13+ward*4,46,0,0,Math.PI*2);c.stroke();c.lineWidth=1}}
  else{c.fillStyle='#5a3c18';c.fillRect(x+12,gy-4,34,4);c.fillStyle=BRASS[3];c.fillRect(x+12,gy-4,34,1);c.fillStyle='#2a1a10';c.fillRect(x+12,gy-1,34,1)
   c.fillStyle='#2a1a10';c.fillRect(x+44,gy-12,12,12);c.fillStyle=BRASS[2];c.fillRect(x+45,gy-11,10,10);c.fillStyle='#6a5a48';c.fillRect(x+48,gy-9,4,4)
@@ -91,10 +93,51 @@ export function drawConduit(c,x,gy,t,{live=true,lit=0,ward=0,cut=0,dim=false}={}
 }
 const names={slash:['Lily Staff','Tongkat Lili'],seals:['Register Seals','Stempel Register'],summon:['Call of the Wardens','Panggilan Penjaga'],judgment:['The Crown’s Judgment','Titah Sang Mahkota']}
 export class Crown{
- constructor(g){this.g=g;this.max=760;this.hp=this.max;this.x=THRONE.x;this.y=THRONE.top;this.face=-1;this.phase=1;this.mode='intro';this.timer=0;this.anim=0;this.turn=0;this.t=0;this.hurt=0
-  this.move='slash';this.hazards=[];this.parts=[];this.streams=[];this.labels=[];this.prints=[];this.drained=0;this.poise=0;this.flash=0;this.ready=false;this.shards=[]
+ constructor(g){this.g=g;this.max=1500;this.hp=this.max;this.x=THRONE.x;this.y=THRONE.top;this.face=-1;this.phase=1;this.mode='intro';this.timer=0;this.anim=0;this.turn=0;this.t=0;this.hurt=0
+  this.move='slash';this.hazards=[];this.parts=[];this.streams=[];this.labels=[];this.prints=[];this.drained=0;this.poise=0;this.flash=0;this.ready=false;this.shards=[];this.cfx=[]
   this.conduits=CONDUITS.map(x=>({x,live:true,lit:0,ward:0,cut:0}))}
  get ground(){return this.g.level.ground}
+ // the cutscenes' own light, aged by tick() in the fight and by cineTick() on a stage ride (forest.tick sleeps then):
+ // afterimages of his glide, the dome's column on him, a ring where he lands, the sigil under the raised staff,
+ // a burst on each conduit's lily as its thread arrives, and the rays of the last blow
+ cineTick(dt){this.t+=dt;this.anim+=dt;this.ageFx(dt)}
+ ageFx(dt){const gy=this.ground
+  for(const q of [...this.parts,...this.shards]){q.age+=dt;q.vy+=(q.grav??260)*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.y>gy-1&&(q.grav??1)>0){q.y=gy-1;q.vy*=-.25;q.vx*=.6}}
+  this.parts=this.parts.filter(q=>q.age<q.life);this.shards=this.shards.filter(q=>q.age<q.life)
+  for(const e of this.cfx)e.age+=dt;this.cfx=this.cfx.filter(e=>e.age<e.life)}
+ // one afterimage of the frame he is in, held where he was
+ ghost(){const [row,f]=this.frame();this.cfx.push({kind:'ghost',row,f,x:this.x,y:this.y,face:this.face,age:0,life:.36})}
+ // a few motes of his light, drifting up toward the dome
+ motes(n,x,y,spread=20){for(let i=0;i<n;i++)this.parts.push({x:x+(Math.random()-.5)*spread,y:y-Math.random()*spread,vx:(Math.random()-.5)*8,vy:-14-Math.random()*22,life:1+Math.random()*.8,age:0,color:i%3?'#fff0b0':GOLD[3],s:i%4?1:2,grav:-6})}
+ // the layers behind him (column, sigil, ghosts) and over him (ring, burst, rays, the cut of the blade)
+ drawBack(c,t){const gy=this.ground
+  for(const e of this.cfx){const k=e.age/e.life
+   if(e.kind==='column'){const x=Math.round(e.follow?this.x:e.x),a=Math.min(1,e.age/.35,(e.life-e.age)/.6)*.26,gr=c.createLinearGradient(0,0,0,gy)
+    gr.addColorStop(0,`rgba(255,246,214,${a})`);gr.addColorStop(.8,`rgba(255,232,170,${a*.7})`);gr.addColorStop(1,'rgba(255,232,170,0)')
+    c.save();c.globalCompositeOperation='lighter';c.fillStyle=gr;c.fillRect(x-14,0,28,gy);c.fillStyle=`rgba(255,250,232,${a*.35})`;c.fillRect(x-3,0,6,gy);c.restore()
+    // dust turning in the column, in held steps
+    c.fillStyle=`rgba(255,248,220,${a*1.6})`;for(let i=0;i<9;i++){const s=Math.floor(t*6)/6,y=Math.round(((i*41+s*22)%gy)),xx=Math.round(x-11+((i*13+Math.floor(s*3))%22))
+     c.fillRect(xx,y,1,1)}}
+   if(e.kind==='sigil'){const x=Math.round(e.x),a=Math.min(1,e.age/.3,(e.life-e.age)/.4),st=Math.floor(t*12)/12,R=34
+    c.save();c.globalCompositeOperation='lighter';c.strokeStyle=`rgba(255,226,150,${.55*a})`;c.beginPath();c.ellipse(x,gy-1,R,5,0,0,Math.PI*2);c.stroke()
+    c.strokeStyle=`rgba(255,226,150,${.3*a})`;c.beginPath();c.ellipse(x,gy-1,R-9,3,0,0,Math.PI*2);c.stroke()
+    for(let i=0;i<8;i++){const ang=st*1.6+i*Math.PI/4,px=Math.round(x+Math.cos(ang)*R),py=Math.round(gy-1+Math.sin(ang)*5);c.fillStyle=Math.sin(ang)>0?`rgba(255,248,214,${a})`:`rgba(200,165,104,${a*.7})`;c.fillRect(px-1,py-1,2,2)}
+    c.restore()}
+   if(e.kind==='ghost')drawCrownFrame(c,e.row,e.f,e.x,e.y,e.face,{alpha:.3*(1-k)})}}
+ drawFront(c,t){const gy=this.ground
+  for(const e of this.cfx){const k=e.age/e.life,X=Math.round(e.x)
+   if(e.kind==='ring'){// two rings out of the marble where he lands, in held steps
+    for(const [d,w] of [[0,1],[.18,.6]]){const u=clamp((k-d)/(1-d),0,1);if(u<=0||u>=1)continue;const r=Math.round(8+Math.floor(u*8)*6)
+     c.strokeStyle=`rgba(255,236,180,${(1-u)*w})`;c.lineWidth=u<.3?2:1;c.beginPath();c.ellipse(X,gy-1,r,Math.max(2,r/7),0,0,Math.PI*2);c.stroke()}c.lineWidth=1}
+   if(e.kind==='burst'){const s=Math.floor(k*6)/6,L=Math.round(6+s*16),a=1-k
+    glow(c,X,e.y,18,.7*a);c.fillStyle=`rgba(255,250,232,${a})`
+    for(let i=0;i<8;i++){const ang=i*Math.PI/4,cx=Math.cos(ang),cy=Math.sin(ang);for(let j=Math.round(L*.4);j<L;j+=2)c.fillRect(Math.round(X+cx*j),Math.round(e.y+cy*j),i%2?1:2,i%2?1:2)}}
+   if(e.kind==='rays'){const s=Math.floor(k*8)/8,a=1-s,L=Math.round(20+s*90)
+    c.save();c.globalCompositeOperation='lighter';for(let i=0;i<12;i++){const ang=i*Math.PI/6+.13,cx=Math.cos(ang),cy=Math.sin(ang)*.7
+     c.strokeStyle=`rgba(255,240,190,${a*(i%2?.45:.8)})`;c.lineWidth=i%2?1:2;c.beginPath();c.moveTo(X+cx*L*.25,e.y+cy*L*.25);c.lineTo(X+cx*L,e.y+cy*L);c.stroke()}c.restore();c.lineWidth=1}
+   if(e.kind==='cut'){// the line her blade leaves through him: white, then gold, then gone
+    const a=1-k,len=Math.round(36+k*20);c.fillStyle=k<.3?'#ffffff':'#fff0a1';c.globalAlpha=a
+    for(let i=-len;i<=len;i++){const x=X+i,y=Math.round(e.y-i*.55);c.fillRect(x,y,1,Math.abs(i)<len*.6?2:1)}c.globalAlpha=1}}}
  get fighting(){return ['approach','warn','attack','recover','drain','stagger'].includes(this.mode)}
  get live(){return this.conduits.filter(k=>k.live)}
  tr(en,id){return this.g.language.enabled?id:en}
@@ -128,14 +171,16 @@ export class Crown{
   for(const e of g.enemies)if(e.hp>0){e.hp=0;this.chips(e.x,e.y-14,10,['#e8e4d8','#c9a24a','#fff0b0'],{up:100})}
   g.forest.capital.crownYield?.()}
  decisive(){const g=this.g;this.mode='fallen';this.anim=0;this.ready=false;this.flash=1;g.freeze=.32;g.shake=.6;g.fx('binding-break');g.fx('portal-flash');g.impact?.(this.x,this.y-40)
+  this.cfx.push({kind:'cut',x:this.x,y:this.y-34,age:0,life:.5},{kind:'rays',x:this.x,y:this.y-36,age:0,life:1.1},{kind:'ring',x:this.x,age:0,life:1},{kind:'column',x:this.x,age:0,life:3.2})
   // the lily-staff shatters into gold
   const sx=this.x+this.face*13
   for(let i=0;i<34;i++)this.shards.push({x:sx,y:this.y-30-Math.random()*36,vx:(Math.random()-.5)*160,vy:-60-Math.random()*120,life:1+Math.random()*.9,age:0,c:i%3?GOLD[3]:i%2?GOLD[4]:RED,s:i%4?2:3})
   g.forest.capital.crownFallen?.()}
  tick(dt){const g=this.g,p=g.p,gy=this.ground,talking=g.cine.running||g.ui.screen
   this.t+=dt;this.anim+=dt;this.hurt=Math.max(0,this.hurt-dt);this.flash=Math.max(0,this.flash-dt*1.6)
-  for(const q of [...this.parts,...this.shards]){q.age+=dt;q.vy+=(q.grav??260)*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.y>gy-1&&(q.grav??1)){q.y=gy-1;q.vy*=-.25;q.vx*=.6}}
-  this.parts=this.parts.filter(q=>q.age<q.life);this.shards=this.shards.filter(q=>q.age<q.life)
+  this.ageFx(dt)
+  // after the last blow his light leaves him, mote by mote, up toward the dome
+  if(this.mode==='fallen'&&this.anim<2.6&&Math.random()<dt*24)this.motes(1,this.x,this.y-30,26)
   for(const k of this.conduits){k.lit=Math.max(0,k.lit-dt*1.6);k.ward=Math.max(0,k.ward-dt*2);k.cut=Math.max(0,k.cut-dt)}
   for(const l of this.labels)l.t+=dt;this.labels=this.labels.filter(l=>l.t<1.6)
   for(const pr of this.prints)pr.t+=dt;this.prints=this.prints.filter(pr=>pr.t<2.4)
@@ -158,8 +203,8 @@ export class Crown{
   else if(this.mode==='warn'&&this.timer<=0)this.strike()
   else if(this.mode==='attack'&&this.timer<=0){
    if(this.move==='slash'&&this.phase===3&&!this.combo){this.combo=1;this.mode='warn';this.timer=this.warnTime=.3;this.anim=0;this.face=Math.sign(p.x-this.x)||this.face;return}
-   this.mode='recover';this.timer=this.phase===3?.7:1;this.anim=0}
-  else if(this.mode==='recover'&&this.timer<=0){this.mode='approach';this.timer=this.phase===1?1.1:this.phase===2?.8:.55;this.anim=0}
+   this.mode='recover';this.timer=this.phase===3?.9:1.3;this.anim=0}
+  else if(this.mode==='recover'&&this.timer<=0){this.mode='approach';this.timer=this.phase===1?1.4:this.phase===2?1:.75;this.anim=0}
   else if(this.mode==='drain'&&this.timer<=0){this.mode='approach';this.timer=.5;this.anim=0}
   else if(this.mode==='stagger'&&this.timer<=0){this.mode='approach';this.timer=.6;this.anim=0}
   this.x=clamp(this.x,40,g.level.width-40)
@@ -170,7 +215,7 @@ export class Crown{
  }
  strike(){const g=this.g,p=g.p,gy=this.ground;this.mode='attack';this.anim=0
   if(this.move==='slash'){this.timer=.34;g.fx('slash');g.shake=.12
-   const at=this.x+this.face*34;if(Math.abs(p.x-at)<42&&this.y-p.y<34)g.damage(15,this.face)
+   const at=this.x+this.face*34;if(Math.abs(p.x-at)<42&&this.y-p.y<34)g.damage(10,this.face)
    if(this.phase>=2)this.hazards.push({kind:'wave',x:this.x+this.face*40,v:this.face*(this.phase===3?240:205),age:0,life:1.7})
    this.chips(at,gy-3,6,['#fff0a1',GOLD[3]],{up:70,spread:50,life:.4})}
   else if(this.move==='seals'){this.timer=.5;const n=this.phase===1?3:this.phase===2?4:5
@@ -186,10 +231,10 @@ export class Crown{
  hazardTick(dt){const g=this.g,p=g.p,gy=this.ground
   for(const h of this.hazards){const was=h.age;h.age+=dt
    if(h.kind==='stamp'){if(was<0&&h.age>=0){g.fx('thud');g.shake=Math.max(g.shake||0,.12);this.prints.push({x:h.x,t:0});this.chips(h.x,gy-3,14,[RED,'#7a1410','#e6c0b0'],{up:90,spread:60,life:.5})
-     if(Math.abs(p.x-h.x)<17&&gy-p.y<40)g.damage(14,Math.sign(p.x-h.x)||1)}continue}
+     if(Math.abs(p.x-h.x)<17&&gy-p.y<40)g.damage(9,Math.sign(p.x-h.x)||1)}continue}
    if(h.kind==='rise'){if(was<.45&&h.age>=.45){g.fx('clang');g.enemies.push({kind:'warden',id:'palaceThrone.summon',x:h.x,home:h.x,y:gy,hp:150,max:150,state:'idle',timer:.6,face:Math.sign(p.x-h.x)||-1,flash:0,cycle:0,glide:1.1,shield:true});this.chips(h.x,gy-20,14,['#fff0a1',GOLD[3],'#e8e4d8'],{up:120,spread:60})}continue}
    if(h.kind==='wave'){if(h.hit)continue;h.x+=h.v*dt;if(Math.random()<dt*30)this.chips(h.x,gy-2,1,[GOLD[3],'#fff0a1'],{up:40,spread:15,life:.3})
-    if(Math.abs(h.x-p.x)<(h.big?12:10)&&gy-p.y<(h.big?18:14)){g.damage(h.big?14:11,Math.sign(h.v));h.hit=true}}
+    if(Math.abs(h.x-p.x)<(h.big?12:10)&&gy-p.y<(h.big?18:14)){g.damage(h.big?9:7,Math.sign(h.v));h.hit=true}}
   }
   this.hazards=this.hazards.filter(h=>h.age<h.life&&h.x>0&&h.x<g.level.width)
  }
@@ -197,7 +242,8 @@ export class Crown{
  struck(){const g=this.g,p=g.p;if(!p.striking)return
   const heavy=p.action==='heavy',rush=p.action==='rush',power=(heavy?35.2:rush?28.8:16)*(g.s.equipped==='Ancient Iron Sword'?1.25:1)
   for(const [i,k] of this.conduits.entries()){if(!k.live||p.hit.has('conduit'+i)||!hits(p,k.x,heavy?70:44))continue;p.hit.add('conduit'+i)
-   if(heavy&&this.phase===2){k.live=false;k.cut=1.6;g.fx('binding-break');g.fx('root-split');g.shake=.3;g.freeze=.1;g.impact?.(k.x,this.ground-40)
+   if(heavy&&this.phase===2&&(k.hits=(k.hits||0)+1)<3){k.ward=1;k.crack=k.hits;g.fx('stone-hit');g.fx('clang');g.shake=.15;g.impact?.(k.x,this.ground-40);this.chips(k.x,this.ground-50,10,['#fff0a1',GOLD[3],BRASS[2]],{up:110,spread:70});this.labels.push({x:k.x,y:this.ground-16,t:0,text:k.hits+' / 3',cut:true});g.forest.capital.conduitCrack?.(k.hits)}
+   else if(heavy&&this.phase===2){k.live=false;k.cut=1.6;this.labels=this.labels.filter(l=>l.x!==k.x);g.fx('binding-break');g.fx('root-split');g.shake=.3;g.freeze=.1;g.impact?.(k.x,this.ground-40)
     this.chips(k.x,this.ground-60,22,['#fff0a1',GOLD[3],'#e8e4d8',BRASS[2]],{up:160,spread:100});this.labels.push({x:k.x,y:this.ground-16,t:0,text:'7-C ✕',cut:true})
     if(!this.live.length){this.mode='turn';this.hazards=[];this.streams=[];for(const e of g.enemies)if(e.hp>0){e.hp=0;this.chips(e.x,e.y-14,10,['#e8e4d8','#c9a24a'],{up:100})}g.forest.capital.crownTurn?.(3)}}
    else{k.ward=1;g.fx('clang');this.chips(k.x,this.ground-40,4,['#fff2c0','#c8a568'],{up:80,spread:60,life:.3});g.forest.capital.conduitHint?.(this.phase)}
@@ -222,8 +268,9 @@ export class Crown{
   return ['idle',Math.floor(this.t*7)%8]}
  draw(c,t){const g=this.g,gy=this.ground
   for(const pr of this.prints){const k=1-pr.t/2.4;c.fillStyle=`rgba(150,24,20,${.6*k})`;c.beginPath();c.ellipse(Math.round(pr.x),gy-1,15,3,0,0,Math.PI*2);c.fill();c.fillStyle=`rgba(230,192,176,${.5*k})`;c.fillRect(Math.round(pr.x)-2,gy-2,4,1)}
-  for(const [i,k] of this.conduits.entries())drawConduit(c,k.x,gy,t+i,{live:k.live,lit:k.lit,ward:k.ward,cut:k.cut})
+  for(const [i,k] of this.conduits.entries())drawConduit(c,k.x,gy,t+i,{live:k.live,lit:k.lit,ward:k.ward,cut:k.cut,crack:k.crack||0})
   if(this.phase===2&&['approach','chase','warn','attack','recover','drain'].includes(this.mode))for(const k of this.live){const a=.18+.14*Math.sin(t*5+k.x);glow(c,k.x,gy-70,22,a,'255,120,90')}
+  this.drawBack(c,t)
   if(this.mode==='gone')return
   // his aura: a gold radiance behind him while he is whole, ragged and reddening once the wounds stay
   const [row,f]=this.frame()
@@ -244,6 +291,7 @@ export class Crown{
  }
  // drawn over the actors: the register seals, the waves, the "→ 7-C" marks, the shards and the last prompt
  front(c,t){const g=this.g,gy=this.ground
+  this.drawFront(c,t)
   for(const h of this.hazards){const X=Math.round(h.x)
    if(h.kind==='stamp'&&h.age<0){const k=clamp(1+h.age,0,1),w=Math.round(10+8*k),blink=h.age>-.3&&Math.floor(t*16)%2
     // the mark where it will land: a red ring of the register, corner brackets closing in, a pale column above

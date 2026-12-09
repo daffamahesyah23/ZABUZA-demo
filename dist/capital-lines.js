@@ -340,12 +340,39 @@ export const capitalLines={
   ['Najwa','A seal. Here, in the middle of the Engine.','Segel. Di sini, di tengah-tengah Engine.'],
   ['Daffa','The open hand. Same as the door in the Hall of the Givers.','Tangan terbuka. Sama kayak pintu di Aula Para Pemberi.'],
   ['Najwa','He built it into the Engine itself. They could never pull it out without breaking their own machine.','Dia nanem segelnya di dalam Engine sendiri. Mereka nggak bakal bisa nyabut tanpa ngerusak mesin mereka sendiri.'],
-  ['Daffa','And they’ve set lily guards on it. Somebody up there knows it’s here.','Dan mereka nempatin penjaga lili di sini. Berarti ada orang di atas yang tahu segel ini ada.']
+  ['Daffa','And there’s something kneeling in front of it. A statue? It’s brass, all of it.','Terus ada sesuatu yang berlutut di depannya. Patung? Kuningan semua.'],
+  ['Daffa','The palace has its own guards down here too. Somebody up there knows this door is here.','Istana juga nempatin penjaganya sendiri di bawah sini. Berarti ada orang di atas yang tahu pintu ini ada.']
+ ],
+ iiiKeeperWake:[
+  ['Najwa','Daffa… that statue just moved.','Daffa… patung itu barusan gerak.'],
+  ['Daffa','That’s no statue. Look at the joints. Same hand that drew the Engine’s pipes.','Itu bukan patung. Lihat sambungannya. Tangan yang sama yang ngegambar pipa-pipa Engine.'],
+  ['The Seal Keeper','WHO COMES DOWN TO THE SEAL.','SIAPA YANG TURUN KE SEGEL INI.'],
+  ['Najwa','Someone who has seen the threads. All of them.','Orang yang udah lihat benang-benangnya. Semuanya.'],
+  ['The Seal Keeper','THE CROWN’S MEN HAVE SAID SO BEFORE. THEY LOOKED AWAY WHEN THEY SAW THE COST.','ORANG-ORANG SANG MAHKOTA PERNAH BILANG BEGITU. MEREKA BUANG MUKA BEGITU LIHAT HARGANYA.'],
+  ['The Seal Keeper','STAND BEFORE ME WITHOUT LOOKING AWAY. THEN THE HAND WILL OPEN.','BERDIRILAH DI DEPANKU TANPA BUANG MUKA. BARU TANGAN ITU TERBUKA.'],
+  ['Daffa','It’s going to make you prove it. Watch its chest, it has to breathe somewhere.','Dia bakal nyuruh kamu buktiin. Perhatiin dadanya, dia pasti napas lewat situ.']
+ ],
+ iiiKeeperAgain:[
+  ['Daffa','It’s waiting for you. Watch its chest. Hit the light when it vents.','Dia nungguin kamu. Perhatiin dadanya. Serang cahayanya pas dia buang uap.']
+ ],
+ iiiKeeperRage:[
+  ['The Seal Keeper','STILL STANDING. THEN LOOK HARDER.','MASIH BERDIRI. KALAU BEGITU LIHAT LEBIH DALAM.'],
+  ['Daffa','Its lamp’s gone red. Jump that light when it sweeps!','Lampunya jadi merah. Lompatin sinarnya pas dia nyapu lantai!']
+ ],
+ iiiKeeperDown:[
+  ['The Seal Keeper','…SEEN. AND CARRIED.','…SUDAH DILIHAT. DAN DIPIKUL.'],
+  ['The Seal Keeper','EMPU SANGGA LEFT ONE WORD… FOR WHOEVER CAME DOWN AND DID NOT LOOK AWAY.','EMPU SANGGA MENINGGALKAN SATU KATA… UNTUK SIAPA PUN YANG TURUN DAN TIDAK BUANG MUKA.'],
+  ['Najwa','What word?','Kata apa?'],
+  ['The Seal Keeper','…SORRY.','…MAAF.'],
+  ['Daffa','The man who built the Engine… built a guard to say sorry for it.','Orang yang bikin Engine… bikin penjaga cuma buat minta maaf atas mesin itu.'],
+  ['The Seal Keeper','THE HAND IS OPEN. STRIKE TRUE.','TANGANNYA SUDAH TERBUKA. TEBASLAH DENGAN BENAR.']
  ],
  iiiSealOpen:[
   ['Najwa','Two of three.','Dua dari tiga.'],
-  ['Daffa','Those questions weren’t asking what we knew. They were asking whether we’d look.','Pertanyaan-pertanyaan tadi bukan nanya kita tahu apa. Tapi nanya kita berani lihat atau nggak.'],
+  ['Daffa','That thing wasn’t keeping the Crown’s secret. It was waiting for somebody who’d look at all of this.','Robot itu bukan jagain rahasia Sang Mahkota. Dia nungguin orang yang berani lihat semua ini.'],
   ['Najwa','At what all of this costs, and who pays it. Without looking away.','Lihat harga semua ini, dan siapa yang bayar. Tanpa buang muka.'],
+  ['Najwa','One thing still doesn’t fit. The seals hide Zabuza, a sword that cuts bindings. Why would the palace stand a guard over one?','Ada satu yang masih nggak nyambung. Segel-segel itu nyembunyiin Zabuza, pedang yang bisa motong ikatan. Kenapa istana sampai naruh penjaga di salah satunya?'],
+  ['Daffa','Nothing in that archive said. Whatever ties the sword to this palace, nobody wrote it down where we could read it.','Di arsip tadi nggak ada yang nyebut. Apa pun hubungan pedang itu sama istana ini, nggak ada yang nulisnya di tempat yang bisa kita baca.'],
   ['Najwa','Daffa, look. The Crown’s thread. The brightest one. It comes straight down the conduits, from up there.','Daffa, lihat. Benangnya Sang Mahkota. Yang paling terang. Turunnya langsung lewat saluran, dari atas sana.'],
   ['Daffa','Then we follow it back up, the way the keepers go. And whoever’s up there just felt that seal break.','Berarti kita ikutin ke atas, lewat jalan para penjaga saluran. Dan siapa pun yang di atas pasti barusan ngerasain segelnya pecah.'],
   ['Najwa','Then that’s where the first thread starts. Let’s go and see him.','Berarti di sana benang pertama mulai. Ayo kita temui dia.']
@@ -355,6 +382,11 @@ export const capitalLines={
   ['Daffa','Maybe that’s how they sleep so well.','Mungkin karena itu mereka bisa tidur nyenyak.']
  ],
  // The Throne Hall: the Crown waits at the top of his steps, in the light of the dome.
+ iiiThroneGuards:[
+  ['The Crown','Not one step closer. Guard.','Jangan maju selangkah pun. Pengawal.'],
+  ['Daffa','Six of them. He’s not even getting up.','Enam orang. Dia bahkan nggak berdiri.'],
+  ['Najwa','Then we’ll go through them first.','Kalau gitu kita lewatin mereka dulu.']
+ ],
  iiiCrownMeet:[
   ['The Crown','Two travellers from 7-B. You have walked a long way to stand on my floor.','Dua pengembara dari 7-B. Jauh sekali kalian berjalan, hanya untuk berdiri di lantaiku.'],
   ['Najwa','You felt the seal break.','Kamu ngerasain segelnya pecah.'],
