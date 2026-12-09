@@ -315,6 +315,12 @@ export const capitalLines={
   ['Daffa','That’s us. That’s what we cut in the Heartwood.','Itu kita. Itu yang kita potong di Heartwood.'],
   ['Najwa','The water carries it. Rivers, reservoirs, the old channels. And roots drink from the water.','Airnya yang bawa. Sungai, waduk, saluran-saluran tua. Terus akar minum dari air itu.'],
   ['Daffa','So that’s why the guardian. Its roots ran into every stream in Everwold.','Jadi itu sebabnya penjaga itu. Akarnya nyambung ke semua aliran di Everwold.'],
+  ['Najwa','But then why did Teluknaga get it first, and so much worse? They put their “reservoir” in a guardian right next to Arunika.','Tapi kenapa Teluknaga yang kena duluan, parah lagi? Padahal “waduk”-nya dipasang di penjaga yang deket banget sama Arunika.'],
+  ['Daffa','Remember how we got into the Heartwood? Through a portal.','Kamu inget kita masuk Heartwood lewat mana? Lewat portal.'],
+  ['Daffa','Do you really think that place is close to anywhere?','Kamu pikir tempat itu deket sama mana-mana?'],
+  ['Najwa','…It was never next to Arunika. Its roots only come out into the water, and the water does the rest.','…Berarti dari awal nggak di sebelah Arunika. Akarnya cuma nembus ke air, sisanya air yang bawa.'],
+  ['Najwa','And every river ends at the sea. Arunika’s only upstream. Teluknaga is where it all settles.','Dan semua sungai ujungnya ke laut. Arunika cuma di hulu. Teluknaga itu muaranya, tempat semuanya ngendap.'],
+  ['Daffa','Our village is the bottom of the bowl.','Kampung kita dasar mangkuknya.'],
   ['Najwa','Those things in the water fell apart like ash, Daffa.','Makhluk-makhluk di air tadi hancurnya kayak abu, Daffa.'],
   ['Daffa','I saw. Let’s keep going before I think about it too hard.','Aku lihat. Ayo jalan terus sebelum aku kepikiran terlalu jauh.']
  ],

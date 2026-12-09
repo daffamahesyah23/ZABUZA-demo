@@ -316,3 +316,8 @@
 - At the user's request, Najwa realises Teluknaga has the same brass measure beside every door, older than she is. She used to tap the glass to make the needle shake and never knew what it was for. Daffa: everyone just called it the water measure.
 - Sendang lines brought in line: Najwa compares the plate with Arunika's and Teluknaga's; Daffa says this one is just as old as Nek Nada's; Najwa's comparison with Arunika in Mbok Sekar's talk names the inspection and the medicine.
 - (later) At the user's request, Nada's "Now even the well is dry" / "Sekarang sumur pun kering" is removed.
+
+## 2026-12-09 — The river joins Arunika and Teluknaga; the Heartwood is near nowhere
+- Chapter II crossing (`cross`): Najwa realises the river runs down to the sea at Teluknaga; Daffa offers to send Suri a leaf.
+- Chapter III sluice (`iiiSluice`): Najwa asks why Teluknaga was struck first and worst when the "reservoir" sits in a guardian beside Arunika. Daffa reminds her that they reached the Heartwood through a portal, so it is close to nowhere. Najwa concludes that the roots only break into the water, every river ends at the sea, and Teluknaga is where it settles. Daffa: "Our village is the bottom of the bowl."
+- `STORY_OUTLINE.md` records the user's decision that the Heartwood lies in another dimension.

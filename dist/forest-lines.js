@@ -162,6 +162,16 @@ export const lines = {
    "Daffa",
    "Yesterday we were just looking at ruins. My sword broke.",
    "Kemarin kita juga cuma lihat reruntuhan. Pedangku patah."
+  ],
+  [
+   "Najwa",
+   "…This water goes all the way down to the sea, doesn’t it? To Teluknaga.",
+   "…Air ini ngalirnya sampai ke laut, kan? Sampai ke Teluknaga."
+  ],
+  [
+   "Daffa",
+   "Every river on this side of the hills ends at our estuary. Want to send Suri a leaf?",
+   "Semua sungai di sisi bukit ini ujungnya ke muara kita. Mau ngirim daun buat Suri?"
   ]
  ],
  "wagon": [

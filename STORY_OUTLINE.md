@@ -1022,3 +1022,10 @@ Tidak ada NPC Bab 1–2 yang muncul; Suri dan Harun cuma lewat surat.
   - sebulan kemudian obat datang, lalu kasus pertama, permohonan, dan jalan ditutup.
 - Puzzle Arsip yang Hilang: dokumen pertama sekarang "Perintah pemeriksaan" (setel ulang alat ukur lama), bukan perintah pemasangan. Jarak bulannya dan jawabannya tetap (1, 2, 4, 5, 7, kesimpulan 2).
 - Atas permintaan user, Najwa sadar Teluknaga punya alat ukur yang sama di samping tiap pintu, sudah ada sejak sebelum dia lahir. Waktu kecil dia suka mengetuk kacanya biar jarumnya goyang, tapi tidak pernah tahu fungsinya; orang-orang cuma menyebutnya "alat ukur air". Baris Daffa di situ netral, tanpa petunjuk pengkhianatan.
+
+### Keputusan user (2026-12-09): Heartwood ada di dimensi lain, bukan di sebelah Arunika
+- Heartwood dimasuki lewat portal dari gerbang di Arunika. Jadi tempat itu (dan guardian, "waduk" 7-B) **tidak dekat dengan mana-mana**. Akarnya cuma menembus ke air di dunia ini, lewat aliran-aliran di Everwold.
+- Ini mengoreksi alasan "Arunika di hulu, dekat simpulnya". Yang benar: simpulnya tidak di dekat desa mana pun. Bebannya masuk ke air lewat akar, lalu ikut sungai ke laut. Arunika cuma di hulu, jadi alirannya lewat saja. Teluknaga di muara, tempat semua aliran mengendap. Karena itu Teluknaga kena duluan dan lebih parah.
+- Di game:
+  - Bab 2, waktu nyebrang pakai getek, Najwa sadar sungai ini mengalir sampai ke Teluknaga.
+  - Bab 3, di saluran bawah arsip (`iiiSluice`), Najwa bertanya kenapa Teluknaga kena duluan padahal "waduk"-nya dipasang di guardian dekat Arunika. Daffa: "Kamu inget kita masuk Heartwood lewat mana? Lewat portal. Kamu pikir tempat itu deket sama mana-mana?"
