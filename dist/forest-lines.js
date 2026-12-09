@@ -482,8 +482,8 @@ export const lines = {
   ],
   [
    "Bayu",
-   "Before the road was closed, the royal workers kept an office there. The ones who came to install those measuring devices.",
-   "Sebelum jalan ditutup, petugas kerajaan berkantor di sana. Mereka yang datang memasang alat ukur itu."
+   "Before the road was closed, the royal workers kept an office there. The ones who came to “inspect” those old measuring devices.",
+   "Sebelum jalan ditutup, petugas kerajaan berkantor di sana. Mereka yang datang “memeriksa” alat ukur tua itu."
   ],
   [
    "Najwa",
@@ -529,13 +529,13 @@ export const lines = {
  "classification": [
   [
    "",
-   "A royal register of villages under observation. Arunika: classification 7-B, devices installed.",
-   "Register kerajaan berisi desa-desa yang diawasi. Arunika: klasifikasi 7-B, alat ukur terpasang."
+   "A royal register of villages under observation. Arunika: classification 7-B. Devices fitted forty-two years ago, reinspected this year.",
+   "Register kerajaan berisi desa-desa yang diawasi. Arunika: klasifikasi 7-B. Alat ukur dipasang empat puluh dua tahun lalu, diperiksa ulang tahun ini."
   ],
   [
    "",
-   "Further down the same page: Teluknaga. Classification 7-B.",
-   "Lebih ke bawah di halaman yang sama: Teluknaga. Klasifikasi 7-B."
+   "Further down the same page: Teluknaga. Classification 7-B. Devices fitted forty-two years ago.",
+   "Lebih ke bawah di halaman yang sama: Teluknaga. Klasifikasi 7-B. Alat ukur dipasang empat puluh dua tahun lalu."
   ],
   [
    "Najwa",
@@ -551,6 +551,21 @@ export const lines = {
    "Najwa",
    "If they did the same thing in our village...",
    "Kalau mereka ngelakuin hal yang sama di desa kita..."
+  ],
+  [
+   "Najwa",
+   "...Wait. We have them too. A little brass cup with a glass face beside every door in Teluknaga. They were there before I was born.",
+   "...Tunggu. Di kampung kita juga ada. Cangkir kuningan kecil berkaca di samping tiap pintu di Teluknaga. Udah ada dari sebelum aku lahir."
+  ],
+  [
+   "Najwa",
+   "I used to tap the glass to make the needle shake. I never knew what it was for. I don’t think anyone did.",
+   "Dulu aku suka ngetuk kacanya biar jarumnya goyang. Aku nggak pernah tahu itu buat apa. Kayaknya nggak ada yang tahu."
+  ],
+  [
+   "Daffa",
+   "Everyone just called it the water measure. Nobody ever looked twice.",
+   "Semua orang cuma nyebutnya alat ukur air. Nggak ada yang pernah merhatiin."
   ],
   [
    "Daffa",

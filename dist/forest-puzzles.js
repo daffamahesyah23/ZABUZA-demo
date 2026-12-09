@@ -127,7 +127,7 @@ export class Workshop{
     el('p',papers[s.selected][2+lang])
     for(let i=0;i<5;i++){const row=el('div','');row.className='recordRow';btn((i+1)+' · '+(papers[s.cards[i]]?.[lang]||'—'),()=>{s.cards=s.cards.map(x=>x===s.selected?-1:x);s.cards[i]=s.selected},row);btn(tr('Month ','Bulan ')+s.months[i],()=>s.months[i]=s.months[i]%8+1,row)}
    }else{desc('Which conclusion do these records support?','Kesimpulan mana yang didukung dokumen ini?')
-    const answers=[text('Ashening predates the kingdom’s arrival.','Ashening sudah ada sebelum kerajaan datang.'),text('Installations and medicine preceded the first recorded case.','Pemasangan alat dan persiapan obat mendahului kasus pertama yang tercatat.'),text('The forest was proven to cause Ashening.','Hutan terbukti menyebabkan Ashening.'),text('Zabuza caused the disease.','Zabuza menyebabkan penyakit ini.')]
+    const answers=[text('Ashening predates the kingdom’s arrival.','Ashening sudah ada sebelum kerajaan datang.'),text('The inspection and the medicine preceded the first recorded case.','Pemeriksaan alat dan persiapan obat mendahului kasus pertama yang tercatat.'),text('The forest was proven to cause Ashening.','Hutan terbukti menyebabkan Ashening.'),text('Zabuza caused the disease.','Zabuza menyebabkan penyakit ini.')]
     answers.forEach((a,i)=>btn((s.answer===i?'◆ ':'◇ ')+a[lang],()=>s.answer=i))
    }
   }else if(k==='offerings'){

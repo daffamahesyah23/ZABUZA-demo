@@ -10,11 +10,11 @@ const CARD=k=>[4+k*52,214],STRIP=[4,256,150,22],SEAL=[170,256,17,17]
 export const SLOT=k=>({x:22+k*58,y:36,w:46,h:34})
 export const TAG=k=>({x:22+k*58+9,y:76,w:28,h:16})
 export const HOME=k=>({x:46+k*45,y:[146,154,143,156,149][k]})
-const LABEL=[['Install','Pasang'],['Medicine','Obat'],['Physician','Tabib'],['Petition','Permohonan'],['Road','Jalan']]
+const LABEL=[['Inspect','Periksa'],['Medicine','Obat'],['Physician','Tabib'],['Petition','Permohonan'],['Road','Jalan']]
 export const ORDER=[4,2,0,3,1] // how the documents lie on the desk: shuffled, never in timeline order
 export const CONCLUSIONS=[
  ['Ashening predates the kingdom’s arrival.','Ashening sudah ada sebelum kerajaan datang.'],
- ['Installations and medicine preceded the first recorded case.','Pemasangan alat dan persiapan obat mendahului kasus pertama yang tercatat.'],
+ ['The inspection and the medicine preceded the first recorded case.','Pemeriksaan alat dan persiapan obat mendahului kasus pertama yang tercatat.'],
  ['The forest was proven to cause Ashening.','Hutan terbukti menyebabkan Ashening.'],
  ['Zabuza caused the disease.','Zabuza menyebabkan penyakit ini.']
 ]
@@ -82,7 +82,7 @@ export class RecordsBoard{
   if(result==='deduce'){this.deduction=true;this.sealed={t:0};this.g.fx('stamp');this.say(this.tr('The intervals agree. What do the records show?','Jarak waktunya cocok. Apa yang ditunjukkan arsip ini?'))
    this.answers.hidden=false;this.wrap.classList.add('deducing');this.pinBtn.disabled=true;this.help.textContent=this.tr('Choose the conclusion the timeline supports.','Pilih kesimpulan yang didukung urutan ini.');return}
   this.attempts++;this.shake=.45;this.g.fx('wrong');this.say(this.g.language.enabled?result[1]:result[0])
-  if(this.attempts>=2)this.say((this.g.language.enabled?result[1]:result[0])+' '+this.tr('Daffa: Start from the installation order. Every other paper counts from it.','Daffa: Mulai dari perintah pemasangan. Dokumen lain dihitung dari situ.'))
+  if(this.attempts>=2)this.say((this.g.language.enabled?result[1]:result[0])+' '+this.tr('Daffa: Start from the inspection order. Every other paper counts from it.','Daffa: Mulai dari perintah pemeriksaan. Dokumen lain dihitung dari situ.'))
  }
  conclude(i){
   if(this.finishing)return;this.answer=i

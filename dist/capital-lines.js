@@ -88,15 +88,15 @@ export const capitalLines={
   ['Najwa','For the grey marks?','Buat bekas abu itu?'],
   ['Mbok Sekar','You know them? …Some weeks ago a royal cart came. Rice, oil, sugar, and a crate of medicine to keep in reserve. Because the capital cares for its neighbours, the men said. All free.','Kamu tahu? …Beberapa minggu lalu ada gerobak kerajaan datang. Bawa beras, minyak, gula, sama satu peti obat buat cadangan. Katanya karena ibu kota peduli sama tetangganya. Gratis semua.'],
   ['Mbok Sekar','We were so grateful. Then people fell sick. Fifty years I’ve mixed jamu, and my herbs do nothing. Nothing.','Kami seneng banget waktu itu. Terus orang-orang mulai sakit. Lima puluh tahun Mbok bikin jamu, tapi ramuan Mbok nggak ada gunanya. Sama sekali.'],
-  ['Najwa','Arunika had gifts from the capital too. A measure on every house, new waterworks… and then the sickness.','Arunika juga dapat hadiah dari ibu kota. Alat ukur di tiap rumah, saluran air baru… terus datang penyakitnya.'],
+  ['Najwa','Arunika had the same measures on every house. Then royal workers came to “inspect” them, then the medicine… and then the sickness.','Di Arunika juga ada alat ukur di tiap rumah. Terus petugas kerajaan datang “memeriksa”, terus obat… habis itu datang penyakitnya.'],
   ['Mbok Sekar','Measures? Ours have hung by the doors for forty years, Nduk. Since I was a new bride. They never did a thing. We hang the ladles on them.','Alat ukur? Di sini udah nempel di pintu empat puluh tahun, Nduk. Sejak Mbok baru nikah. Nggak pernah ngapa-ngapain. Paling buat gantungan gayung.'],
   ['Mbok Sekar','Arunika… We heard Arunika was sick. Then we heard it was getting better. And then it came here.','Arunika… Kami dengar Arunika sakit. Terus dengar katanya membaik. Habis itu, penyakitnya pindah ke sini.'],
   ['Mbok Sekar','And if you take the old road east, mind the wild boars. They’ve been charging the carts lately.','Terus kalau mau lewat jalan lama ke timur, hati-hati sama celeng. Belakangan suka nyeruduk gerobak.']
  ],
  iiiPlate:[
   ['','A brass plate beside the door, under a gold lily: “Water measure 7-C. Installed for the good of Sendang, by grace of the Crown.” The brass has gone dark, and its nails have rusted into the wood.','Pelat kuningan di samping pintu, di bawah lili emas: “Alat ukur air 7-C. Dipasang demi kebaikan Sendang, atas kemurahan Mahkota.” Kuningannya udah kusam, pakunya karatan sampai nyatu sama kayunya.'],
-  ['Najwa','The measures in Arunika had plates like this. Theirs said 7-B.','Alat ukur di Arunika juga ada pelat kayak gini. Tulisannya 7-B.'],
-  ['Daffa','Same plate, a new letter. But Arunika’s were new. This one’s been here longer than either of us has been alive.','Pelatnya sama, hurufnya beda. Tapi punya Arunika masih baru. Yang ini udah di sini lebih lama dari umur kita berdua.'],
+  ['Najwa','The measures in Arunika have plates like this, and so do ours back in Teluknaga. Theirs say 7-B.','Alat ukur di Arunika juga ada pelat kayak gini, di Teluknaga juga. Tulisannya 7-B.'],
+  ['Daffa','Same plate, a new letter. And just as old. This has been here longer than either of us has been alive, like Nek Nada’s.','Pelatnya sama, hurufnya beda. Umurnya juga sama tuanya. Udah di sini lebih lama dari umur kita berdua, kayak punya Nek Nada.'],
   ['Najwa','So they fitted it long ago… and just left it here to wait.','Berarti udah dipasang dari dulu… terus dibiarin nunggu di sini.']
  ],
  iiiCrate:[

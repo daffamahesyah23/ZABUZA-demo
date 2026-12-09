@@ -462,3 +462,10 @@ Next three steps:
   1. The user reads the new Sendang lines on Pages (EN and ID).
   2. If they want the same "fitted long ago" for Arunika's measures, that touches Chapter II (Nada's line in `forest.js`) and needs their say.
   3. Regenerate the ZIP at the next release.
+
+## 2026-12-09 — Chapter II measures fitted decades ago; Najwa remembers Teluknaga's (Claude Code)
+- Nada, Bayu, the 7-B register and the Missing Records papers now say the devices were fitted decades ago and reinspected (switched on) a few years ago. Najwa realises Teluknaga has the same measures. Details in `CHANGELOG.md` and `STORY_OUTLINE.md`.
+- Next three steps:
+  1. The user reads Nada, the register and the records board on Pages.
+  2. Optional: draw the brass measure beside Teluknaga's doors in Chapter I, if the user wants to see it there (no art for it yet).
+  3. Regenerate the ZIP at the next release.

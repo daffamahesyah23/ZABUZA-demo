@@ -16,9 +16,9 @@ const on=(map,...groups)=>groups.map(group=>group.map(o=>({...o,map})))
 export const CROWD={danu:548,nisa:574,sari:598,ilham:628,fatih:656,bayu:684,nada:710,abiyan:736,harun:762}
 const link=(to,x,en,idn,always=false)=>({id:'link_'+to,x,label:en,indo:idn,marker:'travelArrow',to,link:true,always})
 export const papers=[
- ['Installation order','Perintah pemasangan','Install the measuring devices in the first month of the year.','Pasang alat ukur pada bulan pertama tahun ini.'],
- ['First medical shipment','Kiriman obat pertama','Dispatch the first medicine one month after installation.','Kirim obat pertama sebulan setelah pemasangan.'],
- ['Physician’s report','Catatan tabib','First recorded case: three months after installation.','Kasus pertama tercatat tiga bulan setelah pemasangan.'],
+ ['Inspection order','Perintah pemeriksaan','Inspect and recalibrate the old measuring devices in the first month of the year.','Periksa dan setel ulang alat ukur lama pada bulan pertama tahun ini.'],
+ ['First medical shipment','Kiriman obat pertama','Dispatch the first medicine one month after the inspection.','Kirim obat pertama sebulan setelah pemeriksaan.'],
+ ['Physician’s report','Catatan tabib','First recorded case: three months after the inspection.','Kasus pertama tercatat tiga bulan setelah pemeriksaan.'],
  ['Final petition','Permohonan terakhir','Another appeal for aid, one month after the first case.','Permohonan bantuan lagi, sebulan setelah kasus pertama.'],
  ['Road closure','Penutupan jalan','Close the road two months after the final petition.','Tutup jalan dua bulan setelah permohonan terakhir.']
 ]

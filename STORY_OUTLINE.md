@@ -1013,3 +1013,12 @@ Tidak ada NPC Bab 1–2 yang muncul; Suri dan Harun cuma lewat surat.
   - Yang baru cuma pemicunya: peti obat dan beras datang beberapa minggu lalu; lalu orang ibu kota naik "meriksa aliran"; air mulai terasa besi; anak-anak sakit. Register mencatat "7-C dibuka hari kesembilan" sesudah 7-B terputus.
   - Ini sesuai keputusan "jalur bergiliran": desa dipasangi jauh-jauh hari, gilirannya baru tiba belakangan.
 - Arunika (Bab 2) tidak diubah: alat ukur di rumah-rumah Arunika tetap dipasang beberapa tahun lalu (baris Nada), sedangkan pengikatnya di guardian sudah 40-an tahun. Di Sendang, Daffa menyebut bedanya: "punya Arunika masih baru".
+
+### Keputusan user (2026-12-09, lanjutan): Arunika dan Teluknaga juga dipasang puluhan tahun lalu
+- User: di Bab 2 alat ukurnya juga sudah dipasang puluhan tahun lalu. Ini membatalkan catatan di atas bahwa alat ukur Arunika "dipasang beberapa tahun lalu".
+- Sekarang semua jalur sama polanya:
+  - alat ukur dipasang sekitar 40 tahun lalu (register Bab 2: Arunika dan Teluknaga, "dipasang empat puluh dua tahun lalu"; Sendang 41 tahun);
+  - beberapa tahun lalu petugas kerajaan datang "memeriksa" dan menyetel ulang alat Arunika (inilah yang menyalakan jalurnya);
+  - sebulan kemudian obat datang, lalu kasus pertama, permohonan, dan jalan ditutup.
+- Puzzle Arsip yang Hilang: dokumen pertama sekarang "Perintah pemeriksaan" (setel ulang alat ukur lama), bukan perintah pemasangan. Jarak bulannya dan jawabannya tetap (1, 2, 4, 5, 7, kesimpulan 2).
+- Atas permintaan user, Najwa sadar Teluknaga punya alat ukur yang sama di samping tiap pintu, sudah ada sejak sebelum dia lahir. Waktu kecil dia suka mengetuk kacanya biar jarumnya goyang, tapi tidak pernah tahu fungsinya; orang-orang cuma menyebutnya "alat ukur air". Baris Daffa di situ netral, tanpa petunjuk pengkhianatan.
