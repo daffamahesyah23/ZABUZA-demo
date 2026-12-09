@@ -43,6 +43,8 @@ function wakingSprite(c, age, x, y, weapon) {
  c.restore()
 }
 const unmarked=o=>!o.actor&&!o.prop&&o.promptHeight===undefined
+// Chapter III: an interaction with no sprite of its own (a painted feature, a shelf, a seal) wears the same '!' mark
+const bare=o=>typeof o.id==='string'&&o.id.startsWith('iii_')&&!o.actor&&!o.prop&&!o.art&&!o.link&&!o.fight&&!o.lesson&&!o.virtual
 const direction=(a,b)=>Math.sign(b-a)||1
 export class Renderer{
  constructor(g){this.g=g;this.ctx=$('world').getContext('2d');this.air=$('air').getContext('2d');this.cam=0;this.zoom=1;this.parts=[];this.lastTitle=0}
@@ -142,7 +144,7 @@ export class Renderer{
    if(o.id==='onward'&&!s.complete||g.forest.active&&!g.forest.visible(o))continue
    if(o.x<this.cam-90||o.x>this.cam+740||o.id==='tree'&&s.flags.tree||o.once&&s.flags[o.id]||o.id==='reward'&&(!s.flags.guardian||s.flags.reward))continue
    const y=(level.profile?terrain(level,o.x):gy)+(o.artY??o.dy??0)
-   if((unmarked(o)||o.marker)&&!cine.running&&!g.encounter.stage&&g.eligible(o)&&!(g.forest.active&&g.forest.reread(o))&&!(o.id==='exit'&&g.boss&&!s.flags.reward))marks.push([o.marker??(['exit','back'].includes(o.id)?'travelArrow':'friezeMark'),o.x,y-43,{time:g.config.reduced?0:t,variant:o.up?2:o.id==='back'||o.link&&o.x<level.width/2?1:0}])
+   if((unmarked(o)||o.marker||bare(o))&&!cine.running&&!g.encounter.stage&&g.eligible(o)&&!(g.forest.active&&g.forest.reread(o)&&!bare(o))&&!(o.id==='exit'&&g.boss&&!s.flags.reward))marks.push([o.marker??(['exit','back'].includes(o.id)?'travelArrow':'friezeMark'),o.x,y-(bare(o)&&o.promptHeight?Math.max(30,o.promptHeight-18):43),{time:g.config.reduced?0:t,variant:o.up?2:o.id==='back'||o.link&&o.x<level.width/2?1:0}])
    const ax=g.forest.active?g.forest.actorX(o):o.x,dash=g.forest.ride?.kind==='runin'&&g.forest.ride.o===o
    if(o.actor)this.actor(o.actor,ax,y,dash?'run':cine.running&&cine.who===({trader:'Merchant',harun:'Old Harun',ilham:'Ilham',sari:'Sari',danu:'Danu',nisa:'Nisa',wiryo:'Pak Wiryo',gendis:'Gendis',sekar:'Mbok Sekar',guard:'Guard',tarno:'Pak Tarno',harsa:'Ki Harsa',ratna:'Bu Ratna',wisesa:'Tabib Wisesa',pranata:'Archivist Pranata',karta:'Pak Karta',sumi:'Mak Sumi',ayu:'Ayu',fatih:'Fatih',bayu:'Bayu',abiyan:'Abiyan',nada:'Nada',edrin:'Raihan',healer:'Healer',daffa:'Daffa',suri:'Suri',mina:'Tsuraya',rani:'Rani'}[o.actor])?'talk':o.actor==='suri'||o.actor==='sumi'?'sit':o.actor==='trader'&&s.scene==='everwold'&&g.enemies.some(e=>e.hp>0)?'cower':'idle',dash?1:direction(ax,p.x))
    if(o.prop&&o.prop!=='rootWall'){
@@ -171,7 +173,7 @@ export class Renderer{
    // During a scripted walk (boarding the raft, a cave gate, Daffa's lead) the steps win over the talking pose.
    const companion=g.d,stepping=riding&&['walk','jump'].includes(companion.state);const state=s.complete&&!g.forest.active||g.forest.training?.seated||g.forest.capital.camping?'sit':g.encounter.stage||stepping?companion.state:cine.running?(cine.mode==='ending'?'sit':cine.mode==='block'?(cine.elapsed<.72?'run':'guard'):cine.who==='Daffa'?'talk':'idle'):companion.state
    const stride=['walk','run'].includes(state)&&(!cine.running||stepping)&&!g.encounter.stage
-   const poseProgress=stride?(companion.distance/47)%1:state==='light'&&!g.encounter.stage?1-companion.timer/.31:undefined
+   const poseProgress=stride?(companion.distance/47)%1:state==='light'&&!g.encounter.stage?companion.hold??1-companion.timer/.31:undefined
    this.actor('daffa',companion.x,companion.y,state,cine.running&&!g.encounter.stage?direction(companion.x,p.x):companion.face,{progress:poseProgress})
   }
   let pose=p.state,face=p.face

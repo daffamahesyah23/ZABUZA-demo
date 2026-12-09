@@ -63,7 +63,7 @@ export class RushLesson{
   this.wait-=dt;if(this.wait>0)return
   const side=SIDES[this.got%SIDES.length],sh=new Sheaf(this.mid+side*REACH);sh.stand=0;this.up=sh;this.sheaves.push(sh);g.fx('step-wood');this.pop(side<0?'left':'right',sh.x,gy-50)}
  // Daffa's place: watching beside the road for the sheaves, then charging at her from either end of the verge.
- daffa(dt){const g=this.g,d=g.d,p=g.p,gy=g.level.ground;d.vx=0;d.y=gy
+ daffa(dt){const g=this.g,d=g.d,p=g.p,gy=g.level.ground;d.vx=0;d.y=gy;d.hold=null
   const c=this.charge
   if(!c){const want=this.x-34,gap=want-this.daffaX;this.daffaX+=Math.sign(gap)*Math.min(Math.abs(gap),80*dt);d.x=this.daffaX
    if(Math.abs(gap)>=1){d.state='walk';d.face=Math.sign(gap);d.distance+=80*dt}else{d.state='idle';d.face=p.x<d.x?-1:1}
@@ -72,7 +72,7 @@ export class RushLesson{
   if(c.mode==='walk'){const gap=c.end-this.daffaX;this.daffaX+=Math.sign(gap)*Math.min(Math.abs(gap),110*dt);d.x=this.daffaX;d.state='walk';d.face=Math.sign(gap)||d.face;d.distance+=110*dt
    if(Math.abs(gap)<1){c.mode='ready';c.t=0}return}
   if(c.mode==='ready'){d.state='guard';d.face=p.x<d.x?-1:1;if(c.t>=CHARGE.ready){c.mode='charge';c.t=0;c.dir=d.face;g.fx('dash')}return}
-  if(c.mode==='charge'){this.daffaX+=c.dir*CHARGE.speed*dt;d.x=this.daffaX;d.state='run';d.face=c.dir;d.distance+=CHARGE.speed*dt
+  if(c.mode==='charge'){this.daffaX+=c.dir*CHARGE.speed*dt;d.x=this.daffaX;d.state='light';d.hold=Math.floor(c.t*10)%2?.5:.62;d.face=c.dir;d.distance+=CHARGE.speed*dt
    if(c.t>CHARGE.limit||this.daffaX<this.x-60||this.daffaX>this.x+240)this.reset()
    return}
   // 'skid' after she is through, 'stop' after he has knocked her back: a breath, then back to the far end

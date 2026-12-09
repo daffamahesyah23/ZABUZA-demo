@@ -1,4 +1,4 @@
-import {pending,routeLink,actorSpot,forestMaps,currentGroup,placeId,CROWD} from './forest-story.js'
+import {pending,routeLink,actorSpot,forestMaps,currentGroup,placeId,CROWD,ahead} from './forest-story.js'
 import {lines} from './forest-lines.js'
 import {Workshop} from './forest-puzzles.js'
 import {IrrigationBoard} from './irrigation-board.js'
@@ -129,7 +129,7 @@ export class Forest{
   if(o.cutscene)return false
   // a hall's way on stands at its last gate and shows only once that gate is open
   if(o.link){const gates=dungeonGates[this.g.s.scene];if(gates&&o.x>gates.at(-1)[1]-60&&(this.gateMotion||!gates.every(([k])=>gateOpen(this.g.s.flags,k))))return false
-   return o.always&&(!o.needs||!!this.g.s.flags[o.needs])||routeLink(this.g.s)===o}
+   return o.always&&(!o.needs||!!this.g.s.flags[o.needs])&&!ahead(this.g.s,o.to)||routeLink(this.g.s)===o}
   if(this.idle(o))return true
   // A clue once read stays readable, also while its puzzle is under way.
   if(this.reread(o))return true

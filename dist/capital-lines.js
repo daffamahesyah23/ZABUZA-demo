@@ -35,6 +35,19 @@ export const capitalLines={
   ['Daffa','Sounds like something out of a song. Fine. Dawn Rush.','Kayak judul lagu. Oke deh. Terjang Fajar.'],
   ['Daffa','Good thing I only came at you with the flat of my sword.','Untung aku nyeruduknya cuma pakai sisi datar pedang.']
  ],
+ iiiSpringAsk:[
+  ['Najwa','Mbok, may we look around the village a little? Something here doesn’t add up.','Mbok, boleh kami lihat-lihat desa sebentar? Ada yang janggal di sini.'],
+  ['Mbok Sekar','Look all you like, Nduk. There’s not much to see but washing lines and sick children.','Silakan, Nduk. Paling yang kelihatan cuma jemuran sama anak-anak yang lagi sakit.'],
+  ['Daffa','Where does Sendang’s water come from? Everything here seems to run on it.','Air Sendang asalnya dari mana, Mbok? Kayaknya semua di sini hidup dari air itu.'],
+  ['Mbok Sekar','Our spring. Up those stone steps, under the banyan. Every pipe and bucket in Sendang starts there.','Dari mata air kami. Naik tangga batu itu, di bawah pohon beringin. Semua pipa sama ember di Sendang mulainya dari situ.'],
+  ['Mbok Sekar','Lately it tastes of iron. Since the men from the capital went up to “check the flow”.','Belakangan rasanya kayak besi. Sejak orang-orang dari ibu kota naik ke sana buat “meriksa aliran”.'],
+  ['Najwa','Then that’s where we look first.','Berarti di situ dulu yang kita periksa.']
+ ],
+ iiiGoodGirl:[
+  ['Daffa','Three boars, one breath, not a scratch on you. What a good girl.','Tiga celeng, satu tarikan napas, nggak lecet sedikit pun. What a good girl.'],
+  ['Najwa','I’m not a puppy, Daffa.','Aku bukan anak anjing, Daffa.'],
+  ['Daffa','No. Puppies don’t cut boars in half.','Iya. Anak anjing nggak bisa motong celeng jadi dua.']
+ ],
  iiiBoars:[
   ['Daffa','There. Mbok Sekar’s boars. Three of them, and they’ve caught our scent.','Tuh. Celengnya Mbok Sekar. Tiga ekor, udah nyium bau kita.'],
   ['Daffa','A herd sticks together and charges in a straight line. Let them come close, then rush through the lot.','Celeng sekawanan nempel terus dan nyeruduknya lurus. Biarin deket dulu, terus terjang semuanya sekaligus.'],

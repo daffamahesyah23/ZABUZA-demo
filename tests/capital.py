@@ -360,7 +360,7 @@ def run(browser):
         crown_wait("observer.cine.running",8000);page.wait_for_timeout(200);shot('08p-crown-fallen');talk_through()
         crown_wait("observer.s.scene==='palacePrison'&&!observer.busy",20000)
     SHOTS={'iii_keeper':'03','iii_gendis':'03','iii_sekar':'03','iii_plate':'03','iii_crate':'03','iii_receiver':'03','iii_guards':'05','iii_tarno':'05','iii_ratna':'06','iii_harsa':'06','iii_portraits':'06','iii_wisesa':'06','iii_pranata':'06','iii_catalogue':'06','iii_ink':'06','iii_sluice':'07','iii_loom':'07','iii_seal':'07'}
-    TALK=('iii_sluice','iii_keeper','iii_receiver','iii_guards','iii_tarno','iii_harsa','iii_portraits','iii_wisesa','iii_pranata')
+    TALK=('iii_sluice','iii_loom','iii_keeper','iii_receiver','iii_guards','iii_tarno','iii_harsa','iii_portraits','iii_wisesa','iii_pranata')
     # Visit every map in story order and finish each objective group.
     seen=[];state=[]
     info_carts=lambda:page.evaluate("import('/capital-puzzles.js').then(m=>m.YARD.carts)")
@@ -397,13 +397,6 @@ def run(browser):
                     if not page.evaluate('observer.cine.running'):break
                     if n==14:shot('06j-files-register')
                     if n==19:shot('06k-files-admission')
-                    page.keyboard.press('KeyE');page.wait_for_timeout(60)
-                talk_through()
-            if nxt['id']=='iii_loom':
-                page.wait_for_function('observer.cine.running',timeout=8000)
-                for n in range(30):
-                    if not page.evaluate('observer.cine.running'):break
-                    if n==5:shot('07e-threads-inheritance')
                     page.keyboard.press('KeyE');page.wait_for_timeout(60)
                 talk_through()
             if nxt['id']=='iii_seal':play_seal();page.wait_for_timeout(300);shot('07k-seal-open');talk_through();assert page.evaluate('observer.s.secondSeal')

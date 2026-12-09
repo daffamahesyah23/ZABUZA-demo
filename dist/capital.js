@@ -61,10 +61,11 @@ export class Capital{
  tick(dt){const g=this.g,f=this.f,a=this.lesson,s=this.s
   // the road's boars: Daffa sees them first, the moment after the lesson
   if(s.scene==='royalroad'&&s.flags.iii_rush&&!s.flags.iii_boars&&!f.ride&&!g.cine.running&&!g.ui.screen&&(g.p.x>=470||g.enemies.some(e=>e.hp>0&&Math.abs(e.x-g.p.x)<260))&&g.enemies.some(e=>e.hp>0)){g.keys.clear();f.say('iiiBoars',()=>g.flag('iii_boars'),{focus:g.p.x+150});return}
+  if(s.scene==='royalroad'&&s.flags.iii_boars&&!s.flags.iii_goodgirl&&!f.ride&&!g.cine.running&&!g.ui.screen&&g.enemies.length&&!g.enemies.some(e=>e.hp>0)){g.keys.clear();f.say('iiiGoodGirl',()=>g.flag('iii_goodgirl'),{focus:Math.round((g.p.x+g.d.x)/2)});return}
   if(!a)return
   a.tick(dt)
   // the herd comes out of the long grass only once the lesson is over (combat.js `enemiesAfter`)
-  if(a.done){this.lesson=null;f.complete(a.o);if(!g.enemies.length)g.enemies=spawnEnemies(g.level,s)
+  if(a.done){this.lesson=null;g.d.hold=null;f.complete(a.o);if(!g.enemies.length)g.enemies=spawnEnemies(g.level,s)
    f.banner(f.tr('NEW SWORD ART ACQUIRED','JURUS PEDANG BARU'),f.tr('Dawn Rush · Light arrives before the shadow can move.','Terjang Fajar · Cahaya tiba sebelum bayangan sempat bergerak.'),()=>f.say('iiiRushDone',null,{focus:g.d.x}))}
  }
  draw(c,t){const g=this.g,s=this.s,gy=g.level.ground

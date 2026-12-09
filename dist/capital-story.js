@@ -10,9 +10,11 @@ export const capitalSequence=[
   // Sendang (7-C): Suri's reply at the waystation, then the village's new sickness, then what lies in its spring.
  ...on('sendang',[obj('keeper',178,'Ask at the waystation for letters','Tanya surat di pos singgah',null,{actor:'wiryo',script:'iiiKeeper'})],
   [obj('gendis',640,'Talk to the girl by the washing lines','Bicara dengan anak di dekat jemuran',null,{actor:'gendis',script:'iiiGendis'}),
-   obj('sekar',948,'Talk to the jamu seller','Bicara dengan penjual jamu',null,{actor:'sekar',script:'iiiSekar'}),
+   obj('sekar',410,'Talk to the jamu seller','Bicara dengan penjual jamu',null,{actor:'sekar',script:'iiiSekar'}),
    obj('plate',500,'Read the plate by the door','Baca pelat di samping pintu',null,{art:'plate7c',promptHeight:86,script:'iiiPlate',reread:['“Water measure 7-C. Installed for the good of Sendang, by grace of the Crown.”','“Alat ukur air 7-C. Dipasang demi kebaikan Sendang, atas kemurahan Mahkota.”']}),
-   obj('crate',872,'Look at the royal crate','Periksa peti kerajaan',null,{art:'crate7c',promptHeight:30,script:'iiiCrate',reread:['“7-C. Reserve stores, a gift of the capital to its neighbours.”','“7-C. Persediaan cadangan, hadiah ibu kota untuk tetangganya.”']})]),
+   obj('crate',872,'Look at the royal crate','Periksa peti kerajaan',null,{art:'crate7c',promptHeight:30,script:'iiiCrate',reread:['“7-C. Reserve stores, a gift of the capital to its neighbours.”','“7-C. Persediaan cadangan, hadiah ibu kota untuk tetangganya.”']})],
+  // before the spring: Najwa asks Mbok Sekar, by the stone stair, if they may look round the village
+  [obj('springask',410,'Ask Mbok Sekar if you may look around','Tanya Mbok Sekar boleh lihat-lihat desa',null,{actor:'sekar',script:'iiiSpringAsk'})]),
  ...on('sendangSpring',[obj('pools',648,'Lower the source pool','Turunkan air kolam sumber',null,{board:'spring',promptHeight:40})],
   [obj('receiver',282,'Look into the source pool','Lihat ke dasar kolam sumber',null,{art:'receiver',promptHeight:26,script:'iiiReceiver'})]),
  // The old royal road east of Sendang: Daffa's Dawn Rush lesson, the boars it is for, and the last milestone.

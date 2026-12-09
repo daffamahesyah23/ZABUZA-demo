@@ -150,6 +150,9 @@ for(const [key,level] of Object.entries(forestMaps)){
 }
 export const onMap=(o,key)=>o.maps?o.maps.includes(key):o.map===key
 // Progress is the group after the last one with anything done, so saves from older layouts resume where they were.
+// Chapter III: a map is ahead while none of its objectives has come due; its door stays shut until then (the user's
+// rule: no map opens before the one before it is done).
+export function ahead(s,key){if(!(key in capitalMaps))return false;const i=sequence.findIndex(group=>group.some(o=>onMap(o,key)));return i>progress(s)}
 export function progress(s){
  let last=-1;sequence.forEach((group,i)=>{if(group.some(o=>s.flags[o.id]))last=i})
  return last<0?0:sequence[last].every(o=>s.flags[o.id])?last+1:last
