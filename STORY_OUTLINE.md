@@ -926,10 +926,20 @@ Tidak ada NPC Bab 1–2 yang muncul; Suri dan Harun cuma lewat surat.
 
 ### Keputusan user (2026-12-09): raja tidak bisa mati, dan apa yang dikembalikan Zabuza
 - **Raja tetap tidak bisa mati di Bab 3.** Memotong saluran lili di ruang takhta cuma menghentikan luka *baru* dibuang ke 7-C, jadi lukanya menetap dan dia bisa dijatuhkan. Kematiannya sendiri sudah lama dipindah ("Kematianku sudah lama diberikan"), jadi dia tidak bisa mati. Dialog Bab 3 tidak diubah.
-- **Cara raja hidup selama ini:** setiap kali ajalnya datang (sakit, usia, luka parah), kematian itu dikirim lewat benang "Umur. Kematian." ke penerima baru. Penerimanya terbakar pelan-pelan jadi abu, lalu kematian berikutnya dikirim ke orang lain. Itu sebabnya Tanah Abu habis selama berabad-abad.
+- **Cara raja hidup selama ini:** lihat keputusan berikutnya (kematian raja tersangkut di tubuh Empu Sangga). Yang dibuang ke desa-desa adalah **umur** raja dan kematian orang-orang ibu kota lainnya. Penerimanya terbakar pelan-pelan jadi abu, lalu kiriman berikutnya pergi ke orang lain. Itu sebabnya Tanah Abu habis selama berabad-abad.
 - **Zabuza tidak menghidupkan orang mati.** Zabuza cuma mengembalikan apa yang *masih tertahan*.
   - Penanggung yang **masih hidup** sembuh. Penderitaannya pulang ke pemilik aslinya (Suri, Nada, warga Sendang).
   - Penanggung yang **sudah mati** tetap mati (misalnya warga Tanah Abu). Ini harga yang tidak bisa dibatalkan.
 - **Utangnya tetap atas nama raja.** Kematian yang ditanggung orang lain, termasuk yang sudah mati karenanya, tetap milik raja. Begitu Engine diputus, semuanya pulang sekaligus: raja menua ratusan tahun dalam sekejap dan menjadi abu di selnya (sesuai rencana ending yang sudah ada).
 - Akibat untuk Daffa: Zabuza tidak bisa mengembalikan ibunya. Kandidat tujuan "menghidupkan kembali seseorang" tidak berlaku. Ini cuma dicatat sebagai lore; tidak ditunjukkan di game.
-- **Ditolak (2026-12-09):** usulan bahwa Empu Sangga yang menanggung kematian raja. Alasannya: Ashening membakar habis dalam hitungan tahun, kematian raja selalu butuh penerima baru, dan kalau si empu ikut dipulihkan, pengorbanannya di ending kehilangan arti. Empu Sangga tetap penderita Ashening pertama (hukuman kerajaan, bukan kematian raja) dan bertahan karena waktu di tubuhnya berhenti selama segel berdiri (lihat "kenapa Empu Sangga hidup ratusan tahun"). Kematian raja selalu pergi ke penerima biasa, satu demi satu.
+- (Catatan "ditolak" sebelumnya diganti keputusan user di bawah.)
+
+### Keputusan user (2026-12-09): kematian raja tersangkut di Empu Sangga
+- Waktu Empu Sangga ketahuan, kerajaan menimpakan **kematian raja** ke tubuhnya sebagai hukuman. Itu Ashening pertama.
+- Empu Sangga **mengakalinya dengan menyegel dirinya sendiri** (segel ketiga). Waktu di tubuhnya beku, jadi kematian itu tidak bisa bekerja. Ia tersangkut: tidak membunuh si empu, dan tidak bisa kembali ke raja.
+- Karena itu **raja tidak bisa mati**: kematiannya sendiri terjebak di tubuh musuhnya. Baris Bab 3 "Kematianku sudah lama diberikan. Ia sudah punya tempat untuk dibuang" berarti harfiah.
+- Desa penerima (Tanah Abu, 7-B, 7-C) menanggung **umur** raja dan kematian orang-orang ibu kota lainnya, bukan kematian raja.
+- **Segel 3 dibuka (Bab 4):** waktu si empu berjalan lagi, dan kematian raja mulai bekerja di tubuhnya. Ini sebabnya dia lemah dan nyaris abu saat mengikuti Najwa.
+- **Engine diputus:** kematian raja pulang ke raja, bersama semua umur yang ia buang. Raja menua ratusan tahun dalam sekejap dan menjadi abu di selnya.
+- **Ending tetap:** Empu Sangga habis bersama Zabuza karena sisa hidupnya tertambat di pedang, dan ia memberikannya untuk menyembuhkan semua korban. Lepasnya kematian raja dari tubuhnya tidak menyelamatkannya.
+- Menggantikan usulan "Empu Sangga menanggung kematian raja" yang sebelumnya ditolak: masalahnya (Ashening membakar dalam hitungan tahun, kebutuhan penerima baru, arti pengorbanan di ending) terjawab oleh waktu yang beku.
