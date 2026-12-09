@@ -2,20 +2,21 @@
 // (forest-story.js appends them), so the same controller, hint, links and saves carry the chapter. Flags use `iii_`.
 const obj=(id,x,label,indo,prop,extra={})=>({id:'iii_'+id,x,label,indo,prop,...extra})
 const on=(map,...groups)=>groups.map(group=>group.map(o=>({...o,map})))
-const link=(to,x,en,idn,always=false)=>({id:'link_'+to,x,label:en,indo:idn,marker:'travelArrow',to,link:true,always})
+const link=(to,x,en,idn,always=false,extra={})=>({id:'link_'+to,x,label:en,indo:idn,marker:'travelArrow',to,link:true,always,...extra})
 const map=(name,place,ground,links,extra={})=>({n:'III',name,place,width:1080,ground,links,...extra})
 // The Overlook's way on, once Chapter II is complete (main.js `onward`).
 export const ONWARD={id:'onward',x:2084,label:'Continue Journey',indo:'Lanjutkan perjalanan',marker:'travelArrow',chapter:2}
 export const capitalSequence=[
- ...on('royalroad',[obj('rush',300,'Spar with Daffa','Latihan tanding sama Daffa',null,{lesson:true})],[obj('road',922,'Read the lily milestone','Baca patok jarak berlambang lili',null,{script:'iiiRoad'})]),
- // Sendang (7-C): Suri's reply at the waystation, then the village's new sickness, then what lies in its spring.
+  // Sendang (7-C): Suri's reply at the waystation, then the village's new sickness, then what lies in its spring.
  ...on('sendang',[obj('keeper',178,'Ask at the waystation for letters','Tanya surat di pos singgah',null,{actor:'wiryo',script:'iiiKeeper'})],
   [obj('gendis',640,'Talk to the girl by the washing lines','Bicara dengan anak di dekat jemuran',null,{actor:'gendis',script:'iiiGendis'}),
    obj('sekar',948,'Talk to the jamu seller','Bicara dengan penjual jamu',null,{actor:'sekar',script:'iiiSekar'}),
-   obj('plate',500,'Read the plate by the door','Baca pelat di samping pintu',null,{art:'plate7c',promptHeight:86,script:'iiiPlate'}),
-   obj('crate',872,'Look at the royal crate','Periksa peti kerajaan',null,{art:'crate7c',promptHeight:30,script:'iiiCrate'})]),
+   obj('plate',500,'Read the plate by the door','Baca pelat di samping pintu',null,{art:'plate7c',promptHeight:86,script:'iiiPlate',reread:['“Water measure 7-C. Installed for the good of Sendang, by grace of the Crown.”','“Alat ukur air 7-C. Dipasang demi kebaikan Sendang, atas kemurahan Mahkota.”']}),
+   obj('crate',872,'Look at the royal crate','Periksa peti kerajaan',null,{art:'crate7c',promptHeight:30,script:'iiiCrate',reread:['“7-C. Reserve stores, a gift of the capital to its neighbours.”','“7-C. Persediaan cadangan, hadiah ibu kota untuk tetangganya.”']})]),
  ...on('sendangSpring',[obj('pools',648,'Lower the source pool','Turunkan air kolam sumber',null,{board:'spring',promptHeight:40})],
   [obj('receiver',282,'Look into the source pool','Lihat ke dasar kolam sumber',null,{art:'receiver',promptHeight:26,script:'iiiReceiver'})]),
+ // The old royal road east of Sendang: Daffa's Dawn Rush lesson, the boars it is for, and the last milestone.
+ ...on('royalroad',[obj('rush',300,'Spar with Daffa','Latihan tanding sama Daffa',null,{lesson:true})],[obj('road',922,'Read the lily milestone','Baca patok jarak berlambang lili',null,{script:'iiiRoad'})]),
  // Puspakencana Gate: turned back as 7-B, then in under Pak Tarno's tarp once his cart is out of the jam.
  ...on('capitalGate',[obj('guards',905,'Ask the guards to let you through','Minta izin lewat ke penjaga',null,{actor:'guard',script:'iiiGuards'})],
   [obj('tarno',285,'Talk to the carter','Bicara dengan kusir gerobak',null,{actor:'tarno',script:'iiiTarno'})],
@@ -46,9 +47,11 @@ export const capitalPlaces={royalroad:'Jalan Kerajaan Lama',sendang:'Desa Sendan
  palaceThrone:'Ruang Takhta',palacePrison:'Penjara Para Pemberi',capitalNight:'Di Luar Tembok'}
 // Foot lines follow the user's paintings (dist/assets/backgrounds/ch3), drawn 1:1.
 export const capitalMaps={
- royalroad:map('The Old Royal Road','Toward Puspakencana',296,[link('sendang',1050,'Walk on to Sendang','Lanjut ke Sendang')],{combat:true,start:60,enemies:[['boar',620],['boar',700],['boar',860]]}),
- sendang:map('Sendang Village','Sendang',298,[link('sendangSpring',30,'Sendang Spring','Mata Air Sendang',true),link('capitalGate',1050,'Take the road to the capital','Ambil jalan ke ibu kota')],{combat:true,start:120}),
- sendangSpring:map('Sendang Spring','Sendang',312,[link('sendang',1050,'Sendang Village','Desa Sendang',true)],{combat:true,start:1000}),
+ // The spring's way in is the stone stair in the middle of the village, under the banyan (an up arrow).
+ sendang:map('Sendang Village','Sendang',298,[link('sendangSpring',352,'Climb to Sendang Spring','Naik ke Mata Air Sendang',true,{up:true}),link('royalroad',1050,'Take the road to the capital','Ambil jalan ke ibu kota')],{combat:true,start:120}),
+ // The boar herd comes out only once the lesson is done (combat.js `spawnEnemies`, `enemiesAfter`).
+ royalroad:map('The Old Royal Road','Toward Puspakencana',296,[link('sendang',30,'Sendang Village','Desa Sendang',true),link('capitalGate',1050,'Walk on to Puspakencana','Lanjut ke Puspakencana')],{combat:true,start:60,enemiesAfter:'iii_rush',enemies:[['boar',760],['boar',778],['boar',796]]}),
+ sendangSpring:map('Sendang Spring','Sendang',312,[link('sendang',1050,'Down to Sendang Village','Turun ke Desa Sendang',true)],{combat:true,start:1000}),
  capitalGate:map('Puspakencana Gate','Puspakencana',312,[link('capitalSquare',1050,'Through the inner gate','Lewat gerbang dalam')],{start:60}),
  capitalSquare:map('The Upper City','Puspakencana',312,[link('capitalHealing',1050,'Hall of Healing','Balai Waras',true),link('capitalArchive',30,'The Royal Archive','Arsip Kerajaan',true)],{start:540}),
  capitalHealing:map('Hall of Healing','Puspakencana',310,[link('capitalSquare',30,'The Upper City','Kota Atas',true)],{start:60}),

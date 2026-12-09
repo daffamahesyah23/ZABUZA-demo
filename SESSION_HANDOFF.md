@@ -411,3 +411,19 @@ Next three steps:
 2. Balance from the playtest (Crown HP 760, Muster −18 %, boar and warden numbers), each with `capital.py` EN and ID.
 3. Chapter IV planning from `STORY_OUTLINE.md` once the user is ready.
 - Fix 2026-12-09: `bab3/` opened in the bedroom for the user because the browser reused a cached pre-release `main.js`. The page now imports every module with `?v=<sha1>` via an import map (`make_chapter3_page.py`, also run in `pages.yml`). After any change to `dist/*.js`, `style.css` or `index.html`, rerun `python3 tools/make_chapter3_page.py` (the check fails otherwise).
+
+## 2026-12-09 — Chapter III revision from the user's notes (Claude Code)
+- Chapter III starts in Sendang: title card, then "Some weeks on the road later…" on the same black (`Forest.banner` option `after`), then `iiiOpen` (they ask Pak Wiryo; he names Sendang, the last village before Puspakencana). Route: sendang → sendangSpring → royalroad → capitalGate. Overlook arrow, `main.js` chapter switch (`key==='sendang'`), `edition.js` and `forest-rules.mjs` follow.
+- Spring access: the link is on Sendang's stone stair (x 352) with an up arrow (`link(...,{up:true})`, `travelArrow` variant 2). The old arrow at x 30 sat on the stone pillar and was easy to miss.
+- Royal road: `iiiRoadIn` on first arrival (Mbok Sekar's boar warning, why Daffa teaches now); `capital-lesson.js` rewritten: four stages (one sheaf; three in one rush; sheaves raised left/right with a timer bar, 4 cuts; Daffa charges from either end, rush through on his flash, 2 times). No enemies during the lesson: `map.enemiesAfter:'iii_rush'` in `spawnEnemies`, spawned when the lesson ends. `iiiBoars` triggers at x≥470 or a boar within 260 px.
+- `RUSH` reach 84 px (was 48), cut .45, end .67.
+- Boar herd: `combat.js` `herd()` keeps followers a length behind the leader and syncs their backhop/charge.
+- Sendang text: benevolent pretext (fair sharing of the spring, sembako and reserve medicine "because the capital cares"); Najwa only wonders in Sendang; the realisation (what was put in Suri stays; Zabuza returns it) is in `iiiThreads`.
+- Re-readable signs: an object with `reread:[en,id]` speaks those words again once its flag is set (7-C plate and crate).
+- Pak Wiryo's missing portrait: not reproducible locally (all 28 portrait columns draw; captured in `02-sendang-ask`). Probably a stale cached `portraits.png`. `pages.yml` now stamps `data-rev` into both pages and `actors.js` appends it to atlas/portrait URLs.
+- `tests/capital.py`: new opening, lesson and herd checks, plate re-read; warden steps wait on game state rather than wall time (the longer rush made them flaky).
+Verified 2026-12-09: mechanics, forest-rules, capital-rules, `capital.py` EN and ID, `chapter3_page.py`, `chapter.py`, `forest.py`, `forest-retry.py` PASS. Captures in `qa/capital/01*–05*`.
+Next three steps:
+1. The user replays Chapter III's opening on Pages (both entry points) and confirms Pak Wiryo's portrait after the deploy.
+2. Tune the lesson's timings (stand time 2.6 s, Daffa's charge 150 px/s, flash at 120 px) from the user's feel.
+3. The user's playtest of the rest of Chapter III (pacing, Crown balance).

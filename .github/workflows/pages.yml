@@ -29,6 +29,10 @@ jobs:
           test -f dist/main.js
           touch dist/.nojekyll
           python3 tools/make_chapter3_page.py
+          # stamp the deploy into both pages: actors.js adds it to every character and portrait image URL,
+          # so a browser that kept an older atlas fetches the new one
+          sed -i "s/<html lang=\"en\"/<html lang=\"en\" data-rev=\"${GITHUB_SHA::10}\"/" dist/index.html dist/bab3/index.html
+          grep -q 'data-rev="' dist/index.html && grep -q 'data-rev="' dist/bab3/index.html
       - name: Upload game
         uses: actions/upload-pages-artifact@v3
         with:

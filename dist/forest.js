@@ -136,7 +136,7 @@ export class Forest{
   if(o.runIn)return false
   return pending(this.g.s).includes(o)
  }
- reread(o){return !!o.note&&!!this.g.s.flags[o.id]}
+ reread(o){return (!!o.note||!!o.reread)&&!!this.g.s.flags[o.id]}
  visible(o){const s=this.g.s
   if(o.virtual)return false
   if(o.runIn&&!s.flags[o.id])return this.ride?.o===o||o.id in (this.spot||{})
@@ -192,13 +192,16 @@ export class Forest{
  // The broken seal opens a rift in the chamber, and it pulls them back to the path beyond the Heartwood gate.
  homeward(){const g=this.g;g.keys.clear();$('prompt').hidden=true
   this.ride=Object.assign(new PathRift(this,()=>{this.ride.kind='gone';this.go('heartwoodPath',BACK.najwa)},{x:1190,lift:44,start:'open',talk:'riftHome'}),{kind:'rift'})}
- banner(a,b,done,{fade=false}={}){
+ banner(a,b,done,{fade=false,after=null}={}){
   const g=this.g;g.ui.screen='forestTitle';g.keys.clear();const host=$('center');host.hidden=false;host.className='forestTitle';host.replaceChildren()
-  const box=document.createElement('div');box.className='forestTitleCard';const title=document.createElement('strong');title.textContent=a;const subtitle=document.createElement('p');subtitle.textContent=b;box.append(title,subtitle);host.append(box)
+  const card=(a,b,line)=>{const box=document.createElement('div');box.className='forestTitleCard'+(line?' line':'');const title=document.createElement('strong');title.textContent=a;const subtitle=document.createElement('p');subtitle.textContent=b;box.append(...a?[title]:[],subtitle);host.replaceChildren(box)}
+  card(a,b)
   const close=()=>{if(g.ui.screen==='forestTitle'){g.ui.close();done?.()}},hold=g.config.reduced?850:fade?3000:2400
   // every title card dissolves to reveal the scene; `fade` makes it an opaque black title that dissolves more slowly
   if(fade)host.classList.add('opening')
-  setTimeout(()=>{if(g.ui.screen==='forestTitle')host.classList.add('fading')},hold);setTimeout(close,hold+(g.config.reduced?0:fade?1100:900))
+  const out=()=>{setTimeout(()=>{if(g.ui.screen==='forestTitle')host.classList.add('fading')},hold);setTimeout(close,hold+(g.config.reduced?0:fade?1100:900))}
+  // `after`: a second card on the same black, such as the time that passes before the scene
+  if(after)setTimeout(()=>{if(g.ui.screen==='forestTitle'){card(...after,true);out()}},hold+(g.config.reduced?0:400));else out()
  }
  updateHud(){
   const g=this.g,b=this.king,show=this.active&&b&&b.mode!=='peace'&&!g.cine.running&&!g.ui.screen&&!g.busy
@@ -227,6 +230,8 @@ export class Forest{
   if(o.id==='ii_stock'){g.fx('pickup');this.speak([['','Three field tonics, wrapped in dry moss.','Tiga tonik tersimpan dalam lumut kering.']],done,{focus:o.x,lead:.36});return}
   if(o.id==='ii_cross'){this.startCrossing(o);return}
   if(o.unseal){g.keys.clear();$('prompt').hidden=true;this.ride={kind:'unseal',o,unseal:new Unseal(g,()=>{this.ride=null;done();this.say('unsealed',null,{focus:o.x})})};return}
+  // a sign once read can be read again: its words alone, without the talk that followed the first time
+  if(o.reread&&s.flags[o.id]){this.speak([['',...o.reread]],null,{focus:o.x});return}
   if(o.note){this.speak([['',...o.note]],this.reread(o)?null:done,{focus:o.x});return}
   // Bayu asks for a swing: Najwa shows him three cuts between his two lines, then the lesson goes on.
   if(o.id==='ii_lesson'){this.say('swingAsk',()=>this.startSwing(()=>this.say('lesson',done,{focus:o.x}),o.x),{focus:o.x});return}

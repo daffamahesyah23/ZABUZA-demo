@@ -1,4 +1,4 @@
-"""The Chapter III page (dist/bab3/): served from a real folder, a new journey begins on the royal road with the
+"""The Chapter III page (dist/bab3/): served from a real folder, a new journey begins in Sendang with the
 Chapter III title, Chapters I-II behind it, and its saves stay apart from the full journey's."""
 import os,subprocess,sys,time,socket
 from pathlib import Path
@@ -25,7 +25,7 @@ try:
         page.wait_for_function("document.querySelector('#hud') && !document.querySelector('#loading:not([hidden])') && document.body.innerText.includes('CHAPTER III')",timeout=30000)
         page.wait_for_timeout(1200);page.screenshot(path=str(OUT/'00-bab3-start.jpg'),quality=84)
         saved=page.evaluate("JSON.parse(localStorage.getItem('zabuza.chapter3.v1')||'null')")
-        assert saved and saved['chapter']==3 and saved['scene']=='royalroad','a new Chapter III journey starts on the royal road: %r'%(saved and saved.get('scene'))
+        assert saved and saved['chapter']==3 and saved['scene']=='sendang','a new Chapter III journey starts in Sendang: %r'%(saved and saved.get('scene'))
         assert saved['flags'].get('ii_training') and saved['equipped']=='Ancient Iron Sword' and saved['inventory'].get('Field tonic')==5,'Chapters I-II stand behind it'
         stale=[u for u in scripts if '?v=' not in u]
         assert len(scripts)>20 and not stale,'every module of the Chapter III page carries its version, so no cached older one runs: %r'%stale[:5]
@@ -38,5 +38,5 @@ try:
         b.close()
     assert not errors,errors
     assert not bad,bad
-    print('PASS the Chapter III page starts on the royal road with its own saves; the full journey is untouched')
+    print('PASS the Chapter III page starts in Sendang with its own saves; the full journey is untouched')
 finally:server.terminate()

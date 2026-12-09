@@ -1,7 +1,7 @@
 export const clamp=(value,min,max)=>Math.max(min,Math.min(max,value))
 export const basicAttackCooldown=.35
 // Dawn Rush timing (s): wind-up until `dash`, the dash until `cut`, the cut and recovery until `end`; `reach` in px.
-export const RUSH={dash:.25,cut:.4,end:.62,reach:48,area:44,power:1.8}
+export const RUSH={dash:.25,cut:.45,end:.67,reach:84,area:44,power:1.8}
 const approach=(value,target,speed)=>value+Math.sign(target-value)*Math.min(Math.abs(target-value),speed)
 export function terrain(level,x){
  // Chapter II paintings with banks at different heights carry a piecewise-linear foot line.

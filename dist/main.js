@@ -43,8 +43,8 @@ class Game{
  enter(key,restore=false,fromRight=false){
   const s=this.s,oldX=s.x;
   if(key==='dawn'&&s.chapter===1){s.flags.chapter1Complete=true;s.chapter=2;s.complete=false}
-  // Chapter III begins on the royal road, from the Overlook's way on once Chapter II is complete.
-  if(key==='royalroad'&&s.chapter===2){s.chapter2Complete=true;s.chapter=3;s.complete=false}
+  // Chapter III begins in Sendang, some weeks after the Overlook's way on once Chapter II is complete.
+  if(key==='sendang'&&s.chapter===2){s.chapter2Complete=true;s.chapter=3;s.complete=false}
   this.level=scenes[key];s.scene=key;s.checkpoint=key;const x=restore?oldX:this.arriveX??(fromRight?this.level.width-90:this.level.start||43);this.arriveX=undefined
   if(s.chapter>=2&&!restore)s.forestStepX=x
   this.p=new Player(clamp(x,18,this.level.width-17),this.level.ground);s.x=this.p.x;this.d=new Companion(Math.max(16,this.p.x-36),this.p.y);this.enemies=spawnEnemies(this.level,s);this.boss=key==='arena'?spawnBoss():null
@@ -113,7 +113,7 @@ class Game{
   const {s}=this,f=s.flags,id=o.id
   if(!['seed','rain','sun','mirror0','mirror1','mirror2','mirror3','lightReset'].includes(id))this.fx('interact')
   
-  if(id==='onward'){this.persist();this.travel(s.chapter===2?'royalroad':'dawn');return}
+  if(id==='onward'){this.persist();this.travel(s.chapter===2?'sendang':'dawn');return}
   if(this.forest.active){this.forest.interact(o);return}
   if(id==='back'){this.travel(route[route.indexOf(s.scene)-1],false,true);return}
   if(id==='exit'){

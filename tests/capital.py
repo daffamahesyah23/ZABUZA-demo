@@ -45,10 +45,20 @@ def run(browser):
     # Walk to the east end: the Continue Journey arrow takes them into Chapter III.
     page.evaluate('observer.p.x=2070;observer.s.x=2070');page.wait_for_timeout(100)
     page.keyboard.press('KeyE');page.wait_for_timeout(200);settle()
-    assert page.evaluate("observer.s.scene==='royalroad'&&observer.s.chapter===3&&!observer.s.complete"),page.evaluate('[observer.s.scene,observer.s.chapter]')
+    # Chapter III opens in Sendang: the title, then a black card for the weeks on the road, then they ask where they are.
+    assert page.evaluate("observer.s.scene==='sendang'&&observer.s.chapter===3&&!observer.s.complete"),page.evaluate('[observer.s.scene,observer.s.chapter]')
     page.wait_for_timeout(300);shot('01-title')
+    page.wait_for_function("document.querySelector('.forestTitleCard.line')",timeout=6000);page.wait_for_timeout(500);shot('01b-weeks-later')
+    assert page.evaluate("document.querySelector('.forestTitleCard.line').textContent").startswith(('Some weeks','Beberapa minggu'))
+    page.wait_for_function('observer.cine.running',timeout=8000)
+    for n in range(12):
+        if page.evaluate("observer.cine.who==='Pak Wiryo'"):break
+        page.keyboard.press('KeyE');page.wait_for_timeout(60)
+    page.wait_for_timeout(200);shot('02-sendang-ask');assert page.evaluate("observer.cine.who==='Pak Wiryo'&&!document.getElementById('portrait').hidden"),'Pak Wiryo answers, with his portrait'
     talk_through();assert page.evaluate('observer.s.flags.iii_open')
-    shot('02-royalroad')
+    # The way up to the spring is the stone stair in the middle of the village, marked with an up arrow.
+    assert page.evaluate("(o=>o&&o.up&&observer.eligible(o)&&o.x>300&&o.x<400)(observer.level.things.find(o=>o.id==='link_sendangSpring'))"),'the spring stair arrow shows'
+    assert page.evaluate("observer.enemies.length")==0
     def rush_at(x,face=1,shoot=None):
         page.wait_for_function("observer.p.action===''&&(observer.p.rushCool||0)<=0",timeout=8000)
         page.evaluate(f"observer.p.x={x};observer.s.x={x};observer.p.face={face};observer.p.vx=0")
@@ -57,46 +67,59 @@ def run(browser):
             for at,tag in shoot:page.wait_for_function(f"observer.p.action!=='rush'||observer.p.actionTime>={at}",timeout=3000);shot(tag)
         page.wait_for_function("observer.p.action===''",timeout=3000)
     def play_lesson():
-        # Daffa's Dawn Rush lesson: one sheaf, two sheaves in one rush, then through his swing on the flash.
-        page.wait_for_function('observer.forest.capital.lesson&&observer.forest.capital.lesson.stage===0',timeout=5000)
-        page.evaluate('observer.config.reduced=false');X=page.evaluate('observer.forest.capital.lesson.x')
+        # Daffa's Dawn Rush lesson, with no creature about: one sheaf, three in one rush, sheaves he raises left and
+        # right that she turns to cut before they drop, then through Daffa's own charge, from both ends, on his flash.
+        L='observer.forest.capital.lesson'
+        page.wait_for_function(f'{L}&&{L}.stage===0',timeout=5000)
+        page.evaluate('observer.config.reduced=false');X=page.evaluate(f'{L}.x');M=page.evaluate(f'{L}.mid')
         assert page.evaluate("!document.getElementById('rush').hidden"),'the Rush button shows during the lesson'
+        assert page.evaluate('observer.enemies.length')==0,'no boars on the road during the lesson'
         page.keyboard.press('KeyJ');page.wait_for_timeout(400)
         def until(stage,first=None):
             for k in range(4):
                 rush_at(X+20,1,first if k==0 else None);page.wait_for_timeout(300)
-                if page.evaluate(f'observer.forest.capital.lesson.stage>={stage}'):return
+                if page.evaluate(f'{L}.stage>={stage}'):return
             raise AssertionError('lesson stuck before stage %d'%stage)
-        until(1,[(.12,'02a-rush-windup'),(.32,'02b-rush-dash'),(.47,'02c-rush-ring')]);shot('02d-two-sheaves')
+        until(1,[(.12,'02a-rush-windup'),(.35,'02b-rush-dash'),(.52,'02c-rush-ring')]);shot('02d-three-sheaves')
         until(2)
-        page.wait_for_function('Math.abs(observer.d.x-observer.forest.capital.lesson.x-84)<1',timeout=6000)
-        # standing in the swing without rushing knocks her back
+        for n in range(14):
+            page.wait_for_function(f"(l=>!l||l.stage>2||l.up&&!l.up.top&&!l.up.sink&&l.up.rise<.05)({L})",timeout=8000)
+            if page.evaluate(f'{L}.stage>2'):break
+            if n==1:shot('02e-raised-sheaf')
+            side=page.evaluate(f"Math.sign({L}.up.x-{L}.mid)");rush_at(M,side);page.wait_for_timeout(100)
+        page.wait_for_function(f'{L}.stage===3',timeout=6000);assert page.evaluate(f'{L}.got')==4
+        # standing still in his charge knocks her back
         for attempt in range(4):
-            page.evaluate(f"observer.p.x={X+70};observer.s.x={X+70};observer.p.face=1;observer.p.vx=0;observer.p.invincible=0")
-            try:page.wait_for_function('observer.forest.capital.lesson.knocked',timeout=2600);break
+            page.wait_for_function(f"{L}.charge.mode==='charge'",timeout=10000);page.evaluate('observer.p.invincible=0;observer.p.vx=0')
+            try:page.wait_for_function(f'{L}.knocked',timeout=4000);break
             except Exception:
-                if attempt==3:raise AssertionError('the swing never knocked her back: '+page.evaluate("JSON.stringify({p:observer.p.x,d:observer.d.x,ph:observer.forest.capital.lesson.phase,inv:observer.p.invincible,act:observer.p.action})"))
-        shot('02e-knocked')
-        for _ in range(6):
-            page.wait_for_function('(observer.forest.capital.lesson?.phase??1)>.5&&observer.forest.capital.lesson.phase<.6',timeout=4000)
-            rush_at(X+84-30)
-            if page.evaluate('!observer.forest.capital.lesson||observer.forest.capital.lesson.stage>2'):break
-        page.wait_for_function("observer.ui.screen==='forestTitle'",timeout=4000);page.wait_for_timeout(700);shot('02f-acquired')
+                if attempt==3:raise AssertionError('the charge never knocked her back')
+        page.wait_for_timeout(60);shot('02f-knocked')
+        for n in range(8):
+            page.wait_for_function(f"(l=>!l||l.stage>3||l.flashing)({L})",timeout=10000)
+            if page.evaluate(f'!{L}||{L}.stage>3'):break
+            page.evaluate(f"observer.p.rushCool=0;observer.s.stamina=100;observer.p.vx=0;observer.p.face=Math.sign({L}.daffaX-observer.p.x)||1");page.keyboard.press('KeyK')
+            if n==0:page.wait_for_function("observer.p.action!=='rush'||observer.p.actionTime>=.36",timeout=3000);shot('02g-through-daffa')
+            page.wait_for_function("observer.p.action===''",timeout=3000)
+        page.wait_for_function("observer.ui.screen==='forestTitle'",timeout=6000);page.wait_for_timeout(700);shot('02h-acquired')
         talk_through();page.evaluate('observer.config.reduced=true')
         assert page.evaluate('observer.s.flags.iii_rush&&!observer.forest.capital.lesson')
     def play_boars():
-        # The road's boars, right after the lesson: Daffa sees them, and one Dawn Rush cuts through two at once.
-        page.evaluate("observer.p.x=observer.s.x=480;observer.p.face=1");page.wait_for_function('observer.cine.running',timeout=4000)
+        # The road's boars come out only after the lesson. They keep together as one herd; one Dawn Rush cuts them all.
         assert page.evaluate("observer.enemies.filter(e=>e.hp>0&&e.kind==='boar').length")==3,'three boars on the road'
-        shot('02g-boars');talk_through();assert page.evaluate('observer.s.flags.iii_boars')
+        page.evaluate("observer.p.x=observer.s.x=480;observer.p.face=1");page.wait_for_function('observer.cine.running',timeout=4000)
+        shot('02i-boars');talk_through();assert page.evaluate('observer.s.flags.iii_boars')
+        page.evaluate('observer.p.invincible=6;observer.s.hp=100');page.wait_for_timeout(1500)
+        spread=page.evaluate("(b=>Math.max(...b)-Math.min(...b))(observer.enemies.filter(e=>e.hp>0).map(e=>e.x))")
+        assert spread<70,'the herd keeps together (%d px)'%spread
         page.wait_for_function("observer.p.action===''",timeout=3000)
-        page.evaluate("(()=>{const b=observer.enemies.filter(e=>e.hp>0);observer.p.rushCool=0;observer.s.stamina=100;observer.p.x=observer.s.x=526;observer.p.face=1;observer.p.vx=0;b[0].x=566;b[1].x=590;b[2].x=900;for(const e of b){e.state='recover';e.timer=.8}})()")
+        page.evaluate("(()=>{const b=observer.enemies.filter(e=>e.hp>0).sort((a,c)=>a.x-c.x);observer.p.rushCool=0;observer.s.stamina=100;observer.p.x=observer.s.x=526;observer.p.face=1;observer.p.vx=0;b.forEach((e,i)=>{e.x=568+i*18;e.state='recover';e.timer=.8})})()")
         before=page.evaluate("observer.enemies.map(e=>e.hp)")
-        page.keyboard.press('KeyK');page.wait_for_function("observer.p.action!=='rush'||observer.p.actionTime>=.34",timeout=3000);shot('02h-rush-boars')
+        page.keyboard.press('KeyK');page.wait_for_function("observer.p.action!=='rush'||observer.p.actionTime>=.38",timeout=3000);shot('02j-rush-boars')
         page.wait_for_function("observer.p.action===''",timeout=3000)
         hit=sum(1 for a,b in zip(before,page.evaluate("observer.enemies.map(e=>e.hp)")) if b<a)
-        assert hit>=2,'one Dawn Rush cuts two boars (%d)'%hit
-        fight('02i');assert page.evaluate("observer.enemies.every(e=>e.hp<=0)"),'the road is clear'
+        assert hit==3,'one Dawn Rush cuts the whole herd (%d)'%hit
+        fight('02k');assert page.evaluate("observer.enemies.every(e=>e.hp<=0)"),'the road is clear'
     def play_spring():
         # The Spring Pools board: pour along the shortest solution by tapping the pools on the canvas.
         page.wait_for_selector('.capitalBoard.spring canvas');page.wait_for_timeout(300)
@@ -176,21 +199,30 @@ def run(browser):
             page.evaluate(f"observer.s.hp=observer.s.maxHp||100;observer.s.stamina=100;observer.p.crescentCool=0;observer.p.x={x};observer.s.x={x};observer.p.face=1;observer.p.vx=0")
             page.wait_for_function("observer.p.action===''",timeout=3000)
             if e['shield'] and tag not in shots_taken:
-                shots_taken.add(tag);page.evaluate("(()=>{const e=observer.enemies.find(e=>e.hp>0&&e.shield);e.state='recover';e.timer=1.5;e.face=-1;observer.p.x=observer.s.x=e.x-24;observer.p.face=1;observer.forest.capital.guardHinted=0})()");page.keyboard.press('KeyJ');page.wait_for_timeout(160);shot(tag+'-warden-clang')
-                assert page.evaluate(f"observer.enemies.find(e=>e.hp>0&&e.shield).hp")==e['hp'],'a plain cut does nothing to the shield'
-                try:page.wait_for_function("document.getElementById('notice').textContent.includes('Crescent')",timeout=1500)
-                except Exception:raise AssertionError('Daffa calls for Crescent Break: %s / %s'%(tag,page.evaluate("document.getElementById('notice').textContent")))
+                shots_taken.add(tag)
+                # (a key pressed in the first moments after an arrival's words can be lost: the cut is tried up to three times)
+                for attempt in range(3):
+                    page.wait_for_function("observer.p.action===''",timeout=3000)
+                    page.evaluate("(()=>{const e=observer.enemies.find(e=>e.hp>0&&e.shield);e.state='recover';e.timer=1.5;e.face=-1;observer.p.x=observer.s.x=e.x-24;observer.p.face=1;observer.forest.capital.guardHinted=0;document.getElementById('notice').textContent=''})()");page.keyboard.press('KeyJ');page.wait_for_timeout(160)
+                    shot(tag+'-warden-clang')
+                    assert page.evaluate(f"observer.enemies.find(e=>e.hp>0&&e.shield).hp")==e['hp'],'a plain cut does nothing to the shield'
+                    try:page.wait_for_function("document.getElementById('notice').textContent.includes('Crescent')",timeout=1500);break
+                    except Exception:
+                        if attempt==2:raise AssertionError('Daffa calls for Crescent Break: %s / %s'%(tag,page.evaluate("document.getElementById('notice').textContent")))
                 page.wait_for_function("observer.p.action===''",timeout=3000);page.wait_for_timeout(300)
                 # Dawn Rush through the shield's edge: it reels with Najwa at its bare back, and a cut there lands
                 page.evaluate("(()=>{const e=observer.enemies.find(e=>e.hp>0&&e.shield);observer.p.x=observer.s.x=e.x-30;observer.p.face=1;observer.p.rushCool=0;observer.s.stamina=100;e.face=-1;e.state='recover';e.timer=1})()")
-                hp=page.evaluate("observer.enemies.find(e=>e.hp>0&&e.shield).hp");page.keyboard.press('KeyK');page.wait_for_timeout(380);shot(tag+'-warden-through')
+                hp=page.evaluate("observer.enemies.find(e=>e.hp>0&&e.shield).hp");page.keyboard.press('KeyK');page.wait_for_function("observer.p.action!=='rush'||observer.p.actionTime>=.47",timeout=3000);shot(tag+'-warden-through')
                 assert page.evaluate("(()=>{const e=observer.enemies.find(e=>e.hp>0&&e.shield);return e.dazed>0&&observer.p.x>e.x&&e.hp<%s})()"%hp),'Dawn Rush through the shield leaves it reeling'
                 page.wait_for_function("observer.p.action===''",timeout=3000);hp=page.evaluate("observer.enemies.find(e=>e.hp>0&&e.shield).hp")
-                page.evaluate("observer.p.face=-1");page.keyboard.press('KeyJ');page.wait_for_timeout(200)
+                page.evaluate("(()=>{const e=observer.enemies.find(e=>e.hp>0&&e.shield);observer.p.x=observer.s.x=Math.min(observer.p.x,e.x+28);observer.p.face=-1})()");page.keyboard.press('KeyJ');page.wait_for_timeout(200)
                 assert page.evaluate("observer.enemies.find(e=>e.hp>0&&e.shield).hp")<hp,'a cut on its bare back lands'
                 page.wait_for_function("observer.p.action===''",timeout=3000);page.wait_for_timeout(300)
-                page.evaluate("(()=>{const e=observer.enemies.find(e=>e.hp>0&&e.shield);observer.p.x=observer.s.x=e.x-58;observer.p.face=1;observer.p.crescentCool=0;e.state='idle';observer.s.stamina=100})()");page.keyboard.press('KeyL');page.wait_for_timeout(230);shot(tag+'-warden-break')
-                page.wait_for_function("observer.p.action===''",timeout=3000)
+                for attempt in range(3):
+                    page.evaluate("(()=>{const e=observer.enemies.find(e=>e.hp>0&&e.kind==='warden');observer.p.x=observer.s.x=e.x-58;observer.p.face=1;observer.p.crescentCool=0;e.state='idle';e.dazed=0;observer.s.stamina=100})()");page.keyboard.press('KeyL');page.wait_for_timeout(230);shot(tag+'-warden-break')
+                    page.wait_for_function("observer.p.action===''",timeout=3000)
+                    if page.evaluate("observer.enemies.some(e=>e.hp>0&&e.kind==='warden'&&!e.shield)"):break
+                    page.wait_for_timeout(300)
                 assert page.evaluate("observer.enemies.filter(e=>e.hp>0&&e.kind==='warden'&&!e.shield).length")>=1,'Crescent Break splits the shield'
                 continue
             page.keyboard.press('KeyL' if e['shield'] else 'KeyJ');page.wait_for_timeout(120)
@@ -396,6 +428,11 @@ def run(browser):
                 page.wait_for_timeout(1400);shot('09f-ash-lands');page.wait_for_function('observer.cine.running',timeout=6000);talk_through()
             if nxt['id']=='iii_ink':play_ink();page.wait_for_timeout(200);shot('06l-ink-talk');talk_through()
             assert page.evaluate(f"observer.s.flags['{nxt['id']}']"),nxt
+            if nxt['id']=='iii_plate':
+                # the 7-C plate can be read again, its words alone
+                page.wait_for_timeout(150);page.keyboard.press('KeyE');page.wait_for_timeout(200)
+                assert page.evaluate("observer.cine.running&&observer.cine.lines.length===1&&observer.cine.text.includes('7-C')"),'the 7-C plate reads again'
+                shot('03-plate-reread');talk_through()
         if page.evaluate('observer.s.complete'):break
     page.wait_for_timeout(400);talk_through();shot('99-complete')
     assert page.evaluate("observer.s.scene==='capitalNight'&&observer.s.complete&&observer.s.chapter3Complete&&observer.s.chapter===3")

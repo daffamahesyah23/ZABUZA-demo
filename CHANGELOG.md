@@ -226,3 +226,13 @@
 - `package_game.py`: the source ZIP leaves out `art-inbox/` and `qa/` (raw paintings and test captures; 123 MB with them, over GitHub's 100 MB file limit). ZIP regenerated (47 MB).
 
 - Fix (user report: `/bab3` still opened in Najwa's room): a browser that had cached the full journey's older `main.js` (Pages caches modules for 10 minutes) started the Chapter III page on it. `bab3/index.html` now loads every module and the style sheet as `?v=<hash>` through an import map, so a stale copy can never run there; the Pages workflow regenerates the page before each deploy. `tests/chapter3_page.py` checks that every module the page loads carries its version.
+
+## 2026-12-09 — Chapter III revision from the user's playtest notes
+- Chapter III starts in Sendang (Overlook arrow, `main.js` chapter switch, `edition.js`): the title card, then "Some weeks on the road later…" on the same black (`Forest.banner` `after`), then `iiiOpen` with Pak Wiryo naming the village. Route: sendang → sendangSpring → royalroad → capitalGate.
+- The spring's arrow is on Sendang's stone stair (x 352), pointing up (`travelArrow` variant 2, link `up`). It was at x 30 against the stone pillar and hard to see.
+- Royal road: `iiiRoadIn` lead-in before the lesson; the lesson (`capital-lesson.js`) is four stages: one sheaf, three in one rush, sheaves raised left and right with a timer bar (4), Daffa's charge on his flash from both ends (2). No boars until it ends (`enemiesAfter`). Milestone reads "one league".
+- Dawn Rush reach 48 → 84 px (`RUSH`), `mechanics.mjs` updated.
+- Boar herd cohesion (`combat.js` `herd`).
+- Sendang dialogue: benevolent pretext (measures for fair sharing, sembako and reserve medicine "because the capital cares"); Najwa only wonders why Suri's ash stopped; she realises at the Threads of the Flow that what was put in Suri stays until something cuts it back out (Zabuza). Mbok Sekar warns of the boars.
+- The 7-C plate and crate are re-readable.
+- `actors.js` appends the deploy revision (`data-rev`, stamped in `pages.yml`) to atlas and portrait URLs.

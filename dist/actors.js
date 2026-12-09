@@ -18,9 +18,12 @@ const MOTION = {
 };
 const NAMES = { merchant: 'edrin', child: 'girl', moth: 'wisp', butterfly: 'wisp', creature: 'wisp' };
 const sheets = {};
+// A deployed page carries its revision (data-rev, stamped by the Pages workflow): it goes on every atlas URL so a
+// browser holding an older portrait strip or atlas from an earlier visit fetches the current one.
+const revised = url => { const rev = globalThis.document?.documentElement?.dataset.rev; return rev && !url.startsWith('data:') ? url + '?v=' + rev : url; };
 function load(path) {
   const image = new Image();
-  image.src = new URL(path, import.meta.url).href;
+  image.src = revised(new URL(path, import.meta.url).href);
   return image;
 }
 for (const kind of PEOPLE) sheets[kind] = load('./assets/characters/' + kind + '.png');

@@ -58,7 +58,7 @@ let rigs=0,hauls=[]
   // The broken seal's rift carries them from the chamber to the path beyond the gate (portal.js `HomeRift`).
   if(s.scene==='chamber'&&s.flags.ii_back)s.scene='heartwoodPath'
   // Chapter III starts from the Overlook's Continue Journey arrow (main.js `onward`), not from a map link.
-  if(s.scene==='overlook'&&s.flags.ii_capital)s.scene='royalroad'
+  if(s.scene==='overlook'&&s.flags.ii_capital)s.scene='sendang'
   for(let hop=0;s.scene!==goal&&!(goal==='cave1'&&s.scene.startsWith('cave'));hop++){const l=routeLink(s);assert(l,'no route from '+s.scene+' to '+goal);assert(hop<14);s.scene=l.to}
   const p=pending(s);assert(p.length,'empty objective in '+s.scene);order.push(...p.map(o=>o.id))
   for(const actor of ['trader','fatih','nada','bayu','abiyan','ilham'])assert(actorSpot(s,actor),actor+' has no place')

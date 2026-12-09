@@ -1,47 +1,53 @@
 // Chapter III dialogue as [speaker, en, id] (CHAPTER_III.md). Indonesian is casual between Najwa and Daffa.
 export const capitalLines={
+ // Chapter III opens in Sendang, some weeks after the Overlook: they ask where they are.
  iiiOpen:[
-  ['Daffa','Morning. The road’s still here, at least.','Pagi. Jalannya masih ada, paling nggak.'],
-  ['Najwa','It’s so wide. Wider than any road in Teluknaga.','Lebar banget. Lebih lebar dari jalan mana pun di Teluknaga.'],
-  ['Daffa','The royal road. Built for grain carts on their way to the capital.','Jalan kerajaan. Dibikin buat gerobak gandum yang mau ke ibu kota.'],
-  ['Najwa','Raihan had an old ledger. Twenty carts of grain went to the capital. On the return page, twenty empty spaces.','Pak Raihan punya buku kas lama. Dua puluh gerobak gandum dikirim ke ibu kota. Di halaman baliknya, dua puluh baris kosong.'],
-  ['Daffa','Then let’s go and see where it all went.','Ya udah, kita lihat semuanya pada ke mana.']
+  ['Daffa','Weeks of road dust, and finally, roofs.','Berminggu-minggu makan debu jalan, akhirnya ketemu atap rumah juga.'],
+  ['Najwa','I thought it would be walls and towers from here on. There’s a whole village. Listen, water running everywhere.','Kukira dari sini udah tembok sama menara ibu kota semua. Ternyata ada desa. Dengar deh, ada suara air ngalir di mana-mana.'],
+  ['Daffa','Let’s ask. Excuse me, Pak. What is this place?','Coba tanya. Permisi, Pak. Ini desa apa ya?'],
+  ['Pak Wiryo','Sendang, Nak. Named for the spring up those steps. The last village before Puspakencana. The walls are half a day east.','Sendang, Nak. Namanya dari mata air di atas tangga itu. Desa terakhir sebelum Puspakencana. Temboknya setengah hari jalan ke timur.'],
+  ['Najwa','A village this close to the capital… Raihan had an old ledger. Twenty carts of grain went this way. On the return page, twenty empty lines.','Ada desa sedekat ini sama ibu kota… Pak Raihan punya buku kas lama. Dua puluh gerobak gandum lewat jalan ini. Di halaman baliknya, dua puluh baris kosong.'],
+  ['Pak Wiryo','Everything on this road goes east, Nak. Grain, water, letters. I keep the post here, if you’re waiting for any.','Semua di jalan ini larinya ke timur, Nak. Gandum, air, surat. Saya yang pegang pos di sini, kalau ada surat yang ditunggu.'],
+  ['Daffa','Suri. If she wrote back, it’ll be with him.','Suri. Kalau dia bales, suratnya pasti ada di Bapak ini.']
  ],
  iiiSpar:[
-  ['Daffa','Hold on. Before we reach Sendang, one thing.','Bentar. Sebelum sampai Sendang, satu hal dulu.'],
-  ['Daffa','Your Crescent Break is strong, but it’s slow. On a road this wide, they’ll come at you from both sides.','Tebas sabitmu kuat, tapi lambat. Di jalan selebar ini, musuh bisa datang dari dua arah.'],
+  ['Daffa','Right. Your Crescent Break is strong, but it’s slow. On a road this wide, they’ll come at you from both sides.','Oke. Tebas sabitmu kuat, tapi lambat. Di jalan selebar ini, musuh bisa datang dari dua arah.'],
   ['Najwa','Bayu said precision breaks what strength can’t.','Pak Bayu bilang ketepatan bisa nembus yang nggak bisa dihancurin tenaga.'],
   ['Daffa','He’s right. But sometimes you just need to be somewhere else, fast, with the blade already moving.','Dia bener. Tapi kadang kamu cuma perlu pindah tempat, cepat, dengan pedang yang udah keayun.'],
   ['Daffa','Breathe in, blade back. Then go, and don’t stop until you’re past them. Cut everything on the way.','Tarik napas, pedang ke belakang. Terus maju, jangan berhenti sampai lewat mereka. Tebas semua yang kamu lewatin.'],
   ['Najwa','Where did you even learn that?','Kamu belajar dari mana sih?'],
   ['Daffa','On the road. You pick things up when you travel alone long enough.','Di jalan. Kalau kelamaan jalan sendirian, banyak yang kepelajari.'],
-  ['Daffa','I’ll stand a few reed sheaves up. Pretend they owe you money.','Aku pasangin beberapa ikat alang-alang. Anggap aja mereka utang sama kamu.']
+  ['Daffa','I’ll stand a few reed sheaves up. Pretend they owe you money. Then I’ll come at you myself, like a boar would.','Aku pasangin beberapa ikat alang-alang. Anggap aja mereka utang sama kamu. Habis itu aku sendiri yang nyeruduk kamu, kayak celeng.']
+ ],
+ // first steps onto the old royal road, east of Sendang: why Daffa teaches her now
+ iiiRoadIn:[
+  ['Najwa','The royal road. It’s so wide. Wider than any road in Teluknaga.','Jalan kerajaan. Lebar banget. Lebih lebar dari jalan mana pun di Teluknaga.'],
+  ['Daffa','Built for grain carts. Mbok Sekar said boars have been charging them out here lately.','Dibikin buat gerobak gandum. Kata Mbok Sekar, belakangan celeng suka nyeruduk gerobak di sini.'],
+  ['Najwa','If something charges me, I’ve got Crescent Break.','Kalau ada yang nyeruduk, kan ada tebas sabit.'],
+  ['Daffa','Which needs a breath to wind up. A boar won’t give you one. And they never come alone.','Yang butuh satu tarikan napas buat ancang-ancang. Celeng nggak bakal ngasih waktu segitu. Mereka juga nggak pernah datang sendirian.'],
+  ['Najwa','…You’re about to teach me something, aren’t you.','…Kamu mau ngajarin sesuatu, kan.'],
+  ['Daffa','Something I picked up on the road. Come here, by the verge. Bring your sword.','Sesuatu yang aku pelajari di jalan. Sini, ke pinggir jalan. Bawa pedangmu.']
  ],
  iiiRushDone:[
   ['Najwa','It feels like the moment the sun clears the sea back home. Everything at once.','Rasanya kayak pas matahari baru lepas dari laut di kampung. Semuanya sekaligus.'],
   ['Daffa','Then give it a name.','Ya udah, kasih nama.'],
   ['Najwa','Dawn Rush.','Terjang Fajar.'],
   ['Daffa','Sounds like something out of a song. Fine. Dawn Rush.','Kayak judul lagu. Oke deh. Terjang Fajar.'],
-  ['Daffa','Good thing I only swung the flat of my sword.','Untung aku cuma ngayunin sisi datar pedangnya.']
+  ['Daffa','Good thing I only came at you with the flat of my sword.','Untung aku nyeruduknya cuma pakai sisi datar pedang.']
  ],
  iiiBoars:[
-  ['Daffa','Wild boars. Three of them, and they’ve caught our scent.','Celeng. Tiga ekor, udah nyium bau kita tuh.'],
-  ['Daffa','They only charge in a straight line. Let them come close, then rush through two at once.','Mereka nyeruduknya cuma lurus. Biarin deket dulu, terus terjang dua sekaligus.'],
+  ['Daffa','There. Mbok Sekar’s boars. Three of them, and they’ve caught our scent.','Tuh. Celengnya Mbok Sekar. Tiga ekor, udah nyium bau kita.'],
+  ['Daffa','A herd sticks together and charges in a straight line. Let them come close, then rush through the lot.','Celeng sekawanan nempel terus dan nyeruduknya lurus. Biarin deket dulu, terus terjang semuanya sekaligus.'],
   ['Najwa','Through them, not into them. Got it.','Nembus, bukan nabrak. Oke.']
  ],
  iiiRoad:[
-  ['Najwa','“Puspakencana, twelve leagues.” And a lily on top.','“Puspakencana, dua belas liga.” Ada lambang lili di atasnya.'],
+  ['Najwa','“Puspakencana, one league.” And a lily on top.','“Puspakencana, satu liga.” Ada lambang lili di atasnya.'],
   ['Najwa','The same lily as the device we cut out of the guardian.','Lili yang sama kayak di alat yang kita lepas dari penjaga itu.'],
   ['Daffa','The crown likes to sign its work. Every stone, every pipe.','Kerajaan suka nandain hasil kerjanya. Tiap batu, tiap pipa.'],
-  ['Daffa','There’s a village by a spring before the walls. Sendang. We can rest there.','Sebelum tembok kota ada desa dekat mata air. Sendang. Kita bisa istirahat di sana.']
- ],
- iiiSendang:[
-  ['Daffa','Sendang. The last village before the walls.','Sendang. Desa terakhir sebelum tembok kota.'],
-  ['Najwa','Listen. You can hear water running everywhere.','Dengar deh. Ada suara air ngalir di mana-mana.'],
-  ['Daffa','Travellers leave their post at the waystation here. If Suri wrote back, it’ll be waiting.','Orang yang lewat biasa nitip surat di pos singgah sini. Kalau Suri bales, suratnya pasti nunggu di sana.']
+  ['Daffa','One league. We’ll see the walls before noon.','Satu liga. Sebelum siang tembok kotanya udah kelihatan.']
  ],
  iiiKeeper:[
-  ['Pak Wiryo','Travellers from the west road? Name, please. I keep the post for the whole road.','Pengembara dari jalan barat? Namanya siapa? Saya yang pegang pos sepanjang jalan ini.'],
+  ['Pak Wiryo','Now then. A name, so I know which sack to open.','Nah. Namanya siapa, biar saya tahu karung mana yang dibuka.'],
   ['Najwa','Najwa. From Teluknaga.','Najwa. Dari Teluknaga.'],
   ['Pak Wiryo','Teluknaga… yes, here. It came on a cloth merchant’s cart. Ilham, he said. He made me swear to keep it dry.','Teluknaga… ya, ini dia. Datang lewat gerobak pedagang kain. Ilham namanya. Dia nyuruh saya sumpah jagain biar nggak basah.'],
   ['Pak Wiryo','Funny. I used to sort every letter on this road. Now half the sacks go to the capital sealed with a gold lily, and I’m not allowed to open them.','Lucu juga. Dulu semua surat di jalan ini saya yang pilah. Sekarang separuh karungnya dikirim ke ibu kota, disegel lili emas, dan saya nggak boleh buka.'],
@@ -51,13 +57,14 @@ export const capitalLines={
   ['Letter from Suri','Come home after, both of you. P.S. for Kak Daffa: my ear still knows what the river sounds like. I’m keeping the shell.','Pulang ya nanti, dua-duanya. NB buat Kak Daffa: telingaku masih inget suara sungai. Kerangnya aku simpen ya.'],
   ['Najwa','It stopped. It really stopped.','Berhenti. Beneran berhenti.'],
   ['Daffa','…But it didn’t heal.','…Tapi nggak sembuh.'],
-  ['Najwa','No. Cutting the binding stopped it. It doesn’t give back what’s already been taken.','Nggak. Motong pengikatnya cuma bikin berhenti. Yang udah keambil nggak balik.'],
-  ['Daffa','Then we keep going until we find the thing that does.','Ya udah, kita jalan terus sampai nemu yang bisa.']
+  ['Najwa','I thought cutting the binding would set her free. Why is it still there?','Kukira motong pengikatnya bakal bikin dia lepas. Kok abunya masih ada?'],
+  ['Daffa','Maybe it just takes time. Or maybe we haven’t found the whole of it yet.','Mungkin butuh waktu aja. Atau mungkin kita belum nemu semuanya.'],
+  ['Najwa','Then we keep going until we do.','Ya udah, kita jalan terus sampai ketemu.']
  ],
  iiiGendis:[
   ['Gendis','Are you a healer? Mbok Sekar says it’s only dry skin.','Kakak tabib ya? Kata Mbok Sekar ini cuma kulit kering.'],
   ['Najwa','Can I see your arm? …How long has it been like this?','Boleh lihat tanganmu? …Udah berapa lama kayak gini?'],
-  ['Gendis','Since the water-measure came. A man with a lily on his coat nailed it to our door, then everyone got one.','Sejak alat ukur air dipasang. Bapak-bapak yang bajunya ada lilinya maku alat itu di pintu kami, terus semua rumah dapat.'],
+  ['Gendis','Since the water-measure came. Men from the capital put one on every door. So the spring gets shared out fairly, they said.','Sejak alat ukur air dipasang. Orang-orang dari ibu kota masang satu di tiap pintu. Katanya biar air mata airnya kebagi adil.'],
   ['Gendis','It doesn’t hurt. When I scratch it, it comes off like ash and blows away.','Nggak sakit kok. Kalau digaruk, rontok kayak abu terus terbang.'],
   ['Najwa','Daffa. That’s the Ashening. Just like Suri.','Daffa. Itu Ashening. Persis kayak Suri.'],
   ['Daffa','Weeks old, not years. It’s only just starting here.','Baru beberapa minggu, bukan tahunan. Di sini baru mulai.']
@@ -65,20 +72,21 @@ export const capitalLines={
  iiiSekar:[
   ['Mbok Sekar','Jamu, Nak? Turmeric for strength, kencur for the cough. This month everyone wants the bitter one.','Jamu, Nduk? Kunyit asem buat tenaga, kencur buat batuk. Bulan ini semua orang maunya yang pahit.'],
   ['Najwa','For the grey marks?','Buat bekas abu itu?'],
-  ['Mbok Sekar','You know them? …Some weeks ago a royal cart came. Medicine for “the coming sickness,” free of charge. Nobody here was sick.','Kamu tahu? …Beberapa minggu lalu ada gerobak kerajaan datang. Bawa obat buat “penyakit yang akan datang”, gratis. Waktu itu nggak ada yang sakit.'],
-  ['Mbok Sekar','Then people fell sick. Fifty years I’ve mixed jamu, and my herbs do nothing. Nothing.','Terus orang-orang mulai sakit. Lima puluh tahun Mbok bikin jamu, tapi ramuan Mbok nggak ada gunanya. Sama sekali.'],
-  ['Najwa','It went the same way in Arunika. The medicine came first, and then the sickness.','Di Arunika juga gitu. Obatnya datang duluan, baru penyakitnya.'],
-  ['Mbok Sekar','Arunika… We heard Arunika was sick. Then we heard it was getting better. And then it came here.','Arunika… Kami dengar Arunika sakit. Terus dengar katanya membaik. Habis itu, penyakitnya pindah ke sini.']
+  ['Mbok Sekar','You know them? …Some weeks ago a royal cart came. Rice, oil, sugar, and a crate of medicine to keep in reserve. Because the capital cares for its neighbours, the men said. All free.','Kamu tahu? …Beberapa minggu lalu ada gerobak kerajaan datang. Bawa beras, minyak, gula, sama satu peti obat buat cadangan. Katanya karena ibu kota peduli sama tetangganya. Gratis semua.'],
+  ['Mbok Sekar','We were so grateful. Then people fell sick. Fifty years I’ve mixed jamu, and my herbs do nothing. Nothing.','Kami seneng banget waktu itu. Terus orang-orang mulai sakit. Lima puluh tahun Mbok bikin jamu, tapi ramuan Mbok nggak ada gunanya. Sama sekali.'],
+  ['Najwa','Arunika had gifts from the capital too. A measure on every house, new waterworks… and then the sickness.','Arunika juga dapat hadiah dari ibu kota. Alat ukur di tiap rumah, saluran air baru… terus datang penyakitnya.'],
+  ['Mbok Sekar','Arunika… We heard Arunika was sick. Then we heard it was getting better. And then it came here.','Arunika… Kami dengar Arunika sakit. Terus dengar katanya membaik. Habis itu, penyakitnya pindah ke sini.'],
+  ['Mbok Sekar','And if you take the old road east, mind the wild boars. They’ve been charging the carts lately.','Terus kalau mau lewat jalan lama ke timur, hati-hati sama celeng. Belakangan suka nyeruduk gerobak.']
  ],
  iiiPlate:[
-  ['','A brass plate beside the door, under a gold lily: “7-C. Registered by order of the Crown.” Its nails are still bright.','Pelat kuningan di samping pintu, di bawah lili emas: “7-C. Terdaftar atas titah Mahkota.” Pakunya masih mengilap.'],
-  ['Najwa','In Arunika the plates said 7-B.','Di Arunika pelatnya tulisannya 7-B.'],
-  ['Daffa','And those nails went in a few weeks ago. Not forty years.','Dan paku itu baru ditancap beberapa minggu lalu. Bukan empat puluh tahun.']
+  ['','A brass plate beside the door, under a gold lily: “Water measure 7-C. Installed for the good of Sendang, by grace of the Crown.” Its nails are still bright.','Pelat kuningan di samping pintu, di bawah lili emas: “Alat ukur air 7-C. Dipasang demi kebaikan Sendang, atas kemurahan Mahkota.” Pakunya masih mengilap.'],
+  ['Najwa','The measures in Arunika had plates like this. Theirs said 7-B.','Alat ukur di Arunika juga ada pelat kayak gini. Tulisannya 7-B.'],
+  ['Daffa','Same plate, a new letter. And those nails went in only a few weeks ago.','Pelatnya sama, hurufnya beda. Dan paku itu baru ditancap beberapa minggu lalu.']
  ],
  iiiCrate:[
-  ['','A crate of royal medicine, gold lily on maroon. The stencil reads: “7-C. For the coming sickness. Dispatched before need.”','Peti obat kerajaan, lili emas di atas merah marun. Tulisannya: “7-C. Untuk penyakit yang akan datang. Dikirim sebelum dibutuhkan.”'],
-  ['Najwa','“Before need.” They knew. They knew before anyone here was sick.','“Sebelum dibutuhkan.” Mereka tahu. Mereka udah tahu sebelum ada yang sakit di sini.'],
-  ['Daffa','Someone in the capital decided Sendang would fall sick. And then it did.','Ada orang di ibu kota yang mutusin Sendang bakal sakit. Terus kejadian beneran.'],
+  ['','A crate of royal medicine, gold lily on maroon. The stencil reads: “7-C. Reserve stores, a gift of the capital to its neighbours.” It was nearly full when it came.','Peti obat kerajaan, lili emas di atas merah marun. Tulisannya: “7-C. Persediaan cadangan, hadiah ibu kota untuk tetangganya.” Waktu datang, isinya hampir penuh.'],
+  ['Najwa','Medicine, a measure on every door, rice for every house. All of it before anyone here was sick.','Obat, alat ukur di tiap pintu, beras buat tiap rumah. Semuanya datang sebelum ada yang sakit di sini.'],
+  ['Daffa','Kind of them. Arunika got kindness too, right before it got the ash.','Baik banget ya. Arunika juga dapat kebaikan, persis sebelum abunya datang.'],
   ['Najwa','Mbok Sekar said the spring has tasted of iron lately. Everything here runs on that water.','Mbok Sekar bilang air mata airnya belakangan rasanya kayak besi. Semua di sini hidup dari air itu.']
  ],
  iiiSpring:[
@@ -260,6 +268,10 @@ export const capitalLines={
   ['Najwa','Wisesa’s fevers don’t go away. They come down here, and they get sent.','Demam yang disembuhin Wisesa nggak hilang. Turun ke sini, terus dikirim.'],
   ['Daffa','Look at the Crown’s thread. “Years. Death.”','Lihat benangnya Sang Mahkota. “Umur. Kematian.”'],
   ['Najwa','That’s why he never ages. And that’s the Ashening. Suri never caught anything. Somebody’s death was put in her.','Makanya dia nggak pernah menua. Dan itu Ashening. Suri nggak ketularan apa-apa. Kematian orang lain dimasukin ke badannya.'],
+  ['Najwa','…That’s why her ash stopped but never healed. Cutting the binding only stopped the next one being sent.','…Makanya abu Suri berhenti tapi nggak sembuh. Motong pengikatnya cuma nyetop kiriman berikutnya.'],
+  ['Najwa','What was already put in her stays. It doesn’t come back on its own. Somebody up here is living on what it cost her.','Yang udah terlanjur masuk ke dia, tetap di situ. Nggak bakal balik sendiri. Ada orang di atas sini yang hidup dari harga yang dia bayar.'],
+  ['Daffa','…Unless something can cut it back out.','…Kecuali ada yang bisa motong itu keluar lagi.'],
+  ['Najwa','“A blade not to take lives, but to return the lives that were taken.” That’s what Zabuza is for.','“Bilah bukan untuk merenggut nyawa, tapi untuk mengembalikan hidup yang direnggut.” Itu gunanya Zabuza.'],
   ['Daffa','…My mother had a word for this. Inheritance.','…Ibuku punya sebutan buat ini. Inheritance.'],
   ['Daffa','The old way, she said. You take on someone’s pain because you love them, and you choose to. That’s what givers did.','Cara lama, katanya. Kamu nanggung sakitnya orang lain karena kamu sayang dia, dan kamu sendiri yang memilih. Itu yang dilakukan para pemberi.'],
   ['Najwa','“What is given in good faith must be received with open hands.” The Hall of the Givers.','“Apa yang diberikan dengan tulus harus diterima dengan tangan terbuka.” Aula Para Pemberi.'],

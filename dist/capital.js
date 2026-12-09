@@ -7,6 +7,7 @@ import {drawCapitalProp} from './capital-art.js'
 import {Crown,THRONE,STAFF_TIP,drawThread,drawConduit,drawCrownFrame} from './crown.js'
 import {Muster} from './muster.js'
 import {drawProp} from './props.js'
+import {spawnEnemies} from './combat.js'
 const $=id=>document.getElementById(id)
 // Pak Tarno's cart at the Puspakencana grain yard, where it stops for the guard, and where they climb out above.
 const CART={x:232,gate:860,square:470},SEAL_FOCUS=500
@@ -33,10 +34,11 @@ export class Capital{
  after(){const g=this.g,s=this.s,f=this.f
   if(this.crown){g.keys.clear();if(!s.flags.iii_throne)this.crownIntro();else{g.p.face=1;f.say('iiiCrownAgain',()=>this.crown.begin(),{focus:Math.round((g.p.x+this.crown.x)/2)+60})}return true}
   if(s.scene==='palacePrison'&&s.flags.iii_crown&&!s.flags.iii_prison){g.keys.clear();g.p.x=s.x=436;g.d.x=404;g.p.face=g.d.face=1;f.say('iiiPrison',()=>g.flag('iii_prison'),{focus:CELL.x-10});return true}
-  if(s.scene==='royalroad'&&!s.flags.iii_open){g.keys.clear();g.p.face=1;g.d.face=1
-   f.banner(f.tr('CHAPTER III','BAB III'),f.tr('The Unwilting Crown','Mahkota yang Tak Layu'),()=>f.say('iiiOpen',()=>g.flag('iii_open'),{focus:g.p.x+40}),{fade:true});return true}
+  // Chapter III opens in Sendang: the title, a black card for the weeks on the road, then they ask where they are
+  if(s.scene==='sendang'&&!s.flags.iii_open){g.keys.clear();g.p.face=1;g.d.face=1
+   f.banner(f.tr('CHAPTER III','BAB III'),f.tr('The Unwilting Crown','Mahkota yang Tak Layu'),()=>f.say('iiiOpen',()=>g.flag('iii_open'),{focus:g.p.x+40}),{fade:true,after:['',f.tr('Some weeks on the road later…','Beberapa minggu perjalanan kemudian…')]});return true}
   // first arrivals: a few words as they walk in
-  for(const [scene,flag,key,focus] of [['sendang','iii_sendang','iiiSendang',260],['sendangSpring','iii_spring','iiiSpring',420],['capitalGate','iii_gate','iiiGate',520],['capitalSquare','iii_square','iiiSquare',620],['capitalHealing','iii_healing','iiiHealing',300],['capitalArchive','iii_archive','iiiArchive',900],['engineChannels','iii_engine','iiiChannels',300],['engineThreads','iii_hall','iiiHall',360],['engineSeal','iii_heart','iiiHeart',480]])
+  for(const [scene,flag,key,focus] of [['royalroad','iii_roadin','iiiRoadIn',200],['sendangSpring','iii_spring','iiiSpring',420],['capitalGate','iii_gate','iiiGate',520],['capitalSquare','iii_square','iiiSquare',620],['capitalHealing','iii_healing','iiiHealing',300],['capitalArchive','iii_archive','iiiArchive',900],['engineChannels','iii_engine','iiiChannels',300],['engineThreads','iii_hall','iiiHall',360],['engineSeal','iii_heart','iiiHeart',480]])
    if(s.scene===scene&&!s.flags[flag]){g.keys.clear();f.say(key,()=>g.flag(flag),{focus});return true}
   return false}
  // true when Capital took the interaction
@@ -59,10 +61,11 @@ export class Capital{
  camp(){const g=this.g,d=g.d;this.camping=g.s.scene==='capitalNight';if(!this.camping)return false;d.x=352;d.y=g.level.ground;d.vx=0;d.face=-1;d.state='sit';return true}
  tick(dt){const g=this.g,f=this.f,a=this.lesson,s=this.s
   // the road's boars: Daffa sees them first, the moment after the lesson
-  if(s.scene==='royalroad'&&s.flags.iii_rush&&!s.flags.iii_boars&&!f.ride&&g.p.x>=470&&g.enemies.some(e=>e.hp>0)){g.keys.clear();f.say('iiiBoars',()=>g.flag('iii_boars'),{focus:g.p.x+150});return}
+  if(s.scene==='royalroad'&&s.flags.iii_rush&&!s.flags.iii_boars&&!f.ride&&!g.cine.running&&!g.ui.screen&&(g.p.x>=470||g.enemies.some(e=>e.hp>0&&Math.abs(e.x-g.p.x)<260))&&g.enemies.some(e=>e.hp>0)){g.keys.clear();f.say('iiiBoars',()=>g.flag('iii_boars'),{focus:g.p.x+150});return}
   if(!a)return
   a.tick(dt)
-  if(a.done){this.lesson=null;f.complete(a.o)
+  // the herd comes out of the long grass only once the lesson is over (combat.js `enemiesAfter`)
+  if(a.done){this.lesson=null;f.complete(a.o);if(!g.enemies.length)g.enemies=spawnEnemies(g.level,s)
    f.banner(f.tr('NEW SWORD ART ACQUIRED','JURUS PEDANG BARU'),f.tr('Dawn Rush · Light arrives before the shadow can move.','Terjang Fajar · Cahaya tiba sebelum bayangan sempat bergerak.'),()=>f.say('iiiRushDone',null,{focus:g.d.x}))}
  }
  draw(c,t){const g=this.g,s=this.s,gy=g.level.ground

@@ -19,7 +19,7 @@ The Chapter III build spec, written 2026-12-08 from the agreed story (`STORY_OUT
   - Flags use the `iii_` prefix. Map `n` is `'III'`.
 - **Runtime.** `Forest` (forest.js) stays the coordinator for chapter ≥ 2. Chapter III's own rides, boards and boss live in `capital.js` (`Capital`), and `Forest` calls into it.
 - **Start.** After "CHAPTER 2 COMPLETED", a **Continue Journey** arrow appears at the east end of the Overlook, the same pattern as Chapter I → II.
-  - Pressing E there sets `chapter=3` and `complete=false`, then travels to `royalroad`.
+  - Pressing E there sets `chapter=3` and `complete=false`, then travels to `sendang` (revised 2026-12-09; it was `royalroad`). The title card is followed on the same black by "Some weeks on the road later…" / "Beberapa minggu perjalanan kemudian…", then they ask Pak Wiryo where they are (`iiiOpen`).
   - The title card reads *CHAPTER III — The Unwilting Crown* / *BAB III — Mahkota yang Tak Layu*.
 - **End.** Completion happens at `capitalNight`: "CHAPTER 3 COMPLETED", then free roam there. The save keeps `chapter3Complete`.
 - **Saves.** The save shape is unchanged; only new flags are added. `restore()` gets `chapter3Complete`.
@@ -29,9 +29,9 @@ The Chapter III build spec, written 2026-12-08 from the agreed story (`STORY_OUT
 
 | Key | Name (EN / ID) | Ground | Links |
 |---|---|---|---|
-| `royalroad` | The Old Royal Road / Jalan Kerajaan Lama | 296 | → sendang |
-| `sendang` | Sendang Village / Desa Sendang | 298 | ↔ sendangSpring (always), → capitalGate |
+| `sendang` | Sendang Village / Desa Sendang | 298 | ↔ sendangSpring (always; an up arrow on the stone stair, x 352), → royalroad |
 | `sendangSpring` | Sendang Spring / Mata Air Sendang | 312 | ↔ sendang |
+| `royalroad` | The Old Royal Road / Jalan Kerajaan Lama | 296 | ↔ sendang (always), → capitalGate |
 | `capitalGate` | Puspakencana Gate / Gerbang Puspakencana | 312 | → capitalSquare |
 | `capitalSquare` | The Upper City / Kota Atas | 312 | ↔ capitalHealing, ↔ capitalArchive (always) |
 | `capitalHealing` | Hall of Healing / Balai Waras | 310 | ↔ capitalSquare |
@@ -117,3 +117,13 @@ The ground values are first estimates. They get measured in game.
 | A7 | Engine: enemies, Threads, Second Seal | [~] (2026-12-09: the Lily Warden (shield only Crescent Break splits; Daffa calls for it) and the Ash Shade, new atlases from `tools/paint_chapter3_creatures.py`; enemies on the three Engine maps; the outflow marks; the Threads of the Flow board (7×5 loom, four threads, one way to fill it, checked exhaustively) and Inheritance named through Daffa's mother's word; the Second Seal board (four questions, six things seen, 1 of 360 placements true) and its cutscene, banner 2/3, the door left open. `tests/capital.py` fights, threads and answers through it; captured in `qa/capital/07*`.) |
 | A8 | The Crown boss, prison, night ending | [~] (2026-12-09: the Crown, a new atlas from `tools/paint_crown.py` (`crown.js`: descend, slash, seal waves, register stamps, summoned wardens, kneel, fallen, chained); the intro (he descends from the throne, threads of light to the three lily conduits, banner "THE CROWN · He Who Does Not Wilt"); phase 1 wounds drain to 7-C and he heals, phase 2 Crescent Break cuts the conduits, phase 3 wounds stay and Najwa lands the decisive blow (Daffa never takes it below 1 HP); retry at the throne keeps the phase reached and refills tonics to 5; `palacePrison` (the king in the givers' cell, Najwa closes the door), the night outside the walls (the letter to Harun, the living Ancient Map pointing to the ash lands) to CHAPTER 3 COMPLETED. `tests/capital.py` plays it; captured in `qa/capital/08*`–`09*`.) |
 | A9 | Indonesian, music cues, tests, docs, release | [~] (2026-12-09: seven Chapter III cues in `score.py`; the road boars (`roadboar`) and Daffa's `iiiBoars`; Dawn Rush through a Lily Warden's shield edge leaves it reeling with its back bare; the Crown's threads flow white-gold from the staff's lily; the Royal Muster (`muster.js`): at half strength in phase 3 ten wardens rise, K cuts the five away from the Crown, the other five charge in slow motion, a second K cuts them. ID read-through of `capital-lines.js` done. The Chapter III page `bab3/` (`edition.js`). Regression PASS: `capital.py` EN and ID, `chapter3_page.py`, `chapter.py`, `forest.py`, `forest-retry.py`, `feedback.py`, `display.py` on the offline build. Released to `main`. Still open: the user's playtest of length and balance.) |
+
+### Revision 2026-12-09 (user playtest notes)
+- Chapter III starts in Sendang: title card, a black "some weeks later" card, then Pak Wiryo tells them the village's name (the route is now sendang → sendangSpring → royalroad → capitalGate). `edition.js` starts the Chapter III page there too.
+- The royal road (east of Sendang) opens with `iiiRoadIn`: Mbok Sekar's warning about boars, and why Daffa teaches Dawn Rush now. The lesson has four stages (one sheaf; three in one rush; turn and cut the sheaves Daffa raises left and right before they drop, 4 in all; rush through Daffa's own charge on his flash, from both ends, twice). No creature is on the road during the lesson: the boars spawn when it ends (`enemiesAfter:'iii_rush'`).
+- Dawn Rush dash is longer: 84 px over 0.2 s (`RUSH` reach 48 → 84, cut .4 → .45, end .62 → .67).
+- The boars are one herd (`combat.js` `herd`): the one nearest Najwa leads, the others keep a length behind and back off and charge with it.
+- The kingdom's pretext in Sendang is benevolent: the water measures "so the spring is shared fairly", rice, oil, sugar and reserve medicine "because the capital cares for its neighbours". Suspicion comes from the parallel with Arunika, not from a label.
+- Najwa no longer knows in Sendang that what was taken stays taken; she wonders why Suri's ash only stopped. She realises it at the Threads of the Flow, and ties it to the blade that returns what was taken.
+- The 7-C plate and crate can be read again (`reread`: their words alone).
+- Atlas and portrait images carry the deploy revision (`data-rev`, stamped by `pages.yml`; `actors.js`), so a browser holding an older portrait strip fetches the new one (the user saw no face for Pak Wiryo; locally the portraits draw).

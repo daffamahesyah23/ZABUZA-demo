@@ -523,8 +523,9 @@ function resetArrow({poly}){
  poly('#ffdd95',arrowhead)
 }
 function travelArrow({poly},variant){
+ // variant 1 points left, variant 2 up a stair (the arrow turned a quarter about its middle)
  const face=variant===1?-1:1
- const turn=points=>points.map(([x,y])=>[x*face,y])
+ const turn=points=>variant===2?points.map(([x,y])=>[1+(y+7),-7-(x-1)]):points.map(([x,y])=>[x*face,y])
  poly('#49392b',turn([[-7,-9],[0,-9],[0,-14],[9,-7],[0,0],[0,-5],[-7,-5]]))
  poly('#ffdd95',turn([[-6,-8],[2,-8],[2,-11],[7,-7],[2,-3],[2,-6],[-6,-6]]))
 }

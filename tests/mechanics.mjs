@@ -27,14 +27,14 @@ for(const direction of [-1,1]){
  updateEnemies(0,g);assert.equal(e.hp,hp,'one impact per swing')
  p.hit.clear();p.face=-direction;updateEnemies(0,g);assert.equal(e.hp,hp,'attack does not hit behind Najwa')
 }
-// Dawn Rush (Chapter III, K): one call plays wind-up, a ~48 px dash and a wide cut that lands on both sides.
+// Dawn Rush (Chapter III, K): one call plays wind-up, a ~84 px dash and a wide cut that lands on both sides.
 {const s=fresh();s.scene='meadow';const level=scenes.meadow,p=new Player(400,level.ground);p.face=1
- const enemies=spawnEnemies(level,s).slice(0,2);enemies[0].x=p.x+30;enemies[1].x=p.x+48+16
+ const enemies=spawnEnemies(level,s).slice(0,2);enemies[0].x=p.x+40;enemies[1].x=p.x+84+16
  const g={s,p,enemies,level,time:0,fx,damage:()=>{},impact:()=>{},persist:()=>{},notify:()=>{}}
  const hp=enemies.map(e=>e.hp),sounds=[],note=k=>sounds.push(k)
  assert.ok(p.rush(s,note));assert.equal(s.stamina,80);assert.ok(!p.rush(s,note),'one rush at a time')
- for(let i=0;i<40;i++){p.update(step,new Set(),s,level,note);updateEnemies(0,g)}
- assert.equal(p.action,'');assert.ok(Math.abs(p.x-448)<=2,'dash covers about 48 px: '+p.x)
+ for(let i=0;i<46;i++){p.update(step,new Set(),s,level,note);updateEnemies(0,g)}
+ assert.equal(p.action,'');assert.ok(Math.abs(p.x-484)<=3,'dash covers about 84 px: '+p.x)
  assert.ok(enemies.every((e,i)=>e.hp<hp[i]),'both foes in the path and behind the landing are cut')
  assert.deepEqual(sounds.filter(k=>k.startsWith('rush')),['rush-charge','rush'])
  assert.ok(p.rushCool>3&&!p.rush(s,note),'five-second cooldown');p.rushCool=0;s.stamina=10;assert.ok(!p.rush(s,note),'needs 20 stamina')

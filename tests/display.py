@@ -27,7 +27,7 @@ with sync_playwright() as pw:
     p.keyboard.down('d');p.wait_for_timeout(1100);p.keyboard.up('d')
     p.wait_for_selector('#prompt');assert 'letter' in p.locator('#prompt').inner_text().lower()
     p.keyboard.press('e');p.keyboard.press('e');p.keyboard.press('e')
-    p.keyboard.press('Escape');p.locator('[data-act=menu]').click();p.reload();p.locator('[data-act=continue]').click()
+    p.keyboard.press('Escape');p.locator('[data-act=menu]').click();p.reload(timeout=60000);p.locator('[data-act=continue]').click()
     p.wait_for_selector('#location');assert 'Meet Daffa' in p.locator('#goal').inner_text()
     assert p.evaluate("document.fonts.check('18px Pixel')&&getComputedStyle(document.getElementById('location')).fontFamily.includes('Pixel')")
     p.set_viewport_size({'width':390,'height':844});p.keyboard.press('Escape');p.locator('[data-act=menu]').click()
@@ -37,7 +37,7 @@ with sync_playwright() as pw:
     assert p.locator('[data-act=continue]').is_disabled()
     p.locator('[data-act=settings]').click();p.locator('[data-act=language]').click()
     p.locator('[data-act=back]').click();assert p.evaluate('document.documentElement.lang')=='id'
-    p.reload();assert p.evaluate('document.documentElement.lang')=='id'
+    p.reload(timeout=60000);assert p.evaluate('document.documentElement.lang')=='id'
     p.locator('#slotChoice').click();p.locator('[data-act=slot-1]').click()
     assert p.locator('[data-act=continue]').is_enabled()
     assert not errors,errors

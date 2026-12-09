@@ -3,6 +3,7 @@ import {clamp,terrain,RUSH} from './movement.js'
 // the Ash Shade (low and quick along the channels); the road's wild boar backs off and charges like the wolf.
 const types={bark:[108,39,9],slime:[72,36,7],wolf:[112,112,10],wisp:[80,48,8],warden:[150,30,12],shade:[64,84,7],boar:[96,62,9]}
 export function spawnEnemies(level,s){
+ if(level.enemiesAfter&&!s.flags[level.enemiesAfter])return []
  return (level.enemies||[]).flatMap(([kind,x],i)=>s.kills.includes(s.scene+'.'+i)?[]:[{kind,id:s.scene+'.'+i,x,home:x,y:level.ground,hp:types[kind][0],max:types[kind][0],state:'idle',timer:i*.23,face:-1,flash:0,cycle:0,glide:1.1+i*.2,shield:kind==='warden'}])
 }
 export function updateEnemies(dt,g){
@@ -65,6 +66,19 @@ export function updateEnemies(dt,g){
   }
   if(e.hp<=0&&!s.kills.includes(e.id)){s.kills.push(e.id);s.exp+=e.kind==='warden'?14:8;g.persist()}
  }
+ herd(dt,g)
+}
+// The road's boars are one herd: the one nearest Najwa leads, the others keep close behind it, a length apart,
+// and back off and charge when it does. However they are knocked about, none strays far from the rest.
+function herd(dt,{p,level,enemies}){
+ const pack=enemies.filter(e=>e.kind==='boar'&&e.hp>0).sort((a,b)=>Math.abs(a.x-p.x)-Math.abs(b.x-p.x));if(pack.length<2)return
+ const lead=pack[0],away=Math.sign(lead.x-p.x)||1,moves=['backhop','charge','strike']
+ pack.slice(1).forEach((e,i)=>{const lift=terrain(level,e.x)-e.y
+  if(['backhop','charge'].includes(lead.state)&&!moves.includes(e.state)){e.state=lead.state;e.timer=lead.timer;e.face=lead.face}
+  const gap=lead.x+away*(18+i*16)-e.x,off=Math.abs(gap)-6
+  if(off>0)e.x+=Math.sign(gap)*Math.min(off,(off>24?240:moves.includes(e.state)?60:110)*dt)
+  if(!moves.includes(e.state)&&e.state!=='recover'){e.face=Math.sign(p.x-e.x)||e.face;if(off>2)e.state='run'}
+  e.x=clamp(e.x,16,level.width-16);e.y=terrain(level,e.x)-lift})
 }
 export function spawnBoss(){return {x:548,y:300,hp:1460,max:1460,walkDistance:0,state:'sleep',timer:1.8,phase:1,face:-1,turn:0,move:'slam',splinters:[],waves:[],flash:0,blocked:false,finale:false}}
 const patterns=[['slam','slash','stomp'],['wave','charge','slash','debris','slam'],['charge','slash','wave','debris','slam']]

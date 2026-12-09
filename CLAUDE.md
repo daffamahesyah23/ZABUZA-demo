@@ -176,7 +176,7 @@ The game is buildless and static. `dist/` holds all runtime code and assets. It 
 | `forest-art.js` | Chapter II pixel props, `propFor`, `dock`. |
 | `heartwood-boards.js`, `hall-gate.js`, `heart-core.js` | Heartwood trial boards; the per-hall portcullis gates (`HALL_GATES`: which trial flags open which gate); the chamber's animated golden core. A hall's forward exit stands at its last gate and shows only once that gate is open. |
 | `seal-break.js` | The First Seal cutscene (`SealBreak` ride) and the broken disc drawn afterwards. |
-| `edition.js`, `bab3/index.html` | The Chapter III page on Pages (`…/bab3/`): `data-edition="chapter3"` makes New Journey start on `royalroad` with Chapters I–II done (`chapterThree()`), with its own slots (`zabuza.chapter3.v1`, `.2`, `.3`). The page is generated from `index.html` by `tools/make_chapter3_page.py`; rerun it after editing `index.html` (`tests/chapter3_page.py` checks it). |
+| `edition.js`, `bab3/index.html` | The Chapter III page on Pages (`…/bab3/`): `data-edition="chapter3"` makes New Journey start in `sendang` (where Chapter III opens since 2026-12-09) with Chapters I–II done (`chapterThree()`), with its own slots (`zabuza.chapter3.v1`, `.2`, `.3`). The page is generated from `index.html` by `tools/make_chapter3_page.py`; rerun it after editing `index.html` (`tests/chapter3_page.py` checks it). | Pages stamps `data-rev` (the commit) into both pages; `actors.js` appends it to atlas and portrait URLs.
 | `keepsakes.js` | **Unused legacy** (removed optional studies). |
 
 **Save shape.**
