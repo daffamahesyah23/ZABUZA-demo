@@ -16,7 +16,7 @@ class CapitalBoard{
   btn(this.tr('Reset','Ulangi'),()=>{if(this.finishing)return;this.reset();this.say('');this.g.fx('pipe-turn')})
   btn(this.tr('Step away','Tinggalkan'),()=>this.close())
   canvas.addEventListener('pointerdown',e=>{if(!this.finishing&&e.isPrimary){this.pressed=true;canvas.setPointerCapture?.(e.pointerId);this.tap(...this.point(e))}})
-  canvas.addEventListener('pointermove',e=>{this.hover=this.point(e);if(this.pressed&&!this.finishing)this.drag?.(...this.hover)})
+  canvas.addEventListener('pointermove',e=>{this.hover=this.point(e);if(this.pressed&&!this.finishing)this.stroke?.(...this.hover)})
   for(const end of ['pointerup','pointercancel'])canvas.addEventListener(end,()=>{this.pressed=false})
   host.replaceChildren(wrap);this.wrap=wrap
   this.loop=this.loop.bind(this);this.last=performance.now();requestAnimationFrame(this.loop)
@@ -414,10 +414,10 @@ export class ThreadsBoard extends CapitalBoard{
   const e=this.endOf(i)
   if(e>=0){const p=this.paths[e];if(p.length&&p[p.length-1]===i&&!threadLinked(p,e)){this.active=e;return}
    // the far end of the thread being laid finishes it rather than starting over
-   if(e===this.active&&p.length&&p[0]!==i&&!threadLinked(p,e)&&threadNear(p[p.length-1],i)){this.drag(x,y);return}this.paths[e]=[i];this.active=e;this.g.fx('pipe-turn');this.changed();return}
+   if(e===this.active&&p.length&&p[0]!==i&&!threadLinked(p,e)&&threadNear(p[p.length-1],i)){this.stroke(x,y);return}this.paths[e]=[i];this.active=e;this.g.fx('pipe-turn');this.changed();return}
   const k=this.owner(i);if(k>=0){this.paths[k]=this.paths[k].slice(0,this.paths[k].indexOf(i)+1);this.active=k;this.changed();return}
-  this.drag(x,y)}
- drag(x,y){if(this.run||this.active<0)return;const i=this.at(x,y),k=this.active,p=this.paths[k];if(i<0||!p.length)return
+  this.stroke(x,y)}
+ stroke(x,y){if(this.run||this.active<0)return;const i=this.at(x,y),k=this.active,p=this.paths[k];if(i<0||!p.length)return
   const head=p[p.length-1];if(i===head)return
   if(p.includes(i)){this.paths[k]=p.slice(0,p.indexOf(i)+1);this.changed();return}
   if(threadLinked(p,k)||!threadNear(head,i))return

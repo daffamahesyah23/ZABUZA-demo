@@ -55,14 +55,16 @@ export class SecondSeal{
   if(opened)drawOpenSeal(c,time)
   if(!opened&&ph!=='walk'){
    // the open hand on the plaque wakes first
-   glow(c,SEAL2.plaque,SEAL2.plaqueY,ph==='hand'?10+t*14:28,ph==='hand'?Math.min(.8,t*.8):.8)
+   const wake=ph==='hand'?Math.min(1,t/.8):1;glow(c,SEAL2.plaque,SEAL2.plaqueY,14+wake*22,.95*wake)
+   // the carved open hand itself fills with light: palm and four fingers and a thumb
+   c.fillStyle=`rgba(255,244,200,${.85*wake})`;const hx=SEAL2.plaque,hy=SEAL2.plaqueY;c.fillRect(hx-7,hy-1,14,10);for(const [dx,h] of [[-7,9],[-3,13],[1,14],[5,12]])c.fillRect(hx+dx,hy-h+1,3,h);c.fillRect(hx-11,hy+1,4,3)
    // light runs down both sides of the ring from the plaque
    const k=ph==='hand'?0:ph==='trace'?ease(Math.min(1,t/1.3)):1
    if(k>0){c.strokeStyle=Math.floor(time*10)%2?'#fff0a1':'#ffd27a';c.lineWidth=2;c.beginPath();c.arc(x,y,r-2,-Math.PI/2-k*Math.PI,-Math.PI/2+k*Math.PI);c.stroke();c.lineWidth=1
     glow(c,x+Math.cos(-Math.PI/2+k*Math.PI)*(r-2),y+Math.sin(-Math.PI/2+k*Math.PI)*(r-2),12,.7);glow(c,x+Math.cos(-Math.PI/2-k*Math.PI)*(r-2),y+Math.sin(-Math.PI/2-k*Math.PI)*(r-2),12,.7)}
    // the four truth runes
    const lit=ph==='hand'||ph==='trace'?0:ph==='truth'?RUNES.filter((_,i)=>t>=.3+i*.38).length:4
-   RUNES.forEach(([rx,ry],i)=>{const on=i<lit;c.fillStyle='#1a1410';c.fillRect(rx-4,ry-4,8,8);c.fillStyle=on?(Math.floor(time*8+i)%2?'#fff2c0':'#ffd27a'):'#3a3226';c.fillRect(rx-3,ry-3,6,6);if(on)glow(c,rx,ry,14,.6)})
+   RUNES.forEach(([rx,ry],i)=>{if(i>=lit)return;c.fillStyle='#1a1410';c.fillRect(rx-4,ry-4,8,8);c.fillStyle=Math.floor(time*8+i)%2?'#fff2c0':'#ffd27a';c.fillRect(rx-3,ry-3,6,6);glow(c,rx,ry,14,.6)})
    const charge=ph==='truth'?t*.15:ph==='strike'?.3:ph==='crack'?.35+t*.3:0;if(charge)glow(c,x,y,r+10,Math.min(.8,charge))
    if(this.hit&&ph==='strike'){const k2=Math.min(1,(t-.52)/.5),top=gy-16-Math.round((gy-16-(y+r))*ease(Math.max(0,k2)));c.fillStyle='rgba(255,226,160,.55)';c.fillRect(SEAL2.stand+21,top,3,gy-16-top);glow(c,SEAL2.stand+22,gy-14,20,.5)}
    if(ph==='crack'){const n=ease(Math.min(1,t/1.2));c.fillStyle=Math.floor(time*20)%2?'#fffbe8':'#ffe2a0';for(const [cx,cy,dd] of CRACKS)if(dd<=n)c.fillRect(cx,cy,2,2)}}
