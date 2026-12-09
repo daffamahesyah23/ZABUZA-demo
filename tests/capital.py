@@ -211,9 +211,16 @@ def run(browser):
                         if attempt==2:raise AssertionError('Daffa calls for Crescent Break: %s / %s'%(tag,page.evaluate("document.getElementById('notice').textContent")))
                 page.wait_for_function("observer.p.action===''",timeout=3000);page.wait_for_timeout(300)
                 # Dawn Rush through the shield's edge: it reels with Najwa at its bare back, and a cut there lands
-                page.evaluate("(()=>{const e=observer.enemies.find(e=>e.hp>0&&e.shield);observer.p.x=observer.s.x=e.x-30;observer.p.face=1;observer.p.rushCool=0;observer.s.stamina=100;e.face=-1;e.state='recover';e.timer=1})()")
-                hp=page.evaluate("observer.enemies.find(e=>e.hp>0&&e.shield).hp");page.keyboard.press('KeyK');page.wait_for_function("observer.p.action!=='rush'||observer.p.actionTime>=.47",timeout=3000);shot(tag+'-warden-through')
-                assert page.evaluate("(()=>{const e=observer.enemies.find(e=>e.hp>0&&e.shield);return e.dazed>0&&observer.p.x>e.x&&e.hp<%s})()"%hp),'Dawn Rush through the shield leaves it reeling'
+                for attempt in range(3):
+                    page.wait_for_function("observer.p.action===''",timeout=3000)
+                    page.evaluate("(()=>{const e=observer.enemies.find(e=>e.hp>0&&e.shield);observer.p.x=observer.s.x=e.x-30;observer.p.face=1;observer.p.rushCool=0;observer.s.stamina=100;e.face=-1;e.state='recover';e.timer=1;e.dazed=0})()")
+                    hp=page.evaluate("observer.enemies.find(e=>e.hp>0&&e.shield).hp");page.keyboard.press('KeyK')
+                    try:page.wait_for_function("observer.p.action==='rush'",timeout=600)
+                    except Exception:
+                        if attempt==2:raise AssertionError('Dawn Rush did not start')
+                        continue
+                    page.wait_for_function("observer.p.action!=='rush'||observer.p.actionTime>=.47",timeout=3000);shot(tag+'-warden-through');break
+                assert page.evaluate("(()=>{const e=observer.enemies.find(e=>e.hp>0&&e.shield);return e.dazed>0&&observer.p.x>e.x&&e.hp<%s})()"%hp),'Dawn Rush through the shield leaves it reeling: %s'%page.evaluate("(()=>{const e=observer.enemies.find(e=>e.hp>0&&e.shield);return JSON.stringify({d:e.dazed,ex:e.x,px:observer.p.x,hp:e.hp,a:observer.p.action,t:observer.p.actionTime})})()")
                 page.wait_for_function("observer.p.action===''",timeout=3000);hp=page.evaluate("observer.enemies.find(e=>e.hp>0&&e.shield).hp")
                 page.evaluate("(()=>{const e=observer.enemies.find(e=>e.hp>0&&e.shield);observer.p.x=observer.s.x=Math.min(observer.p.x,e.x+28);observer.p.face=-1})()");page.keyboard.press('KeyJ');page.wait_for_timeout(200)
                 assert page.evaluate("observer.enemies.find(e=>e.hp>0&&e.shield).hp")<hp,'a cut on its bare back lands'
