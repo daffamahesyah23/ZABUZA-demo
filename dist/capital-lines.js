@@ -195,19 +195,36 @@ export const capitalLines={
   ['Najwa','Then we find it. Bu Ratna said the Hall of Healing sees to every sickness in the city. Healers keep records. Someone there knows the way.','Kalau gitu kita cari. Kata Bu Ratna, Balai Waras yang ngurus semua penyakit di kota ini. Tabib pasti nyimpan catatan. Pasti ada yang tahu jalannya.'],
   ['Daffa','The Hall of Healing, then.','Ke Balai Waras, kalau gitu.']
  ],
+ iiiHallGuard:[
+  ['Guard','Hold it. The Hall’s closed to visitors this morning. Palace orders.','Berhenti. Balai Waras tutup buat pengunjung pagi ini. Perintah istana.'],
+  ['Guard','Two of you, no badge, and road dust on your boots. Where did you come in from?','Berdua, nggak ada lencana, sepatunya penuh debu jalan. Kalian masuk lewat mana?'],
+  ['Najwa','We were only—','Kami cuma—']
+ ],
+ iiiKnock:[
+  ['Najwa','Daffa! What are you—','Daffa! Kamu ngapain—'],
+  ['Daffa','I don’t want to stay here long.','Aku nggak mau lama-lama di sini.'],
+  ['Daffa','He was about to call the others. Now nobody’s calling anyone.','Dia udah mau manggil yang lain. Sekarang nggak ada yang manggil siapa-siapa.'],
+  ['Najwa','We just knocked out two of the Crown’s guards.','Kita barusan bikin pingsan dua penjaga Sang Mahkota.'],
+  ['Daffa','And in a minute we’ll be two of the Crown’s guards. Up here nobody looks at a face under a uniform. Help me with the buckles.','Dan sebentar lagi kita yang jadi dua penjaga Sang Mahkota. Di atas sini nggak ada yang ngelihat muka kalau udah pakai seragam. Bantu aku lepas gespernya.'],
+  ['Najwa','And the helmets?','Helmnya?'],
+  ['Daffa','Leave them. One of those over your hair and you’d walk into a wall.','Tinggal aja. Kalau dipakai di atas rambutmu, kamu bakal nabrak tembok.']
+ ],
+ iiiWisesaAfraid:[
+  ['Tabib Wisesa','P-please! I saw nothing! I’m only a healer!','J-jangan! Aku nggak lihat apa-apa! Aku cuma tabib!'],
+  ['Najwa','We won’t hurt you. We need the Royal Archive. Where is it?','Kami nggak bakal nyakitin Bapak. Kami nyari Arsip Kerajaan. Di mana?'],
+  ['Tabib Wisesa','The archive? Through the back of the Hall. Past the dispatch dial, down the records corridor. It runs straight there.','Arsip? Lewat belakang balai. Lewatin piringan pengirim, terus lorong catatan. Langsung tembus ke sana.'],
+  ['Najwa','The dispatch dial?','Piringan pengirim?'],
+  ['Tabib Wisesa','The brass drum by the beds. I tune the device to a fever and the fever leaves. Where it goes, the dial knows. I’ve never asked it. I swear I’ve never asked.','Tabung kuningan di dekat ranjang. Aku setel alatnya ke demam pasien, terus demamnya pergi. Perginya ke mana, piringan itu yang tahu. Aku nggak pernah nanya. Sumpah, nggak pernah.']
+ ],
+ iiiWisesaDown:[
+  ['Najwa','Daffa!','Daffa!'],
+  ['Daffa','Don’t worry, he’s only unconscious. He’ll wake up with a headache and a story nobody believes.','Tenang, dia cuma pingsan. Nanti bangun cuma pusing, sama cerita yang nggak bakal dipercaya siapa-siapa.'],
+  ['Daffa','If he’d run for the palace, we’d never have reached that corridor.','Kalau dia sampai lari ke istana, kita nggak bakal sempat nyampe lorong itu.']
+ ],
  iiiHealing:[
   ['Najwa','All these beds, and every one of them empty.','Ranjang sebanyak ini, dan kosong semua.'],
-  ['Daffa','In Arunika they were laying the sick on doors.','Di Arunika orang sakit sampai ditidurin di atas daun pintu.']
- ],
- iiiWisesa:[
-  ['Tabib Wisesa','Welcome to the Hall of Healing. Are you unwell? No? Then you’ve come to admire. Most visitors do.','Selamat datang di Balai Waras. Kalian sakit? Nggak? Berarti mau lihat-lihat. Kebanyakan tamu begitu.'],
-  ['Najwa','Where are your patients?','Pasiennya di mana?'],
-  ['Tabib Wisesa','At home, I should think. They come in sick and walk out well. Some before their tea has gone cold.','Di rumah, mungkin. Datang sakit, pulang sehat. Ada yang sembuh sebelum tehnya dingin.'],
-  ['Najwa','How?','Gimana caranya?'],
-  ['Tabib Wisesa','The patient lies down, the device is tuned to the fever, and the fever simply… leaves.','Pasien berbaring, alatnya disetel ke demamnya, dan demamnya… pergi begitu aja.'],
-  ['Daffa','Leaves for where?','Perginya ke mana?'],
-  ['Tabib Wisesa','Where? It goes away, young man. That is what healing is.','Ke mana? Ya hilang, Nak. Itulah namanya menyembuhkan.'],
-  ['Tabib Wisesa','Do look at the dispatch dial, if you like. The finest brasswork in the city. I’ve never once needed to touch it.','Silakan lihat piringan pengirimnya. Kerajinan kuningan terbaik di kota. Aku sendiri nggak pernah sekali pun perlu menyentuhnya.']
+  ['Daffa','In Arunika they were laying the sick on doors.','Di Arunika orang sakit sampai ditidurin di atas daun pintu.'],
+  ['Najwa','Let’s read that dial before anyone comes.','Ayo baca piringan itu sebelum ada yang datang.']
  ],
  iiiDial:[
   ['Najwa','“7-B: Arunika, Teluknaga. Severed.”','“7-B: Arunika, Teluknaga. Terputus.”'],
@@ -215,7 +232,7 @@ export const capitalLines={
   ['Daffa','It’s a route. Like the post. A fever goes in here, and comes out there.','Ini rute. Kayak pos surat. Demam masuk di sini, keluarnya di sana.'],
   ['Najwa','And “7-A: spent.” Spent, like a field nothing will grow in any more.','Terus “7-A: habis.” Habis, kayak ladang yang udah nggak bisa ditanami apa-apa.'],
   ['Najwa','Somebody wrote all of this down. Somebody decided it.','Ada yang nyatat semua ini. Ada yang memutuskannya.'],
-  ['Daffa','Then the decision is on paper somewhere. The Royal Archive keeps every register in the kingdom.','Berarti keputusannya ada di atas kertas. Arsip Kerajaan nyimpen semua register di kerajaan ini.']
+  ['Daffa','Then the decision is on paper somewhere. The Royal Archive keeps every register in the kingdom, and the healer said the corridor runs straight there.','Berarti keputusannya ada di atas kertas. Arsip Kerajaan nyimpen semua register di kerajaan ini, dan kata tabib tadi, lorongnya langsung tembus ke sana.']
  ],
  iiiArchive:[
   ['Najwa','Shelves all the way up to the windows.','Raknya sampai ke jendela.'],

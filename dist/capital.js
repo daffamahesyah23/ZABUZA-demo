@@ -11,7 +11,7 @@ import {spawnEnemies} from './combat.js'
 const $=id=>document.getElementById(id)
 // Pak Tarno's cart at the Puspakencana grain yard, where it stops for the guard, and where they climb out above.
 // The cart stops short of the inner gate so Pak Tarno, at its shafts, stands clear of the guard he talks to.
-const CART={x:232,gate:790,square:80},GATE_GUARD=905,SEAL_FOCUS=500
+const CART={x:232,gate:790,square:80},HALL={g1:250,g2:282,wisesa:430},DISGUISED=new Set(['capitalSquare','capitalHealing','capitalArchive','engineChannels','engineThreads','engineSeal','palaceThrone','palacePrison']),GATE_GUARD=905,SEAL_FOCUS=500
 // The Givers' Prison: the middle cell's open gap (the user's painting), where the Crown kneels, and its new door.
 const CELL={x:548,floor:274,gap:514,w:49,top:138},ease=k=>1-(1-Math.min(1,Math.max(0,k)))**3
 // a cart wheel turning on its axle: an iron tyre, a felloe and six spokes
@@ -42,8 +42,10 @@ export class Capital{
   if(s.scene==='capitalGate'&&!s.flags.iii_gate){g.keys.clear();this.gatePan();return true}
   // the Upper City: out of the cart by the market while Pak Tarno turns every head in the square
   if(s.scene==='capitalSquare'&&!s.flags.iii_square){g.keys.clear();this.squareArrive();return true}
+  // the Hall of Healing: two guards at the door, the uniforms, the frightened healer
+  if(s.scene==='capitalHealing'&&!s.flags.iii_healing){g.keys.clear();this.healingArrive();return true}
   // first arrivals: a few words as they walk in
-  for(const [scene,flag,key,focus] of [['royalroad','iii_roadin','iiiRoadIn',200],['sendangSpring','iii_spring','iiiSpring',420],['capitalHealing','iii_healing','iiiHealing',300],['capitalArchive','iii_archive','iiiArchive',900],['engineChannels','iii_engine','iiiChannels',300],['engineThreads','iii_hall','iiiHall',360],['engineSeal','iii_heart','iiiHeart',480]])
+  for(const [scene,flag,key,focus] of [['royalroad','iii_roadin','iiiRoadIn',200],['sendangSpring','iii_spring','iiiSpring',420],['capitalArchive','iii_archive','iiiArchive',900],['engineChannels','iii_engine','iiiChannels',300],['engineThreads','iii_hall','iiiHall',360],['engineSeal','iii_heart','iiiHeart',480]])
    if(s.scene===scene&&!s.flags[flag]){g.keys.clear();f.say(key,()=>g.flag(flag),{focus});return true}
   return false}
  // true when Capital took the interaction
@@ -54,7 +56,8 @@ export class Capital{
   if(o.id==='iii_end'){this.openMap(o);return true}
   if(o.board==='spring'){new SpringBoard(g,o,()=>f.complete(o));return true}
   if(o.board==='yard'){new YardBoard(g,o,()=>{f.complete(o);f.say('iiiYardDone',()=>this.startCart(),{focus:CART.x})});return true}
-  if(o.board==='dial'){new DialBoard(g,o,()=>{f.complete(o);f.say('iiiDial',null,{focus:o.x})});return true}
+  // the dial is the first clue: once read it opens again as often as she likes, without the talk that followed
+  if(o.board==='dial'){const first=!this.s.flags[o.id];new DialBoard(g,o,()=>{if(first){f.complete(o);f.say('iiiDial',null,{focus:o.x})}});return true}
   if(o.board==='catalogue'){new CatalogueBoard(g,o,()=>{f.complete(o);this.beside(()=>f.say('iiiFiles',null,{focus:g.p.x+10}))});return true}
   if(o.board==='ink'){new InkBoard(g,o,()=>{f.complete(o);f.say('iiiInk',null,{focus:o.x-60})});return true}
   // the Second Seal: the four answers, then Najwa breaks it (second-seal.js); complete() raises the banner
@@ -104,6 +107,11 @@ export class Capital{
    const r=this.f.ride?.kind==='cart'?this.f.ride:null,x=r?r.cx:this.cartX
    if(x<1120){drawCapitalProp(c,'cart',x,gy-7,{});wheel(c,x,gy-7,x/7)
     if(r)g.render.actor('tarno',x+41,gy,r.phase==='check'?g.cine.running&&g.cine.who==='Pak Tarno'?'talk':'idle':r.phase==='roll'||r.phase==='through'?'walk':'idle',r.phase==='board'||r.phase==='climb'?-1:1)}}
+  // the Hall of Healing: the two guards Daffa put down and the healer, where they fell (or standing, before)
+  if(s.scene==='capitalHealing'){const r=this.f.ride?.healing?this.f.ride:null,down=k=>r?r.down?.[k]:s.flags.iii_armour&&(k!=='wisesa'||s.flags.iii_healing)?9:null
+   for(const [k,x,kind] of [['g1',HALL.g1,'guard'],['g2',HALL.g2,'guard'],['wisesa',HALL.wisesa,'wisesa']]){const t0=down(k)
+    if(t0!=null)g.render.actor(kind,x,gy,'defeat',-1,{progress:Math.min(1,t0/.7)})
+    else g.render.actor(kind,x,gy,g.cine.running&&g.cine.who===(kind==='guard'?'Guard':'Tabib Wisesa')&&(kind!=='guard'||k==='g1')?'talk':kind==='wisesa'&&r?.afraid?'guard':'idle',-1)}}
   if(s.scene==='palaceThrone'){if(this.crown)this.crown.draw(c,t);else for(const x of [250,560,1010])drawConduit(c,x,gy,t,{live:false})
    // the threads the Crown shows them as he takes the floor: from his staff to each conduit's lily
    const r=this.f.ride;if(r?.threads&&this.crown){const cr=this.crown,[tx,ty]=STAFF_TIP.cast[cr.turnPose?.[0]==='cast'?cr.turnPose[1]:4],sx=cr.x+cr.face*tx,sy=cr.y+ty
@@ -252,6 +260,37 @@ export class Capital{
    else if(r.phase==='leave'){r.tface=1;r.tstate='walk';r.cx+=60*dt;r.tx=r.cx+41;r.focus=Math.max(cart,Math.round(r.cx-120));if(r.t>.3&&Math.floor(r.t*1.6)!==Math.floor((r.t-dt)*1.6))g.fx('cart-roll')
     if(r.cx>760&&!r.said){r.said=true;p.face=d.face=1;f.say('iiiSquare',()=>{f.ride=null;g.flag('iii_square')},{focus:Math.round((p.x+d.x)/2)+60})}}
    if(r.phase!=='out'&&r.phase!=='leave'){p.state=d.state='idle'}}}
+ // The Hall of Healing (the user's 2026-12-09 revision): two guards stop them at the door and Daffa puts both down
+ // before they can call out. Through a fade the two put on the guards' uniforms (heads bare, flag iii_armour; the
+ // atlases are tools/paint_armour.py). The healer saw it all: frightened, he tells them the way to the archive and
+ // what the dial is, and Daffa knocks him out too ("he's only unconscious").
+ disguised(){return !!this.s.flags.iii_armour&&DISGUISED.has(this.s.scene)}
+ healingArrive(){const g=this.g,f=this.f,s=g.s,p=g.p,d=g.d,gy=g.level.ground;$('prompt').hidden=true
+  p.x=g.s.x=70;d.x=48;p.face=d.face=1
+  const r=f.ride={kind:'stage',t:0,phase:'walk',cinematic:true,focus:250,down:{},healing:true}
+  const walk=(a,to,v,dt)=>{const k=Math.sign(to-a.x);if(Math.abs(to-a.x)<=v*dt){a.x=to;return true}a.x+=k*v*dt;return false}
+  const curtain=$('curtain')
+  // Daffa runs at one target and strikes; the target drops at the blow's middle
+  const strike=(dt,x,key,next)=>{if(r.sub!==key){r.sub=key;r.hit=-1}
+   if(r.hit<0){d.state='run';d.face=Math.sign(x-d.x)||1;d.distance=(d.distance||0)+150*dt;if(walk(d,x-15,150,dt)){r.hit=0;d.state='light';d.hold=0}return}
+   r.hit+=dt;d.hold=Math.min(1,r.hit/.32);if(r.hit>=.16&&r.down[key]==null){r.down[key]=0;g.fx('hit');g.render.burst?.(x,gy-22,'#e7c988',6)}
+   if(r.hit>=.45){d.state='idle';d.hold=undefined;r.sub=null;next()}}
+  r.tick=dt=>{p.vx=d.vx=0;p.y=d.y=gy;for(const k in r.down)r.down[k]+=dt
+   if(g.cine.running){g.cine.tick(dt);return}
+   r.t+=dt
+   if(r.phase==='walk'){const a=walk(p,200,58,dt),b=walk(d,178,58,dt);p.state=a?'idle':'walk';d.state=b?'idle':'walk';d.distance=(d.distance||0)+58*dt;p.face=d.face=1
+    if(a&&b){r.phase='halt';f.say('iiiHallGuard',()=>{r.phase='g1';r.t=0},{focus:240})}}
+   else if(r.phase==='g1')strike(dt,HALL.g1,'g1',()=>{r.phase='g2'})
+   else if(r.phase==='g2')strike(dt,HALL.g2,'g2',()=>{r.phase='react';d.face=-1;f.say('iiiKnock',()=>{r.phase='dress';r.t=0},{focus:240})})
+   else if(r.phase==='dress'){
+    // a fade: the buckles, the tabards, the belts; heads stay bare
+    if(r.t<.05){curtain.style.transitionDuration=(g.config.reduced?80:450)+'ms';curtain.style.opacity='1'}
+    if(r.t>.6&&!s.flags.iii_armour){g.flag('iii_armour');g.fx('rustle');p.x=g.s.x=225;d.x=310;p.face=1;d.face=-1}
+    if(r.t>1.3&&curtain.style.opacity!=='0')curtain.style.opacity='0'
+    if(r.t>1.9){r.phase='healer';r.afraid=true;f.say('iiiWisesaAfraid',()=>{r.phase='w';r.t=0},{focus:330})}}
+   else if(r.phase==='w')strike(dt,HALL.wisesa,'wisesa',()=>{r.afraid=false;r.phase='after';d.face=-1;f.say('iiiWisesaDown',()=>f.say('iiiHealing',()=>{f.ride=null;g.flag('iii_healing')},{focus:380}),{focus:340})})
+   if(!['walk','g1','g2','w'].includes(r.phase)){p.state='idle';if(!['g1','g2','w'].includes(r.phase))d.state='idle'}}
+}
  // Under the tarp and through the gate: Najwa and Daffa climb in, the cart rolls to the inner gate, the guard waves
  // Pak Tarno on, and the fade carries them up into the city.
  startCart(){const g=this.g,f=this.f;g.keys.clear();g.p.vx=g.d.vx=0;f.spot.iii_tarno=-9999

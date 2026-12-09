@@ -27,9 +27,9 @@ export const capitalSequence=[
  ...on('capitalSquare',[obj('ratna',172,'Talk to the fruit seller','Bicara dengan penjual buah',null,{actor:'ratna',script:'iiiRatna'}),
    obj('harsa',905,'Talk to the old gentleman','Bicara dengan bapak tua',null,{actor:'harsa',script:'iiiHarsa',look:951})],
   [obj('portraits',951,'Look at the portrait of the Crown','Lihat lukisan Sang Mahkota',null,{art:'portrait',promptHeight:160,script:'iiiPortraits',reread:['“The Crown, in the first year of his reign.”','“Sang Mahkota, pada tahun pertama pemerintahannya.”']})]),
- // Balai Waras: the healer who has never asked where a fever goes, and the dial that says.
- ...on('capitalHealing',[obj('wisesa',420,'Talk to the healer','Bicara dengan tabib',null,{actor:'wisesa',script:'iiiWisesa'})],
-  [obj('dial',540,'Read the dispatch dial','Baca piringan pengirim',null,{art:'dial',board:'dial',promptHeight:58})]),
+ // Balai Waras: the arrival is a cutscene (capital.js `healingArrive`: two guards, the uniforms, the frightened healer);
+ // then the dial that says where a fever goes. It is the first clue and stays readable.
+ ...on('capitalHealing',[obj('dial',540,'Read the dispatch dial','Baca piringan pengirim',null,{art:'dial',board:'dial',promptHeight:58,reread:['The needle does not move from 7-C.','Jarumnya nggak bergeser dari 7-C.']})]),
  // The Royal Archive: the archivist who believes in order, three shelves, a mother's line, and a name scraped off.
  ...on('capitalArchive',[obj('pranata',860,'Talk to the archivist','Bicara dengan juru tulis',null,{actor:'pranata',script:'iiiPranata'})],
   [obj('catalogue',640,'Find the three files in the catalogue','Cari tiga berkas di katalog',null,{art:'catalogue',board:'catalogue',promptHeight:44})],
@@ -78,8 +78,8 @@ export const capitalMaps={
  sendangSpring:map('Sendang Spring','Sendang',312,[link('sendang',1050,'Down to Sendang Village','Turun ke Desa Sendang',true)],{combat:true,start:1000}),
  capitalGate:map('Puspakencana Gate','Puspakencana',312,[link('capitalSquare',1050,'Through the inner gate','Lewat gerbang dalam')],{start:60}),
  capitalSquare:map('The Upper City','Puspakencana',312,[link('capitalHealing',1050,'Hall of Healing','Balai Waras',true)],{start:540}),
- capitalHealing:map('Hall of Healing','Puspakencana',310,[link('capitalSquare',30,'The Upper City','Kota Atas',true)],{start:60}),
- capitalArchive:map('The Royal Archive','Puspakencana',310,[link('capitalSquare',1050,'The Upper City','Kota Atas',true),link('engineChannels',30,'Take the service stair down','Turuni tangga servis')],{start:1000}),
+ capitalHealing:map('Hall of Healing','Puspakencana',310,[link('capitalSquare',30,'The Upper City','Kota Atas',true),link('capitalArchive',1050,'The records corridor','Lorong catatan')],{start:60}),
+ capitalArchive:map('The Royal Archive','Puspakencana',310,[link('capitalHealing',30,'Hall of Healing','Balai Waras',true),link('engineChannels',1050,'Take the service stair down','Turuni tangga servis')],{start:60}),
  engineChannels:map('The Engine: Waterworks','Beneath Puspakencana',312,[link('engineThreads',1050,'Go deeper','Masuk lebih dalam')],{combat:true,start:60,enemies:[['shade',360],['shade',620],['warden',820]]}),
  engineThreads:map('The Engine: Hall of Threads','Beneath Puspakencana',312,[link('engineSeal',1050,'Go deeper','Masuk lebih dalam')],{combat:true,start:60,enemies:[['warden',640],['shade',820],['shade',930]]}),
  engineSeal:map('The Engine: Second Seal','Beneath Puspakencana',312,[link('palaceThrone',1050,'Follow the Crown’s thread up','Ikuti benang Sang Mahkota ke atas')],{combat:true,start:60,enemies:[['shade',400],['warden',700]]}),

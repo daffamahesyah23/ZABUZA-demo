@@ -31,8 +31,10 @@ for (const kind of PEOPLE) sheets[kind] = load('./assets/characters/' + kind + '
 // Chapter III: the Engine's Lily Wardens (shielded and broken) and Ash Shades (tools/paint_chapter3_creatures.py).
 for (const kind of ['slime', 'wolf', 'wisp', 'thornhound', 'sporemoth', 'rootling', 'lilywarden', 'lilywardenbare', 'ashshade', 'roadboar']) sheets[kind] = load('./assets/enemies/' + kind + '.png');
 sheets.ancient = load('./assets/characters/najwa-ancient.png');
+// Chapter III: the palace guard's uniform the two wear from the Hall of Healing on (tools/paint_armour.py); not in PEOPLE.
+const disguise = { najwa: load('./assets/characters/najwa-guard.png'), ancient: load('./assets/characters/najwa-ancient-guard.png'), daffa: load('./assets/characters/daffa-guard.png') };
 const portraits = load('./assets/characters/portraits.png');
-export const actorsReady = Promise.all([...Object.values(sheets), portraits].map(image => image.decode()));
+export const actorsReady = Promise.all([...Object.values(sheets), ...Object.values(disguise), portraits].map(image => image.decode()));
 // Keep a failed decode observable to clients that await actorsReady without an unhandled rejection.
 actorsReady.catch(() => {});
 
@@ -51,7 +53,7 @@ function actorName(name) {
  */
 export function drawActor(ctx, kind, x, y, options = {}) {
   kind = actorName(kind);
-  const image = kind==='najwa' && options.weapon==='Ancient Iron Sword' ? sheets.ancient : sheets[kind];
+  const ancient = kind==='najwa' && options.weapon==='Ancient Iron Sword', image = options.armour && disguise[kind] ? (ancient ? disguise.ancient : disguise[kind]) : ancient ? sheets.ancient : sheets[kind];
   if (!image || !image.complete || !image.naturalWidth) return;
   const { state = 'idle', face = 1, time = 0, scale = 1, progress, stateTime } = options;
   const human = PEOPLE.includes(kind);

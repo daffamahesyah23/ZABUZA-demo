@@ -53,7 +53,7 @@ export class Renderer{
   const c=this.ctx,g=this.g,w=g.forest.active&&g.forest.ride?.warp?.[kind];if(w&&w.alpha<=0)return
   c.fillStyle='#1018135e';c.beginPath();c.ellipse(Math.round(x),terrain(g.level,x)+1,kind==='wolf'||kind==='thornhound'?16:kind==='sporemoth'?6:kind==='rootling'?11:10,2,0,0,7);c.fill()
   if(w){c.save();c.globalAlpha*=w.alpha??1;c.translate(Math.round(x),Math.round(y+(w.dy||0)));c.scale(w.sx??1,w.sy??1);c.translate(-Math.round(x),-Math.round(y))}
-  drawActor(c,kind,x,y,{state,face,time:g.time,...extra})
+  drawActor(c,kind,x,y,{state,face,time:g.time,armour:(kind==='najwa'||kind==='daffa')&&g.forest.active&&g.forest.capital.disguised(),...extra})
   if(w)c.restore()
  }
  boss(b){const c=this.ctx,g=this.g,sleep=b.state==='sleep',dead=b.hp<=0
