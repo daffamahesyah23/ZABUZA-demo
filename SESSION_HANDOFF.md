@@ -437,3 +437,12 @@ Next three steps:
   3. Offer the clearer puzzle boards discussed (Spring Pools level numbers, Register Catalogue wording, village lines on the board).
 
 - (later the same day) The user kept "the Crown cannot die" and approved the Zabuza rule: it never raises the dead; living carriers heal; every death the king moved, even ones whose carriers already died, comes back to him when the Engine is cut. Recorded in `STORY_OUTLINE.md`. Still a proposal: Empu Sangga carries the king's current death. The Lily Warden Dawn Rush test step now retries a lost K (passed EN and ID).
+
+## 2026-12-09 — Teluknaga Ashening villagers (Claude Code)
+- Chapter I: healer line plus Mak Sumi, Ayu and Pak Karta in `village` (see `CHANGELOG.md`). Chapter II: Nada's lines on Teluknaga and Suri. Chapters I–II lore read-through: nothing else conflicts.
+- Captures in `qa/teluknaga/` (EN and ID).
+Verified 2026-12-09: mechanics, forest-rules, `chapter3_page.py`, `chapter.py`, `forest.py` PASS (journeys in a scratch copy).
+Next three steps:
+1. The user reviews the three villagers on Pages (placement, look, lines).
+2. If wanted, the Hall of Threads line about the king's thread (still open in `STORY_OUTLINE.md`).
+3. Regenerate the ZIP at the next release.

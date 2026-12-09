@@ -199,8 +199,8 @@ export const lines = {
   ],
   [
    "Najwa",
-   "Our friend is suffering from it too. We're from Teluknaga.",
-   "Teman kami juga sakit. Kami dari Teluknaga."
+   "Back home a lot of people have it already. One of them is Suri, a little girl we know. We're from Teluknaga.",
+   "Di kampung kami udah banyak yang kena, Bu. Salah satunya Suri, anak kecil yang kami kenal. Kami dari Teluknaga."
   ],
   [
    "Nada",
@@ -214,8 +214,8 @@ export const lines = {
   ],
   [
    "Nada",
-   "No. I simply didn't expect it to have spread that far.",
-   "Belum. Ibu cuma nggak menyangka penyakitnya sudah sampai sejauh itu."
+   "No. I didn't think it had reached that far, or that many people. Here I'm the only one it has come to like this. The others just tire easily, and every fever stays too long.",
+   "Belum. Ibu nggak menyangka sudah sampai sejauh itu, apalagi sebanyak itu. Di sini baru Ibu yang sampai begini. Yang lain cuma gampang capek, demamnya lama sembuhnya."
   ],
   [
    "Najwa",

@@ -48,6 +48,7 @@ export const idLines = {
     'Sudah kucoba segala cara. Penyakitnya terus menjalar.',
     'Suri bakal sembuh, kan?',
     'Seandainya aku bisa menjawabnya.',
+    'Dan bukan cuma dia. Mak Sumi, Pak Karta, Ayu… tiap beberapa minggu ada rumah lagi di sepanjang sungai.',
     'Kerajaan udah ngirim orang belum?',
     'Surat-surat kami sudah tak pernah dibalas.',
     'Aku masih bisa denger, lho.',
@@ -190,6 +191,23 @@ export const idLines = {
     'Kali ini aku bawain sarapan. Dua porsi.',
     'Janji kita pulang bareng?',
     'Aku janji.'
+  ],
+  sumi: [
+    'Najwa, Nak. Jangan dekat-dekat. Anginnya suka bawa serpihannya.',
+    'Mak Sumi, ini nggak nular. Kata tabib gitu.',
+    'Mak tahu. Anak-anak yang nggak tahu. Biar mereka tetap lari-larian lewat depan rumah Mak, kayak biasa.'
+  ],
+  karta: [
+    'Pagi, Najwa. Hari ini beli ikannya di pasar aja, ya. Besok juga, kayaknya.',
+    'Tangan Bapak…',
+    'Udah abu-abu lewat pergelangan. Jaringnya nggak kerasa, jadi lepas terus. Tiga puluh tahun di sungai ini, dan jaringnya lepas.',
+    'Ibunya Suri nanya, di hulu ada yang kena juga nggak. Nggak ada. Semuanya di sini, di sepanjang air.'
+  ],
+  ayu: [
+    'Najwa! Kamu juga bangun pagi? Nggak usah lihatin lengan bajuku. Cuma tangan kok.',
+    'Ayu… makin naik ya?',
+    'Udah lewat siku. Mulainya di pergelangan, pas habis musim hujan.',
+    'Tiap pagi aku masih ngangkatin air buat Mak Sumi. Tangannya lebih parah dari aku. Harus ada yang bantu.'
   ],
   well: [
     'Beberapa tahun lalu tali sumurnya dua kali lebih panjang. Pasti airnya makin dekat ke permukaan.',

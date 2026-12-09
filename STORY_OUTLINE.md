@@ -987,3 +987,4 @@ Tidak ada NPC Bab 1–2 yang muncul; Suri dan Harun cuma lewat surat.
   1. Ujung penerima di Teluknaga dipasang lebih dulu oleh "tabib" kerajaan; alat pengukur di Arunika dipasang belakangan.
   2. Teluknaga ada di hilir, di muara tempat semua aliran berkumpul. Aliran mengikuti air, jadi beban 7-B paling banyak menumpuk di sana. Arunika di hulu, dekat Heartwood.
 - Di game Bab 1 cuma Suri yang ditampilkan; "banyak" belum disebut di dialog (tidak bertentangan). Satu baris tabib bisa ditambahkan nanti kalau user minta.
+- (Pembaruan 2026-12-09) Atas permintaan user, baris tabib sudah ditambahkan, bersama tiga warga Teluknaga yang kena (Mak Sumi, Ayu, Pak Karta). Di Bab 2 juga ada baris Nada: di Teluknaga sudah banyak yang kena, Suri salah satunya.

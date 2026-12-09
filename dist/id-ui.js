@@ -239,6 +239,9 @@ Look at the doorpost|Amati tiang pintu
 Step outside|Keluar rumah
 Talk to Tsuraya|Bicara dengan Tsuraya
 Talk to Toma|Bicara dengan Toma
+Talk to Mak Sumi|Bicara dengan Mak Sumi
+Talk to Pak Karta|Bicara dengan Pak Karta
+Talk to Ayu|Bicara dengan Ayu
 Watch Rani at the loom|Lihat Rani menenun
 Inspect the washing line|Periksa jemuran
 Pick up the river shell|Ambil kerang sungai
