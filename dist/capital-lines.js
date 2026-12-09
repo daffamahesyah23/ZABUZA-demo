@@ -149,6 +149,20 @@ export const capitalLines={
   ['Pak Tarno','Pak, all I’ve seen since dawn is the back end of Darto’s cart.','Pak, dari subuh yang kulihat cuma pantat gerobaknya Darto.'],
   ['Guard','Ha. Go on, then. The kitchens are waiting.','Ha. Ya udah, jalan. Dapur udah nunggu.']
  ],
+ // the Upper City arrival (capital.js `squareArrive`): Pak Tarno's distraction, then their thanks
+ iiiTarnoShout:[['Pak Tarno','OI! PUSPAKENCANA! LISTEN TO ME!','WOI! PUSPAKENCANA! DENGERIN AKU!']],
+ iiiTarnoHeart:[
+  ['Guard','You! Carter! What’s all this shouting about?','Kamu! Kusir! Teriak-teriak ada apa?'],
+  ['Pak Tarno','Forgive me, Pak. My wife says I should always follow my heart.','Maaf, Pak. Kata istriku, aku harus selalu ngikutin kata hati.'],
+  ['Pak Tarno','And just now my heart said: Tarno, shout. So I shouted.','Terus barusan hatiku bilang: Tarno, teriak. Ya udah, aku teriak.'],
+  ['Guard','…Tell your heart the kitchens are that way. Move along, before I follow mine.','…Bilang sama hatimu, dapur di sebelah sana. Jalan, sebelum aku yang ngikutin kata hatiku.']
+ ],
+ iiiTarnoThanks:[
+  ['Najwa','Pak Tarno. I won’t forget what you did for us.','Pak Tarno. Aku nggak akan lupa jasa Bapak.'],
+  ['Daffa','Nor will I. Worst excuse I’ve ever heard, and it worked.','Aku juga. Alasan paling jelek yang pernah kudengar, tapi berhasil.'],
+  ['Pak Tarno','Find out what’s sitting in our spring, Nduk. That’s all the thanks I want.','Cari tahu apa yang ada di mata air kami, Nduk. Cuma itu terima kasih yang kumau.'],
+  ['Pak Tarno','And look like you belong. Up here nobody looks twice at anyone who does.','Terus pasang muka kayak orang sini. Di atas sini nggak ada yang ngelirik dua kali ke orang yang kelihatan betah.']
+ ],
  iiiSquare:[
   ['Najwa','…Daffa. Listen.','…Daffa. Dengerin deh.'],
   ['Daffa','I don’t hear anything.','Nggak kedengeran apa-apa.'],
@@ -164,18 +178,22 @@ export const capitalLines={
   ['Bu Ratna','A blessing, isn’t it?','Berkah, kan?']
  ],
  iiiHarsa:[
-  ['Ki Harsa','You’re looking at him too. Everyone from outside does.','Kalian juga lagi lihatin beliau, ya. Orang luar selalu begitu.'],
-  ['Najwa','The portraits. They all have the same face.','Lukisannya. Wajahnya sama semua.'],
-  ['Ki Harsa','The left one was hung when my grandfather was a boy. The right one, last spring.','Yang kiri dipasang waktu kakekku masih kecil. Yang kanan, musim semi kemarin.'],
-  ['Ki Harsa','I’m eighty-one. My knees creak and my hair’s gone white. He hasn’t aged a day since I was in short trousers.','Umurku delapan puluh satu. Lututku bunyi, rambutku putih semua. Beliau nggak nambah tua sehari pun sejak aku masih pakai celana pendek.'],
-  ['Ki Harsa','The Unwilting Crown, we call him. Like the lily.','Mahkota yang Tak Layu, kami menyebutnya. Kayak bunga lili.'],
+  ['Ki Harsa','Handsome, isn’t he? I come and look at him every morning.','Gagah, ya? Tiap pagi aku datang ke sini buat lihat beliau.'],
+  ['Najwa','The king?','Itu rajanya?'],
+  ['Ki Harsa','The Crown, child. That portrait was hung when I was a boy in short trousers. I’m eighty-one now.','Sang Mahkota, Nak. Lukisan itu dipasang waktu aku masih pakai celana pendek. Sekarang umurku delapan puluh satu.'],
+  ['Ki Harsa','My knees creak and my hair’s gone white. Look at him. Not a line, not a grey hair. Not one day older than his portrait.','Lututku bunyi, rambutku putih semua. Lihat beliau. Nggak ada keriput, nggak ada uban. Nggak lebih tua sehari pun dari lukisannya.'],
   ['Daffa','And nobody finds that strange?','Dan nggak ada yang ngerasa itu aneh?'],
-  ['Ki Harsa','Strange? It’s a blessing, young man. Why would anyone question a blessing?','Aneh? Itu berkah, Nak. Ngapain berkah dipertanyakan?']
+  ['Ki Harsa','Strange? It’s a blessing, young man. A king who never wilts, so his kingdom never wilts. The Unwilting Crown, like the lily.','Aneh? Itu berkah, Nak. Raja yang nggak pernah layu, jadi kerajaannya juga nggak pernah layu. Mahkota yang Tak Layu, kayak bunga lili.'],
+  ['Ki Harsa','Why would anyone question a blessing?','Ngapain berkah dipertanyakan?']
  ],
  iiiPortraits:[
-  ['Najwa','Three portraits. Cracked old canvas, older canvas, fresh paint. One face.','Tiga lukisan. Kanvas tua yang retak, kanvas yang lebih tua lagi, sama cat yang masih baru. Satu wajah.'],
-  ['Najwa','Everyone in this city grows old except him.','Semua orang di kota ini menua, kecuali dia.'],
-  ['Daffa','Everyone grows old, Najwa. If he doesn’t, his years are going somewhere.','Semua orang pasti menua, Najwa. Kalau dia nggak, berarti umurnya dibuang ke suatu tempat.']
+  ['Najwa','“The Crown, in the first year of his reign.” If Ki Harsa’s right, that was more than seventy years ago.','“Sang Mahkota, pada tahun pertama pemerintahannya.” Kalau Ki Harsa bener, itu lebih dari tujuh puluh tahun lalu.'],
+  ['Najwa','Everyone here grows old except him. And everyone in Sendang falls sick, except the people up here.','Semua orang di sini menua, kecuali dia. Dan semua orang di Sendang jatuh sakit, kecuali orang-orang di atas sini.'],
+  ['Daffa','A blessing, he called it. Nothing comes free, Najwa. If the king isn’t ageing, his years are going somewhere. Same as this city’s fevers.','Berkah, katanya. Nggak ada yang gratis, Najwa. Kalau rajanya nggak menua, umurnya pasti dibuang ke suatu tempat. Sama kayak demam-demam di kota ini.'],
+  ['Najwa','You think it’s the same thing? His years and their sickness?','Menurutmu itu hal yang sama? Umurnya dan sakitnya mereka?'],
+  ['Daffa','I think a kingdom this proud of its blessings writes every one of them down. There’ll be a royal archive. Records of every gift the Crown ever gave, and where it came from.','Menurutku kerajaan yang sebangga ini sama berkahnya pasti nyatat semuanya. Pasti ada arsip kerajaan. Catatan tiap berkah yang pernah dikasih Sang Mahkota, dan asalnya dari mana.'],
+  ['Najwa','Then we find it. Bu Ratna said the Hall of Healing sees to every sickness in the city. Healers keep records. Someone there knows the way.','Kalau gitu kita cari. Kata Bu Ratna, Balai Waras yang ngurus semua penyakit di kota ini. Tabib pasti nyimpan catatan. Pasti ada yang tahu jalannya.'],
+  ['Daffa','The Hall of Healing, then.','Ke Balai Waras, kalau gitu.']
  ],
  iiiHealing:[
   ['Najwa','All these beds, and every one of them empty.','Ranjang sebanyak ini, dan kosong semua.'],

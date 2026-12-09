@@ -22,10 +22,11 @@ export const capitalSequence=[
  // Puspakencana Gate: guarded, so they need a way in; Pak Tarno of Sendang has a kitchen cart, once it is out of the jam.
  ...on('capitalGate',[obj('tarno',285,'Talk to the carter','Bicara dengan kusir gerobak',null,{actor:'tarno',script:'iiiTarno'})],
   [obj('yard',494,'Untangle the jam in front of Pak Tarno','Urai kemacetan di depan Pak Tarno',null,{board:'yard',promptHeight:44})]),
- // The Upper City: abundance, a crown that never ages, and the people who are proud of both.
- ...on('capitalSquare',[obj('ratna',165,'Talk to the fruit seller','Bicara dengan penjual buah',null,{actor:'ratna',script:'iiiRatna'}),
-   obj('harsa',880,'Talk to the old gentleman','Bicara dengan bapak tua',null,{actor:'harsa',script:'iiiHarsa'}),
-   obj('portraits',960,'Look at the portraits of the Crown','Lihat lukisan Sang Mahkota',null,{art:'portraits',promptHeight:126,script:'iiiPortraits'})]),
+ // The Upper City: abundance, a crown that never ages, and the people who are proud of both. Ki Harsa stands looking
+ // up at the Crown's portrait (`look`); once he has spoken, the portrait itself, and the idea of the archive.
+ ...on('capitalSquare',[obj('ratna',120,'Talk to the fruit seller','Bicara dengan penjual buah',null,{actor:'ratna',script:'iiiRatna'}),
+   obj('harsa',905,'Talk to the old gentleman','Bicara dengan bapak tua',null,{actor:'harsa',script:'iiiHarsa',look:951})],
+  [obj('portraits',951,'Look at the portrait of the Crown','Lihat lukisan Sang Mahkota',null,{art:'portrait',promptHeight:160,script:'iiiPortraits',reread:['“The Crown, in the first year of his reign.”','“Sang Mahkota, pada tahun pertama pemerintahannya.”']})]),
  // Balai Waras: the healer who has never asked where a fever goes, and the dial that says.
  ...on('capitalHealing',[obj('wisesa',420,'Talk to the healer','Bicara dengan tabib',null,{actor:'wisesa',script:'iiiWisesa'})],
   [obj('dial',540,'Read the dispatch dial','Baca piringan pengirim',null,{art:'dial',board:'dial',promptHeight:58})]),
@@ -54,9 +55,16 @@ export const capitalFolk=[
  folk('capitalGate','darto',446,1,'Pak Darto',[['Pak Darto','Outside folk like us can sell in this yard and no further. Only carts with a palace kitchen seal go up the hill.','Orang luar kayak kita cuma boleh jualan di halaman ini, nggak boleh lebih jauh. Cuma gerobak bersegel dapur istana yang boleh naik ke bukit.'],['Pak Darto','Tarno’s got one. Lucky devil. If he could ever get to it.','Tarno punya segelnya. Untung banget dia. Kalau aja dia bisa nyampe ke gerobaknya.']],
   {cart:['cartFruit',-40,false,1],after:'iii_yard',at:560,done:[['Pak Darto','Untangled at last. Whoever sorted that out, I owe them a mango.','Akhirnya keurai juga. Siapa pun yang beresin, aku utang mangga.']]}),
  // the inner gate's guard: kitchen carts only
- folk('capitalGate','guard',905,-1,['Guard','Penjaga'],[['Guard','Only carts with a kitchen seal go through this gate. Move along.','Cuma gerobak bersegel dapur yang boleh lewat gerbang ini. Minggir.']]),
+ folk('capitalGate','guard',905,-1,['the guard','penjaga'],[['Guard','Only carts with a kitchen seal go through this gate. Move along.','Cuma gerobak bersegel dapur yang boleh lewat gerbang ini. Minggir.']]),
  folk('capitalGate','lastri',540,-1,'Mbak Lastri',[['Mbak Lastri','Jaka backed into Darto, Darto backed into me, and now nobody can turn round. Since dawn!','Jaka mundur nabrak Darto, Darto mundur nabrak aku, sekarang nggak ada yang bisa muter. Dari subuh!']],
   {cart:['cartCloth',30,true,-1],after:'iii_yard',at:470,done:[['Mbak Lastri','Cloth from the coast, Mbak. Not that anyone up the hill lets me sell it to them.','Kain dari pesisir, Mbak. Walaupun orang-orang di atas nggak pernah ngebolehin aku jualan ke mereka.']]})
+,
+ // the Upper City: nobody suspects a thing; to them the two are just more citizens on a fine morning
+ folk('capitalSquare','sastro',205,1,'Pak Sastro',[['Pak Sastro','Silk from the coast, cotton from the hills. Everything comes up the hill to Puspakencana, Mas. Nothing ever goes back down.','Sutra dari pesisir, katun dari perbukitan. Semuanya naik ke Puspakencana, Mas. Nggak ada yang pernah turun lagi.']]),
+ folk('capitalSquare','ningrum',440,-1,'Bu Ningrum',[['Bu Ningrum','Have you been to the Hall of Healing yet, dear? I went in with a fever this morning and came out humming.','Udah ke Balai Waras belum, Nak? Tadi pagi aku masuk lagi demam, keluarnya udah bisa nyanyi.']]),
+ folk('capitalSquare','bagus',620,1,'Mas Bagus',[['Mas Bagus','Morning! Lovely day for it. Mind you, every day’s a lovely day up here.','Pagi! Cuacanya enak ya. Ya, di atas sini sih tiap hari cuacanya enak.']]),
+ folk('capitalSquare','kinan',690,-1,'Kinan',[['Kinan','I’ve never been sick. Not once! Mama says that’s what the Crown is for.','Aku belum pernah sakit. Sekali pun nggak! Kata Mama, itu gunanya Sang Mahkota.']]),
+ folk('capitalSquare','guard',790,-1,['the guard','penjaga'],[['Guard','Keep moving, citizens. No crowding round the fountain.','Jalan terus, warga. Jangan berkerumun di dekat air mancur.']])
 ]
 export const capitalPlaces={royalroad:'Jalan Kerajaan Lama',sendang:'Desa Sendang',sendangSpring:'Mata Air Sendang',capitalGate:'Gerbang Puspakencana',capitalSquare:'Kota Atas',
  capitalHealing:'Balai Waras',capitalArchive:'Arsip Kerajaan',engineChannels:'Engine: Saluran Air',engineThreads:'Engine: Aula Benang',engineSeal:'Engine: Segel Kedua',
@@ -69,7 +77,7 @@ export const capitalMaps={
  royalroad:map('The Old Royal Road','Toward Puspakencana',296,[link('sendang',30,'Sendang Village','Desa Sendang',true),link('capitalGate',1050,'Walk on to Puspakencana','Lanjut ke Puspakencana')],{combat:true,start:60,enemiesAfter:'iii_rush',enemies:[['boar',760],['boar',778],['boar',796]]}),
  sendangSpring:map('Sendang Spring','Sendang',312,[link('sendang',1050,'Down to Sendang Village','Turun ke Desa Sendang',true)],{combat:true,start:1000}),
  capitalGate:map('Puspakencana Gate','Puspakencana',312,[link('capitalSquare',1050,'Through the inner gate','Lewat gerbang dalam')],{start:60}),
- capitalSquare:map('The Upper City','Puspakencana',312,[link('capitalHealing',1050,'Hall of Healing','Balai Waras',true),link('capitalArchive',30,'The Royal Archive','Arsip Kerajaan',true)],{start:540}),
+ capitalSquare:map('The Upper City','Puspakencana',312,[link('capitalHealing',1050,'Hall of Healing','Balai Waras',true)],{start:540}),
  capitalHealing:map('Hall of Healing','Puspakencana',310,[link('capitalSquare',30,'The Upper City','Kota Atas',true)],{start:60}),
  capitalArchive:map('The Royal Archive','Puspakencana',310,[link('capitalSquare',1050,'The Upper City','Kota Atas',true),link('engineChannels',30,'Take the service stair down','Turuni tangga servis')],{start:1000}),
  engineChannels:map('The Engine: Waterworks','Beneath Puspakencana',312,[link('engineThreads',1050,'Go deeper','Masuk lebih dalam')],{combat:true,start:60,enemies:[['shade',360],['shade',620],['warden',820]]}),

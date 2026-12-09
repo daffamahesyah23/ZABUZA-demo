@@ -64,6 +64,27 @@ function portraits(){return paint(92,42,(px)=>{
  frame(32);face(32,dim);frame(64);face(64,c=>c);px('#ffffff',68,5,1,1);px('#ffffff',87,24,1,1);px('#fff4d0',75,11,1,1)
  for(const x of [8,40,72]){px('#3a2a18',x,36,12,6);px('#b8923e',x+1,37,10,4);px('#e0bd6a',x+1,37,10,1);px('#7a5a24',x+3,39,6,1)}
 })}
+// The one portrait of the Crown on the Upper City's arcade wall, hung in its recessed panel: a deep carved gold frame,
+// the same face as ever on a dark green ground, and a brass plaque with the lily under it.
+function portrait(){return paint(40,52,(px)=>{
+ px('#3a2a10',0,0,40,44);px('#8a6a2a',1,1,38,42);px('#c9a24a',1,1,38,1);px('#e0bd6a',1,1,1,42);px('#5a4218',38,2,1,41);px('#5a4218',2,42,37,1)
+ px('#5a4218',3,3,34,38);px('#b08a3a',4,4,32,36);px('#e6c76e',4,4,32,1);px('#e6c76e',4,4,1,36)
+ for(const [a,b] of [[1,1],[36,1],[1,40],[36,40]]){px('#f2d888',a,b,3,3);px('#8a6a2a',a+1,b+1,1,1)}
+ for(let y=8;y<38;y+=6){px('#e0bd6a',2,y,1,2);px('#7a5a24',37,y,1,2)}
+ const X=6,Y=6
+ px('#1e2a24',X,Y,28,32);px('#2a3a32',X,Y,28,8);px('#24322c',X,Y+26,28,6);px('#304238',X+2,Y+2,6,4)
+ // the robe, the lily collar, the face, the crown
+ px('#4a161c',X+3,Y+23,22,9);px('#7a2a30',X+5,Y+22,18,10);px('#9a3a3e',X+6,Y+22,5,10);px('#c9a45c',X+11,Y+23,6,2);px('#c9a45c',X+13,Y+25,2,4);px('#e0bd6a',X+13,Y+23,2,1)
+ px('#e6c8a8',X+12,Y+20,4,3)
+ px('#1a1416',X+8,Y+8,12,9);px('#1a1416',X+7,Y+11,2,7);px('#1a1416',X+19,Y+11,2,7)
+ px('#d8b898',X+9,Y+11,10,10);px('#ecd2b4',X+10,Y+11,6,6);px('#c4a080',X+17,Y+12,2,8)
+ px('#2a1c1c',X+11,Y+15,2,1);px('#2a1c1c',X+15,Y+15,2,1);px('#1a1416',X+11,Y+14,2,1);px('#1a1416',X+15,Y+14,2,1)
+ px('#b88a6e',X+13,Y+17,2,1);px('#9a6a5a',X+12,Y+19,4,1)
+ px('#c9a45c',X+8,Y+7,12,3);px('#e6c76e',X+8,Y+7,12,1);for(const k of [8,11,14,17])px('#c9a45c',X+k+(k===8?0:1),Y+4,2,3);px('#9a2a24',X+13,Y+8,2,1);px('#e0bd6a',X+14,Y+3,1,1)
+ px('#ffffff',X+2,Y+1,1,1);px('#fff4d0',X+24,Y+3,1,1)
+ // the plaque
+ px('#3a2a18',12,45,16,7);px('#b8923e',13,46,14,5);px('#e0bd6a',13,46,14,1);px('#7a5a24',15,48,10,1);px('#5a1c22',19,47,2,3)
+})}
 // The dispatch device in the healing hall's alcove: a stone pedestal, a brass drum with a glass dial, the lily crest,
 // and two brass conduits running down into the floor. Its needle and lamp are drawn live in capital.js.
 function dial(){return paint(30,44,(px)=>{
@@ -108,8 +129,8 @@ function lectern(){return paint(26,34,(px)=>{
  px('#c8d6e0',5,5,15,7);px('#e2ecf0',5,5,15,1);px('#2a4a7a',7,7,9,1);px('#2a4a7a',9,7,1,4);px('#2a4a7a',13,9,5,1);px('#c4b08a',14,10,5,1)
  px('#5a4218',21,3,2,9);px('#c9a24a',21,3,1,9);px('#5a4218',17,1,6,2);px('#b08a3a',15,1,4,3);px('#e0bd6a',16,1,2,1);px('#fff2c8',15,4,3,1)
 })}
-const makers={catalogue,lectern,portraits,dial,cart:()=>cart(),cartFruit:()=>cart('fruit'),cartCloth:()=>cart('cloth'),cartJars:()=>cart('jars'),sheaf:()=>sheaf(),sheafTop:()=>sheaf('top'),sheafBottom:()=>sheaf('bottom'),plate7c:plate,crate7c:crate,receiver}
-const origin={catalogue:[15,36],lectern:[13,34],portraits:[46,42],dial:[15,44],cart:[22,20],cartFruit:[22,20],cartCloth:[22,20],cartJars:[22,20],sheaf:[7,34],sheafTop:[7,17],sheafBottom:[7,34],plate7c:[8,30],crate7c:[11,17],receiver:[10,14]}
+const makers={catalogue,lectern,portraits,portrait,dial,cart:()=>cart(),cartFruit:()=>cart('fruit'),cartCloth:()=>cart('cloth'),cartJars:()=>cart('jars'),sheaf:()=>sheaf(),sheafTop:()=>sheaf('top'),sheafBottom:()=>sheaf('bottom'),plate7c:plate,crate7c:crate,receiver}
+const origin={catalogue:[15,36],lectern:[13,34],portraits:[46,42],portrait:[20,52],dial:[15,44],cart:[22,20],cartFruit:[22,20],cartCloth:[22,20],cartJars:[22,20],sheaf:[7,34],sheafTop:[7,17],sheafBottom:[7,34],plate7c:[8,30],crate7c:[11,17],receiver:[10,14]}
 export function drawCapitalProp(c,name,x,y,{rot=0,alpha=1,flash=0,flip=false}={}){
  const img=cache[name]||(cache[name]=makers[name]());const [ox,oy]=origin[name]
  c.save();c.globalAlpha*=alpha;c.translate(Math.round(x),Math.round(y));if(flip)c.scale(-1,1);if(rot)c.rotate(rot);c.drawImage(img,-ox,-oy)
